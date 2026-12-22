@@ -1,0 +1,326 @@
+input_boolean:
+  pendulum_clock_effect_enabled:
+    name: Pendulum Clock Chime Effect
+    icon: mdi:clock-time-four-outline
+  pendulum_clock_only_when_home:
+    name: Pendulum Clock Effect Only When Home
+    icon: mdi:home-account
+input_number:
+  pendulum_clock_chime_brightness:
+    name: Pendulum Clock Chime Brightness
+    min: 10
+    max: 100
+    step: 5
+    unit_of_measurement: '%'
+    icon: mdi:brightness-7
+input_datetime:
+  pendulum_clock_quiet_start:
+    name: Pendulum Clock Quiet Hours Start
+    has_date: false
+    has_time: true
+  pendulum_clock_quiet_end:
+    name: Pendulum Clock Quiet Hours End
+    has_date: false
+    has_time: true
+script:
+  pendulum_clock_chime_effect:
+    alias: 'Pendulum Clock: Run Chime Effect'
+    mode: single
+    icon: mdi:clock-outline
+    fields:
+      top_of_hour:
+        description: True for hourly double-pulse, false for quarter-hour pulse
+        default: true
+    sequence:
+    - variables:
+        was_on: '{{ is_state(''light.backdoor_light_2'', ''on'') }}'
+        prev_bri: '{{ state_attr(''light.backdoor_light_2'', ''brightness'') | int(150) }}'
+        prev_rgb: '{{ state_attr(''light.backdoor_light_2'', ''rgb_color'') or [255, 190, 95] }}'
+        pulse_pct: '{{ states(''input_number.pendulum_clock_chime_brightness'') | int(85) }}'
+        is_hourly: '{{ top_of_hour | default(true) | bool }}'
+    - choose:
+      - conditions:
+        - condition: template
+          value_template: '{{ is_hourly }}'
+        sequence:
+        - action: light.turn_on
+          target:
+            entity_id: light.backdoor_light_2
+          data:
+            rgb_color:
+            - 255
+            - 195
+            - 45
+            brightness_pct: '{{ pulse_pct }}'
+        - delay:
+            milliseconds: 1400
+        - action: light.turn_on
+          target:
+            entity_id: light.backdoor_light_2
+          data:
+            rgb_color:
+            - 255
+            - 80
+            - 0
+            brightness_pct: 15
+        - delay:
+            milliseconds: 700
+        - action: light.turn_on
+          target:
+            entity_id: light.backdoor_light_2
+          data:
+            rgb_color:
+            - 255
+            - 215
+            - 90
+            brightness_pct: '{{ pulse_pct }}'
+        - delay:
+            milliseconds: 1400
+        - action: light.turn_on
+          target:
+            entity_id: light.backdoor_light_2
+          data:
+            rgb_color:
+            - 255
+            - 100
+            - 15
+            brightness_pct: 15
+        - delay:
+            milliseconds: 700
+      default:
+      - action: light.turn_on
+        target:
+          entity_id: light.backdoor_light_2
+        data:
+          rgb_color:
+          - 255
+          - 195
+          - 45
+          brightness_pct: '{{ pulse_pct }}'
+      - delay:
+          milliseconds: 1400
+      - action: light.turn_on
+        target:
+          entity_id: light.backdoor_light_2
+        data:
+          rgb_color:
+          - 255
+          - 95
+          - 15
+          brightness_pct: 20
+      - delay:
+          milliseconds: 700
+      - action: light.turn_on
+        target:
+          entity_id: light.backdoor_light_2
+        data:
+          rgb_color:
+          - 255
+          - 195
+          - 45
+          brightness_pct: '{{ pulse_pct }}'
+      - delay:
+          milliseconds: 1100
+    - if:
+      - condition: template
+        value_template: '{{ was_on }}'
+      then:
+      - action: light.turn_on
+        target:
+          entity_id: light.backdoor_light_2
+        data:
+          rgb_color: '{{ prev_rgb }}'
+          brightness: '{{ prev_bri }}'
+      else:
+      - action: light.turn_off
+        target:
+          entity_id: light.backdoor_light_2
+  pendulum_clock_beacon_pulse:
+    alias: 'Pendulum Clock: Ambient Status Beacon Pulse'
+    mode: restart
+    icon: mdi:led-on
+    fields:
+      rgb_color:
+        description: RGB color [r, g, b]
+        default:
+        - 0
+        - 210
+        - 255
+      hold_seconds:
+        description: Seconds to hold beacon color
+        default: 12
+    sequence:
+    - variables:
+        was_on: '{{ is_state(''light.backdoor_light_2'', ''on'') }}'
+        prev_bri: '{{ state_attr(''light.backdoor_light_2'', ''brightness'') | int(150) }}'
+        prev_rgb: '{{ state_attr(''light.backdoor_light_2'', ''rgb_color'') or [255, 190, 95] }}'
+        pulse_pct: '{{ states(''input_number.pendulum_clock_chime_brightness'') | int(85) }}'
+    - action: light.turn_on
+      target:
+        entity_id: light.backdoor_light_2
+      data:
+        rgb_color: '{{ rgb_color | default([0, 210, 255]) }}'
+        brightness_pct: '{{ pulse_pct }}'
+    - delay:
+        seconds: '{{ hold_seconds | default(12) | int(12) }}'
+    - if:
+      - condition: template
+        value_template: '{{ was_on }}'
+      then:
+      - action: light.turn_on
+        target:
+          entity_id: light.backdoor_light_2
+        data:
+          rgb_color: '{{ prev_rgb }}'
+          brightness: '{{ prev_bri }}'
+      else:
+      - action: light.turn_off
+        target:
+          entity_id: light.backdoor_light_2
+automation:
+- id: pendulum_clock_quarter_hour_effect
+  alias: 'Pendulum Clock: 15-Minute Chime Light Effect'
+  mode: single
+  triggers:
+  - trigger: time_pattern
+    minutes: /15
+    seconds: '0'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.pendulum_clock_effect_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_auto_sleep_mode
+    state: 'off'
+  - condition: state
+    entity_id: input_boolean.home_power_saving
+    state: 'off'
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: input_boolean.pendulum_clock_only_when_home
+      state: 'off'
+    - condition: state
+      entity_id: binary_sensor.anyone_home_ble
+      state: 'on'
+  - condition: template
+    value_template: "{% set qs = states('input_datetime.pendulum_clock_quiet_start') %} {% set qe = states('input_datetime.pendulum_clock_quiet_end')\
+      \ %} {% if qs in ['unknown', 'unavailable', 'none'] or qe in ['unknown', 'unavailable', 'none'] %}\n  {{ 7 <= now().hour\
+      \ < 22 }}\n{% else %}\n  {% set s_min = (state_attr('input_datetime.pendulum_clock_quiet_start', 'timestamp') | int(79200)\
+      \ // 60) % 1440 %}\n  {% set e_min = (state_attr('input_datetime.pendulum_clock_quiet_end', 'timestamp') | int(27000)\
+      \ // 60) % 1440 %}\n  {% set n_min = now().hour * 60 + now().minute %}\n  {% if s_min < e_min %}\n    {{ not (s_min\
+      \ <= n_min < e_min) }}\n  {% else %}\n    {{ not (n_min >= s_min or n_min < e_min) }}\n  {% endif %}\n{% endif %}\n"
+  actions:
+  - action: script.pendulum_clock_chime_effect
+    data:
+      top_of_hour: '{{ now().minute == 0 }}'
+- id: pendulum_clock_sports_beacon
+  alias: 'Pendulum Clock: Sports Game-Day Team Color Pulse'
+  mode: single
+  triggers:
+  - trigger: state
+    entity_id:
+    - sensor.warriors
+    - sensor.49ers
+    - sensor.sf_giants
+    - sensor.knicks
+    - sensor.nets
+    - sensor.celtic
+    - sensor.germany
+    to: IN
+  conditions:
+  - condition: state
+    entity_id: input_boolean.pendulum_clock_effect_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_auto_sleep_mode
+    state: 'off'
+  - condition: state
+    entity_id: binary_sensor.anyone_home_ble
+    state: 'on'
+  - &id001
+    condition: template
+    value_template: '{% set qs = states(''input_datetime.pendulum_clock_quiet_start'') %}{% set qe = states(''input_datetime.pendulum_clock_quiet_end'')
+      %}{% if qs in [''unknown'', ''unavailable'', ''none''] or qe in [''unknown'', ''unavailable'', ''none''] %}{{ 7 <= now().hour
+      < 22 }}{% else %}{% set s_min = (state_attr(''input_datetime.pendulum_clock_quiet_start'', ''timestamp'') | int(79200)
+      // 60) % 1440 %}{% set e_min = (state_attr(''input_datetime.pendulum_clock_quiet_end'', ''timestamp'') | int(27000)
+      // 60) % 1440 %}{% set n_min = now().hour * 60 + now().minute %}{% if s_min < e_min %}{{ not (s_min <= n_min < e_min)
+      }}{% else %}{{ not (n_min >= s_min or n_min < e_min) }}{% endif %}{% endif %}'
+  actions:
+  - variables:
+      team_rgb: '{% set t = trigger.entity_id %}{% if t == ''sensor.warriors'' %}[29, 66, 138]{% elif t == ''sensor.49ers''
+        %}[170, 0, 0]{% elif t == ''sensor.sf_giants'' %}[253, 90, 30]{% elif t == ''sensor.knicks'' %}[245, 132, 38]{% elif
+        t == ''sensor.celtic'' %}[0, 135, 73]{% else %}[255, 200, 40]{% endif %}'
+  - action: script.pendulum_clock_beacon_pulse
+    data:
+      rgb_color: '{{ team_rgb }}'
+      hold_seconds: 15
+- id: pendulum_clock_status_beacon
+  alias: 'Pendulum Clock: Washer & Package Status Glow'
+  mode: single
+  triggers:
+  - trigger: state
+    id: package
+    entity_id: binary_sensor.door_bell_package_delivered_2
+    to: 'on'
+  - trigger: state
+    id: washer
+    entity_id: sensor.washer_job_state
+    from: run
+    to: none
+  conditions:
+  - condition: state
+    entity_id: input_boolean.pendulum_clock_effect_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_auto_sleep_mode
+    state: 'off'
+  - condition: state
+    entity_id: binary_sensor.anyone_home_ble
+    state: 'on'
+  - *id001
+  actions:
+  - action: script.pendulum_clock_beacon_pulse
+    data:
+      rgb_color: '{{ [0, 220, 255] if trigger.id == ''package'' else [30, 230, 110] }}'
+      hold_seconds: 15
+- id: pendulum_clock_watch_theme_accent
+  alias: 'Pendulum Clock: Mirror Watch Theme Accent'
+  mode: single
+  triggers:
+  - trigger: state
+    entity_id: sensor.home_auto_watch_theme
+    not_to:
+    - unknown
+    - unavailable
+    - none
+    - ''
+  conditions:
+  - condition: state
+    entity_id: input_boolean.pendulum_clock_effect_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_auto_theme_colors
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_auto_sleep_mode
+    state: 'off'
+  - condition: template
+    value_template: '{{ states(''sensor.home_auto_watch_mode'') in [''movie'', ''tv'', ''live''] }}'
+  - *id001
+  actions:
+  - variables:
+      theme_rgb: '{% set colors = {''Alien'': [50, 255, 80], ''Predator'': [230, 20, 10], ''Star Wars'': [70, 90, 255], ''Simpsons'':
+        [255, 217, 15], ''Family Guy'': [0, 160, 255], ''Futurama'': [0, 230, 190], ''Cleveland Show'': [255, 150, 30], ''Universal
+        Basic Guys'': [170, 70, 255], ''South Park'': [160, 210, 255], ''The Office'': [255, 185, 120]} %}{{ colors.get(states(''sensor.home_auto_watch_theme''),
+        [0, 0, 0]) }}'
+  - if:
+    - condition: template
+      value_template: '{{ theme_rgb != [0, 0, 0] }}'
+    then:
+    - action: light.turn_on
+      target:
+        entity_id: light.backdoor_light_2
+      data:
+        rgb_color: '{{ theme_rgb }}'
+        brightness_pct: 18

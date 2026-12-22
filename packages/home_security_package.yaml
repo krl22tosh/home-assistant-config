@@ -1,0 +1,443 @@
+input_boolean:
+  home_guest_mode:
+    name: Guest Mode
+    icon: mdi:account-multiple-plus
+  home_vacation_mode:
+    name: Vacation Mode
+    icon: mdi:airplane
+  security_auto_arm_away:
+    name: Arm Alarm When Everyone Leaves
+    icon: mdi:shield-lock
+    initial: true
+  security_auto_disarm_arrival:
+    name: Disarm Alarm On Arrival
+    icon: mdi:shield-off
+    initial: true
+  security_arm_night_goodnight:
+    name: Arm Night Mode With Goodnight
+    icon: mdi:shield-moon
+    initial: true
+  security_escalate_away:
+    name: Critical Alerts When Nobody Is Home
+    icon: mdi:alert-decagram
+    initial: true
+  security_deterrent_lights:
+    name: Deterrent Lights On Intruder Alert
+    icon: mdi:lightbulb-alert
+    initial: true
+  security_outdoor_motion_lights:
+    name: Outdoor Lights On Door Motion At Night
+    icon: mdi:outdoor-lamp
+    initial: false
+  security_night_path:
+    name: Hallway Light Follows Hallway Motion
+    icon: mdi:shoe-print
+    initial: true
+  security_hallway_active:
+    name: Hallway Light On From Motion (internal)
+    icon: mdi:motion-sensor
+  security_outdoor_motion_active:
+    name: Outdoor Motion Light Active (internal)
+    icon: mdi:motion-sensor
+input_number:
+  security_arm_delay_minutes:
+    name: Arm Alarm After Everyone Gone (min)
+    min: 2
+    max: 60
+    step: 1
+    mode: slider
+    initial: 10
+  security_outdoor_motion_minutes:
+    name: Outdoor Motion Light Stays On (min)
+    min: 1
+    max: 30
+    step: 1
+    mode: slider
+    initial: 5
+  security_hallway_minutes:
+    name: Hallway Light Stays On (min)
+    min: 1
+    max: 15
+    step: 1
+    mode: slider
+    initial: 3
+  security_escalation_cooldown_minutes:
+    name: Critical Alert Cooldown (min)
+    min: 1
+    max: 60
+    step: 1
+    mode: slider
+    initial: 5
+input_datetime:
+  security_escalation_last:
+    name: Last Critical Security Alert
+    has_date: true
+    has_time: true
+    initial: '2000-01-01 00:00:00'
+timer:
+  security_deterrent_lights:
+    name: Security Deterrent Lights Timer
+    restore: true
+automation:
+- id: security_arm_when_away
+  alias: Security - Arm Away When Everyone Leaves
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.anyone_home_ble
+    to: 'off'
+    for:
+      minutes: '{{ states(''input_number.security_arm_delay_minutes'') | int(10) }}'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.home_auto_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.security_auto_arm_away
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_guest_mode
+    state: 'off'
+  - condition: state
+    entity_id: alarm_control_panel.home_base
+    state: disarmed
+  actions:
+  - action: alarm_control_panel.alarm_arm_away
+    target:
+      entity_id: alarm_control_panel.home_base
+    continue_on_error: true
+  - wait_template: '{{ is_state(''alarm_control_panel.home_base'', ''armed_away'')
+      }}'
+    timeout: 00:00:30
+    continue_on_timeout: true
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: alarm_control_panel.home_base
+        state: armed_away
+      sequence:
+      - action: script.central_notify
+        data:
+          title: Alarm armed
+          message: Everyone has left, so Home Base was set to Away.
+          category: security
+          severity: info
+    default:
+    - action: script.central_notify
+      data:
+        title: Alarm did not arm
+        message: Everyone has left but Home Base did not arm. An open door or sensor
+          can block it.
+        category: security
+        severity: warning
+- id: security_disarm_on_arrival
+  alias: Security - Disarm On Arrival
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.anyone_home_ble
+    from: 'off'
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.security_auto_disarm_arrival
+    state: 'on'
+  - condition: state
+    entity_id: alarm_control_panel.home_base
+    state:
+    - armed_away
+    - armed_vacation
+  actions:
+  - action: alarm_control_panel.alarm_disarm
+    target:
+      entity_id: alarm_control_panel.home_base
+    continue_on_error: true
+  - action: script.central_notify
+    data:
+      title: Alarm disarmed
+      message: Home Base was disarmed because {% set who = [] %} {% set ns = namespace(w=[])
+        %} {% if is_state('binary_sensor.karl_phone_home', 'on') %}{% set ns.w = ns.w
+        + ['Karl'] %}{% endif %} {% if is_state('binary_sensor.tascha_phone_home',
+        'on') %}{% set ns.w = ns.w + ['Tascha'] %}{% endif %} {{ (ns.w | join(' and
+        ')) if ns.w | length > 0 else 'someone' }} arrived.
+      category: security
+      severity: info
+- id: security_wake_disarm_night
+  alias: Security - Disarm Night Mode At Wake Time
+  triggers:
+  - trigger: time
+    at: input_datetime.home_auto_wake_time
+  conditions:
+  - condition: state
+    entity_id: input_boolean.security_arm_night_goodnight
+    state: 'on'
+  - condition: state
+    entity_id: alarm_control_panel.home_base
+    state: armed_night
+  - condition: state
+    entity_id: binary_sensor.anyone_home_ble
+    state: 'on'
+  actions:
+  - action: alarm_control_panel.alarm_disarm
+    target:
+      entity_id: alarm_control_panel.home_base
+    continue_on_error: true
+- id: security_alarm_triggered
+  alias: Security - Alarm Triggered
+  triggers:
+  - trigger: state
+    entity_id: alarm_control_panel.home_base
+    to: triggered
+  actions:
+  - action: script.central_notify
+    data:
+      title: ALARM TRIGGERED
+      message: Home Base reports the alarm has been triggered.
+      category: security
+      severity: critical
+- id: security_escalate_away
+  alias: Security - Motion Or Door While Nobody Is Home
+  mode: parallel
+  max: 6
+  max_exceeded: silent
+  triggers:
+  - trigger: state
+    id: backdoor
+    entity_id: binary_sensor.backdoor_motion
+    to: 'on'
+  - trigger: state
+    id: bonus_room
+    entity_id: binary_sensor.bonus_room_motion
+    to: 'on'
+  - trigger: state
+    id: front_door
+    entity_id: binary_sensor.front_door_motion
+    to: 'on'
+  - trigger: state
+    id: living_room
+    entity_id: binary_sensor.living_room_motion
+    to: 'on'
+  - trigger: state
+    id: hallway
+    entity_id: binary_sensor.hallway_motion
+    to: 'on'
+  - trigger: state
+    id: front_door_open
+    entity_id: binary_sensor.front_door_contact
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.home_auto_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.security_escalate_away
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_guest_mode
+    state: 'off'
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: alarm_control_panel.home_base
+      state: armed_away
+    - condition: state
+      entity_id: binary_sensor.anyone_home_ble
+      state: 'off'
+      for: 00:03:00
+  - condition: template
+    value_template: "{{ now().timestamp() - (state_attr('input_datetime.security_escalation_last',\
+      \ 'timestamp') | float(0))\n   > states('input_number.security_escalation_cooldown_minutes')\
+      \ | float(5) * 60 }}"
+  actions:
+  - action: input_datetime.set_datetime
+    target:
+      entity_id: input_datetime.security_escalation_last
+    data:
+      datetime: '{{ now().strftime(''%Y-%m-%d %H:%M:%S'') }}'
+  - variables:
+      cam: '{{ ''front_door'' if trigger.id == ''front_door_open'' else trigger.id
+        }}'
+      what: "{{ 'Front door opened while nobody is home' if trigger.id == 'front_door_open'\n\
+        \   else 'Motion detected while nobody is home' }}"
+  - action: script.security_basic_alert
+    data:
+      camera: '{{ cam }}'
+      what: '{{ what }}'
+      note: ' Check the cameras.'
+      severity: critical
+      tag: security_away_{{ cam }}
+  - if:
+    - condition: state
+      entity_id: input_boolean.security_deterrent_lights
+      state: 'on'
+    then:
+    - action: light.turn_on
+      target:
+        entity_id:
+        - light.living_room_lights
+        - light.tp_link_smart_dimmer_d16a
+        - light.kitchen_lights
+        - light.kitchen_led
+        - light.dinning_light_2
+        - light.entrance_light_2
+        - light.outdoor_lights
+      data:
+        brightness_pct: 100
+    - action: timer.start
+      target:
+        entity_id: timer.security_deterrent_lights
+      data:
+        duration: 00:10:00
+- id: security_deterrent_lights_off
+  alias: Security - Turn Off Deterrent Lights After Timer
+  triggers:
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.security_deterrent_lights
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.anyone_home_ble
+    state: 'off'
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id:
+      - light.living_room_lights
+      - light.tp_link_smart_dimmer_d16a
+      - light.kitchen_lights
+      - light.kitchen_led
+      - light.dinning_light_2
+      - light.entrance_light_2
+      - light.outdoor_lights
+- id: security_hallway_light
+  alias: Security - Hallway Light Follows Hallway Motion
+  mode: restart
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.hallway_motion
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.home_auto_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.security_night_path
+    state: 'on'
+  - condition: state
+    entity_id: binary_sensor.anyone_home_ble
+    state: 'on'
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: sun.sun
+      state: below_horizon
+    - condition: template
+      value_template: "{{ is_state('input_boolean.home_auto_overcast_lights', 'on')\n\
+        \   and states('weather.kccr') in ['cloudy', 'fog', 'rainy', 'pouring', 'lightning',\n\
+        \                                  'lightning-rainy', 'snowy', 'snowy-rainy',\
+        \ 'hail'] }}"
+  - condition: template
+    value_template: "{{ is_state('light.porch_light_2', 'off')\n   or is_state('input_boolean.security_hallway_active',\
+      \ 'on') }}"
+  actions:
+  - action: input_boolean.turn_on
+    target:
+      entity_id: input_boolean.security_hallway_active
+  - choose:
+    - conditions:
+      - condition: or
+        conditions:
+        - condition: state
+          entity_id: input_boolean.home_auto_sleep_mode
+          state: 'on'
+        - condition: time
+          after: 00:00:00
+          before: 05:30:00
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.porch_light_2
+        data:
+          brightness_pct: 4
+          color_temp_kelvin: 2200
+    - conditions:
+      - condition: state
+        entity_id: binary_sensor.home_auto_night_dim
+        state: 'on'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.porch_light_2
+        data:
+          brightness_pct: 20
+          color_temp_kelvin: 2400
+    default:
+    - action: light.turn_on
+      target:
+        entity_id: light.porch_light_2
+      data:
+        brightness_pct: '{{ states(''sensor.home_auto_target_brightness'') | int(60)
+          }}'
+  - delay:
+      minutes: '{{ states(''input_number.security_hallway_minutes'') | int(3) }}'
+  - action: light.turn_off
+    target:
+      entity_id: light.porch_light_2
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.security_hallway_active
+- id: security_vacation_lights
+  alias: Security - Vacation Random Lights
+  triggers:
+  - trigger: time_pattern
+    minutes: /25
+  conditions:
+  - condition: state
+    entity_id: input_boolean.home_vacation_mode
+    state: 'on'
+  - condition: state
+    entity_id: binary_sensor.anyone_home_ble
+    state: 'off'
+  - condition: state
+    entity_id: sun.sun
+    state: below_horizon
+  - condition: time
+    before: '22:30:00'
+  actions:
+  - variables:
+      pick: '{{ [''light.living_room_lights'', ''light.bedroom_light_main_light'',
+        ''light.tp_link_smart_dimmer_d16a'', ''light.dinning_light_2''] | random }}'
+      pct: '{{ range(35, 66) | random }}'
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: '{{ is_state(pick, ''off'') }}'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: '{{ pick }}'
+        data:
+          brightness_pct: '{{ pct }}'
+    default:
+    - action: light.turn_off
+      target:
+        entity_id: '{{ pick }}'
+- id: security_vacation_lights_out
+  alias: Security - Vacation Lights Out
+  triggers:
+  - trigger: time
+    at: '22:45:00'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.home_vacation_mode
+    state: 'on'
+  - condition: state
+    entity_id: binary_sensor.anyone_home_ble
+    state: 'off'
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id:
+      - light.living_room_lights
+      - light.bedroom_light_main_light
+      - light.tp_link_smart_dimmer_d16a
+      - light.dinning_light_2

@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_restart",
+  "data": {
+    "config": {
+      "title": "Restart Recovery",
+      "views": [
+        {
+          "title": "Overview",
+          "path": "overview",
+          "icon": "mdi:home-automation",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "name": "Restart Recovery",
+                  "label": "PACKAGE CONTROL CENTER  \u2022  LIVE STATUS  \u2022  ROUTINES",
+                  "icon": "mdi:home-automation",
+                  "show_name": true,
+                  "show_label": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "styles": {
+                    "card": [
+                      "background: linear-gradient(135deg, #101827 0%, #164e63 58%, #0f766e 100%)",
+                      "border-radius: 24px",
+                      "padding: 24px",
+                      "height: 142px",
+                      "box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35)",
+                      "border: 1px solid rgba(148, 163, 184, 0.28)"
+                    ],
+                    "grid": [
+                      "grid-template-areas: \"i n\" \"i l\"",
+                      "grid-template-columns: 76px 1fr",
+                      "grid-template-rows: 1fr min-content",
+                      "column-gap: 16px"
+                    ],
+                    "icon": [
+                      "color: #67e8f9",
+                      "width: 54px"
+                    ],
+                    "name": [
+                      "color: #f8fafc",
+                      "font-size: 25px",
+                      "font-weight: 750",
+                      "justify-self: start",
+                      "align-self: end"
+                    ],
+                    "label": [
+                      "color: #bae6fd",
+                      "font-size: 11px",
+                      "letter-spacing: 1.3px",
+                      "justify-self: start",
+                      "align-self: start",
+                      "padding-top: 8px"
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "justify",
+                  "chips": [
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.post_restart_recovery_enabled",
+                      "name": "Post Restart Recovery Enabled",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.post_restart_recovery_startup_reports",
+                      "name": "Post Restart Recovery Startup Reports",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "automation.post_restart_recovery_startup_audit",
+                      "name": "Post Restart Recovery Startup Audit",
+                      "content_info": "state"
+                    }
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.post_restart_recovery_enabled",
+                      "name": "Post Restart Recovery Enabled",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.post_restart_recovery_startup_reports",
+                      "name": "Post Restart Recovery Startup Reports",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Quick Actions",
+                  "subtitle": "Tap a script to run it"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Post Restart Recovery Run Audit",
+                      "secondary": "Run package action",
+                      "icon": "mdi:home-automation",
+                      "icon_color": "primary",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.post_restart_recovery_run_audit"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Live Status",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.post_restart_recovery_status"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Trends & Analytics",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "System Health (24h)",
+                  "entities": [
+                    {
+                      "entity": "sensor.192_168_1_182_cpu_usage",
+                      "name": "Server CPU %",
+                      "color": "#42a5f5"
+                    },
+                    {
+                      "entity": "sensor.maintenance_low_batteries",
+                      "name": "Low Batteries",
+                      "color": "#ffa726",
+                      "y_axis": "secondary"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": true,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Controls",
+          "path": "controls",
+          "icon": "mdi:tune-variant",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Controls",
+                  "subtitle": "Tune every helper exposed by this package"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.post_restart_recovery_enabled",
+                      "name": "Post Restart Recovery Enabled",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.post_restart_recovery_startup_reports",
+                      "name": "Post Restart Recovery Startup Reports",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Adjustable Values"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.post_restart_recovery_stabilization_seconds",
+                  "name": "Post Restart Recovery Stabilization Seconds"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.post_restart_recovery_timeout_seconds",
+                  "name": "Post Restart Recovery Timeout Seconds"
+                },
+                {
+                  "type": "entities",
+                  "title": "Date & Time",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_datetime.post_restart_recovery_last_audit"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Text Settings",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_text.post_restart_recovery_critical_entities",
+                    "input_text.post_restart_recovery_critical_entities_2",
+                    "input_text.post_restart_recovery_critical_automations",
+                    "input_text.post_restart_recovery_host_boot_entity",
+                    "input_text.post_restart_recovery_last_host_boot",
+                    "input_text.post_restart_recovery_last_result",
+                    "input_text.post_restart_recovery_recent_history",
+                    "input_text.post_restart_recovery_last_start"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Routines",
+          "path": "routines",
+          "icon": "mdi:motion-play",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Routines & Actions",
+                  "subtitle": "Enable, pause or run this package\u2019s automations"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "automation.post_restart_recovery_startup_audit",
+                      "name": "Post Restart Recovery Startup Audit",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Scripts",
+                  "subtitle": "Tap to run \u00b7 open more info for fields"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Post Restart Recovery Run Audit",
+                      "secondary": "Open script controls",
+                      "icon": "mdi:play-circle",
+                      "icon_color": "teal",
+                      "tap_action": {
+                        "action": "more-info",
+                        "entity": "script.post_restart_recovery_run_audit"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Package Status",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.post_restart_recovery_status"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Active Automations (from your entity list)",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "automation.post_restart_recovery_startup_audit"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

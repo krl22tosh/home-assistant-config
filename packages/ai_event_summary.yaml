@@ -1,0 +1,465 @@
+# =============================================================================
+# AI Event Summary - package version of the LLM Vision blueprint (v1.8.0-beta)
+# PATCHED: an AI/LLM Vision failure no longer silences alerts (basic motion alert
+# fallback), plus test scripts and a diagnosis sensor. See "Testing" below.
+# Drop into: /config/packages/ai_event_summary.yaml
+#
+# Delivery goes through the Central Notification System package
+# (script.central_notify), so per-device toggles, quiet hours, Echo rules,
+# acknowledgement and logging all come from that package. Install
+# central_notification_system.yaml first.
+#
+# Requires in configuration.yaml:
+#   homeassistant:
+#     packages: !include_dir_named packages
+#
+# After the first restart, turn ON the two helpers below (they start off and
+# then remember their state):
+#   input_boolean.ai_event_summary_enabled           (master switch)
+#   input_boolean.ai_event_summary_importance_filter (optional, experimental)
+# =============================================================================
+
+input_boolean:
+  ai_event_summary_enabled:
+    name: AI Event Summary Enabled
+    icon: mdi:cctv
+  # The kitchen (bonus_room) and living room cameras see you all day. When this
+  # is on, they only alert when nobody is home or the alarm is armed away.
+  ai_event_summary_use_clip:
+    name: AI Event Summary Use Video Clip (several frames)
+    icon: mdi:movie-open
+    initial: false
+  ai_event_summary_interior_when_away_only:
+    name: AI Event Summary Kitchen And Living Room Only When Away
+    icon: mdi:home-account
+    initial: false
+  ai_event_summary_importance_filter:
+    name: AI Event Summary Importance Filter (Experimental)
+    icon: mdi:brain
+  # Safety net: if the AI summary is off, or fails (bad provider/model, timeout,
+  # offline), still send a basic "motion detected" alert with a snapshot.
+  ai_event_summary_basic_fallback:
+    name: AI Event Summary Basic Alert Fallback
+    icon: mdi:shield-alert
+    initial: true
+
+# One "last run" timestamp per camera so the cooldown is per camera instead of
+# blocking every camera like the blueprint's single-mode delay did.
+input_number:
+  ai_event_summary_detect_wait_seconds:
+    name: AI Event Summary Wait For Detection Type (seconds)
+    icon: mdi:timer-sand
+    min: 0
+    max: 20
+    step: 1
+    unit_of_measurement: s
+    mode: slider
+    initial: 5
+
+input_datetime:
+  ai_event_summary_last_backdoor:
+    name: AI Event Summary Last Backdoor
+    has_date: true
+    has_time: true
+    initial: "2000-01-01 00:00:00"
+  ai_event_summary_last_bonus_room:
+    name: AI Event Summary Last Kitchen
+    has_date: true
+    has_time: true
+    initial: "2000-01-01 00:00:00"
+  ai_event_summary_last_front_door:
+    name: AI Event Summary Last Front Door
+    has_date: true
+    has_time: true
+    initial: "2000-01-01 00:00:00"
+  ai_event_summary_last_living_room:
+    name: AI Event Summary Last Living Room
+    has_date: true
+    has_time: true
+    initial: "2000-01-01 00:00:00"
+
+automation:
+  - id: ai_event_summary
+    alias: AI Event Summary
+    description: >
+      Summarizes camera motion events with LLM Vision and sends the result
+      (title, summary and key frame) through script.central_notify as a
+      security alert.
+    mode: parallel
+    max: 8
+    max_exceeded: silent
+
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.backdoor_motion
+        to: "on"
+        id: backdoor
+      - trigger: state
+        entity_id: binary_sensor.bonus_room_motion
+        to: "on"
+        id: bonus_room
+      - trigger: state
+        entity_id: binary_sensor.front_door_motion
+        to: "on"
+        id: front_door
+      - trigger: state
+        entity_id: binary_sensor.living_room_motion
+        to: "on"
+        id: living_room
+      # Front door opening also analyzes the front door camera
+      - trigger: state
+        entity_id: binary_sensor.front_door_contact
+        to: "on"
+        id: front_door
+      # Hallway motion has no camera of its own. Uncomment and point it at the
+      # camera that can see the hallway if you want it to trigger a summary:
+      # - trigger: state
+      #   entity_id: binary_sensor.hallway_motion
+      #   to: "on"
+      #   id: living_room
+
+    variables:
+      # ---- Settings -----------------------------------------------------
+      # Same provider ID and model as your working Developer Tools call.
+      provider: 01M9K5XSGED1V8S2MB67M45JM9
+      model: moondream:v2
+      # moondream is a small single-image model. Giving it several frames made it
+      # answer with raw numbers (like "0.13, 0.74, 0.44, 0.99]"), and every extra
+      # frame also costs ~730 tokens of its 2048-token context. So by default it
+      # gets ONE frame and a one-sentence prompt. Turn on "Use Video Clip" only
+      # with a model that handles several images.
+      use_clip: "{{ is_state('input_boolean.ai_event_summary_use_clip', 'on') }}"
+      duration: "{{ 5 if is_state('input_boolean.ai_event_summary_use_clip', 'on') else 1 }}"
+      max_frames: "{{ 2 if is_state('input_boolean.ai_event_summary_use_clip', 'on') else 1 }}"
+      cooldown_seconds: 600        # per camera
+      target_width: 1280
+      max_tokens: 120
+      store_in_timeline: true
+      prompt: >-
+        Describe what is happening in this security camera image in one short
+        sentence. Mention any people, animals or vehicles.
+      importance_prompt: >-
+        Classify the security event based on this image. Choose from the
+        following options: 'passive' for unimportant events, 'time-sensitive'
+        for notable but non-critical events such as a person at the front door,
+        and 'critical' only for potential burglaries or highly suspicious
+        activity. Respond with one of these options exactly, without
+        additional explanation.
+      # ---- Derived ------------------------------------------------------
+      # trigger.id is empty when the automation is run manually (Run actions
+      # button, automation.trigger), so fall back to the front door camera.
+      camera_id: >-
+        {% set tid = trigger.id | default('') if trigger is defined else '' %}
+        {{ tid if tid in ['backdoor', 'bonus_room', 'front_door', 'living_room']
+           else 'front_door' }}
+      camera_entity: "camera.{{ camera_id }}_2"
+      # The "bonus room" camera is in the kitchen
+      camera_name: "{{ 'Kitchen' if camera_id == 'bonus_room' else (camera_id | replace('_', ' ') | title) }}"
+      cooldown_helper: "input_datetime.ai_event_summary_last_{{ camera_id }}"
+      alarm_armed: >-
+        {{ states('alarm_control_panel.home_base') in
+           ['armed_away', 'armed_night', 'armed_vacation'] }}
+      # Severity sent to Central Notify: warning while the alarm is armed,
+      # otherwise normal. Central Notify decides which devices get it.
+      alert_severity: "{{ 'warning' if alarm_armed else 'normal' }}"
+      # Which sensor fired (empty when run by hand)
+      eid: "{{ (trigger.entity_id | default('')) if trigger is defined else '' }}"
+      # What happened, for the basic alert text (refined below once the
+      # camera's person / stranger / vehicle / pet detections have arrived)
+      what: "{{ 'Front door opened' if 'contact' in eid else 'Motion detected' }}"
+
+    conditions:
+      # Run if the AI summary is on OR the basic-alert fallback is on
+      - condition: template
+        value_template: >-
+          {{ is_state('input_boolean.ai_event_summary_enabled', 'on')
+             or is_state('input_boolean.ai_event_summary_basic_fallback', 'on') }}
+      # Interior cameras: optionally only when nobody is home / alarm armed away
+      - condition: template
+        value_template: >-
+          {% set interior = camera_id in ['living_room', 'bonus_room'] %}
+          {{ not interior
+             or is_state('input_boolean.ai_event_summary_interior_when_away_only', 'off')
+             or is_state('binary_sensor.anyone_home_ble', 'off')
+             or is_state('alarm_control_panel.home_base', 'armed_away') }}
+      # Per camera cooldown
+      - condition: template
+        value_template: >-
+          {{ as_timestamp(now()) - state_attr(cooldown_helper, 'timestamp') | float(0)
+             > cooldown_seconds }}
+
+    actions:
+      # Record this run for the cooldown
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: "{{ cooldown_helper }}"
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+
+      # The cameras report motion first and "person", "stranger", "vehicle" or
+      # "pet" a few seconds later. Wait briefly so the alert can say which.
+      - if:
+          - condition: template
+            value_template: "{{ '_motion' in eid }}"
+        then:
+          - delay:
+              seconds: "{{ states('input_number.ai_event_summary_detect_wait_seconds') | int(5) }}"
+      - variables:
+          detect: >-
+            {% if is_state('binary_sensor.' ~ camera_id ~ '_stranger', 'on') %}stranger
+            {% elif is_state('binary_sensor.' ~ camera_id ~ '_person', 'on') %}person
+            {% elif is_state('binary_sensor.' ~ camera_id ~ '_vehicle', 'on') %}vehicle
+            {% elif is_state('binary_sensor.' ~ camera_id ~ '_pet', 'on') or is_state('binary_sensor.' ~ camera_id ~ '_dog', 'on') %}pet
+            {% else %}motion{% endif %}
+      - variables:
+          what: >-
+            {% if 'contact' in eid %}Front door opened
+            {% elif detect | trim == 'stranger' %}An unrecognized person was detected
+            {% elif detect | trim == 'person' %}A person was detected
+            {% elif detect | trim == 'vehicle' %}A vehicle was detected
+            {% elif detect | trim == 'pet' %}A pet or animal was detected
+            {% else %}Motion detected{% endif %}
+          alert_severity: "{{ 'warning' if (alarm_armed or (detect | trim) == 'stranger') else 'normal' }}"
+
+      # ---- Order of events -------------------------------------------------
+      #  1. (optional) importance filter, so passive events never alert
+      #  2. INSTANT alert with a snapshot ("analyzing...")           [fallback switch]
+      #  3. AI summary, which can take minutes on slow hardware
+      #  4. the alert is REPLACED by the summary (same tag), or by a short note
+      #     if the AI fails or times out
+      # Every AI call uses continue_on_error so a bad provider, model or timeout
+      # can never stop the alert from being sent.
+      - variables:
+          ai_on: "{{ is_state('input_boolean.ai_event_summary_enabled', 'on') }}"
+          instant_on: "{{ is_state('input_boolean.ai_event_summary_basic_fallback', 'on') }}"
+          notify_tag: "security_{{ camera_id }}"
+
+      # 1) Importance filter
+      - if:
+          - condition: template
+            value_template: "{{ ai_on and is_state('input_boolean.ai_event_summary_importance_filter', 'on') }}"
+        then:
+          - action: llmvision.image_analyzer
+            data:
+              provider: "{{ provider }}"
+              model: "{{ model }}"
+              image_entity:
+                - "{{ camera_entity }}"
+              message: "{{ importance_prompt }}"
+              include_filename: true
+              store_in_timeline: true
+              expose_images: true
+              target_width: 1280
+              max_tokens: 3
+            response_variable: importance
+            continue_on_error: true
+          # If the filter call failed, treat the event as important.
+          - if:
+              - condition: template
+                value_template: >-
+                  {{ importance is defined and importance.response_text is defined
+                     and importance.response_text | lower | trim == 'passive' }}
+            then:
+              - stop: Event is not important
+
+      # 2) Instant alert (snapshot, no AI)
+      - if:
+          - condition: template
+            value_template: "{{ instant_on }}"
+        then:
+          - action: script.security_basic_alert
+            data:
+              camera: "{{ camera_id }}"
+              what: "{{ what }}"
+              note: "{{ ' AI is analyzing it now...' if ai_on else '' }}"
+              tag: "{{ notify_tag }}"
+
+      # 3) AI summary (skipped when the AI summary is switched off)
+      - if:
+          - condition: template
+            value_template: "{{ ai_on }}"
+        then:
+          - alias: Analyze event
+            action: llmvision.stream_analyzer
+            data:
+              provider: "{{ provider }}"
+              model: "{{ model }}"
+              image_entity:
+                - "{{ camera_entity }}"
+              duration: "{{ duration }}"
+              message: "{{ prompt }}"
+              use_memory: false
+              store_in_timeline: "{{ store_in_timeline }}"
+              generate_title: false
+              expose_images: true
+              include_filename: false
+              max_frames: "{{ max_frames }}"
+              target_width: "{{ target_width }}"
+              max_tokens: "{{ max_tokens }}"
+            response_variable: response
+            continue_on_error: true
+
+          # 4) Replace the instant alert with what the AI saw
+          - choose:
+              - conditions:
+                  - condition: template
+                    # Needs real words; replies like "0.13, 0.74, 0.44]" are rejected
+                    value_template: >-
+                      {{ response is defined and response.response_text is defined
+                         and ((response.response_text | string) | regex_findall('[A-Za-z]{3,}') | length) >= 2 }}
+                sequence:
+                  - alias: Update the alert with the AI summary
+                    action: script.central_notify
+                    data:
+                      title: "{{ response.title | default(camera_name ~ ' activity', true) }}"
+                      message: "{{ camera_name }}: {{ response.response_text }}"
+                      category: security
+                      severity: "{{ alert_severity }}"
+                      replace_tag: "{{ notify_tag }}"
+                      image: >-
+                        {% set kf = response.key_frame | default('', true) | string %}
+                        {{ kf if '/media/local' in kf else (kf | replace('/media', '/media/local')) }}"
+            # The AI failed or timed out.
+            default:
+              - if:
+                  - condition: template
+                    value_template: "{{ instant_on }}"
+                then:
+                  # Replace "analyzing..." so it does not look stuck
+                  - action: script.security_basic_alert
+                    data:
+                      camera: "{{ camera_id }}"
+                      what: "{{ what }}"
+                      note: " The AI summary did not finish or was not usable."
+                      tag: "{{ notify_tag }}"
+                else:
+                  # No instant alert was sent, so send a basic one now
+                  - action: script.security_basic_alert
+                    data:
+                      camera: "{{ camera_id }}"
+                      what: "{{ what }}"
+                      note: " The AI summary was unavailable."
+                      tag: "{{ notify_tag }}"
+
+# =============================================================================
+# BASIC ALERT, TESTS AND DIAGNOSIS
+# =============================================================================
+script:
+  security_basic_alert:
+    alias: Security - Basic Motion Alert
+    description: "Snapshot + alert through Central Notify, with no AI involved."
+    mode: parallel
+    max: 8
+    fields:
+      camera:
+        description: "front_door, backdoor, living_room, door_bell or bonus_room (the kitchen camera)"
+        example: front_door
+      what:
+        description: "Motion detected / Front door opened"
+        example: Motion detected
+      note:
+        description: "Optional extra sentence"
+        example: ""
+      severity:
+        description: "Optional: info, normal, warning or critical (default: warning when the alarm is armed, else normal)"
+        example: critical
+      tag:
+        description: "Optional: replace tag, so a later alert with the same tag replaces this one"
+        example: security_front_door
+      custom_title:
+        description: "Optional: use this as the title instead of '<camera>: <what>'"
+        example: Doorbell
+      custom_text:
+        description: "Optional: use this as the whole message"
+        example: Someone is at the back door.
+    sequence:
+      - variables:
+          cam: "{{ camera | default('front_door') }}"
+          cam_name: "{{ 'Kitchen' if (camera | default('front_door')) == 'bonus_room' else ((camera | default('front_door')) | replace('_', ' ') | title) }}"
+          has_camera: "{{ (camera | default('front_door')) in ['backdoor', 'bonus_room', 'front_door', 'living_room', 'door_bell'] }}"
+          armed: >-
+            {{ states('alarm_control_panel.home_base') in ['armed_away', 'armed_night', 'armed_vacation'] }}
+      # Saved under /config/www so the phone can load it as /local/<file>
+      - if:
+          - condition: template
+            value_template: "{{ has_camera }}"
+        then:
+          - action: camera.snapshot
+            target:
+              entity_id: "camera.{{ cam }}_2"
+            data:
+              filename: "/config/www/security_{{ cam }}.jpg"
+            continue_on_error: true
+      - action: script.central_notify
+        data:
+          title: "{{ custom_title if (custom_title is defined and (custom_title | string) != '') else (cam_name ~ ': ' ~ (what | default('Motion detected'))) }}"
+          message: "{{ custom_text if (custom_text is defined and (custom_text | string) != '') else ((what | default('Motion detected')) ~ ' at the ' ~ cam_name ~ ' at ' ~ now().strftime('%-I:%M %p') ~ '.' ~ (note | default(''))) }}"
+          category: security
+          severity: "{{ severity if (severity is defined and (severity | string) != '') else ('warning' if armed else 'normal') }}"
+          replace_tag: "{{ tag | default('') }}"
+          image: "{{ ('/local/security_' ~ cam ~ '.jpg?t=' ~ (now().timestamp() | int)) if has_camera else '' }}"
+
+  # ---- Testing -----------------------------------------------------------
+  # 1. security_test_alert       tests Central Notify routing only
+  # 2. security_test_basic_alert tests snapshot + basic alert (no AI)
+  # 3. security_test_ai_run      runs the real automation, ignoring switches
+  #                              and cooldown (check Settings > Automations >
+  #                              AI Event Summary > Traces if nothing arrives)
+  security_test_alert:
+    alias: Security - Test Alert (Central Notify only)
+    sequence:
+      - action: script.central_notify
+        data:
+          title: "Security test alert"
+          message: "If you can read this, Central Notify can deliver security alerts."
+          category: security
+          severity: warning
+
+  security_test_basic_alert:
+    alias: Security - Test Basic Alert (front door)
+    sequence:
+      - action: script.security_basic_alert
+        data:
+          camera: front_door
+          what: "Test alert"
+          note: " This is a test."
+
+  security_test_ai_run:
+    alias: Security - Test AI Event Summary (front door)
+    sequence:
+      - action: automation.trigger
+        target:
+          entity_id: automation.ai_event_summary
+        data:
+          skip_condition: true
+
+# Explains, in plain words, why alerts might not be arriving.
+template:
+  - sensor:
+      - name: "Security Alert Diagnosis"
+        unique_id: security_alert_diagnosis
+        icon: mdi:stethoscope
+        state: >-
+          {% set ns = namespace(p=[]) %}
+          {% if is_state('input_boolean.central_notify_enabled', 'off') %}
+            {% set ns.p = ns.p + ['Central Notify master switch is OFF'] %}
+          {% endif %}
+          {% if is_state('input_boolean.central_notify_phones_enabled', 'off')
+             or (is_state('input_boolean.central_notify_phone_phone_1_enabled', 'off')
+                 and is_state('input_boolean.central_notify_phone_phone_2_enabled', 'off')) %}
+            {% set ns.p = ns.p + ['No phone is enabled in Central Notify'] %}
+          {% endif %}
+          {% if not is_state('automation.ai_event_summary', 'on') %}
+            {% set ns.p = ns.p + ['automation.ai_event_summary is ' ~ states('automation.ai_event_summary')] %}
+          {% endif %}
+          {% if is_state('input_boolean.ai_event_summary_enabled', 'off')
+             and is_state('input_boolean.ai_event_summary_basic_fallback', 'off') %}
+            {% set ns.p = ns.p + ['AI summary and basic fallback are both OFF, so nothing is sent'] %}
+          {% endif %}
+          {% set dead = ['binary_sensor.backdoor_motion', 'binary_sensor.bonus_room_motion',
+             'binary_sensor.front_door_motion', 'binary_sensor.living_room_motion']
+             | select('is_state', 'unavailable') | list %}
+          {% if dead | length > 0 %}
+            {% set ns.p = ns.p + ['Motion sensor(s) unavailable: ' ~ (dead | map('replace', 'binary_sensor.', '') | map('replace', '_motion', '') | join(', '))] %}
+          {% endif %}
+          {{ (ns.p | join('; ') if ns.p | length > 0 else 'All checks passed') | truncate(250, True, '') }}

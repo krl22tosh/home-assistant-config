@@ -1,0 +1,113 @@
+# =====================================================================
+# HOME CIRCADIAN LIGHTING PACKAGE (v1)
+# Put this at: /config/packages/home_circadian.yaml
+# Needs: home_automations_package.yaml, home_scenes_package.yaml
+#
+# The color-capable lamps (light.living_room_lights = Hue floor lamps and
+# light.entrance_light_2) glide through the day:
+#   daytime (sun high)            4000 K  (day setting)
+#   sunset glide                  4000 K -> 2700 K  (evening setting)
+#   18:00 -> 23:00                2700 K -> 2200 K  (night setting)
+#   late night and early morning  2200 K
+#   sunrise glide                 back up to the day setting
+# Only the color TEMPERATURE changes, never the brightness. A lamp is left
+# alone when it is off, showing a color (franchise colors, alerts), during
+# movie lighting, while a scene holds the lights, or when its color
+# temperature is more than 800 K from the current target (so a setting you
+# chose by hand sticks).
+# =====================================================================
+
+input_boolean:
+  circadian_enabled:
+    name: Circadian Lighting (warmer through the evening)
+    icon: mdi:theme-light-dark
+    initial: true
+
+input_number:
+  circadian_day_kelvin:
+    name: Daytime Color Temperature (K)
+    min: 3000
+    max: 6000
+    step: 100
+    mode: slider
+    initial: 4000
+  circadian_evening_kelvin:
+    name: Evening Color Temperature (K)
+    min: 2200
+    max: 4000
+    step: 100
+    mode: slider
+    initial: 2700
+  circadian_night_kelvin:
+    name: Night Color Temperature (K)
+    min: 2000
+    max: 3000
+    step: 100
+    mode: slider
+    initial: 2200
+
+template:
+  - sensor:
+      - name: "Circadian Color Temperature"
+        unique_id: circadian_color_temperature
+        unit_of_measurement: "K"
+        icon: mdi:palette-swatch
+        state: >-
+          {% set el = state_attr('sun.sun', 'elevation') | float(0) %}
+          {% set h = now().hour + now().minute / 60 %}
+          {% set day = states('input_number.circadian_day_kelvin') | float(4000) %}
+          {% set eve = states('input_number.circadian_evening_kelvin') | float(2700) %}
+          {% set night = states('input_number.circadian_night_kelvin') | float(2200) %}
+          {% if el >= 25 %}
+            {{ day | round(0) | int }}
+          {% elif el > -4 %}
+            {{ (eve + (day - eve) * ((el + 4) / 29)) | round(0) | int }}
+          {% elif h >= 12 %}
+            {% set p = [[(h - 18) / 5, 0] | max, 1] | min %}
+            {{ (eve + (night - eve) * p) | round(0) | int }}
+          {% else %}
+            {{ night | round(0) | int }}
+          {% endif %}
+
+automation:
+  - id: circadian_update
+    alias: Circadian - Update Lamp Color Temperature
+    triggers:
+      - trigger: time_pattern
+        minutes: "/10"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.circadian_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.scene_hold
+        state: "off"
+    actions:
+      - variables:
+          target: "{{ states('sensor.circadian_color_temperature') | int(0) }}"
+      - condition: template
+        value_template: "{{ target > 0 }}"
+      - repeat:
+          for_each:
+            - light.living_room_lights
+            - light.entrance_light_2
+          sequence:
+            - if:
+                - condition: template
+                  value_template: >-
+                    {% set cur = state_attr(repeat.item, 'color_temp_kelvin') %}
+                    {{ is_state(repeat.item, 'on')
+                       and state_attr(repeat.item, 'color_mode') == 'color_temp'
+                       and cur is number
+                       and (cur - target) | abs <= 800
+                       and not (repeat.item == 'light.living_room_lights'
+                                and (is_state('input_boolean.home_auto_living_movie', 'on')
+                                     or states('sensor.home_auto_watch_theme') not in ['none', 'unknown', 'unavailable'])) }}
+              then:
+                - action: light.turn_on
+                  target:
+                    entity_id: "{{ repeat.item }}"
+                  data:
+                    color_temp_kelvin: "{{ target }}"
+                    transition: 30
+                  continue_on_error: true

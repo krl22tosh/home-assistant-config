@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.grocery_admin",
+  "data": {
+    "config": {
+      "title": "Local List Assist Admin",
+      "views": [
+        {
+          "title": "Local List Assist Admin",
+          "path": "grocery-admin",
+          "icon": "mdi:shield-crown",
+          "type": "masonry",
+          "cards": [
+            {
+              "type": "button",
+              "name": "Open Local List Assist",
+              "icon": "mdi:cart-variant",
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/grocery-app"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

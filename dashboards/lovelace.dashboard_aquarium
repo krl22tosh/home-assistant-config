@@ -1,0 +1,1438 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_aquarium",
+  "data": {
+    "config": {
+      "title": "Aquarium OS 3.3.18",
+      "views": [
+        {
+          "title": "Aquarium OS Overview",
+          "path": "aquarium-overview",
+          "icon": "mdi:fishbowl",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Aquarium Master Controls",
+                  "heading_style": "title",
+                  "icon": "mdi:fishbowl"
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "justify",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "sensor.tank_status",
+                      "icon": "mdi:weather-sunset",
+                      "content": "{{ state_attr('sensor.tank_status', 'phase') or 'Starting' }}",
+                      "icon_color": "{% set p = state_attr('sensor.tank_status', 'phase') %}{% if p == 'Midday' %}amber{% elif p == 'Sunrise' %}orange{% elif p == 'Sunset' %}deep-orange{% elif p in ['Early Night', 'Late Night'] %}indigo{% elif p == 'Blackout' %}grey{% else %}teal{% endif %}",
+                      "tap_action": {
+                        "action": "more-info"
+                      }
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "select.tank_lighting_aquarium_day_program",
+                      "icon": "mdi:palette-swatch-variant",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "switch.tank_schedule",
+                      "icon": "mdi:calendar-clock",
+                      "content_info": "name"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "sensor.aquarium_glowrium_water_temperature",
+                      "icon": "mdi:thermometer-water",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "switch.tank_lighting_tank_random_storms",
+                      "icon": "mdi:weather-lightning",
+                      "content_info": "name"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-select-card",
+                  "entity": "select.tank_lighting_aquarium_operating_mode",
+                  "name": "Operating Mode",
+                  "icon": "mdi:toggle-switch-variant",
+                  "fill_container": true,
+                  "secondary_info": "state"
+                },
+                {
+                  "type": "custom:mushroom-select-card",
+                  "entity": "select.tank_lighting_aquarium_day_program",
+                  "name": "Aquarium Day Program",
+                  "icon": "mdi:palette-swatch-variant",
+                  "fill_container": true,
+                  "secondary_info": "state"
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ state_attr('sensor.tank_status', 'phase') or 'Waiting for controller' }}",
+                  "secondary": "{{ state_attr('sensor.tank_status', 'scene') or 'No active program' }} \u00b7 {{ state_attr('sensor.tank_status', 'world') or '\u2014' }}",
+                  "icon": "mdi:fishbowl",
+                  "entity": "sensor.tank_status",
+                  "icon_color": "{% set p = state_attr('sensor.tank_status','phase') %}{% if p == 'Midday' %}amber{% elif p == 'Sunrise' %}orange{% elif p == 'Sunset' %}deep-orange{% elif p in ['Early Night','Late Night'] %}indigo{% elif p == 'Blackout' %}grey{% else %}teal{% endif %}",
+                  "layout": "horizontal",
+                  "fill_container": true
+                },
+                {
+                  "type": "markdown",
+                  "title": "Phase Transition Studio",
+                  "content": "Each slider controls a different leg of the daily cycle. The selected Day Program remains in charge of the palette; these durations control how slowly the aquarium travels between phase recipes. Creative rotations are suppressed in Auto so they cannot replace your chosen program. Cinematic events remain a separate, phase-gated layer."
+                },
+                {
+                  "type": "entities",
+                  "title": "Cinematic Phase Durations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "number.tank_lighting_blackout_to_sunrise_ramp",
+                      "name": "Blackout \u2192 Sunrise"
+                    },
+                    {
+                      "entity": "number.tank_lighting_sunrise_to_midday_ramp",
+                      "name": "Sunrise \u2192 Midday"
+                    },
+                    {
+                      "entity": "number.tank_lighting_midday_to_sunset_ramp",
+                      "name": "Midday \u2192 Sunset"
+                    },
+                    {
+                      "entity": "number.tank_lighting_sunset_to_moonlight_ramp",
+                      "name": "Sunset \u2192 Moonlight"
+                    },
+                    {
+                      "entity": "number.tank_lighting_moonlight_fade_duration",
+                      "name": "Moonlight \u2192 Blackout"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Operating Mode & Daily Program",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "select.tank_lighting_aquarium_operating_mode",
+                      "name": "Operating Mode \u2014 Auto or Manual"
+                    },
+                    {
+                      "entity": "select.tank_lighting_aquarium_day_program",
+                      "name": "Aquarium Day Program \u2014 20 coordinated daily experiences"
+                    },
+                    {
+                      "entity": "switch.tank_schedule",
+                      "name": "Automatic phase schedule (status / fallback control)"
+                    },
+                    {
+                      "entity": "number.tank_transition",
+                      "name": "Phase transition duration"
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "How the two modes work",
+                  "content": "**Auto:** The selected Day Program supplies the coordinated scene, world, spectrum, atmosphere and mood. The controller carries that recipe through sunrise, midday, sunset, early night, late night and blackout. Changing programs during the day blends into the current phase; it does not restart sunrise. **Manual:** The automatic lighting scheduler and creative rotations stop writing fixture outputs. Use the direct Glowrium, Fluval and ColorCast controls below. Returning to Auto resumes the current scheduled phase. Feeding, Maintenance and Vacation remain separate care modes."
+                },
+                {
+                  "type": "custom:apexcharts-card",
+                  "header": {
+                    "show": true,
+                    "title": "Aquarium Water Temperature",
+                    "show_states": true,
+                    "colorize_states": true
+                  },
+                  "graph_span": "24h",
+                  "span": {
+                    "end": "minute"
+                  },
+                  "apex_config": {
+                    "chart": {
+                      "height": 190
+                    },
+                    "stroke": {
+                      "curve": "smooth",
+                      "width": 3
+                    },
+                    "yaxis": {
+                      "decimalsInFloat": 1
+                    }
+                  },
+                  "series": [
+                    {
+                      "entity": "sensor.aquarium_glowrium_water_temperature",
+                      "name": "Water \u00b0F",
+                      "type": "line",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "15min"
+                      },
+                      "show": {
+                        "extremas": true,
+                        "in_header": "raw"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "HACS Dashboard Cards",
+                  "content": "This dashboard uses Mushroom Cards for the master controls and ApexCharts Card for the temperature history. Install **Mushroom** and **ApexCharts Card** through HACS \u2192 Frontend, then reload the browser. The temperature is a read-only sensor; it does not control a heater."
+                },
+                {
+                  "type": "heading",
+                  "heading": "Tank Status \u2014 Live Debug Console",
+                  "heading_style": "title",
+                  "icon": "mdi:bug-check"
+                },
+                {
+                  "type": "markdown",
+                  "title": "Live Controller State",
+                  "content": "{% set a = state_attr('sensor.tank_status','') or dict() %}{% set s = states.sensor.tank_status %}{% set a = s.attributes if s else dict() %}\n**Controller:** {{ states('sensor.tank_status') }}  \n**Phase:** {{ a.get('phase','\u2014') }} \u00b7 **Scene:** {{ a.get('scene','\u2014') }} \u00b7 **World:** {{ a.get('world','\u2014') }}  \n**Event:** {{ a.get('event','Off') }} ({{ a.get('event_variant','none') }}) \u00b7 **Weather:** {{ a.get('weather','\u2014') }}  \n**Glowrium profile:** {{ a.get('lighting_setup','\u2014') }} \u00b7 **Fluval effect:** {{ a.get('fluval_effect','\u2014') }}  \n**Startup recovery:** {{ a.get('controller_diagnostics',{}).get('startup_recovery_complete','\u2014') }} \u00b7 **Blackout:** {{ a.get('controller_diagnostics',{}).get('blackout_active','\u2014') }}"
+                },
+                {
+                  "type": "markdown",
+                  "title": "Phase Progress & ColorCast Output",
+                  "content": "{% set p = state_attr('sensor.tank_status','phase_transition') or dict() %} {% set c = state_attr('sensor.tank_status','colorcast') or dict() %} **Phase segment:** {{ p.get('label','\u2014') }}   **Progress:** {{ p.get('progress_percent','\u2014') }}%   **Transition active:** {{ p.get('transition_active','\u2014') }} \u00b7 **Hold active:** {{ p.get('phase_hold_active','\u2014') }}   **Remaining minutes:** {{ p.get('transition_remaining_minutes', p.get('hold_remaining_minutes','\u2014')) }}   **Next boundary:** {{ as_timestamp(p.get('ends_at')) | timestamp_custom('%-I:%M %p', true) if p.get('ends_at') else '\u2014' }}   **ColorCast:** {{ c.get('entity_id','light.aquarium_atmosphere') }} \u00b7 {{ c.get('state','unknown') }}   **Actual RGB:** {{ c.get('rgb_color','\u2014') }} \u00b7 **Brightness:** {{ c.get('brightness_percent','\u2014') }}%   **Intended RGB:** {{ c.get('intended_rgb','\u2014') }} \u00b7 **Intended brightness:** {{ c.get('intended_brightness_percent','\u2014') }}%   **Output owner:** {{ c.get('output_owner','\u2014') }}   **RGB channel delta:** {{ c.get('rgb_channel_delta','\u2014') }} (tolerance \u00b1{{ c.get('rgb_tolerance_per_channel','\u2014') }})  \\n        **Color match:** {{ c.get('matches_intended_color','unknown') }} \u00b7 **Brightness match:** {{ c.get('matches_intended_brightness','unknown') }}  \\n        {% set wm = state_attr('sensor.tank_status','weather_moonlight_link') or dict() %}**Weather \u2192 Moonlight link:** {{ wm.get('enabled','\u2014') }}"
+                },
+                {
+                  "type": "entities",
+                  "title": "Master & Hierarchy \u2014 choose in this order",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "select.tank_lighting_aquarium_scene",
+                      "name": "1 \u00b7 Scene \u2014 coordinated preset for the whole tank"
+                    },
+                    {
+                      "entity": "select.tank_world",
+                      "name": "2 \u00b7 World \u2014 environment palette and visual identity"
+                    },
+                    {
+                      "entity": "select.tank_profile",
+                      "name": "3 \u00b7 Profile \u2014 fixture output recipe and Glowrium eligibility"
+                    },
+                    {
+                      "entity": "select.tank_daylight",
+                      "name": "4 \u00b7 Photoperiod \u2014 daily light curve"
+                    },
+                    {
+                      "entity": "select.tank_lighting_daylight_schedule",
+                      "name": "5 \u00b7 Schedule mode \u2014 actual sun, daily times, or override"
+                    },
+                    {
+                      "entity": "select.tank_weather",
+                      "name": "6 \u00b7 Weather \u2014 ambient weather layer"
+                    },
+                    {
+                      "entity": "select.tank_lighting_tank_atmosphere",
+                      "name": "7 \u00b7 Atmosphere \u2014 environmental color/texture"
+                    },
+                    {
+                      "entity": "select.tank_lighting_tank_mood",
+                      "name": "8 \u00b7 Mood \u2014 emotional color direction"
+                    },
+                    {
+                      "entity": "select.tank_lighting_tank_director",
+                      "name": "9 \u00b7 Director \u2014 automated scene direction"
+                    },
+                    {
+                      "entity": "select.tank_lighting_tank_spectrum",
+                      "name": "10 \u00b7 Spectrum \u2014 color palette selection"
+                    },
+                    {
+                      "entity": "select.tank_moonlight",
+                      "name": "11 \u00b7 Moonlight \u2014 lunar hue and intensity"
+                    },
+                    {
+                      "entity": "select.tank_lighting_tank_event",
+                      "name": "12 \u00b7 Tank Event \u2014 temporary cinematic event"
+                    },
+                    {
+                      "entity": "select.tank_lighting_tank_time_machine",
+                      "name": "13 \u00b7 Time Machine \u2014 time-of-day visual override"
+                    },
+                    {
+                      "entity": "select.tank_lighting_tank_season",
+                      "name": "14 \u00b7 Season \u2014 seasonal overlay"
+                    },
+                    {
+                      "entity": "select.tank_lighting_motion_mode",
+                      "name": "15 \u00b7 Motion Mode \u2014 animation behavior"
+                    },
+                    {
+                      "entity": "select.tank_lighting_lighting_animation",
+                      "name": "16 \u00b7 Animation \u2014 selected motion pattern"
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Control precedence",
+                  "content": "The Operating Mode is the highest lighting authority. In Auto, Aquarium Day Program owns the complete creative recipe and follows the phase clock. Advanced selectors are available for deliberate tuning, but timed creative rotations cannot replace the selected program. In Manual, automatic lighting writes stop and direct channel controls take over. Blackout always blocks decorative output."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "title": "Manual Channel Control",
+                  "content": "Select **Manual** above to take direct control. Glowrium channels are independently adjustable below. Fluval channel controls are direct device values; avoid RGB writes while a Fluval native effect is running. ColorCast is the rear accent fixture. Select **Auto** to hand control back to the day-phase engine."
+                },
+                {
+                  "type": "heading",
+                  "heading": "Lighting Hardware \u2014 Individual Channels",
+                  "heading_style": "title",
+                  "icon": "mdi:lightbulb-group"
+                },
+                {
+                  "type": "entities",
+                  "title": "Glowrium \u2014 Six Independent Channels",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "light.aquarium_glowrium_white",
+                    "light.aquarium_glowrium_red",
+                    "light.aquarium_glowrium_blue",
+                    "light.aquarium_glowrium_cyan",
+                    "light.aquarium_glowrium_violet",
+                    "light.aquarium_glowrium_uva"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Fluval \u2014 Native Schedule / Channels",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "light.aquarium_fluval_light",
+                    "number.aquarium_fluval_white",
+                    "number.aquarium_fluval_red",
+                    "number.aquarium_fluval_green",
+                    "number.aquarium_fluval_blue"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "ColorCast Accent",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "light.aquarium_atmosphere"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Intensity & Motion",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "number.tank_lighting_tank_global_intensity",
+                    "number.tank_lighting_tank_warmth",
+                    "number.tank_lighting_tank_saturation",
+                    "number.tank_lighting_tank_atmosphere_intensity",
+                    "number.tank_lighting_motion_intensity",
+                    "number.tank_lighting_motion_speed"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Aquarium Care & Maintenance",
+                  "heading_style": "title",
+                  "icon": "mdi:fish"
+                },
+                {
+                  "type": "entities",
+                  "title": "Feeding Controls",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_select.aquarium_feeding_food",
+                    "input_number.aquarium_feeding_pause_minutes",
+                    "input_datetime.aquarium_feeding_restore_at"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Feeding safety",
+                  "content": "Feeding pauses the canister filter using `switch.aquariumfilter`. Because aeration is integrated, aeration pauses too. The filter is automatically restored after the selected interval (1\u201315 minutes)."
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Start Feeding",
+                  "icon": "mdi:fish-food",
+                  "icon_color": "teal",
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "script.aquarium_feeding_start"
+                  }
+                },
+                {
+                  "type": "entities",
+                  "title": "Maintenance Mode",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "switch.aquariumfilter",
+                    "switch.tank_schedule",
+                    "input_boolean.aquarium_maintenance_active",
+                    "input_boolean.aquarium_maintenance_restore_schedule"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Recurring Care Reminders",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.aquarium_care_reminders_enabled",
+                    "input_number.aquarium_water_change_interval_days",
+                    "input_datetime.aquarium_water_change_last_done",
+                    "input_number.aquarium_filter_check_interval_days",
+                    "input_datetime.aquarium_filter_check_last_done",
+                    "input_number.aquarium_water_test_interval_days",
+                    "input_datetime.aquarium_water_test_last_done"
+                  ]
+                },
+                {
+                  "type": "horizontal-stack",
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Water Change Done",
+                      "icon": "mdi:water-sync",
+                      "icon_color": "teal",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.aquarium_care_mark_water_change"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Filter Check Done",
+                      "icon": "mdi:filter-check",
+                      "icon_color": "teal",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.aquarium_care_mark_filter_check"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Maintenance Safety",
+                  "content": "**Important:** Maintenance turns off the canister filter and integrated aeration. The white Glowrium viewing channel remains on at 45%; decorative channels and Fluval are off. Finish Maintenance promptly to restore filtration."
+                },
+                {
+                  "type": "entities",
+                  "title": "Vacation Mode",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.aquarium_vacation_mode"
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Start Maintenance",
+                  "icon": "mdi:wrench-clock",
+                  "icon_color": "teal",
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "script.aquarium_maintenance_start"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Finish Maintenance / Restore Filter",
+                  "icon": "mdi:check-circle",
+                  "icon_color": "teal",
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "script.aquarium_maintenance_finish"
+                  }
+                },
+                {
+                  "type": "entities",
+                  "title": "Water Temperature \u2014 Read Only",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.aquarium_glowrium_water_temperature",
+                    "input_number.aquarium_water_temp_low_warning",
+                    "input_number.aquarium_water_temp_high_warning"
+                  ]
+                },
+                {
+                  "type": "history-graph",
+                  "title": "Water Temperature History",
+                  "hours_to_show": 72,
+                  "refresh_interval": 60,
+                  "entities": [
+                    "sensor.aquarium_glowrium_water_temperature"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Journal & Care State",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_text.aquarium_journal_last_entry"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Water Quality Test Entry",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_text.aquarium_water_test_ph",
+                    "input_text.aquarium_water_test_ammonia",
+                    "input_text.aquarium_water_test_nitrite",
+                    "input_text.aquarium_water_test_nitrate",
+                    "input_text.aquarium_water_test_gh",
+                    "input_text.aquarium_water_test_kh",
+                    "input_text.aquarium_water_test_phosphate"
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Log Water Test to Journal",
+                  "icon": "mdi:test-tube",
+                  "icon_color": "teal",
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "script.aquarium_log_water_test"
+                  }
+                },
+                {
+                  "type": "custom:apexcharts-card",
+                  "header": {
+                    "show": true,
+                    "title": "Water Quality Test Trends",
+                    "show_states": true
+                  },
+                  "graph_span": "90d",
+                  "span": {
+                    "end": "day"
+                  },
+                  "apex_config": {
+                    "chart": {
+                      "height": 260
+                    },
+                    "stroke": {
+                      "curve": "smooth",
+                      "width": 2
+                    },
+                    "markers": {
+                      "size": 3
+                    }
+                  },
+                  "yaxis": [
+                    {
+                      "id": "general_hardness",
+                      "min": 0,
+                      "max": 14,
+                      "decimals": 1
+                    },
+                    {
+                      "id": "nutrients",
+                      "min": 0,
+                      "max": 10,
+                      "opposite": true,
+                      "decimals": 2
+                    }
+                  ],
+                  "series": [
+                    {
+                      "entity": "sensor.aquarium_water_test_ph",
+                      "name": "pH",
+                      "yaxis_id": "general_hardness"
+                    },
+                    {
+                      "entity": "sensor.aquarium_water_test_gh",
+                      "name": "GH",
+                      "yaxis_id": "general_hardness"
+                    },
+                    {
+                      "entity": "sensor.aquarium_water_test_kh",
+                      "name": "KH",
+                      "yaxis_id": "general_hardness"
+                    },
+                    {
+                      "entity": "sensor.aquarium_water_test_ammonia",
+                      "name": "Ammonia ppm",
+                      "yaxis_id": "nutrients"
+                    },
+                    {
+                      "entity": "sensor.aquarium_water_test_nitrite",
+                      "name": "Nitrite ppm",
+                      "yaxis_id": "nutrients"
+                    },
+                    {
+                      "entity": "sensor.aquarium_water_test_nitrate",
+                      "name": "Nitrate ppm",
+                      "yaxis_id": "nutrients"
+                    },
+                    {
+                      "entity": "sensor.aquarium_water_test_phosphate",
+                      "name": "Phosphate ppm",
+                      "yaxis_id": "nutrients"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Plant Growth Tracker",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_text.aquarium_plant_amazon_sword_notes",
+                    "input_text.aquarium_plant_bucephalandra_notes",
+                    "input_text.aquarium_plant_java_fern_notes",
+                    "input_text.aquarium_plant_tiger_lily_notes"
+                  ]
+                },
+                {
+                  "type": "logbook",
+                  "title": "Aquarium Journal \u2014 Recent Events",
+                  "hours_to_show": 168,
+                  "entities": [
+                    "sensor.tank_status",
+                    "switch.aquariumfilter"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "House Scene Integration",
+                  "heading_style": "title",
+                  "icon": "mdi:palette"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.aquarium_follow_scenes",
+                  "name": "Aquarium Follows House Scenes",
+                  "icon": "mdi:fishbowl-outline",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Overview",
+          "path": "aquarium-control",
+          "icon": "mdi:fishbowl",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Aquarium Status",
+                  "heading_style": "title",
+                  "icon": "mdi:fishbowl"
+                },
+                {
+                  "type": "markdown",
+                  "title": "Live Status",
+                  "content": "{% set s = states.sensor.tank_status %}{% set a = s.attributes if s is not none else dict() %}\n**{{ states('sensor.tank_status') }}**  \n**Scene:** {{ a.get('scene','\u2014') }} \u00b7 **World:** {{ a.get('world','\u2014') }} \u00b7 **Phase:** {{ a.get('phase','\u2014') }}  \n**Profile:** {{ a.get('lighting_setup','\u2014') }} \u00b7 **Mood:** {{ a.get('mood','Natural') }}  \n**Director:** {{ a.get('director','Natural') }} \u00b7 **Atmosphere:** {{ a.get('atmosphere','Natural') }}  \n**Event:** {{ a.get('event','Off') }} \u00b7 **Weather:** {{ a.get('weather','\u2014') }}  \n**Fluval effect:** {{ a.get('fluval_effect','Off') }} \u00b7 **Glowrium:** {{ 'Allowed' if a.get('glowrium_enabled',false) else 'Restricted by profile' }}"
+                },
+                {
+                  "type": "entities",
+                  "title": "Choose an Aquarium Scene",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "select.tank_lighting_aquarium_scene",
+                    "select.tank_world",
+                    "select.tank_profile"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Daily Lighting",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "switch.tank_schedule",
+                    "select.tank_daylight",
+                    "number.tank_transition"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Quick Atmosphere",
+                  "heading_style": "title",
+                  "icon": "mdi:palette-swatch"
+                },
+                {
+                  "type": "entities",
+                  "title": "Mood & Atmosphere",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "select.tank_lighting_tank_atmosphere",
+                    "select.tank_lighting_tank_mood",
+                    "select.tank_lighting_tank_director"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Weather & Events",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "select.tank_weather",
+                    "select.tank_moonlight",
+                    "switch.tank_lighting_tank_random_storms",
+                    "button.tank_storm_now"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Room Environment",
+                  "content": "{% set e = state_attr('sensor.tank_status','environmental_awareness') or dict() %}\n**Aquarium-area ambient:** {{ e.get('aquarium_room_temperature','\u2014') }} {{ e.get('aquarium_room_unit','') }}  \n**Living room ambient:** {{ e.get('living_room_temperature','\u2014') }} {{ e.get('living_room_unit','') }}  \n**Difference:** {{ e.get('difference','\u2014') }} {{ e.get('difference_unit','') }}  \n*Both are room ambient sensors, not aquarium water temperature.*"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Daily Director",
+          "path": "daily-director",
+          "icon": "mdi:calendar-sync",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Daylight Schedule",
+                  "heading_style": "title",
+                  "icon": "mdi:weather-sunset"
+                },
+                {
+                  "type": "entities",
+                  "title": "Schedule Mode",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "select.tank_lighting_daylight_schedule",
+                    {
+                      "entity": "time.tank_lighting_tank_sunrise_time",
+                      "name": "Daily Sunrise"
+                    },
+                    {
+                      "entity": "time.tank_lighting_tank_sunset_time",
+                      "name": "Daily Sunset"
+                    },
+                    {
+                      "entity": "datetime.tank_lighting_tank_schedule_date_time",
+                      "name": "One-Date Sunrise Anchor"
+                    },
+                    "number.tank_sunrise_offset",
+                    "number.tank_sunset_offset",
+                    "number.tank_transition",
+                    "time.tank_moon_off",
+                    "number.tank_lighting_moonlight_fade_duration",
+                    "switch.tank_schedule",
+                    "select.tank_daylight"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Today",
+                  "content": "{% set a = state_attr('sensor.tank_status','sunrise') %}{% set b = state_attr('sensor.tank_status','sunset') %}\n**Mode:** {{ state_attr('sensor.tank_status','schedule_mode') }}  \n**Sunrise:** {{ as_timestamp(a) | timestamp_custom('%-I:%M %p', true) if a else '\u2014' }}  \n**Sunset:** {{ as_timestamp(b) | timestamp_custom('%-I:%M %p', true) if b else '\u2014' }}  \n**Phase:** {{ state_attr('sensor.tank_status','phase') }}"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Independent Rotations",
+                  "heading_style": "title",
+                  "icon": "mdi:autorenew"
+                },
+                {
+                  "type": "entities",
+                  "title": "Rotation Controls",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "switch.tank_lighting_world_rotation",
+                    "switch.tank_lighting_weather_rotation",
+                    "switch.tank_lighting_atmosphere_rotation",
+                    "switch.tank_lighting_mood_rotation",
+                    "switch.tank_lighting_director_rotation",
+                    "switch.tank_lighting_spectrum_rotation",
+                    "switch.tank_lighting_moonlight_rotation",
+                    "switch.tank_lighting_cinematic_event_rotation"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Rotation Authority \u2014 Live",
+                  "content": "{% set r = state_attr('sensor.tank_status','rotation_diagnostics') or dict() %} {% set suspended = r.get('suspended_by_day_program',[]) %} **Day Program authority:** {{ 'ACTIVE' if state_attr('sensor.tank_status','day_program_authority') else 'OFF' }}   **Suspended creative rotations:** {{ suspended | join(', ') if suspended else 'None' }}   **Effective rotations:** {{ r.get('effective_enabled',{}) }}   **Rule:** creative rotations cannot replace the selected Day Program; cinematic events remain phase-limited."
+                },
+                {
+                  "type": "markdown",
+                  "title": "Rotation Cadence",
+                  "content": "- World: every 4 hours\n- Weather and atmosphere: every 90 minutes\n- Mood: every 60 minutes\n- Director and spectrum: every 3 hours\n- Moonlight color: every 2 hours at night\n- Events: randomized every 2\u20136 hours\n- Seasons remain manual."
+                },
+                {
+                  "type": "markdown",
+                  "title": "Recent Activity",
+                  "content": "{% set h = state_attr('sensor.tank_status','rotation_history') or [] %}\n{% if h %}{% for item in h[-12:] | reverse %}- {{ as_timestamp(item.time) | timestamp_custom('%-I:%M %p', true) }} \u2014 {{ item.message }}\n{% endfor %}{% else %}No rotation events recorded yet.{% endif %}"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Schedule Safety",
+                  "heading_style": "title",
+                  "icon": "mdi:shield-check"
+                },
+                {
+                  "type": "markdown",
+                  "title": "Control Rules",
+                  "content": "**Blackout** is authoritative. Events and motion must not relight the tank during blackout.\n\nManual fixture changes should take priority over automation. Fluval native effects must not be combined with channel writes. Profile restrictions remain in force for Glowrium."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Motion Studio",
+          "path": "motion-studio",
+          "icon": "mdi:animation-play",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Motion Engine & Immersion",
+                  "heading_style": "title",
+                  "icon": "mdi:motion-play"
+                },
+                {
+                  "type": "entities",
+                  "title": "Animation Controls",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "select.tank_lighting_motion_mode",
+                    "select.tank_lighting_lighting_animation",
+                    "number.tank_lighting_motion_intensity",
+                    "number.tank_lighting_motion_speed"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Motion Guidance",
+                  "content": "Choose **Subtle** for gentle shimmer, **Natural** for water-like movement, or **Cinematic/Dynamic** for more noticeable color and brightness movement. Use low speed for slow drift. Motion is designed to avoid rapid strobing.\n\nThe Fluval fixture remains under its schedule or native effect control; accent motion uses ColorCast and only profile-permitted Glowrium."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Creative Direction",
+                  "heading_style": "title",
+                  "icon": "mdi:palette"
+                },
+                {
+                  "type": "entities",
+                  "title": "Atmosphere & Mood",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "select.tank_lighting_tank_atmosphere",
+                    "number.tank_lighting_tank_atmosphere_intensity",
+                    "select.tank_lighting_tank_mood",
+                    "select.tank_lighting_tank_director"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Color Direction",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "select.tank_lighting_tank_spectrum",
+                    "number.tank_lighting_tank_warmth",
+                    "number.tank_lighting_tank_saturation",
+                    "number.tank_lighting_tank_global_intensity"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Events & Discovery",
+                  "heading_style": "title",
+                  "icon": "mdi:creation"
+                },
+                {
+                  "type": "entities",
+                  "title": "Temporary Events",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "select.tank_lighting_tank_event"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Time & Season",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "select.tank_lighting_tank_time_machine",
+                    "select.tank_lighting_tank_season"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Room & Cinema",
+          "path": "room-cinema",
+          "icon": "mdi:theater",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Jellyfin Playback",
+                  "heading_style": "title",
+                  "icon": "mdi:play-box-multiple"
+                },
+                {
+                  "type": "custom:mushroom-media-player-card",
+                  "entity": "media_player.shield_6",
+                  "use_media_info": true,
+                  "show_volume_level": true,
+                  "volume_controls": [
+                    "volume_buttons",
+                    "volume_set"
+                  ],
+                  "media_controls": [
+                    "on_off",
+                    "play_pause_stop",
+                    "next"
+                  ],
+                  "collapsible_controls": true
+                },
+                {
+                  "type": "markdown",
+                  "title": "Now Playing",
+                  "content": "**Title:** {{ state_attr('media_player.shield_6','media_title') or 'Nothing playing' }}  \n**Series:** {{ state_attr('media_player.shield_6','media_series_title') or '\u2014' }}  \n**Season / episode:** {{ state_attr('media_player.shield_6','media_season') or '\u2014' }} / {{ state_attr('media_player.shield_6','media_episode') or '\u2014' }}  \n**Playback:** {{ states('media_player.shield_6') }}  \n**Position:** {% set p = state_attr('media_player.shield_6','media_position') %}{{ (p | int(0) // 60) }} min"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "NVIDIA Shield",
+                  "heading_style": "title",
+                  "icon": "mdi:android"
+                },
+                {
+                  "type": "custom:mushroom-media-player-card",
+                  "entity": "media_player.living_room_android_tv_sheild",
+                  "use_media_info": true,
+                  "show_volume_level": true,
+                  "volume_controls": [
+                    "volume_buttons",
+                    "volume_set"
+                  ],
+                  "media_controls": [
+                    "on_off",
+                    "play_pause_stop",
+                    "next"
+                  ],
+                  "collapsible_controls": true
+                },
+                {
+                  "type": "entities",
+                  "title": "Shield App / Source",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "media_player.living_room_android_tv_sheild"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Samsung Television",
+                  "heading_style": "title",
+                  "icon": "mdi:television"
+                },
+                {
+                  "type": "custom:mushroom-media-player-card",
+                  "entity": "media_player.55_crystal_uhd_4",
+                  "use_media_info": true,
+                  "show_volume_level": true,
+                  "volume_controls": [
+                    "volume_buttons",
+                    "volume_set"
+                  ],
+                  "media_controls": [
+                    "on_off",
+                    "play_pause_stop",
+                    "next"
+                  ],
+                  "collapsible_controls": true
+                },
+                {
+                  "type": "entities",
+                  "title": "TV Source",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "media_player.55_crystal_uhd_4"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Living Room Atmosphere",
+                  "heading_style": "title",
+                  "icon": "mdi:lamps"
+                },
+                {
+                  "type": "entities",
+                  "title": "Jellyfin Entertainment Lighting",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.jellyfin_cinema_mode",
+                    "input_boolean.home_auto_living_movie",
+                    "input_boolean.jellyfin_aquarium_accent",
+                    "input_boolean.jellyfin_lighting_session_active",
+                    "light.living_room_lights",
+                    "light.aquarium_atmosphere",
+                    "switch.aquariumfilter"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Aquarium Cinema Safety",
+                  "content": "Cinema mode never changes Glowrium channels, Fluval channels/effects, the plant photoperiod, or the aquarium schedule. The optional aquarium cue is limited to the rear ColorCast accent at 3% blue with a 30-second fade, and only while the aquarium filter switch is on. Saved light states are restored when playback pauses/ends or a feature toggle is disabled. Filtration and aeration are never controlled by this automation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Visual Intelligence",
+          "path": "visual-intelligence",
+          "icon": "mdi:eye-check",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Aquarium Camera",
+                  "heading_style": "title",
+                  "icon": "mdi:camera"
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.fishcam",
+                  "camera_view": "live",
+                  "show_name": true,
+                  "show_state": false
+                },
+                {
+                  "type": "markdown",
+                  "title": "Camera Perspective",
+                  "content": "The camera is mounted on the left side and looks lengthwise through the aquarium. Reflections, foreground plants, and depth can affect apparent brightness. A dark region is not automatically an underlit region."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Local AI Observation",
+                  "heading_style": "title",
+                  "icon": "mdi:brain"
+                },
+                {
+                  "type": "entities",
+                  "title": "AI Observer Controls & Latest Summary",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.aquarium_ai_observer_enabled",
+                    "script.aquarium_ai_observer_inspect_now",
+                    "input_datetime.aquarium_ai_observer_last_run",
+                    "input_text.aquarium_ai_observer_last_status",
+                    "input_text.aquarium_ai_observer_last_report"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Moondream Vision",
+                  "content": "The configured local LLM Vision analyzer can describe visible tank appearance, dominant colors, brightness distribution, reflections, plants/decor, and overall visual atmosphere. It must not infer water chemistry, water temperature, or fish health from an image.\n\nSuggested review modes: **Observe Tank**, **Lighting Critic**, **Scene Check**, and **Animation Review**. Animation Review needs multiple captures (beginning, middle, end); one still image cannot verify motion."
+                },
+                {
+                  "type": "entities",
+                  "title": "Aquarium AI Observer",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.aquarium_ai_observer_enabled",
+                    "script.aquarium_ai_observer_inspect_now",
+                    "input_datetime.aquarium_ai_observer_last_run",
+                    "input_text.aquarium_ai_observer_last_status",
+                    "input_text.aquarium_ai_observer_last_report"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Observer Limits",
+                  "content": "The observer uses one still image per inspection and runs asynchronously through LLM Vision. It is advisory only, may be slow or incorrect, and cannot diagnose fish health or infer water chemistry. Low-light and obscured views are reported as uncertain rather than treated as emergencies."
+                },
+                {
+                  "type": "markdown",
+                  "title": "Environmental Context",
+                  "content": "{% set e = state_attr('sensor.tank_status','environmental_awareness') or dict() %}\n**Aquarium-area room temperature:** {{ e.get('aquarium_room_temperature','\u2014') }} {{ e.get('aquarium_room_unit','') }}  \n**Living-room temperature:** {{ e.get('living_room_temperature','\u2014') }} {{ e.get('living_room_unit','') }}  \n{{ e.get('note','Room ambient only; not water temperature.') }}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Fixtures",
+          "path": "fixtures",
+          "icon": "mdi:lightbulb-group",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Fluval Primary Light",
+                  "heading_style": "title",
+                  "icon": "mdi:lightbulb"
+                },
+                {
+                  "type": "entities",
+                  "title": "Fluval Controls",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "light.aquarium_fluval_light",
+                    "number.aquarium_fluval_white",
+                    "number.aquarium_fluval_red",
+                    "number.aquarium_fluval_green",
+                    "number.aquarium_fluval_blue"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Fluval Safety",
+                  "content": "Native Fluval effects are effect-only. Do not write RGB channels while a native effect is active. Channel values use the integration-supported 0\u2013100 scale."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "ColorCast & Glowrium",
+                  "heading_style": "title",
+                  "icon": "mdi:led-strip-variant"
+                },
+                {
+                  "type": "entities",
+                  "title": "ColorCast",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "light.aquarium_atmosphere"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Glowrium Spectrum",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "light.aquarium_glowrium_white",
+                    "light.aquarium_glowrium_red",
+                    "light.aquarium_glowrium_blue",
+                    "light.aquarium_glowrium_cyan",
+                    "light.aquarium_glowrium_violet",
+                    "light.aquarium_glowrium_uva"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Profile Protection",
+                  "content": "Freshwater keeps Glowrium off. Freshwater Planted permits Glowrium. Other profile rules remain authoritative. Scenes, events, motion, and media themes must never bypass those restrictions."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Live Spectrum Monitor",
+                  "heading_style": "title",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "markdown",
+                  "title": "Fixture Mapping & Settings Backup",
+                  "content": "{% set d = state_attr('sensor.tank_status', 'fixture_mapping_diagnostics') or dict() %}\n**Fixture mappings:** {{ 'Valid' if d.get('valid') else 'Review required' }}  \n**Unavailable:** {{ d.get('unavailable', []) or 'None' }}  \n**Duplicate mappings:** {{ d.get('duplicate_entities', {}) or 'None' }}\n\nCopy this JSON backup somewhere safe. To restore it, use Developer Tools \u2192 Actions and call `aquarium_lighting_v2.import_settings` with `settings` set to the JSON below as a string.\n\n```json\n{{ state_attr('sensor.tank_status', 'settings_backup_json') or '{}' }}\n```\n"
+                },
+                {
+                  "type": "custom:apexcharts-card",
+                  "header": {
+                    "show": true,
+                    "title": "All Light Channels \u2014 Last 24 Hours",
+                    "show_states": true
+                  },
+                  "graph_span": "24h",
+                  "update_delay": "3s",
+                  "span": {
+                    "end": "minute"
+                  },
+                  "apex_config": {
+                    "chart": {
+                      "height": 340
+                    },
+                    "stroke": {
+                      "curve": "stepline",
+                      "width": 2
+                    },
+                    "yaxis": {
+                      "min": 0,
+                      "max": 100,
+                      "decimalsInFloat": 0
+                    },
+                    "legend": {
+                      "show": true,
+                      "position": "bottom"
+                    }
+                  },
+                  "series": [
+                    {
+                      "entity": "light.aquarium_glowrium_white",
+                      "attribute": "brightness",
+                      "name": "Glowrium White",
+                      "transform": "return Number(x) / 2.55;",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "5min"
+                      }
+                    },
+                    {
+                      "entity": "light.aquarium_glowrium_red",
+                      "attribute": "brightness",
+                      "name": "Glowrium Red",
+                      "transform": "return Number(x) / 2.55;",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "5min"
+                      }
+                    },
+                    {
+                      "entity": "light.aquarium_glowrium_blue",
+                      "attribute": "brightness",
+                      "name": "Glowrium Blue",
+                      "transform": "return Number(x) / 2.55;",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "5min"
+                      }
+                    },
+                    {
+                      "entity": "light.aquarium_glowrium_cyan",
+                      "attribute": "brightness",
+                      "name": "Glowrium Cyan",
+                      "transform": "return Number(x) / 2.55;",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "5min"
+                      }
+                    },
+                    {
+                      "entity": "light.aquarium_glowrium_violet",
+                      "attribute": "brightness",
+                      "name": "Glowrium Violet",
+                      "transform": "return Number(x) / 2.55;",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "5min"
+                      }
+                    },
+                    {
+                      "entity": "light.aquarium_glowrium_uva",
+                      "attribute": "brightness",
+                      "name": "Glowrium UVA",
+                      "transform": "return Number(x) / 2.55;",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "5min"
+                      }
+                    },
+                    {
+                      "entity": "number.aquarium_fluval_white",
+                      "name": "Fluval White",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "5min"
+                      }
+                    },
+                    {
+                      "entity": "number.aquarium_fluval_red",
+                      "name": "Fluval Red",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "5min"
+                      }
+                    },
+                    {
+                      "entity": "number.aquarium_fluval_green",
+                      "name": "Fluval Green",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "5min"
+                      }
+                    },
+                    {
+                      "entity": "number.aquarium_fluval_blue",
+                      "name": "Fluval Blue",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "5min"
+                      }
+                    },
+                    {
+                      "entity": "light.aquarium_atmosphere",
+                      "attribute": "brightness",
+                      "name": "ColorCast",
+                      "transform": "return Number(x) / 2.55;",
+                      "group_by": {
+                        "func": "avg",
+                        "duration": "5min"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Reading the Channel Chart",
+                  "content": "The chart compares commanded brightness percentages for six Glowrium channels, four Fluval channels, and ColorCast. It shows fixture brightness only; it is not a PAR, spectrum, or water exposure measurement."
+                },
+                {
+                  "type": "markdown",
+                  "title": "Current Fixture Output",
+                  "content": "{% set a = state_attr('sensor.tank_status','spectrum_monitor') or dict() %}{% set c = a.get('fluval_channels',dict()) %}{% set g = state_attr('sensor.tank_status','glowrium_channels') or dict() %}\n**Fluval native effect:** {{ a.get('fluval_effect','Unknown') }}  \n**Fluval W/R/G/B:** {{ c.get('white','\u2014') }} / {{ c.get('red','\u2014') }} / {{ c.get('green','\u2014') }} / {{ c.get('blue','\u2014') }}  \n**Glowrium channel state (brightness %):**  \nWhite {{ g.get('white',{}).get('state','\u2014') }} ({{ g.get('white',{}).get('brightness_percent','\u2014') }}%) \u00b7 Red {{ g.get('red',{}).get('state','\u2014') }} ({{ g.get('red',{}).get('brightness_percent','\u2014') }}%) \u00b7 Blue {{ g.get('blue',{}).get('state','\u2014') }} ({{ g.get('blue',{}).get('brightness_percent','\u2014') }}%)  \nCyan {{ g.get('cyan',{}).get('state','\u2014') }} ({{ g.get('cyan',{}).get('brightness_percent','\u2014') }}%) \u00b7 Violet {{ g.get('violet',{}).get('state','\u2014') }} ({{ g.get('violet',{}).get('brightness_percent','\u2014') }}%) \u00b7 UVA {{ g.get('uva',{}).get('state','\u2014') }} ({{ g.get('uva',{}).get('brightness_percent','\u2014') }}%)  \n**ColorCast:** {{ states('light.aquarium_atmosphere') }}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "How It Works",
+          "path": "lighting-guide",
+          "icon": "mdi:book-open-variant",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Aquarium Lighting Guide",
+                  "heading_style": "title",
+                  "icon": "mdi:fishbowl"
+                },
+                {
+                  "type": "markdown",
+                  "title": "System Overview",
+                  "content": "Aquarium Lighting coordinates the daily schedule, profile, world, weather, atmosphere, mood, spectrum, moonlight, events, and motion.\n\n**Fluval** is the primary scheduled light. **ColorCast** supplies RGB atmosphere. **Glowrium** adds supporting spectrum only when the selected profile permits it.\n\nA **World** defines a lighting palette. A **Scene** applies a coordinated starting recipe; selectors remain editable afterward."
+                },
+                {
+                  "type": "markdown",
+                  "title": "Safety & Manual Control",
+                  "content": "Blackout is authoritative. Fluval native effects must never be combined with RGB channel writes. Profile restrictions cannot be overridden by scenes or events. Manual control should take priority over automation.\n\nThe room temperature sensors measure ambient air near the aquarium and in the living room. They are not water-temperature sensors and do not control a heater."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Room & Entertainment",
+                  "heading_style": "title",
+                  "icon": "mdi:television-play"
+                },
+                {
+                  "type": "markdown",
+                  "title": "Shield / Jellyfin / Samsung",
+                  "content": "The Jellyfin playback entity reports media title, series, episode, duration, and playback position. The Shield entity reports Android TV application/source information. The Samsung entity reports TV input and media controls.\n\nJellyfin playback can trigger the separately switchable room-light sync and optional safe aquarium rear-accent cue. The aquarium schedule, Glowrium plant lighting, Fluval channels/effects, and filtration remain outside cinema control."
+                },
+                {
+                  "type": "markdown",
+                  "title": "Visual Intelligence",
+                  "content": "Local Moondream vision can provide advisory observations of the camera image. It should not diagnose fish health, infer water chemistry, or control fixtures from one image. Multiple snapshots are required to assess animation."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

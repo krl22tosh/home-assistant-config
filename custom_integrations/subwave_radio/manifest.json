@@ -1,0 +1,12 @@
+{
+  "domain": "subwave_radio",
+  "name": "SUB/WAVE Radio",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/perminder-klair/subwave",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/perminder-klair/subwave/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

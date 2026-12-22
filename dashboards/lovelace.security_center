@@ -1,0 +1,646 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.security_center",
+  "data": {
+    "config": {
+      "title": "Security Center",
+      "views": [
+        {
+          "title": "Live Security",
+          "path": "live-security",
+          "icon": "mdi:shield-home",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Alarm & Presence",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "alarm_control_panel.home_base",
+                    "alarm_control_panel.home_base",
+                    "binary_sensor.anyone_home_ble",
+                    "binary_sensor.karl_phone_home",
+                    "binary_sensor.tascha_phone_home"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Motion & Doors",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "binary_sensor.backdoor_motion",
+                    "binary_sensor.bonus_room_motion",
+                    "binary_sensor.front_door_motion",
+                    "binary_sensor.living_room_motion",
+                    "binary_sensor.hallway_motion",
+                    "binary_sensor.front_door_contact",
+                    "binary_sensor.door_bell_doorbell",
+                    "binary_sensor.door_bell_package_delivered_2"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Eufy Mega Security",
+                  "entities": [
+                    "update.eufy_mega_security_update",
+                    "update.eufy_mega_security",
+                    "button.backdoor_help_test_this_device",
+                    "button.bonus_room_help_test_this_device",
+                    "button.front_door_help_test_this_device",
+                    "button.living_room_help_test_this_device"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Cameras & Live State",
+                  "entities": [
+                    "camera.backdoor_2",
+                    "camera.bonus_room_2",
+                    "camera.front_door_2",
+                    "camera.living_room_2",
+                    "camera.door_bell_2",
+                    "binary_sensor.front_door_connection"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Event Images (pushed by camera)",
+                  "entities": [
+                    "image.backdoor_last_event_image",
+                    "image.bonus_room_last_event_image",
+                    "image.front_door_last_event_image",
+                    "image.living_room_last_event_image",
+                    "image.door_bell_last_event_image"
+                  ]
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "image.backdoor_last_event_image",
+                  "name": "Backdoor event image",
+                  "show_state": true,
+                  "show_name": true
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "picture-entity",
+                  "entity": "image.bonus_room_last_event_image",
+                  "name": "Bonus Room event image",
+                  "show_state": true,
+                  "show_name": true
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "image.front_door_last_event_image",
+                  "name": "Front Door event image",
+                  "show_state": true,
+                  "show_name": true
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "image.living_room_last_event_image",
+                  "name": "Living Room event image",
+                  "show_state": true,
+                  "show_name": true
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "image.door_bell_last_event_image",
+                  "name": "Doorbell event image",
+                  "show_state": true,
+                  "show_name": true
+                },
+                {
+                  "type": "entities",
+                  "title": "Camera Settings & Deterrents",
+                  "entities": [
+                    "select.backdoor_night_vision",
+                    "select.bonus_room_night_vision",
+                    "select.front_door_night_vision",
+                    "select.living_room_night_vision",
+                    "switch.backdoor_motion_detection_2",
+                    "switch.bonus_room_motion_detection_2",
+                    "switch.front_door_motion_detection_2",
+                    "switch.living_room_motion_detection_2",
+                    "switch.door_bell_camera_enabled_2",
+                    "switch.door_bell_motion_detection_2",
+                    "siren.backdoor_siren",
+                    "siren.bonus_room_siren",
+                    "siren.front_door_siren",
+                    "siren.living_room_siren",
+                    "siren.door_bell_siren"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Battery, Connection & Recognition",
+                  "entities": [
+                    "sensor.backdoor_last_recognized_person",
+                    "sensor.bonus_room_last_recognized_person",
+                    "sensor.front_door_last_recognized_person",
+                    "sensor.living_room_last_recognized_person",
+                    "sensor.door_bell_last_recognized_person",
+                    "sensor.backdoor_battery",
+                    "sensor.backdoor_battery_health",
+                    "sensor.backdoor_battery_temperature",
+                    "sensor.bonus_room_battery",
+                    "sensor.bonus_room_battery_health",
+                    "sensor.bonus_room_battery_temperature_2",
+                    "sensor.front_door_battery",
+                    "sensor.front_door_battery_health",
+                    "sensor.front_door_battery_temperature_2",
+                    "sensor.front_door_battery_2",
+                    "sensor.front_door_last_seen",
+                    "sensor.front_door_signal_strength",
+                    "sensor.living_room_battery",
+                    "sensor.living_room_battery_health",
+                    "sensor.living_room_battery_temperature_2",
+                    "sensor.door_bell_battery",
+                    "sensor.door_bell_battery_temperature_2",
+                    "sensor.hallway_battery",
+                    "sensor.hallway_last_seen",
+                    "sensor.hallway_signal_strength"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Detection & Package Events",
+                  "entities": [
+                    "binary_sensor.backdoor_motion",
+                    "binary_sensor.backdoor_person",
+                    "binary_sensor.backdoor_stranger",
+                    "binary_sensor.backdoor_pet",
+                    "binary_sensor.backdoor_vehicle",
+                    "binary_sensor.backdoor_dog",
+                    "binary_sensor.backdoor_crying",
+                    "binary_sensor.backdoor_sound",
+                    "binary_sensor.backdoor_package_delivered",
+                    "binary_sensor.backdoor_package_taken",
+                    "binary_sensor.backdoor_package_stranded",
+                    "binary_sensor.backdoor_battery_charging",
+                    "binary_sensor.bonus_room_motion",
+                    "binary_sensor.bonus_room_person",
+                    "binary_sensor.bonus_room_stranger",
+                    "binary_sensor.bonus_room_pet",
+                    "binary_sensor.bonus_room_vehicle",
+                    "binary_sensor.bonus_room_dog",
+                    "binary_sensor.bonus_room_crying",
+                    "binary_sensor.bonus_room_sound",
+                    "binary_sensor.bonus_room_package_delivered",
+                    "binary_sensor.bonus_room_package_taken",
+                    "binary_sensor.bonus_room_package_stranded",
+                    "binary_sensor.bonus_room_battery_charging",
+                    "binary_sensor.front_door_motion",
+                    "binary_sensor.front_door_person",
+                    "binary_sensor.front_door_stranger",
+                    "binary_sensor.front_door_pet",
+                    "binary_sensor.front_door_vehicle",
+                    "binary_sensor.front_door_dog",
+                    "binary_sensor.front_door_crying",
+                    "binary_sensor.front_door_sound",
+                    "binary_sensor.front_door_package_delivered",
+                    "binary_sensor.front_door_package_taken",
+                    "binary_sensor.front_door_package_stranded",
+                    "binary_sensor.front_door_battery_charging",
+                    "binary_sensor.living_room_motion",
+                    "binary_sensor.living_room_person",
+                    "binary_sensor.living_room_stranger",
+                    "binary_sensor.living_room_pet",
+                    "binary_sensor.living_room_vehicle",
+                    "binary_sensor.living_room_dog",
+                    "binary_sensor.living_room_crying",
+                    "binary_sensor.living_room_sound",
+                    "binary_sensor.living_room_package_delivered",
+                    "binary_sensor.living_room_package_taken",
+                    "binary_sensor.living_room_package_stranded",
+                    "binary_sensor.living_room_battery_charging",
+                    "binary_sensor.door_bell_motion",
+                    "binary_sensor.door_bell_person",
+                    "binary_sensor.door_bell_stranger",
+                    "binary_sensor.door_bell_pet",
+                    "binary_sensor.door_bell_vehicle",
+                    "binary_sensor.door_bell_dog",
+                    "binary_sensor.door_bell_crying",
+                    "binary_sensor.door_bell_sound",
+                    "binary_sensor.door_bell_package_delivered_2",
+                    "binary_sensor.door_bell_package_taken_2",
+                    "binary_sensor.door_bell_package_stranded_2",
+                    "binary_sensor.door_bell_battery_charging",
+                    "binary_sensor.front_door_contact",
+                    "binary_sensor.hallway_motion",
+                    "binary_sensor.door_bell_doorbell"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Trends & Analytics",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Notification Activity (24h)",
+                  "entities": [
+                    {
+                      "entity": "counter.central_notify_events",
+                      "name": "Alerts Sent",
+                      "color": "#ab47bc"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": false,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "AI & Alerts",
+          "path": "ai-alerts",
+          "icon": "mdi:brain",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "AI Event Summary Controls",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.ai_event_summary_enabled",
+                    "input_boolean.ai_event_summary_interior_when_away_only",
+                    "input_boolean.ai_event_summary_importance_filter",
+                    "input_boolean.ai_event_summary_basic_fallback",
+                    "input_number.ai_event_summary_detect_wait_seconds",
+                    "input_datetime.ai_event_summary_last_backdoor",
+                    "input_datetime.ai_event_summary_last_bonus_room",
+                    "input_datetime.ai_event_summary_last_front_door",
+                    "input_datetime.ai_event_summary_last_living_room"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Security Scripts",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "script.security_basic_alert",
+                    "script.security_test_alert",
+                    "script.security_test_basic_alert",
+                    "script.security_test_ai_run"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "AI & Camera Status",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.security_alert_diagnosis"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Exact Eufy Event Image Entities",
+                  "entities": [
+                    "image.backdoor_last_event_image",
+                    "image.bonus_room_last_event_image",
+                    "image.front_door_last_event_image",
+                    "image.living_room_last_event_image",
+                    "image.door_bell_last_event_image"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Notifications",
+          "path": "notifications",
+          "icon": "mdi:bell-badge",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Notification Routing",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.central_notify_enabled",
+                    "input_boolean.central_notify_phones_enabled",
+                    "input_boolean.central_notify_phone_phone_1_enabled",
+                    "input_boolean.central_notify_phone_phone_2_enabled",
+                    "input_boolean.central_notify_shield_enabled",
+                    "input_boolean.central_notify_alexa_enabled",
+                    "input_boolean.central_notify_alexa_kitchen_enabled",
+                    "input_boolean.central_notify_ai_rewrite",
+                    "input_boolean.central_notify_alexa_bedroom_enabled",
+                    "input_boolean.central_notify_voice_full_messages",
+                    "input_boolean.central_notify_quiet_hours_enabled",
+                    "input_boolean.central_notify_escalation_enabled",
+                    "input_boolean.central_notify_info_to_phones",
+                    "input_boolean.central_notify_info_to_shield",
+                    "input_boolean.central_notify_normal_to_shield",
+                    "input_boolean.central_notify_alexa_security_info",
+                    "input_boolean.central_notify_alexa_security_normal",
+                    "input_boolean.central_notify_alexa_security_warning",
+                    "input_boolean.central_notify_alexa_security_critical",
+                    "input_boolean.central_notify_alexa_system_info",
+                    "input_boolean.central_notify_alexa_system_normal",
+                    "input_boolean.central_notify_alexa_system_warning",
+                    "input_boolean.central_notify_alexa_system_critical",
+                    "input_boolean.central_notify_alexa_aquarium_info",
+                    "input_boolean.central_notify_alexa_aquarium_normal",
+                    "input_boolean.central_notify_alexa_aquarium_warning",
+                    "input_boolean.central_notify_alexa_aquarium_critical",
+                    "input_boolean.central_notify_alexa_general_info",
+                    "input_boolean.central_notify_alexa_general_normal",
+                    "input_boolean.central_notify_alexa_general_warning",
+                    "input_boolean.central_notify_alexa_general_critical",
+                    "input_boolean.central_notify_alexa_weather_info",
+                    "input_boolean.central_notify_alexa_weather_normal",
+                    "input_boolean.central_notify_alexa_weather_warning",
+                    "input_boolean.central_notify_alexa_weather_critical",
+                    "input_number.central_notify_ai_timeout",
+                    "input_number.central_notify_voice_max_chars",
+                    "input_number.central_notify_snooze_minutes",
+                    "input_select.central_notify_ai_style",
+                    "input_select.central_notify_alexa_target",
+                    "input_text.central_notify_ai_categories",
+                    "input_text.central_notify_ai_agent",
+                    "input_text.central_notify_last_title",
+                    "input_text.central_notify_last_message",
+                    "input_text.central_notify_last_category",
+                    "input_text.central_notify_last_severity",
+                    "input_text.central_notify_last_status",
+                    "input_text.central_notify_last_alert_id",
+                    "input_text.central_notify_acknowledged_ids",
+                    "input_text.central_notify_snoozed_id",
+                    "input_text.central_notify_snooze_until",
+                    "input_text.central_notify_recent_history",
+                    "input_datetime.central_notify_quiet_start",
+                    "input_datetime.central_notify_quiet_end"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Notification Tools",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "script.central_notify",
+                    "script.central_notify_ai_rewrite",
+                    "script.central_notify_send",
+                    "script.central_notify_log_event",
+                    "script.central_notify_test_all",
+                    "script.central_notify_test_phone_phone_1",
+                    "script.central_notify_test_phone_phone_2",
+                    "script.central_notify_test_shield",
+                    "script.central_notify_test_ai",
+                    "script.central_notify_test_echo_plus",
+                    "script.central_notify_test_kitchen_show",
+                    "script.central_notify_test_bedroom_show"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Security Settings",
+          "path": "settings",
+          "icon": "mdi:cog-shield",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "All Security, Doorbell & Presence Settings",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.home_guest_mode",
+                    "input_boolean.home_vacation_mode",
+                    "input_boolean.security_auto_arm_away",
+                    "input_boolean.security_auto_disarm_arrival",
+                    "input_boolean.security_arm_night_goodnight",
+                    "input_boolean.security_escalate_away",
+                    "input_boolean.security_deterrent_lights",
+                    "input_boolean.security_outdoor_motion_lights",
+                    "input_boolean.security_night_path",
+                    "input_boolean.security_hallway_active",
+                    "input_boolean.security_outdoor_motion_active",
+                    "input_number.security_arm_delay_minutes",
+                    "input_number.security_outdoor_motion_minutes",
+                    "input_number.security_hallway_minutes",
+                    "input_number.security_escalation_cooldown_minutes",
+                    "input_datetime.security_escalation_last",
+                    "input_boolean.ai_event_summary_enabled",
+                    "input_boolean.ai_event_summary_interior_when_away_only",
+                    "input_boolean.ai_event_summary_importance_filter",
+                    "input_boolean.ai_event_summary_basic_fallback",
+                    "input_number.ai_event_summary_detect_wait_seconds",
+                    "input_datetime.ai_event_summary_last_backdoor",
+                    "input_datetime.ai_event_summary_last_bonus_room",
+                    "input_datetime.ai_event_summary_last_front_door",
+                    "input_datetime.ai_event_summary_last_living_room",
+                    "input_boolean.central_notify_enabled",
+                    "input_boolean.central_notify_phones_enabled",
+                    "input_boolean.central_notify_phone_phone_1_enabled",
+                    "input_boolean.central_notify_phone_phone_2_enabled",
+                    "input_boolean.central_notify_shield_enabled",
+                    "input_boolean.central_notify_alexa_enabled",
+                    "input_boolean.central_notify_alexa_kitchen_enabled",
+                    "input_boolean.central_notify_ai_rewrite",
+                    "input_boolean.central_notify_alexa_bedroom_enabled",
+                    "input_boolean.central_notify_voice_full_messages",
+                    "input_boolean.central_notify_quiet_hours_enabled",
+                    "input_boolean.central_notify_escalation_enabled",
+                    "input_boolean.central_notify_info_to_phones",
+                    "input_boolean.central_notify_info_to_shield",
+                    "input_boolean.central_notify_normal_to_shield",
+                    "input_boolean.central_notify_alexa_security_info",
+                    "input_boolean.central_notify_alexa_security_normal",
+                    "input_boolean.central_notify_alexa_security_warning",
+                    "input_boolean.central_notify_alexa_security_critical",
+                    "input_boolean.central_notify_alexa_system_info",
+                    "input_boolean.central_notify_alexa_system_normal",
+                    "input_boolean.central_notify_alexa_system_warning",
+                    "input_boolean.central_notify_alexa_system_critical",
+                    "input_boolean.central_notify_alexa_aquarium_info",
+                    "input_boolean.central_notify_alexa_aquarium_normal",
+                    "input_boolean.central_notify_alexa_aquarium_warning",
+                    "input_boolean.central_notify_alexa_aquarium_critical",
+                    "input_boolean.central_notify_alexa_general_info",
+                    "input_boolean.central_notify_alexa_general_normal",
+                    "input_boolean.central_notify_alexa_general_warning",
+                    "input_boolean.central_notify_alexa_general_critical",
+                    "input_boolean.central_notify_alexa_weather_info",
+                    "input_boolean.central_notify_alexa_weather_normal",
+                    "input_boolean.central_notify_alexa_weather_warning",
+                    "input_boolean.central_notify_alexa_weather_critical",
+                    "input_number.central_notify_ai_timeout",
+                    "input_number.central_notify_voice_max_chars",
+                    "input_number.central_notify_snooze_minutes",
+                    "input_select.central_notify_ai_style",
+                    "input_select.central_notify_alexa_target",
+                    "input_text.central_notify_ai_categories",
+                    "input_text.central_notify_ai_agent",
+                    "input_text.central_notify_last_title",
+                    "input_text.central_notify_last_message",
+                    "input_text.central_notify_last_category",
+                    "input_text.central_notify_last_severity",
+                    "input_text.central_notify_last_status",
+                    "input_text.central_notify_last_alert_id",
+                    "input_text.central_notify_acknowledged_ids",
+                    "input_text.central_notify_snoozed_id",
+                    "input_text.central_notify_snooze_until",
+                    "input_text.central_notify_recent_history",
+                    "input_datetime.central_notify_quiet_start",
+                    "input_datetime.central_notify_quiet_end",
+                    "input_boolean.doorbell_pause_media",
+                    "input_boolean.doorbell_announce_alexa",
+                    "input_boolean.doorbell_package_alerts",
+                    "input_boolean.doorbell_mirror_chime",
+                    "input_number.presence_wifi_stale_minutes"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Security Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "automation.security_arm_away_when_everyone_leaves",
+                    "automation.security_disarm_on_arrival",
+                    "automation.security_disarm_night_mode_at_wake_time",
+                    "automation.security_alarm_triggered",
+                    "automation.security_motion_or_door_while_nobody_is_home",
+                    "automation.security_outdoor_lights_on_door_motion_at_night",
+                    "automation.security_hallway_light_follows_hallway_motion",
+                    "automation.security_vacation_random_lights",
+                    "automation.security_vacation_lights_out",
+                    "automation.ai_event_summary",
+                    "automation.central_notify_handle_phone_actions",
+                    "automation.central_notify_keep_recorder_history_seven_days",
+                    "automation.central_notify_quiet_hours_status",
+                    "automation.doorbell_someone_rang_2",
+                    "automation.doorbell_package_delivered",
+                    "automation.doorbell_package_waiting_when_you_get_home_2",
+                    "automation.doorbell_chime_follows_home_base",
+                    "automation.doorbell_enable_alexa_security_alerts_after_startup_2"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "All Security Scripts",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "script.security_basic_alert",
+                    "script.security_test_alert",
+                    "script.security_test_basic_alert",
+                    "script.security_test_ai_run",
+                    "script.central_notify",
+                    "script.central_notify_ai_rewrite",
+                    "script.central_notify_send",
+                    "script.central_notify_log_event",
+                    "script.central_notify_test_all",
+                    "script.central_notify_test_phone_phone_1",
+                    "script.central_notify_test_phone_phone_2",
+                    "script.central_notify_test_shield",
+                    "script.central_notify_test_ai",
+                    "script.central_notify_test_echo_plus",
+                    "script.central_notify_test_kitchen_show",
+                    "script.central_notify_test_bedroom_show"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

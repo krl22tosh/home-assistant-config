@@ -1,0 +1,176 @@
+# =====================================================================
+# PHONE SENSORS PACKAGE (v1)
+# Uses Companion app sensors from both phones.
+#
+# Put this at: /config/packages/home_phone_sensors.yaml
+# Needs: home_automations_package.yaml, room_presence_ha_package.yaml
+#
+# Sensors it reads (turn them on in each phone's Companion app:
+# Settings > Companion app > Manage sensors, then check the entity IDs
+# in Developer Tools > States; they are off by default on Android):
+#   sensor.phone_1_next_alarm           sensor.phone_2_next_alarm
+#   sensor.phone_1_sleep_confidence     sensor.phone_2_sleep_confidence
+#   binary_sensor.phone_1_is_charging   binary_sensor.phone_2_is_charging
+#   binary_sensor.phone_1_interactive   binary_sensor.phone_2_interactive
+# If a sensor is missing, the automation using it simply never fires.
+#
+# What it does
+#   - 10 minutes before a phone's next alarm the bedroom light ramps up
+#     (needs "Bedroom Wake-Up Ramp" on) and when the alarm time arrives
+#     Sleep Mode ends.
+#   - Sleep detection turns Sleep Mode on automatically at night, and can
+#     run Goodnight once every phone that is home is asleep.
+#   - Charging phones left on a nightstand stop counting as people:
+#     see "Karl/Tascha Phone Parked" in room_presence_ha_package.yaml.
+# =====================================================================
+
+input_boolean:
+  phone_alarm_wake:
+    name: Next Alarm Ends Sleep Mode
+    icon: mdi:alarm
+    initial: true
+  phone_sleep_detection:
+    name: Sleep Detection Sets Sleep Mode
+    icon: mdi:sleep
+    initial: true
+  phone_sleep_goodnight:
+    name: Run Goodnight When All Home Phones Are Asleep
+    icon: mdi:weather-night
+    initial: false
+
+input_number:
+  phone_sleep_confidence_min:
+    name: Sleep Confidence Needed (%)
+    min: 50
+    max: 100
+    step: 5
+    mode: slider
+    unit_of_measurement: "%"
+    initial: 75
+  phone_sleep_minutes:
+    name: Asleep For (min) Before Acting
+    min: 5
+    max: 90
+    step: 5
+    mode: slider
+    initial: 20
+
+automation:
+  # ===== NEXT ALARM ===================================================
+  - id: phone_alarm_wake_ramp
+    alias: Phones - Wake Ramp Before Next Alarm
+    triggers:
+      - trigger: time
+        id: karl
+        at:
+          entity_id: sensor.phone_1_next_alarm
+          offset: "-00:10:00"
+      - trigger: time
+        id: tascha
+        at:
+          entity_id: sensor.phone_2_next_alarm
+          offset: "-00:10:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_wake_ramp
+        state: "on"
+      # Only morning alarms
+      - condition: time
+        after: "03:00:00"
+        before: "11:00:00"
+      - condition: or
+        conditions:
+          - condition: state
+            entity_id: input_boolean.home_auto_sleep_mode
+            state: "on"
+          - condition: state
+            entity_id: binary_sensor.bedroom_occupied
+            state: "on"
+    actions:
+      - action: light.turn_on
+        target:
+          entity_id: light.bedroom_light_main_light
+        data:
+          brightness_pct: 60
+          transition: 600
+
+  - id: phone_alarm_ends_sleep
+    alias: Phones - Alarm Time Ends Sleep Mode
+    triggers:
+      - trigger: time
+        at:
+          entity_id: sensor.phone_1_next_alarm
+      - trigger: time
+        at:
+          entity_id: sensor.phone_2_next_alarm
+    conditions:
+      - condition: state
+        entity_id: input_boolean.phone_alarm_wake
+        state: "on"
+      - condition: time
+        after: "03:00:00"
+        before: "11:00:00"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.home_auto_sleep_mode
+
+  # ===== SLEEP DETECTION ==============================================
+  - id: phone_sleep_detected
+    alias: Phones - Sleep Detected
+    triggers:
+      - trigger: numeric_state
+        id: karl
+        entity_id: sensor.phone_1_sleep_confidence
+        above: input_number.phone_sleep_confidence_min
+        for:
+          minutes: "{{ states('input_number.phone_sleep_minutes') | int(20) }}"
+      - trigger: numeric_state
+        id: tascha
+        entity_id: sensor.phone_2_sleep_confidence
+        above: input_number.phone_sleep_confidence_min
+        for:
+          minutes: "{{ states('input_number.phone_sleep_minutes') | int(20) }}"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.phone_sleep_detection
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        state: "off"
+      # Night hours only
+      - condition: or
+        conditions:
+          - condition: time
+            after: "20:30:00"
+          - condition: time
+            before: "05:00:00"
+      # The phone that is asleep must be at home
+      - condition: template
+        value_template: >-
+          {{ is_state('binary_sensor.' ~ trigger.id ~ '_phone_home', 'on') }}
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.home_auto_sleep_mode
+      # Everyone who is home is asleep: run the full Goodnight.
+      - if:
+          - condition: state
+            entity_id: input_boolean.phone_sleep_goodnight
+            state: "on"
+          - condition: template
+            value_template: >-
+              {% set th = states('input_number.phone_sleep_confidence_min') | float(75) %}
+              {% set k_ok = is_state('binary_sensor.karl_phone_home', 'off')
+                            or (states('sensor.phone_1_sleep_confidence') | float(0)) >= th %}
+              {% set t_ok = is_state('binary_sensor.tascha_phone_home', 'off')
+                            or (states('sensor.phone_2_sleep_confidence') | float(0)) >= th %}
+              {{ k_ok and t_ok }}
+        then:
+          - action: script.home_goodnight

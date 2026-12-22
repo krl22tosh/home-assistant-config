@@ -1,0 +1,210 @@
+# =====================================================================
+# HOME ARRIVAL PACKAGE (v1)
+# Put this at: /config/packages/home_arrival.yaml
+# Needs: room_presence_ha_package.yaml, central_notification_system.yaml,
+#        home_automations_package.yaml (script.tv_channel_cartoons)
+#
+# When Karl or Tascha comes home (their phone goes from away to home after
+# being away for at least 20 minutes):
+#   1. Wait until the phone is seen over BOTH Wi-Fi (K&T) and Bluetooth.
+#      Karl's Bluetooth only shows with his screen on, so if Bluetooth never
+#      appears, Wi-Fi alone is accepted after 15 minutes (switch below).
+#   2. Wait 5 to 10 minutes (the delay setting, default 7).
+#   3. Speak and send a welcome through Central Notify. If the Central
+#      Notify AI switch is on (and "Greeting Uses AI" is on) your local
+#      Ollama agent words it; otherwise the plain text is used.
+#   4. Turn on the TV and tune channel 21 (Prime Time Cartoons) if the TV is
+#      off, nothing is playing, it is not Sleep Mode, and it is within the
+#      hours set below.
+# At most one greeting per person every 3 hours. The Echo speech uses the
+# normal Central Notify routing: quiet hours apply, and it speaks in the room
+# where someone is when "Speak where" is "Follow people".
+# =====================================================================
+
+input_boolean:
+  arrival_greeting_enabled:
+    name: Spoken Welcome When Karl Or Tascha Arrives
+    icon: mdi:home-heart
+    initial: true
+  arrival_greeting_ai:
+    name: Welcome Uses The Local AI (if Central Notify AI is on)
+    icon: mdi:robot-happy
+    initial: true
+  arrival_greeting_tv:
+    name: Arrival Turns On TV And Tunes Channel 21
+    icon: mdi:television-play
+    initial: true
+  arrival_greeting_wifi_fallback:
+    name: Accept Wi-Fi Alone If Bluetooth Is Never Seen
+    icon: mdi:wifi-check
+    initial: true
+
+input_number:
+  arrival_greeting_delay_minutes:
+    name: Welcome Delay After Both Are Seen (min)
+    min: 1
+    max: 30
+    step: 1
+    mode: slider
+    initial: 7
+  arrival_tv_start_hour:
+    name: Arrival TV Allowed From (hour, 0-23)
+    min: 0
+    max: 23
+    step: 1
+    mode: slider
+    initial: 15
+  arrival_tv_end_hour:
+    name: Arrival TV Allowed Until (hour, 0-23)
+    min: 0
+    max: 23
+    step: 1
+    mode: slider
+    initial: 22
+
+input_datetime:
+  arrival_last_karl:
+    name: Last Welcome For Karl
+    has_date: true
+    has_time: true
+    initial: "2000-01-01 00:00:00"
+  arrival_last_tascha:
+    name: Last Welcome For Tascha
+    has_date: true
+    has_time: true
+    initial: "2000-01-01 00:00:00"
+
+automation:
+  - id: arrival_greeting
+    alias: Arrival - Spoken Welcome And TV
+    mode: queued
+    max: 4
+    triggers:
+      - trigger: state
+        id: karl
+        entity_id: binary_sensor.karl_phone_home
+        from: "off"
+        to: "on"
+      - trigger: state
+        id: tascha
+        entity_id: binary_sensor.tascha_phone_home
+        from: "off"
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.arrival_greeting_enabled
+        state: "on"
+      # Genuinely arriving: the phone had been away for at least 20 minutes
+      - condition: template
+        value_template: >-
+          {{ trigger.from_state is not none
+             and (now() - trigger.from_state.last_changed).total_seconds() > 1200 }}
+    actions:
+      - variables:
+          key: "{{ trigger.id }}"
+          who: "{{ 'Karl' if trigger.id == 'karl' else 'Tascha' }}"
+          phone: "{{ 'phone_1' if trigger.id == 'karl' else 'phone_2' }}"
+      # 1) Wait for BOTH Wi-Fi and Bluetooth (up to 15 minutes)
+      - wait_template: >-
+          {{ is_state('sensor.' ~ phone ~ '_wi_fi_connection', 'K&T')
+             and (is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_' ~ key ~ '_phone_presence', 'on')
+                  or is_state('binary_sensor.living_room_lv_ble_proxy_room_' ~ key ~ '_phone_presence', 'on')) }}
+        timeout: "00:15:00"
+        continue_on_timeout: true
+      - if:
+          - condition: template
+            value_template: "{{ not wait.completed }}"
+        then:
+          - if:
+              - condition: template
+                value_template: >-
+                  {{ not (is_state('input_boolean.arrival_greeting_wifi_fallback', 'on')
+                          and is_state('sensor.' ~ phone ~ '_wi_fi_connection', 'K&T')) }}
+            then:
+              - stop: "Not seen on both Bluetooth and Wi-Fi"
+      # 2) Settle for a few minutes
+      - delay:
+          minutes: "{{ states('input_number.arrival_greeting_delay_minutes') | int(7) }}"
+      # Still home, and not greeted in the last 3 hours
+      - condition: template
+        value_template: >-
+          {{ is_state('binary_sensor.' ~ key ~ '_phone_home', 'on')
+             and now().timestamp() - (state_attr('input_datetime.arrival_last_' ~ key, 'timestamp') | float(0)) > 10800 }}
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: "input_datetime.arrival_last_{{ key }}"
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      # 3) TV first (runs on its own, it takes a little while)
+      - if:
+          - condition: state
+            entity_id: input_boolean.arrival_greeting_tv
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.home_auto_sleep_mode
+            state: "off"
+          - condition: state
+            entity_id: media_player.55_crystal_uhd_4
+            state: "off"
+          - condition: not
+            conditions:
+              - condition: state
+                entity_id: media_player.shield
+                state: playing
+          - condition: template
+            value_template: >-
+              {{ states('input_number.arrival_tv_start_hour') | int(15) <= now().hour
+                 < states('input_number.arrival_tv_end_hour') | int(22) }}
+        then:
+          - action: script.turn_on
+            target:
+              entity_id: script.tv_channel_cartoons
+      # 4) The welcome
+      - action: calendar.get_events
+        target:
+          entity_id: calendar.tosh_krl_gmail_com
+        data:
+          start_date_time: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+          duration:
+            hours: 6
+        response_variable: cal
+        continue_on_error: true
+      - variables:
+          events: >-
+            {{ cal['calendar.tosh_krl_gmail_com'].events if (cal is defined and cal is mapping and 'calendar.tosh_krl_gmail_com' in cal) else [] }}
+      - action: script.central_notify
+        data:
+          title: "Welcome home, {{ who }}"
+          message: >-
+            Welcome home, {{ who }}.
+            {% set t = state_attr('weather.kccr', 'temperature') %}
+            {% if t is number %}It is {{ t | round(0) | int }} degrees outside.{% endif %}
+            {% if is_state('binary_sensor.door_bell_package_delivered_2', 'on') %}A package is waiting at the back door.{% endif %}
+            {% if events | length > 0 %}
+              Next on your calendar: {{ events[0].summary }}
+              {% if 'T' in (events[0].start | string) %}at {{ as_datetime(events[0].start).strftime('%-I:%M %p') }}{% else %}today{% endif %}.
+            {% endif %}
+          category: general
+          severity: normal
+          voice_full: true
+          ai_rewrite: "{{ is_state('input_boolean.arrival_greeting_ai', 'on') }}"
+
+  # Central notify resets its Alexa toggles at startup, so switch on the one
+  # the welcome uses (general / normal).
+  - id: arrival_enable_alexa_toggle
+    alias: Arrival - Enable Alexa General Alerts After Startup
+    triggers:
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - condition: state
+        entity_id: input_boolean.arrival_greeting_enabled
+        state: "on"
+    actions:
+      - delay: "00:00:55"
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.central_notify_alexa_general_normal

@@ -1,0 +1,19 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Glowrium A2",
+        "description": "Choose your light, or enter its Bluetooth address (for example AA:BB:CC:DD:EE:FF).",
+        "data": { "address": "Bluetooth address" }
+      },
+      "bluetooth_confirm": {
+        "description": "Set up {name}? Close the Glowrium app first, because the light accepts only one Bluetooth connection."
+      }
+    },
+    "abort": {
+      "already_configured": "This light is already configured.",
+      "already_in_progress": "Setup is already in progress."
+    }
+  }
+}

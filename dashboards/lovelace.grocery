@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.grocery",
+  "data": {
+    "config": {
+      "title": "Local List Assist",
+      "views": [
+        {
+          "title": "Local List Assist",
+          "path": "grocery",
+          "icon": "mdi:cart-variant",
+          "type": "masonry",
+          "cards": [
+            {
+              "type": "button",
+              "name": "Open Local List Assist",
+              "icon": "mdi:cart-variant",
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/grocery-app"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

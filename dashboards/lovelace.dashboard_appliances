@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_appliances",
+  "data": {
+    "config": {
+      "title": "Home Appliances",
+      "views": [
+        {
+          "title": "Appliances",
+          "path": "appliances",
+          "icon": "mdi:washing-machine",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Controls",
+                  "icon": "mdi:tune-variant"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.appliance_alerts",
+                      "name": "Alerts",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.appliance_washer_reminder",
+                      "name": "Washer Remind",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.appliance_robot_cleaning_flag",
+                      "name": "Cleaning Flag",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.appliance_robot_auto_clean",
+                      "name": "Auto Clean",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.appliance_robot_low_battery",
+                  "name": "Low Battery (%)"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Last Run",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_datetime.appliance_washer_last_done",
+                      "name": "Washer Done"
+                    },
+                    {
+                      "entity": "input_datetime.appliance_robot_last_clean",
+                      "name": "Robot Clean"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.appliances_washer_finished",
+                      "name": "Washer Done"
+                    },
+                    {
+                      "entity": "automation.appliances_robot_cleaning_started",
+                      "name": "Robot Started"
+                    },
+                    {
+                      "entity": "automation.appliances_robot_cleaning_finished",
+                      "name": "Robot Done"
+                    },
+                    {
+                      "entity": "automation.appliances_robot_cleans_while_everyone_is_out",
+                      "name": "Auto Clean Away"
+                    },
+                    {
+                      "entity": "automation.appliances_robot_battery_low",
+                      "name": "Low Battery"
+                    },
+                    {
+                      "entity": "automation.appliances_robot_error_or_stuck",
+                      "name": "Error / Stuck"
+                    },
+                    {
+                      "entity": "automation.appliances_clear_stale_cleaning_flag",
+                      "name": "Clear Stale Flag"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Trends & Analytics",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Roborock Q5 Pro Battery (24h)",
+                  "entities": [
+                    {
+                      "entity": "sensor.roborock_q5_pro_battery",
+                      "name": "Battery %"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": false,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  },
+                  "color_thresholds": [
+                    {
+                      "value": 20,
+                      "color": "#ef5350"
+                    },
+                    {
+                      "value": 50,
+                      "color": "#ffa726"
+                    },
+                    {
+                      "value": 80,
+                      "color": "#66bb6a"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

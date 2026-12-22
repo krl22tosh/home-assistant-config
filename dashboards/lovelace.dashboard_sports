@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_sports",
+  "data": {
+    "config": {
+      "title": "Sports",
+      "views": [
+        {
+          "title": "Sports",
+          "path": "sports",
+          "icon": "mdi:scoreboard",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "title": "Live Now",
+                  "content": "{% set live = state_attr('sensor.sports_live_count','live') or [] %} {% if live | count == 0 %}No games live right now. {% else %}{% for e in live %} **{{ state_attr(e,'team_long_name') }}** {{ state_attr(e,'team_score') }} - {{ state_attr(e,'opponent_long_name') }} {{ state_attr(e,'opponent_score') }} ({{ state_attr(e,'quarter') }} {{ state_attr(e,'clock') }}) {% endfor %}{% endif %}\n"
+                },
+                {
+                  "type": "heading",
+                  "heading": "NBA",
+                  "icon": "mdi:basketball"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.warriors"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.celtic"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.knicks"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.nets"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "NFL \u00b7 MLB \u00b7 Soccer",
+                  "icon": "mdi:football"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.49ers"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.sf_giants"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.germany"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "custom:nba-center-ha-card",
+                  "title": "NBA Center",
+                  "subtitle": "League & team scores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Alerts & Controls",
+          "path": "controls",
+          "icon": "mdi:tune-variant",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Game Alerts",
+                  "icon": "mdi:motion-play"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "automation.sports_game_start",
+                      "name": "Game Start",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "automation.sports_halftime",
+                      "name": "Halftime",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "automation.sports_final",
+                      "name": "Final",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.sports_live_count",
+                  "name": "Live Games",
+                  "color": "teal"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Actions",
+                  "icon": "mdi:flash"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Sports Notify",
+                      "icon": "mdi:bell-ring",
+                      "icon_color": "primary",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.sports_notify"
+                        }
+                      },
+                      "hold_action": {
+                        "action": "more-info",
+                        "entity": "script.sports_notify"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Lamp Color",
+                      "icon": "mdi:lightbulb-on",
+                      "icon_color": "amber",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.sports_lamp_color"
+                        }
+                      },
+                      "hold_action": "action"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

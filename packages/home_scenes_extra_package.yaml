@@ -1,0 +1,1195 @@
+input_boolean:
+  scene_party_active:
+    name: Party Scene Running (internal)
+    icon: mdi:party-popper
+  scene_quiet:
+    name: Quiet House (Alexas do not speak)
+    icon: mdi:volume-off
+  aquarium_follow_scenes:
+    name: Aquarium Follows Scenes & Routines
+    icon: mdi:fishbowl-outline
+    initial: true
+input_number:
+  scene_party_minutes:
+    name: Party Scene Runs For (min)
+    min: 10
+    max: 240
+    step: 10
+    mode: slider
+    initial: 60
+  scene_quiet_minutes:
+    name: Quiet House Lasts (min)
+    min: 15
+    max: 480
+    step: 15
+    mode: slider
+    initial: 120
+  scene_snack_minutes:
+    name: Night Snack Lights Stay On (min)
+    min: 2
+    max: 30
+    step: 1
+    mode: slider
+    initial: 10
+timer:
+  scene_cooking_fan:
+    name: Cooking Kitchen Fan Timer
+    restore: true
+script:
+  scene_apply:
+    alias: Scene - Apply Light Settings (internal)
+    mode: parallel
+    max: 5
+    fields:
+      settings:
+        description: Map of light entity to {brightness_pct, color_temp_kelvin, rgb_color},
+          or off, or on
+      hold:
+        description: Turn Scene Hold on (default true)
+        default: true
+      lights:
+        description: Legacy alias for settings (fallback)
+    sequence:
+    - if:
+      - condition: template
+        value_template: '{{ hold | default(true) | bool }}'
+      then:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.scene_hold
+      - action: input_boolean.turn_off
+        target:
+          entity_id:
+          - input_boolean.scene_effect_active
+          - input_boolean.scene_party_active
+        continue_on_error: true
+    - repeat:
+        for_each: '{{ (settings if settings is defined else lights) | dictsort }}'
+        sequence:
+        - variables:
+            e: '{{ repeat.item[0] }}'
+            cfg: '{{ repeat.item[1] }}'
+        - choose:
+          - conditions: '{{ e.startswith(''switch.'') and cfg == ''off'' }}'
+            sequence:
+            - action: switch.turn_off
+              target:
+                entity_id: '{{ e }}'
+              continue_on_error: true
+          - conditions: '{{ e.startswith(''switch.'') and cfg == ''on'' }}'
+            sequence:
+            - action: switch.turn_on
+              target:
+                entity_id: '{{ e }}'
+              continue_on_error: true
+          - conditions: '{{ cfg == ''off'' }}'
+            sequence:
+            - action: light.turn_off
+              target:
+                entity_id: '{{ e }}'
+              continue_on_error: true
+          - conditions: '{{ cfg == ''on'' }}'
+            sequence:
+            - action: light.turn_on
+              target:
+                entity_id: '{{ e }}'
+              continue_on_error: true
+          default:
+          - action: light.turn_on
+            target:
+              entity_id: '{{ e }}'
+            data: '{{ cfg }}'
+            continue_on_error: true
+  scene_diffuser:
+    alias: Scene - Diffuser (internal)
+    mode: parallel
+    max: 5
+    fields:
+      state:
+        description: on or off
+        default: 'off'
+    sequence:
+    - choose:
+      - conditions:
+        - condition: template
+          value_template: '{{ (state | default(''off'')) == ''on'' }}'
+        - condition: not
+          conditions:
+          - condition: or
+            conditions:
+            - condition: state
+              entity_id: input_boolean.home_power_saving
+              state: 'on'
+            - condition: state
+              entity_id: input_boolean.muthur_diffuser_depletion_fault
+              state: 'on'
+            - condition: state
+              entity_id: input_boolean.muthur_diffuser_master_control
+              state: 'off'
+        sequence:
+        - action: fan.turn_on
+          target:
+            entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+          continue_on_error: true
+      default:
+      - action: fan.turn_off
+        target:
+          entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+        continue_on_error: true
+  scene_good_morning:
+    alias: Scene - Good Morning
+    description: Ends Sleep Mode, wakes the lights, thermostat back to schedule, speaks
+      the weather brief. No hold.
+    sequence:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.home_auto_sleep_mode
+    - if:
+      - condition: state
+        entity_id: alarm_control_panel.home_base
+        state: armed_night
+      then:
+      - action: alarm_control_panel.alarm_disarm
+        target:
+          entity_id: alarm_control_panel.home_base
+        continue_on_error: true
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.bedroom_light_main_light:
+            brightness_pct: 60
+          light.kitchen_lights:
+            brightness_pct: 60
+          light.living_room_lights:
+            brightness_pct: 40
+            color_temp_kelvin: 3000
+          light.entrance_light_2:
+            brightness_pct: 30
+            color_temp_kelvin: 3000
+          light.porch_light_2:
+            brightness_pct: 45
+            color_temp_kelvin: 3500
+          light.backdoor_light_2:
+            brightness_pct: 50
+            rgb_color:
+            - 255
+            - 220
+            - 160
+          switch.heartlight: 'on'
+    - action: climate.set_preset_mode
+      target:
+        entity_id: climate.my_ecobee
+      data:
+        preset_mode: home
+      continue_on_error: true
+    - action: script.turn_on
+      target:
+        entity_id: script.weather_morning_brief
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Coral Sunrise
+        world: Coral Garden
+        mood: Wonder
+      continue_on_error: true
+  scene_wind_down:
+    alias: Scene - Wind Down (bedtime prep)
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            brightness_pct: 12
+            color_temp_kelvin: 2200
+          light.tp_link_smart_dimmer_d16a: 'off'
+          light.kitchen_lights: 'off'
+          light.dinning_light_2: 'off'
+          light.kitchen_led:
+            brightness_pct: 5
+          light.entrance_light_2:
+            brightness_pct: 6
+            color_temp_kelvin: 2200
+          light.bedroom_light_main_light:
+            brightness_pct: 20
+          light.porch_light_2:
+            brightness_pct: 15
+            color_temp_kelvin: 2200
+          light.backdoor_light_2:
+            brightness_pct: 20
+            rgb_color:
+            - 255
+            - 145
+            - 55
+          switch.heartlight: 'on'
+    - action: script.turn_on
+      target:
+        entity_id: script.tv_power_off
+    - action: script.scene_diffuser
+      data:
+        state: 'on'
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Midnight Reef
+        world: Twilight Zone
+        mood: Midnight Calm
+      continue_on_error: true
+  scene_im_home:
+    alias: Scene - I'm Home
+    description: Disarms the alarm, thermostat back to schedule, welcoming lights.
+      No hold.
+    sequence:
+    - if:
+      - condition: state
+        entity_id: alarm_control_panel.home_base
+        state:
+        - armed_away
+        - armed_vacation
+        - armed_night
+      then:
+      - action: alarm_control_panel.alarm_disarm
+        target:
+          entity_id: alarm_control_panel.home_base
+        continue_on_error: true
+    - action: climate.set_preset_mode
+      target:
+        entity_id: climate.my_ecobee
+      data:
+        preset_mode: home
+      continue_on_error: true
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.living_room_lights:
+            brightness_pct: 50
+            color_temp_kelvin: 2700
+          light.kitchen_lights:
+            brightness_pct: 50
+          light.entrance_light_2:
+            brightness_pct: 40
+            color_temp_kelvin: 2700
+          light.porch_light_2:
+            brightness_pct: 45
+            color_temp_kelvin: 3000
+          light.backdoor_light_2:
+            brightness_pct: 45
+            rgb_color:
+            - 255
+            - 200
+            - 120
+  scene_im_leaving:
+    alias: Scene - I'm Leaving
+    description: Runs the leaving checklist, then turns everything off, arms the alarm
+      Away and sets the ecobee to Away.
+    sequence:
+    - action: script.scene_leaving_checklist
+      data:
+        manual: false
+    - action: script.home_all_off
+    - if:
+      - condition: state
+        entity_id: alarm_control_panel.home_base
+        state: disarmed
+      then:
+      - action: alarm_control_panel.alarm_arm_away
+        target:
+          entity_id: alarm_control_panel.home_base
+        continue_on_error: true
+    - action: climate.set_preset_mode
+      target:
+        entity_id: climate.my_ecobee
+      data:
+        preset_mode: away
+      continue_on_error: true
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.porch_light_2: 'off'
+          light.backdoor_light_2: 'off'
+          switch.heartlight: 'off'
+  scene_relax:
+    alias: Scene - Relax
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            brightness_pct: 30
+            color_temp_kelvin: 2400
+          light.tp_link_smart_dimmer_d16a: 'off'
+          light.entrance_light_2:
+            brightness_pct: 12
+            color_temp_kelvin: 2400
+          light.kitchen_led:
+            brightness_pct: 15
+          light.kitchen_lights: 'off'
+          light.dinning_light_2:
+            brightness_pct: 20
+          light.porch_light_2:
+            brightness_pct: 25
+            color_temp_kelvin: 2500
+          light.backdoor_light_2:
+            brightness_pct: 35
+            rgb_color:
+            - 255
+            - 175
+            - 85
+    - action: script.scene_diffuser
+      data:
+        state: 'on'
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Blue Lagoon
+        world: Caribbean Lagoon
+        mood: Relaxing
+      continue_on_error: true
+  scene_reading:
+    alias: Scene - Reading
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            brightness_pct: 65
+            color_temp_kelvin: 3200
+          light.tp_link_smart_dimmer_d16a: 'off'
+          light.kitchen_lights: 'off'
+          light.kitchen_led: 'off'
+          light.dinning_light_2: 'off'
+          light.entrance_light_2: 'off'
+          light.porch_light_2:
+            brightness_pct: 25
+            color_temp_kelvin: 2700
+          light.backdoor_light_2:
+            brightness_pct: 35
+            rgb_color:
+            - 255
+            - 210
+            - 145
+    - action: script.scene_diffuser
+      data:
+        state: 'off'
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Crystal Waters
+        world: Crystal Cavern
+        mood: Peaceful
+      continue_on_error: true
+  scene_focus:
+    alias: Scene - Focus / Work
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            brightness_pct: 75
+            color_temp_kelvin: 4500
+          light.tp_link_smart_dimmer_d16a:
+            brightness_pct: 60
+          light.kitchen_led:
+            brightness_pct: 40
+          light.kitchen_lights: 'off'
+          light.dinning_light_2: 'off'
+          light.entrance_light_2: 'off'
+          light.porch_light_2:
+            brightness_pct: 45
+            color_temp_kelvin: 4000
+          light.backdoor_light_2:
+            brightness_pct: 40
+            rgb_color:
+            - 200
+            - 230
+            - 255
+    - action: script.turn_on
+      target:
+        entity_id: script.tv_power_off
+    - action: script.scene_diffuser
+      data:
+        state: 'off'
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Mossy Creek
+        world: Mountain Stream
+        mood: Serene
+      continue_on_error: true
+  scene_date_night:
+    alias: Scene - Date Night
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            brightness_pct: 12
+            color_temp_kelvin: 2000
+          light.dinning_light_2:
+            brightness_pct: 30
+          light.kitchen_led:
+            brightness_pct: 8
+          light.tp_link_smart_dimmer_d16a: 'off'
+          light.kitchen_lights: 'off'
+          light.entrance_light_2: 'off'
+          light.porch_light_2:
+            brightness_pct: 15
+            rgb_color:
+            - 255
+            - 90
+            - 110
+          light.backdoor_light_2:
+            brightness_pct: 25
+            rgb_color:
+            - 255
+            - 70
+            - 110
+          switch.heartlight: 'on'
+    - action: script.scene_diffuser
+      data:
+        state: 'on'
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Pink Nebula
+        world: Coral Garden
+        mood: Dreamy
+      continue_on_error: true
+  scene_game_time:
+    alias: Scene - Game Time
+    description: TV and Shield on, living room dimmed but bright enough to see the
+      room.
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            brightness_pct: 25
+            color_temp_kelvin: 2700
+          light.tp_link_smart_dimmer_d16a: 'off'
+          light.kitchen_led:
+            brightness_pct: 10
+          light.kitchen_lights: 'off'
+          light.dinning_light_2: 'off'
+          light.porch_light_2:
+            brightness_pct: 20
+            rgb_color:
+            - 90
+            - 70
+            - 255
+          light.backdoor_light_2:
+            brightness_pct: 45
+            rgb_color:
+            - 0
+            - 210
+            - 255
+    - action: script.tv_power_on
+    - action: script.scene_diffuser
+      data:
+        state: 'off'
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Electric Blue
+        world: Pulsar
+        mood: Futuristic
+      continue_on_error: true
+  scene_party:
+    alias: Scene - Party
+    description: Bright kitchen and dining, floor lamps cycling through colors until
+      the time is up or you press Release.
+    mode: restart
+    sequence:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.scene_effect_active
+      continue_on_error: true
+    - action: input_boolean.turn_on
+      target:
+        entity_id:
+        - input_boolean.scene_hold
+        - input_boolean.scene_party_active
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.kitchen_lights:
+            brightness_pct: 80
+          light.kitchen_led:
+            brightness_pct: 100
+          light.dinning_light_2:
+            brightness_pct: 80
+          light.tp_link_smart_dimmer_d16a:
+            brightness_pct: 50
+          light.outdoor_lights: 'on'
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Rainbow Ocean
+        world: Cosmic Rainbow
+        mood: Vibrant
+      continue_on_error: true
+    - repeat:
+        while:
+        - condition: state
+          entity_id: input_boolean.scene_party_active
+          state: 'on'
+        - condition: template
+          value_template: '{{ repeat.index <= (states(''input_number.scene_party_minutes'')
+            | int(60) * 60 / 8) | int }}'
+        sequence:
+        - action: light.turn_on
+          target:
+            entity_id: light.living_room_lights
+          data:
+            brightness_pct: 70
+            hs_color: '{{ [range(0, 360) | random, 100] }}'
+            transition: 4
+          continue_on_error: true
+        - action: light.turn_on
+          target:
+            entity_id: light.entrance_light_2
+          data:
+            brightness_pct: 60
+            hs_color: '{{ [range(0, 360) | random, 100] }}'
+            transition: 4
+          continue_on_error: true
+        - delay: 00:00:08
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.scene_party_active
+    - action: light.turn_on
+      target:
+        entity_id: light.living_room_lights
+      data:
+        brightness_pct: 40
+        color_temp_kelvin: 2700
+    - action: script.scene_diffuser
+      data:
+        state: 'off'
+  scene_cooking:
+    alias: Scene - Cooking
+    description: Kitchen full bright, dining and floor lamps on, kitchen fan runs
+      for 30 minutes.
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.kitchen_lights:
+            brightness_pct: 100
+          light.kitchen_led:
+            brightness_pct: 100
+          light.dinning_light_2:
+            brightness_pct: 60
+          light.living_room_lights:
+            brightness_pct: 35
+            color_temp_kelvin: 3000
+          light.porch_light_2:
+            brightness_pct: 35
+            color_temp_kelvin: 3200
+          light.backdoor_light_2:
+            brightness_pct: 35
+            rgb_color:
+            - 255
+            - 215
+            - 150
+    - action: switch.turn_on
+      target:
+        entity_id: switch.kitchen_fan_2
+    - action: timer.start
+      target:
+        entity_id: timer.scene_cooking_fan
+      data:
+        duration: 00:30:00
+    - action: script.scene_diffuser
+      data:
+        state: 'off'
+  scene_night_snack:
+    alias: Scene - Midnight Snack
+    description: Just the LED strip and the entrance light, dim, then back off. No
+      hold.
+    sequence:
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.kitchen_led:
+            brightness_pct: 15
+          light.entrance_light_2:
+            brightness_pct: 4
+            color_temp_kelvin: 2200
+          light.porch_light_2:
+            brightness_pct: 12
+            color_temp_kelvin: 2200
+          light.backdoor_light_2:
+            brightness_pct: 15
+            rgb_color:
+            - 255
+            - 140
+            - 50
+    - delay:
+        minutes: '{{ states(''input_number.scene_snack_minutes'') | int(10) }}'
+    - action: light.turn_off
+      target:
+        entity_id:
+        - light.kitchen_led
+        - light.entrance_light_2
+  scene_guests:
+    alias: Scene - Guests Are Here
+    sequence:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.home_guest_mode
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            brightness_pct: 60
+            color_temp_kelvin: 2700
+          light.tp_link_smart_dimmer_d16a:
+            brightness_pct: 40
+          light.dinning_light_2:
+            brightness_pct: 60
+          light.kitchen_lights:
+            brightness_pct: 60
+          light.kitchen_led:
+            brightness_pct: 40
+          light.entrance_light_2:
+            brightness_pct: 40
+            color_temp_kelvin: 2700
+          light.outdoor_lights: 'on'
+  scene_guests_leave:
+    alias: Scene - Guests Have Gone
+    sequence:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.home_guest_mode
+    - action: script.scene_release
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.porch_light_2:
+            brightness_pct: 25
+            color_temp_kelvin: 2700
+          light.backdoor_light_2:
+            brightness_pct: 25
+            rgb_color:
+            - 255
+            - 190
+            - 100
+  scene_vacation_start:
+    alias: Scene - Start Vacation
+    description: Vacation Mode on, everything off, alarm armed Away, ecobee Away.
+    sequence:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.home_vacation_mode
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.home_guest_mode
+    - action: script.home_all_off
+    - if:
+      - condition: state
+        entity_id: alarm_control_panel.home_base
+        state: disarmed
+      then:
+      - action: alarm_control_panel.alarm_arm_away
+        target:
+          entity_id: alarm_control_panel.home_base
+        continue_on_error: true
+    - action: climate.set_preset_mode
+      target:
+        entity_id: climate.my_ecobee
+      data:
+        preset_mode: away
+      continue_on_error: true
+    - action: script.central_notify
+      data:
+        title: Vacation mode on
+        message: Random lights will run in the evenings while nobody is home.
+        category: general
+        severity: info
+        ai_rewrite: false
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.porch_light_2: 'off'
+          light.backdoor_light_2: 'off'
+          switch.heartlight: 'off'
+  scene_vacation_end:
+    alias: Scene - End Vacation
+    sequence:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.home_vacation_mode
+    - action: script.scene_im_home
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.porch_light_2:
+            brightness_pct: 45
+            color_temp_kelvin: 3000
+          light.backdoor_light_2:
+            brightness_pct: 45
+            rgb_color:
+            - 255
+            - 200
+            - 120
+  scene_quiet_house:
+    alias: Scene - Quiet House
+    description: Alexas stay silent (alerts still reach phones) for the Quiet House
+      time.
+    sequence:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.scene_quiet
+    - action: input_boolean.turn_off
+      target:
+        entity_id:
+        - input_boolean.central_notify_alexa_enabled
+        - input_boolean.central_notify_alexa_kitchen_enabled
+        - input_boolean.central_notify_alexa_bedroom_enabled
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.porch_light_2:
+            brightness_pct: 15
+            color_temp_kelvin: 2200
+          light.backdoor_light_2:
+            brightness_pct: 15
+            rgb_color:
+            - 120
+            - 150
+            - 255
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Midnight Reef
+        world: Twilight Zone
+        mood: Serene
+      continue_on_error: true
+  scene_nap:
+    alias: Scene - Nap
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.bedroom_light_main_light:
+            brightness_pct: 5
+          light.entrance_light_2:
+            brightness_pct: 3
+            color_temp_kelvin: 2200
+          light.living_room_lights: 'off'
+          light.tp_link_smart_dimmer_d16a: 'off'
+          light.kitchen_lights: 'off'
+          light.kitchen_led: 'off'
+          light.dinning_light_2: 'off'
+          light.porch_light_2: 'off'
+          light.backdoor_light_2: 'off'
+          switch.heartlight: 'off'
+    - action: fan.turn_on
+      target:
+        entity_id: fan.bedroom_light_main_fan
+    - action: script.turn_on
+      target:
+        entity_id: script.tv_power_off
+    - action: script.scene_diffuser
+      data:
+        state: 'off'
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Abyssal Dream
+        world: Abyssal Trench
+        mood: Midnight Calm
+      continue_on_error: true
+  scene_bedroom_movie:
+    alias: Scene - Bedroom Movie
+    sequence:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.home_auto_bedroom_movie
+    - action: light.turn_off
+      target:
+        entity_id: light.bedroom_light_main_light
+    - action: fan.turn_on
+      target:
+        entity_id: fan.bedroom_light_main_fan
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.porch_light_2: 'off'
+          light.backdoor_light_2: 'off'
+          switch.heartlight: 'off'
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Abyssal Dream
+        world: Deep Ocean
+        mood: Deep Ocean
+      continue_on_error: true
+  scene_all_lights_on:
+    alias: Scene - All Lights On
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            brightness_pct: 100
+            color_temp_kelvin: 4000
+          light.tp_link_smart_dimmer_d16a:
+            brightness_pct: 100
+          light.kitchen_lights:
+            brightness_pct: 100
+          light.kitchen_led:
+            brightness_pct: 100
+          light.dinning_light_2:
+            brightness_pct: 100
+          light.entrance_light_2:
+            brightness_pct: 100
+            color_temp_kelvin: 4000
+          light.bedroom_light_main_light:
+            brightness_pct: 100
+          light.outdoor_lights: 'on'
+  scene_lights_off:
+    alias: Scene - All Lights Off
+    description: Every indoor light off. The TV and everything else are left alone.
+      No hold.
+    sequence:
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.living_room_lights: 'off'
+          light.tp_link_smart_dimmer_d16a: 'off'
+          light.kitchen_lights: 'off'
+          light.kitchen_led: 'off'
+          light.dinning_light_2: 'off'
+          light.entrance_light_2: 'off'
+          light.bedroom_light_main_light: 'off'
+          light.porch_light_2: 'off'
+          light.backdoor_light_2: 'off'
+          switch.heartlight: 'off'
+  scene_outdoor_party:
+    alias: Scene - Backyard Evening
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.outdoor_lights: 'on'
+          light.kitchen_lights:
+            brightness_pct: 70
+          light.kitchen_led:
+            brightness_pct: 60
+          light.dinning_light_2:
+            brightness_pct: 50
+          light.living_room_lights:
+            brightness_pct: 40
+            color_temp_kelvin: 2700
+  scene_panic:
+    alias: Scene - Panic (every light on, critical alert)
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            brightness_pct: 100
+            color_temp_kelvin: 4000
+          light.tp_link_smart_dimmer_d16a:
+            brightness_pct: 100
+          light.kitchen_lights:
+            brightness_pct: 100
+          light.kitchen_led:
+            brightness_pct: 100
+          light.dinning_light_2:
+            brightness_pct: 100
+          light.entrance_light_2:
+            brightness_pct: 100
+            color_temp_kelvin: 4000
+          light.bedroom_light_main_light:
+            brightness_pct: 100
+          light.outdoor_lights: 'on'
+    - action: script.central_notify
+      data:
+        title: Panic scene activated
+        message: Every light was turned on by hand from the dashboard.
+        category: security
+        severity: critical
+        ai_rewrite: false
+    - action: script.scene_diffuser
+      data:
+        state: 'off'
+  scene_morning_coffee:
+    alias: 'Mode: Morning Coffee'
+    description: Warm kitchen and soft living room, hallway, and clock light for morning
+      coffee.
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.kitchen_lights:
+            brightness_pct: 75
+            color_temp_kelvin: 3200
+          light.kitchen_led:
+            brightness_pct: 60
+          light.living_room_lights:
+            brightness_pct: 35
+            color_temp_kelvin: 2700
+          light.porch_light_2:
+            brightness_pct: 30
+            rgb_color:
+            - 255
+            - 200
+            - 130
+          light.backdoor_light_2:
+            brightness_pct: 40
+            rgb_color:
+            - 255
+            - 190
+            - 100
+          light.tp_link_smart_dimmer_d16a: 'off'
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Coral Sunrise
+        world: Okavango Delta
+        mood: Warm
+      continue_on_error: true
+  scene_dinner_party:
+    alias: 'Mode: Dinner Party'
+    description: Warm dining, kitchen accent, living room, hallway, and pendulum clock.
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.dinning_light_2:
+            brightness_pct: 70
+            color_temp_kelvin: 2700
+          light.kitchen_led:
+            brightness_pct: 55
+          light.living_room_lights:
+            brightness_pct: 45
+            color_temp_kelvin: 2500
+          light.entrance_light_2:
+            brightness_pct: 45
+            color_temp_kelvin: 2500
+          light.porch_light_2:
+            brightness_pct: 45
+            rgb_color:
+            - 255
+            - 185
+            - 110
+          light.backdoor_light_2:
+            brightness_pct: 55
+            rgb_color:
+            - 255
+            - 175
+            - 85
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Golden Water
+        world: Desert Oasis
+        mood: Warm
+      continue_on_error: true
+  scene_aquarium_showcase:
+    alias: 'Mode: Aquarium Showcase'
+    description: Dims room ceiling/kitchen lights so the aquarium and clock stand
+      out.
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.tp_link_smart_dimmer_d16a: 'off'
+          light.kitchen_lights: 'off'
+          light.dinning_light_2: 'off'
+          light.living_room_lights:
+            brightness_pct: 10
+            rgb_color:
+            - 20
+            - 80
+            - 255
+          light.porch_light_2:
+            brightness_pct: 15
+            rgb_color:
+            - 35
+            - 145
+            - 220
+          light.backdoor_light_2:
+            brightness_pct: 35
+            rgb_color:
+            - 0
+            - 210
+            - 190
+          switch.heartlight: 'off'
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Tropical Paradise
+        world: Tropical Reef
+        mood: Vibrant
+      continue_on_error: true
+  scene_storm_cozy:
+    alias: 'Mode: Storm Cozy'
+    description: Warm amber living room, hallway, and clock glow for rainy/stormy
+      evenings.
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.tp_link_smart_dimmer_d16a: 'off'
+          light.living_room_lights:
+            brightness_pct: 28
+            rgb_color:
+            - 255
+            - 130
+            - 45
+          light.entrance_light_2:
+            brightness_pct: 20
+            rgb_color:
+            - 255
+            - 120
+            - 40
+          light.porch_light_2:
+            brightness_pct: 22
+            rgb_color:
+            - 255
+            - 135
+            - 50
+          light.backdoor_light_2:
+            brightness_pct: 35
+            rgb_color:
+            - 255
+            - 145
+            - 55
+    - action: script.aquarium_sync_to_scene
+      data:
+        world: Norwegian Fjord
+        weather: Storm
+        mood: Mysterious
+      continue_on_error: true
+  scene_late_night_glow:
+    alias: 'Mode: Late Night Glow'
+    description: Ultra-dim warm path lighting for living room, hallway, and pendulum
+      clock.
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.tp_link_smart_dimmer_d16a: 'off'
+          light.kitchen_lights: 'off'
+          light.dinning_light_2: 'off'
+          light.living_room_lights:
+            brightness_pct: 6
+            rgb_color:
+            - 255
+            - 95
+            - 20
+          light.porch_light_2:
+            brightness_pct: 8
+            rgb_color:
+            - 255
+            - 100
+            - 25
+          light.backdoor_light_2:
+            brightness_pct: 12
+            rgb_color:
+            - 255
+            - 110
+            - 30
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Starfield
+        world: Deep Space
+        mood: Midnight Calm
+      continue_on_error: true
+  aquarium_sync_to_scene:
+    alias: Aquarium - Sync World Palette to Active Scene
+    mode: restart
+    fields:
+      world:
+        description: Target Aquarium OS world (optional)
+      scene:
+        description: Target Aquarium OS scene (optional)
+      mood:
+        description: Target Aquarium OS mood (optional)
+      weather:
+        description: Target Aquarium OS weather (optional)
+    sequence:
+    - condition: state
+      entity_id: input_boolean.aquarium_follow_scenes
+      state: 'on'
+    - condition: state
+      entity_id: input_boolean.aquarium_maintenance_active
+      state: 'off'
+    - condition: state
+      entity_id: input_boolean.aquarium_vacation_mode
+      state: 'off'
+    - if:
+      - condition: template
+        value_template: '{{ scene is defined and scene | length > 0 }}'
+      then:
+      - action: select.select_option
+        target:
+          entity_id: select.tank_lighting_aquarium_scene
+        data:
+          option: '{{ scene }}'
+        continue_on_error: true
+    - if:
+      - condition: template
+        value_template: '{{ world is defined and world | length > 0 }}'
+      then:
+      - action: select.select_option
+        target:
+          entity_id: select.tank_world
+        data:
+          option: '{{ world }}'
+        continue_on_error: true
+    - if:
+      - condition: template
+        value_template: '{{ mood is defined and mood | length > 0 }}'
+      then:
+      - action: select.select_option
+        target:
+          entity_id: select.tank_lighting_tank_mood
+        data:
+          option: '{{ mood }}'
+        continue_on_error: true
+    - if:
+      - condition: template
+        value_template: '{{ weather is defined and weather | length > 0 }}'
+      then:
+      - action: select.select_option
+        target:
+          entity_id: select.tank_weather
+        data:
+          option: '{{ weather }}'
+        continue_on_error: true
+automation:
+- id: scene_cooking_fan_off
+  alias: Scene - Cooking Kitchen Fan Off
+  triggers:
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.scene_cooking_fan
+  actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.kitchen_fan_2
+- id: scene_quiet_house_ends
+  alias: Scene - Quiet House Ends
+  triggers:
+  - trigger: state
+    id: timeout
+    entity_id: input_boolean.scene_quiet
+    to: 'on'
+    for:
+      minutes: '{{ states(''input_number.scene_quiet_minutes'') | int(120) }}'
+  - trigger: state
+    id: manual
+    entity_id: input_boolean.scene_quiet
+    to: 'off'
+  actions:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.scene_quiet
+  - action: input_boolean.turn_on
+    target:
+      entity_id:
+      - input_boolean.central_notify_alexa_enabled
+      - input_boolean.central_notify_alexa_kitchen_enabled
+      - input_boolean.central_notify_alexa_bedroom_enabled

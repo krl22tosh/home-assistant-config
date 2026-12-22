@@ -1,0 +1,307 @@
+# =====================================================================
+# ROOM PRESENCE (Home Assistant package, v6 - Wi-Fi + BLE, parked-phone handling)
+# Per device (Karl's phone, Tascha's phone, Tab FE):
+#   <name> Room           Bedroom / Living Room / away
+#   <name> Closest Proxy  Bedroom Proxy / Living Room Proxy / none
+#                         (attributes: both RSSI values and the difference)
+# Each device is tracked independently; one device arriving in a room
+# never changes another device's room.
+#
+# Put this at: /config/packages/room_presence.yaml
+# configuration.yaml needs:
+#   homeassistant:
+#     packages: !include_dir_named packages
+#
+# Entity IDs below match the real list from this install.
+# =====================================================================
+
+input_number:
+  presence_wifi_stale_minutes:
+    name: Phone Wi-Fi Reading Is Stale After (min)
+    min: 15
+    max: 360
+    step: 15
+    mode: slider
+    initial: 60
+
+template:
+  - sensor:
+      # Karl: HYBRID. Wi-Fi decides home/away, Bluetooth decides which room.
+      #   - BLE sees the phone  -> room from signal strength (as before)
+      #   - BLE silent, on K&T  -> keep last known room (or "Home"), but ONLY while the
+      #                          phone's Wi-Fi sensor is still reporting (not stale)
+      #   - Wi-Fi sensor missing -> keep current state
+      #   - not on K&T          -> away
+      - name: "Karl Phone Room"
+        unique_id: karl_room
+        icon: mdi:map-marker-account
+        state: >-
+          {% set bed_p = is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_karl_phone_presence', 'on') %}
+          {% set liv_p = is_state('binary_sensor.living_room_lv_ble_proxy_room_karl_phone_presence', 'on') %}
+          {% set bed = states('sensor.bedroom_bluetooth_proxy_2_room_karl_phone_rssi') | float(-127) %}
+          {% set liv = states('sensor.living_room_lv_ble_proxy_room_karl_phone_rssi') | float(-127) %}
+          {% set wifi = states('sensor.phone_1_wi_fi_connection') %}
+          {% set wo = states.sensor.phone_1_wi_fi_connection %}
+          {% set gps = states('device_tracker.phone_1') %}
+          {% set fresh = wo is not none and wo.last_reported is not none
+                         and (now() - wo.last_reported).total_seconds() < (states('input_number.presence_wifi_stale_minutes') | float(60)) * 60 %}
+          {% set margin = 6 %}
+          {% set cur = this.state | default('away', true) %}
+          {% if bed_p or liv_p %}
+            {% if bed_p and not liv_p %}Bedroom
+            {% elif liv_p and not bed_p %}Living Room
+            {% elif cur == 'Bedroom' and bed + margin >= liv %}Bedroom
+            {% elif cur == 'Living Room' and liv + margin >= bed %}Living Room
+            {% else %}{{ 'Bedroom' if bed > liv else 'Living Room' }}{% endif %}
+          {% elif wifi == 'K&T' and fresh and gps != 'not_home' %}
+            {% if cur in ['Bedroom', 'Living Room'] %}{{ cur }}{% else %}Home{% endif %}
+          {% elif wifi in ['unavailable', 'unknown'] and gps != 'not_home' and cur not in ['away', 'unknown', 'unavailable'] and wo is not none and (now() - wo.last_changed).total_seconds() < (states('input_number.presence_wifi_stale_minutes') | float(60)) * 60 %}
+            {{ cur }}
+          {% else %}
+            away
+          {% endif %}
+        attributes:
+          # Why is the room what it is? (Developer Tools > States)
+          source: >-
+            {% set bed_p = is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_karl_phone_presence', 'on') %}
+            {% set liv_p = is_state('binary_sensor.living_room_lv_ble_proxy_room_karl_phone_presence', 'on') %}
+            {% set wo = states.sensor.phone_1_wi_fi_connection %}
+            {% set age = ((now() - wo.last_reported).total_seconds() / 60) if wo is not none and wo.last_reported is not none else 99999 %}
+            {% set fresh = age < (states('input_number.presence_wifi_stale_minutes') | float(60)) %}
+            {% if bed_p or liv_p %}bluetooth
+            {% elif states('device_tracker.phone_1') == 'not_home' %}gps says not home
+            {% elif states('sensor.phone_1_wi_fi_connection') == 'K&T' and fresh %}wifi (bluetooth silent)
+            {% elif states('sensor.phone_1_wi_fi_connection') in ['unavailable', 'unknown'] and fresh %}wifi sensor unavailable (holding)
+            {% else %}nothing says home{% endif %}
+          wifi_state: "{{ states('sensor.phone_1_wi_fi_connection') }}"
+          gps_state: "{{ states('device_tracker.phone_1') }}"
+          wifi_reported_minutes_ago: >-
+            {% set wo = states.sensor.phone_1_wi_fi_connection %}
+            {{ ((now() - wo.last_reported).total_seconds() / 60) | round(0) | int if wo is not none and wo.last_reported is not none else none }}
+          ble_bedroom: "{{ states('binary_sensor.bedroom_bluetooth_proxy_2_room_karl_phone_presence') }}"
+          ble_living_room: "{{ states('binary_sensor.living_room_lv_ble_proxy_room_karl_phone_presence') }}"
+
+      - name: "Tab FE Room"
+        unique_id: tab_room
+        icon: mdi:map-marker-account
+        state: >-
+          {% set bed_p = is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_tab_fe_presence', 'on') %}
+          {% set liv_p = is_state('binary_sensor.living_room_lv_ble_proxy_room_tab_fe_presence', 'on') %}
+          {% set bed = states('sensor.bedroom_bluetooth_proxy_2_room_tab_fe_rssi') | float(-127) %}
+          {% set liv = states('sensor.living_room_lv_ble_proxy_room_tab_fe_rssi') | float(-127) %}
+          {% set margin = 6 %}
+          {% set cur = this.state | default('away', true) %}
+          {% if not bed_p and not liv_p %}
+            away
+          {% elif bed_p and not liv_p %}
+            Bedroom
+          {% elif liv_p and not bed_p %}
+            Living Room
+          {% elif cur == 'Bedroom' and bed + margin >= liv %}
+            Bedroom
+          {% elif cur == 'Living Room' and liv + margin >= bed %}
+            Living Room
+          {% else %}
+            {{ 'Bedroom' if bed > liv else 'Living Room' }}
+          {% endif %}
+
+      # Tascha: HYBRID. Wi-Fi decides home/away, Bluetooth decides which room.
+      #   - BLE sees the phone  -> room from signal strength (as before)
+      #   - BLE silent, on K&T  -> keep last known room (or "Home"), but ONLY while the
+      #                          phone's Wi-Fi sensor is still reporting (not stale)
+      #   - Wi-Fi sensor missing -> keep current state
+      #   - not on K&T          -> away
+      - name: "Tascha Phone Room"
+        unique_id: tascha_room
+        icon: mdi:map-marker-account
+        state: >-
+          {% set bed_p = is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_presence', 'on') %}
+          {% set liv_p = is_state('binary_sensor.living_room_lv_ble_proxy_room_tascha_phone_presence', 'on') %}
+          {% set bed = states('sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_rssi') | float(-127) %}
+          {% set liv = states('sensor.living_room_lv_ble_proxy_room_tascha_phone_rssi') | float(-127) %}
+          {% set wifi = states('sensor.phone_2_wi_fi_connection') %}
+          {% set wo = states.sensor.phone_2_wi_fi_connection %}
+          {% set gps = states('device_tracker.phone_2') %}
+          {% set fresh = wo is not none and wo.last_reported is not none
+                         and (now() - wo.last_reported).total_seconds() < (states('input_number.presence_wifi_stale_minutes') | float(60)) * 60 %}
+          {% set margin = 6 %}
+          {% set cur = this.state | default('away', true) %}
+          {% if bed_p or liv_p %}
+            {% if bed_p and not liv_p %}Bedroom
+            {% elif liv_p and not bed_p %}Living Room
+            {% elif cur == 'Bedroom' and bed + margin >= liv %}Bedroom
+            {% elif cur == 'Living Room' and liv + margin >= bed %}Living Room
+            {% else %}{{ 'Bedroom' if bed > liv else 'Living Room' }}{% endif %}
+          {% elif wifi == 'K&T' and fresh and gps != 'not_home' %}
+            {% if cur in ['Bedroom', 'Living Room'] %}{{ cur }}{% else %}Home{% endif %}
+          {% elif wifi in ['unavailable', 'unknown'] and gps != 'not_home' and cur not in ['away', 'unknown', 'unavailable'] and wo is not none and (now() - wo.last_changed).total_seconds() < (states('input_number.presence_wifi_stale_minutes') | float(60)) * 60 %}
+            {{ cur }}
+          {% else %}
+            away
+          {% endif %}
+        attributes:
+          # Why is the room what it is? (Developer Tools > States)
+          source: >-
+            {% set bed_p = is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_presence', 'on') %}
+            {% set liv_p = is_state('binary_sensor.living_room_lv_ble_proxy_room_tascha_phone_presence', 'on') %}
+            {% set wo = states.sensor.phone_2_wi_fi_connection %}
+            {% set age = ((now() - wo.last_reported).total_seconds() / 60) if wo is not none and wo.last_reported is not none else 99999 %}
+            {% set fresh = age < (states('input_number.presence_wifi_stale_minutes') | float(60)) %}
+            {% if bed_p or liv_p %}bluetooth
+            {% elif states('device_tracker.phone_2') == 'not_home' %}gps says not home
+            {% elif states('sensor.phone_2_wi_fi_connection') == 'K&T' and fresh %}wifi (bluetooth silent)
+            {% elif states('sensor.phone_2_wi_fi_connection') in ['unavailable', 'unknown'] and fresh %}wifi sensor unavailable (holding)
+            {% else %}nothing says home{% endif %}
+          wifi_state: "{{ states('sensor.phone_2_wi_fi_connection') }}"
+          gps_state: "{{ states('device_tracker.phone_2') }}"
+          wifi_reported_minutes_ago: >-
+            {% set wo = states.sensor.phone_2_wi_fi_connection %}
+            {{ ((now() - wo.last_reported).total_seconds() / 60) | round(0) | int if wo is not none and wo.last_reported is not none else none }}
+          ble_bedroom: "{{ states('binary_sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_presence') }}"
+          ble_living_room: "{{ states('binary_sensor.living_room_lv_ble_proxy_room_tascha_phone_presence') }}"
+
+      - name: "Karl Phone Closest Proxy"
+        unique_id: karl_closest_proxy
+        icon: mdi:bluetooth-connect
+        state: >-
+          {% set bed = states('sensor.bedroom_bluetooth_proxy_2_room_karl_phone_rssi') | float(none) %}
+          {% set liv = states('sensor.living_room_lv_ble_proxy_room_karl_phone_rssi') | float(none) %}
+          {% set margin = 6 %}
+          {% set cur = this.state | default('none', true) %}
+          {% if bed is none and liv is none %}
+            none
+          {% elif liv is none %}
+            Bedroom Proxy
+          {% elif bed is none %}
+            Living Room Proxy
+          {% elif cur == 'Bedroom Proxy' and bed + margin >= liv %}
+            Bedroom Proxy
+          {% elif cur == 'Living Room Proxy' and liv + margin >= bed %}
+            Living Room Proxy
+          {% else %}
+            {{ 'Bedroom Proxy' if bed > liv else 'Living Room Proxy' }}
+          {% endif %}
+        attributes:
+          bedroom_rssi: "{{ states('sensor.bedroom_bluetooth_proxy_2_room_karl_phone_rssi') | float(none) }}"
+          living_room_rssi: "{{ states('sensor.living_room_lv_ble_proxy_room_karl_phone_rssi') | float(none) }}"
+          difference_db: >-
+            {% set b = states('sensor.bedroom_bluetooth_proxy_2_room_karl_phone_rssi') | float(none) %}
+            {% set l = states('sensor.living_room_lv_ble_proxy_room_karl_phone_rssi') | float(none) %}
+            {{ (b - l) | round(0) if b is not none and l is not none else none }}
+
+      - name: "Tab FE Closest Proxy"
+        unique_id: tab_closest_proxy
+        icon: mdi:bluetooth-connect
+        state: >-
+          {% set bed = states('sensor.bedroom_bluetooth_proxy_2_room_tab_fe_rssi') | float(none) %}
+          {% set liv = states('sensor.living_room_lv_ble_proxy_room_tab_fe_rssi') | float(none) %}
+          {% set margin = 6 %}
+          {% set cur = this.state | default('none', true) %}
+          {% if bed is none and liv is none %}
+            none
+          {% elif liv is none %}
+            Bedroom Proxy
+          {% elif bed is none %}
+            Living Room Proxy
+          {% elif cur == 'Bedroom Proxy' and bed + margin >= liv %}
+            Bedroom Proxy
+          {% elif cur == 'Living Room Proxy' and liv + margin >= bed %}
+            Living Room Proxy
+          {% else %}
+            {{ 'Bedroom Proxy' if bed > liv else 'Living Room Proxy' }}
+          {% endif %}
+        attributes:
+          bedroom_rssi: "{{ states('sensor.bedroom_bluetooth_proxy_2_room_tab_fe_rssi') | float(none) }}"
+          living_room_rssi: "{{ states('sensor.living_room_lv_ble_proxy_room_tab_fe_rssi') | float(none) }}"
+          difference_db: >-
+            {% set b = states('sensor.bedroom_bluetooth_proxy_2_room_tab_fe_rssi') | float(none) %}
+            {% set l = states('sensor.living_room_lv_ble_proxy_room_tab_fe_rssi') | float(none) %}
+            {{ (b - l) | round(0) if b is not none and l is not none else none }}
+
+      - name: "Tascha Phone Closest Proxy"
+        unique_id: tascha_closest_proxy
+        icon: mdi:bluetooth-connect
+        state: >-
+          {% set bed = states('sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_rssi') | float(none) %}
+          {% set liv = states('sensor.living_room_lv_ble_proxy_room_tascha_phone_rssi') | float(none) %}
+          {% set margin = 6 %}
+          {% set cur = this.state | default('none', true) %}
+          {% if bed is none and liv is none %}
+            none
+          {% elif liv is none %}
+            Bedroom Proxy
+          {% elif bed is none %}
+            Living Room Proxy
+          {% elif cur == 'Bedroom Proxy' and bed + margin >= liv %}
+            Bedroom Proxy
+          {% elif cur == 'Living Room Proxy' and liv + margin >= bed %}
+            Living Room Proxy
+          {% else %}
+            {{ 'Bedroom Proxy' if bed > liv else 'Living Room Proxy' }}
+          {% endif %}
+        attributes:
+          bedroom_rssi: "{{ states('sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_rssi') | float(none) }}"
+          living_room_rssi: "{{ states('sensor.living_room_lv_ble_proxy_room_tascha_phone_rssi') | float(none) }}"
+          difference_db: >-
+            {% set b = states('sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_rssi') | float(none) %}
+            {% set l = states('sensor.living_room_lv_ble_proxy_room_tascha_phone_rssi') | float(none) %}
+            {{ (b - l) | round(0) if b is not none and l is not none else none }}
+
+  - binary_sensor:
+      - name: "Karl Phone Home"
+        unique_id: karl_phone_home
+        device_class: presence
+        state: "{{ states('sensor.karl_phone_room') not in ['away', 'unknown', 'unavailable'] }}"
+
+      - name: "Tascha Phone Home"
+        unique_id: tascha_phone_home
+        device_class: presence
+        state: "{{ states('sensor.tascha_phone_room') not in ['away', 'unknown', 'unavailable'] }}"
+
+      - name: "Anyone Home (BLE)"
+        unique_id: anyone_home_ble
+        device_class: presence
+        state: "{{ is_state('binary_sensor.karl_phone_home', 'on') or is_state('binary_sensor.tascha_phone_home', 'on') }}"
+
+      # A phone that has been charging with its screen off for 30 minutes is
+      # "parked" (on a nightstand or counter), not carried by a person, so it
+      # no longer keeps a room occupied. Needs the Companion app sensors
+      # binary_sensor.<phone>_is_charging and binary_sensor.<phone>_interactive;
+      # if they don't exist these stay off and nothing changes.
+      - name: "Karl Phone Parked"
+        unique_id: karl_phone_parked
+        delay_on: "00:30:00"
+        state: >-
+          {{ is_state('binary_sensor.phone_1_is_charging', 'on')
+             and is_state('binary_sensor.phone_1_interactive', 'off') }}
+
+      - name: "Tascha Phone Parked"
+        unique_id: tascha_phone_parked
+        delay_on: "00:30:00"
+        state: >-
+          {{ is_state('binary_sensor.phone_2_is_charging', 'on')
+             and is_state('binary_sensor.phone_2_interactive', 'off') }}
+
+      # People = phones only (not parked ones). The tablet is not counted.
+      - name: "Bedroom Occupied"
+        unique_id: bedroom_occupied
+        device_class: occupancy
+        state: >-
+          {% set k = states('sensor.karl_phone_room') if is_state('binary_sensor.karl_phone_parked', 'off') else 'parked' %}
+          {% set t = states('sensor.tascha_phone_room') if is_state('binary_sensor.tascha_phone_parked', 'off') else 'parked' %}
+          {{ 'Bedroom' in [k, t] }}
+
+      - name: "Living Room Occupied"
+        unique_id: living_room_occupied
+        device_class: occupancy
+        state: >-
+          {% set k = states('sensor.karl_phone_room') if is_state('binary_sensor.karl_phone_parked', 'off') else 'parked' %}
+          {% set t = states('sensor.tascha_phone_room') if is_state('binary_sensor.tascha_phone_parked', 'off') else 'parked' %}
+          {{ 'Living Room' in [k, t] }}
+
+      - name: "Presence Proxies Healthy"
+        unique_id: presence_proxies_healthy
+        device_class: connectivity
+        state: >-
+          {{ is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_node_online', 'on')
+             and is_state('binary_sensor.living_room_lv_ble_proxy_room_node_online', 'on') }}

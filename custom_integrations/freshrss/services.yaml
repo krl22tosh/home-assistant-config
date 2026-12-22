@@ -1,0 +1,89 @@
+refresh:
+  name: Refresh feeds
+  description: Immediately poll FreshRSS for new unread stories and send notifications if new items are found.
+
+send_latest_story:
+  name: Send latest story notification
+  description: Dispatch a notification (with image and summary) for the most recent story. Useful for testing your notification target.
+
+get_stories:
+  name: Get recent stories
+  description: Pull the last N stories (default 50) with titles, summaries, images, URLs, and feed names.
+  fields:
+    limit:
+      name: Limit
+      description: Maximum number of stories to return (1-200).
+      default: 50
+      selector:
+        number:
+          min: 1
+          max: 200
+          mode: box
+    unread_only:
+      name: Unread only
+      description: Only return unread stories instead of all recent stories.
+      default: false
+      selector:
+        boolean:
+    stream_id:
+      name: Stream ID
+      description: Optional FreshRSS stream ID override (e.g. user/-/label/Tech).
+      selector:
+        text:
+
+send_digest:
+  name: Send digest notification
+  description: Bundle top unread stories (or a specific FreshRSS category) into a single summary notification with a lead image.
+  fields:
+    limit:
+      name: Story count
+      description: Number of stories to include in the digest (1-25).
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 25
+          mode: box
+    unread_only:
+      name: Unread only
+      description: Only include unread stories.
+      default: true
+      selector:
+        boolean:
+    stream_id:
+      name: Stream ID
+      description: Optional FreshRSS stream ID override (e.g. user/-/label/Tech).
+      selector:
+        text:
+    notify_service:
+      name: Notify service override
+      description: Optional notify target override (e.g. notify.mobile_app_pixel_8).
+      selector:
+        text:
+    title:
+      name: Custom digest title
+      description: Optional notification title (e.g. Morning FreshRSS Digest).
+      selector:
+        text:
+
+mark_read:
+  name: Mark story as read
+  description: Mark a FreshRSS story as read by its item ID.
+  fields:
+    item_id:
+      name: Item ID
+      description: FreshRSS Google Reader item ID.
+      required: true
+      selector:
+        text:
+
+star_story:
+  name: Star story
+  description: Star/favorite a FreshRSS story by its item ID.
+  fields:
+    item_id:
+      name: Item ID
+      description: FreshRSS Google Reader item ID.
+      required: true
+      selector:
+        text:

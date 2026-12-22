@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_routines",
+  "data": {
+    "config": {
+      "title": "Quick Routines",
+      "views": [
+        {
+          "title": "Home Modes",
+          "path": "home-modes",
+          "icon": "mdi:gesture-tap-button",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "name": "Make the house feel right",
+                  "label": "Everyday modes \u00b7 one tap on, one tap off",
+                  "icon": "mdi:home-switch",
+                  "show_label": true,
+                  "styles": {
+                    "card": [
+                      {
+                        "border-radius": "26px"
+                      },
+                      {
+                        "padding": "22px"
+                      },
+                      {
+                        "min-height": "136px"
+                      },
+                      {
+                        "background": "linear-gradient(125deg, #1b2344, #51437d, #9a527d)"
+                      },
+                      {
+                        "animation": "breathe 8s ease-in-out infinite alternate"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "color": "white"
+                      },
+                      {
+                        "font-size": "24px"
+                      },
+                      {
+                        "font-weight": 750
+                      }
+                    ],
+                    "label": [
+                      {
+                        "color": "#f3e8ff"
+                      },
+                      {
+                        "font-size": "14px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "color": "#fbcfe8"
+                      },
+                      {
+                        "width": "42px"
+                      }
+                    ]
+                  },
+                  "extra_styles": "@keyframes breathe { from { filter: saturate(.92); } to { filter: saturate(1.2); } }\n"
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "justify",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "icon": "mdi:home-heart",
+                      "content": "Today",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/today"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:thermostat",
+                      "content": "Comfort",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-comfort-lighting/climate"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:gesture-tap-button",
+                      "content": "Routines",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-quick-routines/home-modes"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "justify",
+                  "chips": [
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.home_auto_enabled",
+                      "name": "Home Auto",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "name": "Sleep",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.home_guest_mode",
+                      "name": "Guests",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.home_vacation_mode",
+                      "name": "Vacation",
+                      "content_info": "state"
+                    }
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_auto_enabled",
+                      "name": "Home automations",
+                      "icon_color": "green",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "name": "Sleep mode",
+                      "icon_color": "indigo",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_guest_mode",
+                      "name": "Guest mode",
+                      "icon_color": "purple",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_vacation_mode",
+                      "name": "Vacation mode",
+                      "icon_color": "blue",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_power_saving",
+                      "name": "Power saving",
+                      "icon_color": "amber",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.scene_quiet",
+                      "name": "Quiet house",
+                      "icon_color": "deep-purple",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "More controls",
+                  "subtitle": "Frequent lighting and media behaviors"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_auto_living_lights",
+                      "name": "Living room lights automation",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_auto_kitchen_lights",
+                      "name": "Kitchen lights automation",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_auto_bedroom_lights",
+                      "name": "Bedroom lights automation",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_auto_outdoor_lights",
+                      "name": "Outdoor lights automation",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_auto_tv_off",
+                      "name": "Turn TV off when away",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_auto_wake_ramp",
+                      "name": "Wake-up light ramp",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Scenes",
+          "path": "scenes",
+          "icon": "mdi:palette-swatch",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "justify",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "icon": "mdi:home-heart",
+                      "content": "Today",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/today"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:thermostat",
+                      "content": "Comfort",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-comfort-lighting/lighting"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:gesture-tap-button",
+                      "content": "Routines",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-quick-routines/scenes"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Start a scene",
+                  "subtitle": "Friendly, large touch targets for your regular routines"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Movie night",
+                      "secondary": "Dim the rooms and settle in",
+                      "icon": "mdi:movie-open",
+                      "icon_color": "deep-purple",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_movie_night"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Dinner",
+                      "secondary": "Warm up the dining space",
+                      "icon": "mdi:silverware-fork-knife",
+                      "icon_color": "amber",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_dinner"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Cleaning",
+                      "secondary": "Set up the cleaning routine",
+                      "icon": "mdi:robot-vacuum",
+                      "icon_color": "cyan",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_cleaning"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Leaving checklist",
+                      "secondary": "Prepare the house for leaving",
+                      "icon": "mdi:exit-run",
+                      "icon_color": "orange",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_leaving_checklist"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Release overrides",
+                      "secondary": "Return controls to normal schedules",
+                      "icon": "mdi:lock-open-variant",
+                      "icon_color": "green",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_release"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Helpful safeguards",
+                  "subtitle": "Keep routine behavior predictable"
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.scene_hold",
+                      "name": "Hold scene overrides"
+                    },
+                    {
+                      "entity": "input_number.scene_hold_minutes",
+                      "name": "Override duration"
+                    },
+                    {
+                      "entity": "input_boolean.scene_leaving_check_enabled",
+                      "name": "Leaving checklist prompt"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

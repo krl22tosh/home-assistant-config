@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_security",
+  "data": {
+    "config": {
+      "title": "Home Security",
+      "views": []
+    }
+  }
+}

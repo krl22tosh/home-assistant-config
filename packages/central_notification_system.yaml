@@ -1,0 +1,1033 @@
+# Central Notification System v1 (updated: Echo Show kitchen + bedroom speakers, room-aware speech)
+# Copy to config/packages/central_notification_system.yaml.
+# This package does not change global Recorder settings.
+#
+# IMPORTANT: Validate configuration and test each destination before relying on alerts.
+
+input_boolean:
+  central_notify_enabled:
+    name: Central Notifications Enabled
+    icon: mdi:bell-check
+  central_notify_phones_enabled:
+    name: Central Notify Phones Enabled
+    icon: mdi:cellphone-message
+  central_notify_phone_phone_1_enabled:
+    name: Central Notify K Flip7
+    icon: mdi:cellphone
+  central_notify_phone_phone_2_enabled:
+    name: Central Notify T Flip7
+    icon: mdi:cellphone
+  central_notify_shield_enabled:
+    name: Central Notify Shield
+    icon: mdi:television
+  central_notify_alexa_enabled:
+    name: Central Notify Echo Plus (Living Room)
+    icon: mdi:amazon-alexa
+  central_notify_alexa_kitchen_enabled:
+    name: Central Notify Echo Show (Kitchen)
+    icon: mdi:amazon-alexa
+  central_notify_ai_rewrite:
+    name: Central Notify AI Rewrite (local Ollama)
+    icon: mdi:robot-happy
+  central_notify_alexa_bedroom_enabled:
+    name: Central Notify Echo Show (Bedroom)
+    icon: mdi:amazon-alexa
+  central_notify_voice_full_messages:
+    name: Central Notify Speak Full Messages
+    icon: mdi:text-long
+  central_notify_quiet_hours_enabled:
+    name: Central Notify Quiet Hours
+    icon: mdi:weather-night
+  central_notify_escalation_enabled:
+    name: Central Notify Critical Escalation
+    icon: mdi:alert-decagram
+  central_notify_info_to_phones:
+    name: Central Notify Info To Phones
+    icon: mdi:cellphone-message
+  central_notify_info_to_shield:
+    name: Central Notify Info To Shield
+    icon: mdi:television
+  central_notify_normal_to_shield:
+    name: Central Notify Normal To Shield
+    icon: mdi:television
+  central_notify_alexa_security_info:
+    name: Echo Plus Security Info
+    icon: mdi:account-voice
+  central_notify_alexa_security_normal:
+    name: Echo Plus Security Normal
+    icon: mdi:account-voice
+  central_notify_alexa_security_warning:
+    name: Echo Plus Security Warning
+    icon: mdi:account-voice
+  central_notify_alexa_security_critical:
+    name: Echo Plus Security Critical
+    icon: mdi:account-voice
+  central_notify_alexa_system_info:
+    name: Echo Plus System Info
+    icon: mdi:account-voice
+  central_notify_alexa_system_normal:
+    name: Echo Plus System Normal
+    icon: mdi:account-voice
+  central_notify_alexa_system_warning:
+    name: Echo Plus System Warning
+    icon: mdi:account-voice
+  central_notify_alexa_system_critical:
+    name: Echo Plus System Critical
+    icon: mdi:account-voice
+  central_notify_alexa_aquarium_info:
+    name: Echo Plus Aquarium Info
+    icon: mdi:account-voice
+  central_notify_alexa_aquarium_normal:
+    name: Echo Plus Aquarium Normal
+    icon: mdi:account-voice
+  central_notify_alexa_aquarium_warning:
+    name: Echo Plus Aquarium Warning
+    icon: mdi:account-voice
+  central_notify_alexa_aquarium_critical:
+    name: Echo Plus Aquarium Critical
+    icon: mdi:account-voice
+  central_notify_alexa_pets_info:
+    name: Echo Plus Pets Info
+    icon: mdi:paw
+  central_notify_alexa_pets_normal:
+    name: Echo Plus Pets Normal
+    icon: mdi:paw
+  central_notify_alexa_pets_warning:
+    name: Echo Plus Pets Warning
+    icon: mdi:paw
+  central_notify_alexa_pets_critical:
+    name: Echo Plus Pets Critical
+    icon: mdi:paw
+  central_notify_alexa_general_info:
+    name: Echo Plus General Info
+    icon: mdi:account-voice
+  central_notify_alexa_general_normal:
+    name: Echo Plus General Normal
+    icon: mdi:account-voice
+  central_notify_alexa_general_warning:
+    name: Echo Plus General Warning
+    icon: mdi:account-voice
+  central_notify_alexa_general_critical:
+    name: Echo Plus General Critical
+    icon: mdi:account-voice
+  central_notify_alexa_weather_info:
+    name: Echo Plus Weather Info
+    icon: mdi:account-voice
+  central_notify_alexa_weather_normal:
+    name: Echo Plus Weather Normal
+    icon: mdi:account-voice
+  central_notify_alexa_weather_warning:
+    name: Echo Plus Weather Warning
+    icon: mdi:account-voice
+  central_notify_alexa_weather_critical:
+    name: Echo Plus Weather Critical
+    icon: mdi:account-voice
+
+input_select:
+  central_notify_ai_style:
+    name: Central Notify AI Style
+    icon: mdi:drama-masks
+    options:
+      - Funny
+      - Friendly
+      - Brief
+      - News anchor
+      - Pirate
+      - Sarcastic butler
+    initial: Funny
+  central_notify_alexa_target:
+    name: Central Notify Speak Where
+    icon: mdi:speaker-wireless
+    options:
+      - Follow people
+      - All speakers
+      - Living room only
+    initial: Follow people
+
+input_datetime:
+  central_notify_quiet_start:
+    name: Central Notify Quiet Start
+    has_date: false
+    has_time: true
+    initial: "23:00:00"
+  central_notify_quiet_end:
+    name: Central Notify Quiet End
+    has_date: false
+    has_time: true
+    initial: "09:00:00"
+
+input_number:
+  central_notify_ai_timeout:
+    name: Central Notify AI Wait Limit (seconds)
+    icon: mdi:timer-sand
+    min: 10
+    max: 180
+    step: 5
+    unit_of_measurement: seconds
+    mode: box
+    initial: 45
+  central_notify_voice_max_chars:
+    name: Central Notify Spoken Message Length (0 = 100)
+    icon: mdi:ruler
+    min: 0
+    max: 300
+    step: 10
+    unit_of_measurement: characters
+    mode: box
+  central_notify_snooze_minutes:
+    name: Central Notify Snooze Minutes
+    min: 1
+    max: 120
+    step: 1
+    mode: slider
+    initial: 15
+
+input_text:
+  central_notify_ai_categories:
+    name: Central Notify AI Categories (comma separated)
+    icon: mdi:format-list-bulleted
+    max: 100
+    initial: "weather,general"
+  central_notify_ai_agent:
+    name: Central Notify AI Conversation Agent
+    icon: mdi:robot
+    max: 100
+    initial: "conversation.llama3_2_3b"
+  central_notify_last_title:
+    name: Central Notify Last Title
+    max: 255
+    icon: mdi:format-title
+  central_notify_last_message:
+    name: Central Notify Last Message
+    max: 255
+    icon: mdi:message-text
+  central_notify_last_category:
+    name: Central Notify Last Category
+    max: 32
+    icon: mdi:tag
+  central_notify_last_severity:
+    name: Central Notify Last Severity
+    max: 16
+    icon: mdi:alert
+  central_notify_last_status:
+    name: Central Notify Last Status
+    max: 255
+    icon: mdi:clipboard-check
+  central_notify_last_alert_id:
+    name: Central Notify Last Alert ID
+    max: 32
+    icon: mdi:identifier
+  central_notify_acknowledged_ids:
+    name: Central Notify Acknowledged Alert IDs
+    max: 255
+    icon: mdi:check-circle
+  central_notify_snoozed_id:
+    name: Central Notify Snoozed Alert ID
+    max: 32
+    icon: mdi:bell-sleep
+  central_notify_snooze_until:
+    name: Central Notify Snooze Until
+    max: 64
+    icon: mdi:clock-outline
+  central_notify_recent_history:
+    name: Central Notify Recent History
+    max: 255
+    icon: mdi:history
+
+counter:
+  central_notify_events:
+    name: Central Notification Events
+    initial: 0
+    step: 1
+    restore: true
+
+script:
+  # --------------------------------------------------------------------
+  # Central Notify now has two parts:
+  #   script.central_notify       what everything calls. Optionally lets the
+  #                               local Ollama agent rewrite friendly
+  #                               (info/normal) messages first.
+  #   script.central_notify_send  the original routing script, unchanged.
+  # The AI is asked in the background and waited for only up to the wait
+  # limit; if it is slow, fails or changes any number, the ORIGINAL text is
+  # sent. Warnings, critical alerts and security messages are never rewritten.
+  # --------------------------------------------------------------------
+  central_notify:
+    alias: Central Notify
+    description: "Central routing interface. Required: title and message. Optional: category, severity, image, require_ack, ai_rewrite."
+    mode: parallel
+    max: 20
+    fields:
+      title:
+        name: Title
+        required: true
+        selector:
+          text:
+      message:
+        name: Message
+        required: true
+        selector:
+          text:
+            multiline: true
+      category:
+        name: Category
+        default: general
+        selector:
+          select:
+            options:
+              - security
+              - system
+              - aquarium
+              - general
+              - weather
+      severity:
+        name: Severity
+        default: normal
+        selector:
+          select:
+            options:
+              - info
+              - normal
+              - warning
+              - critical
+      image:
+        name: Optional image path or URL
+        description: "Passed to supported phone notifications. Use a path/URL accessible to the Companion App."
+        required: false
+        selector:
+          text:
+      voice_message:
+        name: Optional short spoken text
+        description: "What Echo speaks. If omitted, the first sentence of the message is spoken, shortened."
+        required: false
+        selector:
+          text:
+      voice_full:
+        name: Speak the full message
+        description: "Speak the whole message instead of a shortened version (for briefings)."
+        default: false
+        selector:
+          boolean:
+      replace_tag:
+        name: Replace tag
+        description: "Optional. A later call with the same tag replaces the earlier phone notification (used to update an alert with new information)."
+        required: false
+        selector:
+          text:
+      require_ack:
+        name: Require acknowledgement
+        default: false
+        selector:
+          boolean:
+      ai_rewrite:
+        name: Allow AI rewrite
+        description: "Set to false to stop this one notification from being rewritten by the local AI."
+        default: true
+        selector:
+          boolean:
+      alert_id:
+        name: Optional alert ID
+        required: false
+        selector:
+          text:
+    variables:
+      request_id: "{{ now().strftime('%y%m%d%H%M%S') ~ (range(100, 999) | random | string) }}"
+      fwd: >-
+        {% set d = {'title': title | default('Home Assistant Alert'), 'message': message | default('No message supplied')} %}
+        {% if alert_id is defined and (alert_id | string) != '' %}{% set d = d | combine({'alert_id': alert_id | string}) %}{% endif %}
+        {% if category is defined %}{% set d = d | combine({'category': category}) %}{% endif %}
+        {% if severity is defined %}{% set d = d | combine({'severity': severity}) %}{% endif %}
+        {% if image is defined %}{% set d = d | combine({'image': image}) %}{% endif %}
+        {% if voice_message is defined %}{% set d = d | combine({'voice_message': voice_message}) %}{% endif %}
+        {% if voice_full is defined %}{% set d = d | combine({'voice_full': voice_full}) %}{% endif %}
+        {% if replace_tag is defined %}{% set d = d | combine({'replace_tag': replace_tag}) %}{% endif %}
+        {% if require_ack is defined %}{% set d = d | combine({'require_ack': require_ack}) %}{% endif %}
+        {{ d }}
+      ai_use: >-
+        {% set cats = states('input_text.central_notify_ai_categories').split(',') | map('trim') | list %}
+        {{ is_state('input_boolean.central_notify_ai_rewrite', 'on')
+           and (ai_rewrite | default(true) | bool)
+           and (category | default('general') | lower) in cats
+           and (severity | default('normal') | lower) in ['info', 'normal']
+           and (message | default('') | string | length) > 20 }}
+    sequence:
+      - choose:
+          - conditions: "{{ ai_use }}"
+            sequence:
+              - action: script.turn_on
+                target:
+                  entity_id: script.central_notify_ai_rewrite
+                data:
+                  variables:
+                    original: "{{ message | string }}"
+                    style: "{{ states('input_select.central_notify_ai_style') }}"
+                    request_id: "{{ request_id }}"
+              - wait_for_trigger:
+                  - trigger: event
+                    event_type: central_notify_ai_done
+                    event_data:
+                      request_id: "{{ request_id }}"
+                timeout:
+                  seconds: "{{ states('input_number.central_notify_ai_timeout') | int(45) }}"
+                continue_on_timeout: true
+              - choose:
+                  - conditions: "{{ wait.trigger is not none and wait.trigger.event.data.ok | default(false) }}"
+                    sequence:
+                      - action: script.central_notify_send
+                        data: "{{ fwd | combine({'message': wait.trigger.event.data.text}) }}"
+                default:
+                  - action: script.central_notify_send
+                    data: "{{ fwd }}"
+        default:
+          - action: script.central_notify_send
+            data: "{{ fwd }}"
+
+  # Asks the local model for the rewrite and reports back with an event.
+  central_notify_ai_rewrite:
+    alias: Central Notify - AI Rewrite
+    mode: parallel
+    max: 5
+    sequence:
+      - variables:
+          desc: >-
+            {{ {'Funny': 'funny and playful, with one light joke',
+                'Friendly': 'warm and friendly',
+                'Brief': 'extremely brief and direct',
+                'News anchor': 'like an enthusiastic TV news anchor',
+                'Pirate': 'like a cheerful pirate',
+                'Sarcastic butler': 'like a dry, sarcastic English butler'}.get(style, 'friendly') }}
+          limit: "{{ ((original | length) * 1.5) | int + 60 }}"
+      - action: conversation.process
+        data:
+          agent_id: "{{ states('input_text.central_notify_ai_agent') if states('input_text.central_notify_ai_agent') not in ['', 'unknown', 'unavailable', 'none'] else 'conversation.llama3_2_3b' }}"
+          text: >-
+            Rewrite this smart-home notification in a {{ desc }} style. Keep every
+            number, time, name and unit exactly as written. Use at most
+            {{ limit }} characters. Reply with ONLY the rewritten text, no quotes
+            and no explanation. Notification: {{ original }}
+        response_variable: ai
+        continue_on_error: true
+      - variables:
+          out: >-
+            {% if ai is defined and ai.response is defined and ai.response.speech is defined %}
+              {{ ai.response.speech.plain.speech | default('') | string | trim | replace('"', '') }}
+            {% endif %}
+          nums: "{{ original | regex_findall('[0-9]+') }}"
+          ok: >-
+            {{ (out | length) > 0 and (out | length) <= limit
+               and ((nums | reject('in', out) | list | length) == 0) }}
+      # A moment's pause so the waiting script is always listening first
+      - delay: "00:00:01"
+      - event: central_notify_ai_done
+        event_data:
+          request_id: "{{ request_id }}"
+          ok: "{{ ok }}"
+          text: "{{ out }}"
+
+  central_notify_send:
+    alias: Central Notify (send)
+    description: "Central routing interface. Required: title and message. Optional: category, severity, image, require_ack."
+    mode: parallel
+    max: 20
+    fields:
+      title:
+        name: Title
+        required: true
+        selector:
+          text:
+      message:
+        name: Message
+        required: true
+        selector:
+          text:
+            multiline: true
+      category:
+        name: Category
+        default: general
+        selector:
+          select:
+            options:
+              - security
+              - system
+              - aquarium
+              - general
+              - weather
+      severity:
+        name: Severity
+        default: normal
+        selector:
+          select:
+            options:
+              - info
+              - normal
+              - warning
+              - critical
+      image:
+        name: Optional image path or URL
+        description: "Passed to supported phone notifications. Use a path/URL accessible to the Companion App."
+        required: false
+        selector:
+          text:
+      voice_message:
+        name: Optional short spoken text
+        description: "What Echo speaks. If omitted, the first sentence of the message is spoken, shortened."
+        required: false
+        selector:
+          text:
+      voice_full:
+        name: Speak the full message
+        description: "Speak the whole message instead of a shortened version (for briefings)."
+        default: false
+        selector:
+          boolean:
+      replace_tag:
+        name: Replace tag
+        description: "Optional. A later call with the same tag replaces the earlier phone notification (used to update an alert with new information)."
+        required: false
+        selector:
+          text:
+      require_ack:
+        name: Require acknowledgement
+        default: false
+        selector:
+          boolean:
+      alert_id:
+        name: Optional alert ID
+        required: false
+        selector:
+          text:
+    variables:
+      resolved_alert_id: "{{ (alert_id | string) if (alert_id is defined and (alert_id | string) != '') else (now().strftime('%y%m%d%H%M%S') ~ (range(100, 999) | random | string)) }}"
+      alert_id: "{{ resolved_alert_id }}"
+      notify_title: "{{ title | default('Home Assistant Alert') | string }}"
+      notify_message: "{{ message | default('No message supplied') | string }}"
+      notify_category: "{{ category | default('general') | lower }}"
+      notify_severity: "{{ severity | default('normal') | lower }}"
+      notify_image: "{{ image | default('') | string }}"
+      notify_replacing: "{{ (replace_tag | default('') | string) != '' }}"
+      notify_tag: "central_notify_{{ (replace_tag | default('') | string) if (replace_tag | default('') | string) != '' else alert_id }}"
+      ack_required: "{{ (require_ack | default(false) | bool) or (severity | default('normal') | lower == 'critical') }}"
+      quiet_now: >-
+        {% set enabled = is_state('input_boolean.central_notify_quiet_hours_enabled','on') %}
+        {% set current = now().strftime('%H:%M:%S') %}
+        {% set start = states('input_datetime.central_notify_quiet_start') %}
+        {% set end = states('input_datetime.central_notify_quiet_end') %}
+        {{ enabled and ((start > end and (current >= start or current < end)) or (start <= end and start <= current < end)) }}
+      voice_text: >-
+        {% macro clip(text, n) -%}
+          {%- if text | length <= n -%}{{ text }}{%- else -%}{{ text[:n].rsplit(' ', 1)[0] }}{%- endif -%}
+        {%- endmacro %}
+        {% set cap0 = states('input_number.central_notify_voice_max_chars') | int(0) %}
+        {% set cap = cap0 if cap0 > 0 else 100 %}
+        {% set explicit = (voice_message | default('') | string | trim) %}
+        {% if is_state('input_boolean.central_notify_voice_full_messages', 'on') or (voice_full | default(false) | bool) %}
+          {{ notify_message }}
+        {% elif explicit != '' %}
+          {{ clip(explicit, cap) }}
+        {% else %}
+          {% set first = notify_message.split('. ')[0] | replace('Event: ', '') | trim %}
+          {{ clip(first, cap) }}
+        {% endif %}
+      alexa_routine_enabled: "{{ is_state('input_boolean.central_notify_alexa_' ~ (category | default('general') | lower) ~ '_' ~ (severity | default('normal') | lower), 'on') }}"
+      # Speakers (notify.alexa_media_<name>) whose device switch is on.
+      alexa_all: >-
+        {{ {'echo_plus': is_state('input_boolean.central_notify_alexa_enabled', 'on'),
+            'kitchen_show': is_state('input_boolean.central_notify_alexa_kitchen_enabled', 'on'),
+            'living_show': is_state('input_boolean.central_notify_alexa_bedroom_enabled', 'on')}
+           | dictsort | selectattr('1') | map(attribute='0') | list }}
+      # Which of those speak for routine alerts, per "Speak Where":
+      #   Follow people: living room and/or bedroom by occupancy; if nobody is
+      #                  located, the common areas (living room + kitchen)
+      #   All speakers:  everything enabled
+      #   Living room only
+      # The bedroom speaker stays quiet while Sleep Mode is on.
+      alexa_targets: >-
+        {% set mode = states('input_select.central_notify_alexa_target') %}
+        {% set sleeping = is_state('input_boolean.home_auto_sleep_mode', 'on') %}
+        {% set living = is_state('binary_sensor.living_room_occupied', 'on') %}
+        {% set bed = is_state('binary_sensor.bedroom_occupied', 'on') %}
+        {% if mode == 'Living room only' %}
+          {% set want = ['echo_plus'] %}
+        {% elif mode == 'All speakers' %}
+          {% set want = ['echo_plus', 'kitchen_show', 'living_show'] %}
+        {% else %}
+          {% set want = (['echo_plus'] if living else []) + (['living_show'] if bed else []) %}
+          {% if want | length == 0 %}{% set want = ['echo_plus', 'kitchen_show'] %}{% endif %}
+        {% endif %}
+        {{ want | select('in', alexa_all) | reject('eq', 'living_show' if sleeping else '') | list }}
+    sequence:
+      - action: counter.increment
+        target:
+          entity_id: counter.central_notify_events
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.central_notify_last_title
+        data:
+          value: "{{ notify_title[:255] }}"
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.central_notify_last_message
+        data:
+          value: "{{ notify_message[:255] }}"
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.central_notify_last_category
+        data:
+          value: "{{ notify_category }}"
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.central_notify_last_severity
+        data:
+          value: "{{ notify_severity }}"
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.central_notify_last_alert_id
+        data:
+          value: "{{ alert_id }}"
+      - event: central_notify_dispatched
+        event_data:
+          alert_id: "{{ alert_id }}"
+          title: "{{ notify_title }}"
+          category: "{{ notify_category }}"
+          severity: "{{ notify_severity }}"
+          replace_tag: "{{ replace_tag | default('') }}"
+      - choose:
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.central_notify_enabled
+                state: "off"
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.central_notify_last_status
+                data:
+                  value: "suppressed: master switch off"
+              - action: script.central_notify_log_event
+                data:
+                  entry: "{{ now().strftime('%m-%d %H:%M') }} SUPPRESSED {{ notify_severity|upper }} {{ notify_category }}: {{ notify_title }}"
+              - stop: "Master delivery switch is off."
+      - action: script.central_notify_log_event
+        data:
+          entry: "{{ now().strftime('%m-%d %H:%M') }} EVENT {{ notify_severity|upper }} {{ notify_category }}: {{ notify_title }}"
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ is_state('input_boolean.central_notify_phones_enabled','on') and (notify_severity != 'info' or is_state('input_boolean.central_notify_info_to_phones','on')) }}"
+            sequence:
+              - choose:
+                  - conditions:
+                      - condition: state
+                        entity_id: input_boolean.central_notify_phone_phone_1_enabled
+                        state: "on"
+                    sequence:
+                      - choose:
+                          - conditions:
+                              - condition: template
+                                value_template: "{{ notify_image | length > 0 }}"
+                            sequence:
+                              - action: notify.mobile_app_phone_1
+                                data:
+                                  title: "{{ notify_title }}"
+                                  message: "{{ notify_message }}"
+                                  data:
+                                    image: "{{ notify_image }}"
+                                    tag: "{{ notify_tag }}"
+                                    alert_once: "{{ notify_replacing }}"
+                                    actions:
+                                      - action: "{{ 'CENTRAL_NOTIFY_ACK_' ~ alert_id }}"
+                                        title: "Acknowledge"
+                                      - action: "{{ 'CENTRAL_NOTIFY_SNOOZE_' ~ alert_id }}"
+                                        title: "Snooze"
+                                      - action: URI
+                                        title: "Open Home Assistant"
+                                        uri: "/lovelace-central-notifications/notifications"
+                        default:
+                          - action: notify.mobile_app_phone_1
+                            data:
+                              title: "{{ notify_title }}"
+                              message: "{{ notify_message }}"
+                              data:
+                                tag: "{{ notify_tag }}"
+                                alert_once: "{{ notify_replacing }}"
+                                actions:
+                                  - action: "{{ 'CENTRAL_NOTIFY_ACK_' ~ alert_id }}"
+                                    title: "Acknowledge"
+                                  - action: "{{ 'CENTRAL_NOTIFY_SNOOZE_' ~ alert_id }}"
+                                    title: "Snooze"
+                                  - action: URI
+                                    title: "Open Home Assistant"
+                                    uri: "/lovelace-central-notifications/notifications"
+              - choose:
+                  - conditions:
+                      - condition: state
+                        entity_id: input_boolean.central_notify_phone_phone_2_enabled
+                        state: "on"
+                    sequence:
+                      - choose:
+                          - conditions:
+                              - condition: template
+                                value_template: "{{ notify_image | length > 0 }}"
+                            sequence:
+                              - action: notify.mobile_app_phone_2
+                                data:
+                                  title: "{{ notify_title }}"
+                                  message: "{{ notify_message }}"
+                                  data:
+                                    image: "{{ notify_image }}"
+                                    tag: "{{ notify_tag }}"
+                                    alert_once: "{{ notify_replacing }}"
+                                    actions:
+                                      - action: "{{ 'CENTRAL_NOTIFY_ACK_' ~ alert_id }}"
+                                        title: "Acknowledge"
+                                      - action: "{{ 'CENTRAL_NOTIFY_SNOOZE_' ~ alert_id }}"
+                                        title: "Snooze"
+                                      - action: URI
+                                        title: "Open Home Assistant"
+                                        uri: "/lovelace-central-notifications/notifications"
+                        default:
+                          - action: notify.mobile_app_phone_2
+                            data:
+                              title: "{{ notify_title }}"
+                              message: "{{ notify_message }}"
+                              data:
+                                tag: "{{ notify_tag }}"
+                                alert_once: "{{ notify_replacing }}"
+                                actions:
+                                  - action: "{{ 'CENTRAL_NOTIFY_ACK_' ~ alert_id }}"
+                                    title: "Acknowledge"
+                                  - action: "{{ 'CENTRAL_NOTIFY_SNOOZE_' ~ alert_id }}"
+                                    title: "Snooze"
+                                  - action: URI
+                                    title: "Open Home Assistant"
+                                    uri: "/lovelace-central-notifications/notifications"
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ is_state('input_boolean.central_notify_shield_enabled','on') and ((notify_severity == 'info' and is_state('input_boolean.central_notify_info_to_shield','on')) or (notify_severity == 'normal' and is_state('input_boolean.central_notify_normal_to_shield','on')) or notify_severity in ['warning']) }}"
+            sequence:
+              - action: notify.send_message
+                target:
+                  entity_id: "{{ (states.notify | map(attribute='entity_id') | select('search', 'shield') | list | first) | default('notify.shieldtv') }}"
+                data:
+                  title: "{{ notify_title }}"
+                  message: "{{ notify_message }}"
+                continue_on_error: true
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ alexa_routine_enabled and alexa_targets | length > 0 and not quiet_now and notify_severity != 'critical' }}"
+            sequence:
+              - repeat:
+                  for_each: "{{ alexa_targets }}"
+                  sequence:
+                    - action: "notify.alexa_media_{{ repeat.item }}"
+                      data:
+                        title: "{{ notify_title }}"
+                        message: "{{ voice_text | trim }}"
+                        data:
+                          type: tts
+                      continue_on_error: true
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ notify_severity == 'critical' and ack_required and is_state('input_boolean.central_notify_escalation_enabled','on') }}"
+            sequence:
+              - repeat:
+                  count: 3
+                  sequence:
+                    - choose:
+                        - conditions:
+                            - condition: template
+                              value_template: "{{ repeat.index == 1 }}"
+                          sequence:
+                            - delay: "00:02:00"
+                        - conditions:
+                            - condition: template
+                              value_template: "{{ repeat.index == 2 }}"
+                          sequence:
+                            - delay: "00:03:00"
+                        - conditions:
+                            - condition: template
+                              value_template: "{{ repeat.index == 3 }}"
+                          sequence:
+                            - delay: "00:05:00"
+                    - condition: template
+                      value_template: >-
+                        {% set snoozed = states('input_text.central_notify_snoozed_id') == alert_id
+                           and states('input_text.central_notify_snooze_until') not in ['', 'unknown', 'unavailable']
+                           and now() < as_datetime(states('input_text.central_notify_snooze_until')) %}
+                        {{ alert_id not in states('input_text.central_notify_acknowledged_ids').split(',') and not snoozed }}
+                    - choose:
+                        - conditions:
+                            - condition: state
+                              entity_id: input_boolean.central_notify_phones_enabled
+                              state: "on"
+                          sequence:
+                            - choose:
+                                - conditions:
+                                    - condition: state
+                                      entity_id: input_boolean.central_notify_phone_phone_1_enabled
+                                      state: "on"
+                                  sequence:
+                                    - action: notify.mobile_app_phone_1
+                                      data:
+                                        title: "{{ notify_title }} (Reminder {{ repeat.index }}/3)"
+                                        message: "{{ notify_message }}"
+                                        data:
+                                          tag: "{{ notify_tag }}"
+                            - choose:
+                                - conditions:
+                                    - condition: state
+                                      entity_id: input_boolean.central_notify_phone_phone_2_enabled
+                                      state: "on"
+                                  sequence:
+                                    - action: notify.mobile_app_phone_2
+                                      data:
+                                        title: "{{ notify_title }} (Reminder {{ repeat.index }}/3)"
+                                        message: "{{ notify_message }}"
+                                        data:
+                                          tag: "{{ notify_tag }}"
+                    - choose:
+                        - conditions:
+                            - condition: template
+                              value_template: "{{ repeat.index == 2 and is_state('input_boolean.central_notify_shield_enabled','on') }}"
+                          sequence:
+                            - action: notify.send_message
+                              target:
+                                entity_id: "{{ (states.notify | map(attribute='entity_id') | select('search', 'shield') | list | first) | default('notify.shieldtv') }}"
+                              data:
+                                title: "{{ notify_title }}"
+                                message: "{{ notify_message }}"
+                              continue_on_error: true
+                    - choose:
+                        - conditions:
+                            - condition: template
+                              value_template: "{{ repeat.index == 3 and alexa_all | length > 0 and not quiet_now }}"
+                          sequence:
+                            - repeat:
+                                for_each: "{{ alexa_all }}"
+                                sequence:
+                                  - action: "notify.alexa_media_{{ repeat.item }}"
+                                    data:
+                                      title: "{{ notify_title }}"
+                                      message: "Critical alert not acknowledged: {{ voice_text | trim }}"
+                                      data:
+                                        type: tts
+                                    continue_on_error: true
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.central_notify_last_status
+        data:
+          value: >-
+            {% if quiet_now and alexa_routine_enabled %}sent; routine Alexa speech suppressed by quiet hours
+            {% elif notify_severity == 'critical' and ack_required %}sent; critical escalation sequence completed or acknowledged
+            {% else %}sent{% endif %}
+
+  central_notify_log_event:
+    alias: Central Notify Log Event
+    mode: queued
+    fields:
+      entry:
+        required: true
+        selector:
+          text:
+    sequence:
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.central_notify_recent_history
+        data:
+          value: "{{ (entry ~ ' | ' ~ states('input_text.central_notify_recent_history'))[:255] }}"
+
+  central_notify_test_all:
+    alias: Central Notify Test All Destinations
+    sequence:
+      - action: script.central_notify
+        data:
+          title: "Central Notification Test"
+          message: "Test message from the Central Notification System."
+          category: system
+          severity: normal
+
+  central_notify_test_phone_phone_1:
+    alias: Central Notify Test K Flip7
+    sequence:
+      - action: notify.mobile_app_phone_1
+        data:
+          title: "Notification Test"
+          message: "Central notification test to K Flip7."
+
+  central_notify_test_phone_phone_2:
+    alias: Central Notify Test T Flip7
+    sequence:
+      - action: notify.mobile_app_phone_2
+        data:
+          title: "Notification Test"
+          message: "Central notification test to T Flip7."
+
+  central_notify_test_shield:
+    alias: Central Notify Test Shield
+    sequence:
+      - action: notify.send_message
+        target:
+          entity_id: "{{ (states.notify | map(attribute='entity_id') | select('search', 'shield') | list | first) | default('notify.shieldtv') }}"
+        data:
+          title: "Notification Test"
+          message: "Central notification test to Shield."
+        continue_on_error: true
+
+  central_notify_test_ai:
+    alias: Central Notify Test AI Rewrite
+    sequence:
+      - action: script.central_notify
+        data:
+          title: "AI rewrite test"
+          message: "The garage door has been open for 12 minutes and it is 61 degrees outside."
+          category: general
+          severity: normal
+          voice_full: true
+
+  central_notify_test_echo_plus:
+    alias: Central Notify Test Echo Plus (Living Room)
+    sequence:
+      - action: notify.alexa_media_echo_plus
+        data:
+          title: "Notification Test"
+          message: "Central notification test to the living room Echo Plus."
+          data:
+            type: tts
+
+  central_notify_test_kitchen_show:
+    alias: Central Notify Test Echo Show (Kitchen)
+    sequence:
+      - action: notify.alexa_media_kitchen_show
+        data:
+          title: "Notification Test"
+          message: "Central notification test to the kitchen Echo Show."
+          data:
+            type: tts
+
+  central_notify_test_bedroom_show:
+    alias: Central Notify Test Echo Show (Bedroom)
+    sequence:
+      - action: notify.alexa_media_living_show
+        data:
+          title: "Notification Test"
+          message: "Central notification test to the bedroom Echo Show."
+          data:
+            type: tts
+
+automation:
+  - id: central_notify_mobile_action_handler
+    alias: Central Notify - Handle Phone Actions
+    mode: queued
+    triggers:
+      - trigger: event
+        event_type: mobile_app_notification_action
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.event.data.action is defined and (trigger.event.data.action | string).startswith('CENTRAL_NOTIFY_') }}"
+    actions:
+      - variables:
+          action_string: "{{ trigger.event.data.action | string }}"
+          alert_id: "{{ (trigger.event.data.action | string).split('_')[-1] }}"
+          action_kind: "{{ (trigger.event.data.action | string).replace('CENTRAL_NOTIFY_', '').split('_')[0] }}"
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ action_kind == 'ACK' }}"
+            sequence:
+              - variables:
+                  old_ids: "{{ states('input_text.central_notify_acknowledged_ids').split(',') | reject('equalto','') | list }}"
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.central_notify_acknowledged_ids
+                data:
+                  value: "{{ (old_ids + [alert_id])[-20:] | join(',') }}"
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.central_notify_last_status
+                data:
+                  value: "acknowledged: {{ alert_id }}"
+              - action: script.central_notify_log_event
+                data:
+                  entry: "{{ now().strftime('%m-%d %H:%M') }} ACK {{ alert_id }}"
+          - conditions:
+              - condition: template
+                value_template: "{{ action_kind == 'SNOOZE' }}"
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.central_notify_snoozed_id
+                data:
+                  value: "{{ alert_id }}"
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.central_notify_snooze_until
+                data:
+                  value: "{{ (now() + timedelta(minutes=states('input_number.central_notify_snooze_minutes')|int(15))).isoformat() }}"
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.central_notify_last_status
+                data:
+                  value: "snoozed: {{ alert_id }}"
+              - action: script.central_notify_log_event
+                data:
+                  entry: "{{ now().strftime('%m-%d %H:%M') }} SNOOZE {{ alert_id }}"
+
+  - id: central_notify_recorder_retention
+    alias: Central Notify - Keep Recorder History Seven Days
+    description: "Targets only Central Notify helper entities; does not change global Recorder retention."
+    mode: single
+    triggers:
+      - trigger: time
+        at: "04:20:00"
+    actions:
+      - action: recorder.purge_entities
+        data:
+          keep_days: 7
+          entity_id:
+            - input_text.central_notify_last_title
+            - input_text.central_notify_last_message
+            - input_text.central_notify_last_category
+            - input_text.central_notify_last_severity
+            - input_text.central_notify_last_status
+            - input_text.central_notify_last_alert_id
+            - input_text.central_notify_acknowledged_ids
+            - input_text.central_notify_snoozed_id
+            - input_text.central_notify_snooze_until
+            - input_text.central_notify_recent_history
+
+  - id: central_notify_quiet_hours_status
+    alias: Central Notify - Quiet Hours Status
+    mode: single
+    triggers:
+      - trigger: time
+        at: input_datetime.central_notify_quiet_start
+      - trigger: time
+        at: input_datetime.central_notify_quiet_end
+      - trigger: state
+        entity_id:
+          - input_boolean.central_notify_quiet_hours_enabled
+          - input_datetime.central_notify_quiet_start
+          - input_datetime.central_notify_quiet_end
+      - trigger: homeassistant
+        event: start
+    actions:
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {% set current = now().strftime('%H:%M:%S') %}
+                  {% set start = states('input_datetime.central_notify_quiet_start') %}
+                  {% set end = states('input_datetime.central_notify_quiet_end') %}
+                  {{ is_state('input_boolean.central_notify_quiet_hours_enabled','on') and ((start > end and (current >= start or current < end)) or (start <= end and start <= current < end)) }}
+            sequence:
+              - condition: template
+                value_template: >-
+                  {% set cur = states('input_text.central_notify_last_status') %}
+                  {{ not cur.startswith('acknowledged:') and not cur.startswith('snoozed:') }}
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.central_notify_last_status
+                data:
+                  value: "quiet hours active: routine Alexa speech suppressed"

@@ -1,0 +1,145 @@
+# /config/packages/bedroom_diffuser.yaml
+
+input_boolean:
+  bedroom_diffuser_schedule_enabled:
+    name: Bedroom Diffuser Schedule
+    icon: mdi:air-humidifier
+
+input_number:
+  bedroom_diffuser_run_duration:
+    name: Diffuser Run Duration
+    min: 1
+    max: 120
+    step: 1
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+
+  bedroom_diffuser_daily_runs:
+    name: Diffuser Runs Per Day
+    min: 1
+    max: 24
+    step: 1
+    unit_of_measurement: times
+    icon: mdi:counter
+
+input_datetime:
+  bedroom_diffuser_start_time:
+    name: Diffuser Window Start
+    has_date: false
+    has_time: true
+
+  bedroom_diffuser_end_time:
+    name: Diffuser Window End
+    has_date: false
+    has_time: true
+
+timer:
+  bedroom_diffuser:
+    name: Bedroom Diffuser Timer
+    restore: true
+
+counter:
+  bedroom_diffuser_runs_today:
+    name: Bedroom Diffuser Runs Today
+    initial: 0
+    step: 1
+    restore: true
+
+script:
+  bedroom_diffuser_run:
+    alias: Run Bedroom Diffuser
+    mode: single
+    sequence:
+      - condition: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_power_saving
+        state: "off"
+      - action: fan.turn_on
+        target:
+          entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+      - action: timer.start
+        target:
+          entity_id: timer.bedroom_diffuser
+        data:
+          duration: "{{ states('input_number.bedroom_diffuser_run_duration') | int(15) * 60 }}"
+      - action: counter.increment
+        target:
+          entity_id: counter.bedroom_diffuser_runs_today
+
+automation:
+  - id: bedroom_diffuser_scheduled_run
+    alias: "Bedroom Diffuser: Scheduled Run"
+    mode: single
+    triggers:
+      - trigger: time_pattern
+        minutes: "/1"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.bedroom_diffuser_schedule_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_power_saving
+        state: "off"
+      - condition: state
+        entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+        state: "off"
+      - condition: template
+        value_template: >
+          {% set start_min = (state_attr('input_datetime.bedroom_diffuser_start_time', 'timestamp') | int(28800) // 60) | int %}
+          {% set end_min = (state_attr('input_datetime.bedroom_diffuser_end_time', 'timestamp') | int(79200) // 60) | int %}
+          {% set now_min = now().hour * 60 + now().minute %}
+          {% set runs = states('input_number.bedroom_diffuser_daily_runs') | int(1) %}
+          {% set count = states('counter.bedroom_diffuser_runs_today') | int(0) %}
+          {% set span = end_min - start_min if end_min > start_min else (1440 - start_min + end_min) %}
+          {% set interval = [1, (span // runs)] | max %}
+          {% set elapsed = (now_min - start_min) if now_min >= start_min else (1440 - start_min + now_min) %}
+          {{ count < runs and elapsed < span and (elapsed % interval) == 0 }}
+    actions:
+      - action: script.bedroom_diffuser_run
+
+  - id: bedroom_diffuser_stop
+    alias: "Bedroom Diffuser: Stop on Timer or Mode Change"
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: timer.finished
+        event_data:
+          entity_id: timer.bedroom_diffuser
+      - trigger: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        to: "on"
+      - trigger: state
+        entity_id: input_boolean.home_power_saving
+        to: "on"
+    conditions:
+      - condition: or
+        conditions:
+          - condition: state
+            entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+            state: "on"
+          - condition: state
+            entity_id: timer.bedroom_diffuser
+            state: "active"
+    actions:
+      - action: fan.turn_off
+        target:
+          entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+      - action: timer.cancel
+        target:
+          entity_id: timer.bedroom_diffuser
+
+  - id: bedroom_diffuser_reset_counter
+    alias: "Bedroom Diffuser: Reset Daily Counter"
+    mode: single
+    triggers:
+      - trigger: time
+        at: "00:00:00"
+    actions:
+      - action: counter.reset
+        target:
+          entity_id: counter.bedroom_diffuser_runs_today

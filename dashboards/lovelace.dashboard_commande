@@ -1,0 +1,2172 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_commande",
+  "data": {
+    "config": {
+      "title": "Home Command Center",
+      "views": [
+        {
+          "title": "Home",
+          "path": "overview",
+          "icon": "mdi:home-analytics",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Home Auto Switches",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.home_auto_enabled",
+                      "name": "Master Auto"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "name": "Sleep Mode"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_living_lights",
+                      "name": "Living Lights"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_override_living",
+                      "name": "Living Override"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_living_movie",
+                      "name": "Living Movie"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_movie_dim",
+                      "name": "Movie Dim"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_theme_colors",
+                      "name": "Theme Colors"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_ambient_on",
+                      "name": "Ambient On"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_projector_auto",
+                      "name": "Projector Auto"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_bedroom_lights",
+                      "name": "Bed Lights"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_override_bedroom",
+                      "name": "Bed Override"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_bedroom_movie",
+                      "name": "Bed Movie"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_bedroom_fan",
+                      "name": "Bed Fan"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_tv_off",
+                      "name": "Auto TV Off"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_outdoor_lights",
+                      "name": "Hallway & Clock Lights"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_everyone_left",
+                      "name": "Everyone Left"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_left_lights",
+                      "name": "Left Lights Off"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_overcast_lights",
+                      "name": "Overcast Lights"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_weather_tv",
+                      "name": "Weather on TV"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_wake_ramp",
+                      "name": "Wake Ramp"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Home Levels & Timers",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_number.home_auto_bright_pct",
+                      "name": "Bright %"
+                    },
+                    {
+                      "entity": "input_number.home_auto_dim_pct",
+                      "name": "Dim %"
+                    },
+                    {
+                      "entity": "input_number.home_auto_movie_lamp_pct",
+                      "name": "Movie Lamp %"
+                    },
+                    {
+                      "entity": "input_number.home_auto_tv_lamp_pct",
+                      "name": "TV Lamp %"
+                    },
+                    {
+                      "entity": "input_number.home_auto_live_lamp_pct",
+                      "name": "Live Lamp %"
+                    },
+                    {
+                      "entity": "input_number.home_auto_fan_on_temp",
+                      "name": "Fan On Temp"
+                    },
+                    {
+                      "entity": "input_number.home_auto_light_off_minutes",
+                      "name": "Light Off (min)"
+                    },
+                    {
+                      "entity": "input_number.home_auto_bedroom_off_minutes",
+                      "name": "Bed Off (min)"
+                    },
+                    {
+                      "entity": "input_number.home_auto_tv_off_minutes",
+                      "name": "TV Off (min)"
+                    },
+                    {
+                      "entity": "input_number.home_auto_override_minutes",
+                      "name": "Override (min)"
+                    },
+                    {
+                      "entity": "input_number.presence_wifi_stale_minutes",
+                      "name": "Wi-Fi Stale (min)"
+                    },
+                    {
+                      "entity": "input_datetime.home_auto_wake_time",
+                      "name": "Wake Time"
+                    },
+                    {
+                      "entity": "input_datetime.home_auto_dim_after",
+                      "name": "Dim After"
+                    },
+                    {
+                      "entity": "input_datetime.home_auto_outdoor_off",
+                      "name": "Outdoor Off"
+                    },
+                    {
+                      "entity": "input_text.tv_jellyfin_app_package",
+                      "name": "Jellyfin Pkg"
+                    },
+                    {
+                      "entity": "input_text.tv_adb_entity",
+                      "name": "ADB Entity"
+                    },
+                    {
+                      "entity": "input_text.tv_jellyfin_launch_worked",
+                      "name": "Worked Method"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Home & Presence Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.home_auto_arrival_lights",
+                      "name": "Arrival Lights"
+                    },
+                    {
+                      "entity": "automation.home_auto_wake_time",
+                      "name": "Wake Time"
+                    },
+                    {
+                      "entity": "automation.home_auto_living_room_lights_on_when_occupied",
+                      "name": "Living On"
+                    },
+                    {
+                      "entity": "automation.home_auto_living_room_lights_off_when_empty",
+                      "name": "Living Off"
+                    },
+                    {
+                      "entity": "automation.home_auto_living_room_lights_turned_off_by_hand",
+                      "name": "Living Manual Off"
+                    },
+                    {
+                      "entity": "automation.home_auto_bedroom_light_on_when_occupied",
+                      "name": "Bed On"
+                    },
+                    {
+                      "entity": "automation.home_auto_bedroom_light_off_when_empty",
+                      "name": "Bed Off"
+                    },
+                    {
+                      "entity": "automation.home_auto_bedroom_light_turned_off_by_hand",
+                      "name": "Bed Manual Off"
+                    },
+                    {
+                      "entity": "automation.home_auto_bedroom_fan_on_when_warm_and_occupied",
+                      "name": "Bed Fan On"
+                    },
+                    {
+                      "entity": "automation.home_auto_bedroom_fan_off_when_cool_or_empty",
+                      "name": "Bed Fan Off"
+                    },
+                    {
+                      "entity": "automation.home_auto_bedroom_movie_mode_on",
+                      "name": "Bed Movie On"
+                    },
+                    {
+                      "entity": "automation.home_auto_bedroom_movie_mode_off",
+                      "name": "Bed Movie Off"
+                    },
+                    {
+                      "entity": "automation.home_auto_bedroom_movie_mode_resets_when_empty",
+                      "name": "Bed Movie Reset"
+                    },
+                    {
+                      "entity": "automation.home_auto_projector_playing_starts_bedroom_movie_mode",
+                      "name": "Proj Starts Movie"
+                    },
+                    {
+                      "entity": "automation.home_auto_projector_stopped_ends_bedroom_movie_mode",
+                      "name": "Proj Ends Movie"
+                    },
+                    {
+                      "entity": "automation.home_auto_projector_still_playing_in_empty_bedroom",
+                      "name": "Proj Empty Alert"
+                    },
+                    {
+                      "entity": "automation.home_auto_dim_living_room_when_shield_plays",
+                      "name": "Dim on Shield"
+                    },
+                    {
+                      "entity": "automation.home_auto_restore_living_room_after_shield_stops",
+                      "name": "Restore After Shield"
+                    },
+                    {
+                      "entity": "automation.home_auto_tv_off_when_living_room_empty",
+                      "name": "TV Off (Empty)"
+                    },
+                    {
+                      "entity": "automation.home_auto_manual_override_clears",
+                      "name": "Override Clears"
+                    },
+                    {
+                      "entity": "automation.home_auto_outdoor_lights_on_at_sunset",
+                      "name": "Hallway & Clock Sunset"
+                    },
+                    {
+                      "entity": "automation.home_auto_outdoor_lights_off_at_set_time",
+                      "name": "Hallway & Clock Off"
+                    },
+                    {
+                      "entity": "automation.home_auto_everything_off_when_everyone_leaves",
+                      "name": "All Off (Away)"
+                    },
+                    {
+                      "entity": "automation.home_auto_left_on_prompt_and_auto_off",
+                      "name": "Left-On Prompt"
+                    },
+                    {
+                      "entity": "automation.home_auto_weather_alert_takes_over_tv",
+                      "name": "Weather on TV"
+                    },
+                    {
+                      "entity": "automation.home_auto_ble_proxy_offline_alert",
+                      "name": "Proxy Offline"
+                    },
+                    {
+                      "entity": "automation.home_auto_karl_phone_beacon_stopped_alert",
+                      "name": "Beacon Karl"
+                    },
+                    {
+                      "entity": "automation.home_auto_tascha_phone_beacon_stopped_alert",
+                      "name": "Beacon Tascha"
+                    },
+                    {
+                      "entity": "automation.home_assistant_restart_notification",
+                      "name": "HA Restart Notice"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Doorbell & Aquarium Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.doorbell_someone_rang",
+                      "name": "Someone Rang"
+                    },
+                    {
+                      "entity": "automation.doorbell_package_delivered",
+                      "name": "Pkg Delivered"
+                    },
+                    {
+                      "entity": "automation.doorbell_package_waiting_when_you_get_home",
+                      "name": "Pkg Waiting"
+                    },
+                    {
+                      "entity": "automation.doorbell_chime_follows_home_base",
+                      "name": "Chime Follows Base"
+                    },
+                    {
+                      "entity": "automation.doorbell_enable_alexa_security_alerts_after_startup",
+                      "name": "Alexa Sec Boot"
+                    },
+                    {
+                      "entity": "automation.aquarium_ai_observer_hourly_check",
+                      "name": "Tank AI Check"
+                    },
+                    {
+                      "entity": "automation.aquarium_care_water_temperature_warning",
+                      "name": "Tank Temp Warn"
+                    },
+                    {
+                      "entity": "automation.aquarium_care_restore_filter_when_feeding_timer_finishes",
+                      "name": "Feed Filter Watchdog"
+                    },
+                    {
+                      "entity": "automation.aquarium_care_recurring_maintenance_reminders",
+                      "name": "Tank Maint Remind"
+                    },
+                    {
+                      "entity": "automation.aquarium_care_restore_filter_after_ha_restart",
+                      "name": "Tank Filter Boot"
+                    },
+                    {
+                      "entity": "automation.aquarium_care_vacation_daily_check",
+                      "name": "Tank Vac Check"
+                    },
+                    {
+                      "entity": "automation.aquarium_care_vacation_mode_safety",
+                      "name": "Tank Vac Safety"
+                    },
+                    {
+                      "entity": "automation.fluval_source_recovery_sync",
+                      "name": "Fluval Sync"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Home & TV Scripts",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "script.home_all_off",
+                      "name": "All Off"
+                    },
+                    {
+                      "entity": "script.home_goodnight",
+                      "name": "Goodnight"
+                    },
+                    {
+                      "entity": "script.tv_power_on",
+                      "name": "TV On"
+                    },
+                    {
+                      "entity": "script.tv_power_off",
+                      "name": "TV Off"
+                    },
+                    {
+                      "entity": "script.tv_open_jellyfin",
+                      "name": "Open Jellyfin"
+                    },
+                    {
+                      "entity": "script.projector_pause",
+                      "name": "Pause Projector"
+                    },
+                    {
+                      "entity": "script.tv_tune_channel",
+                      "name": "Tune Channel"
+                    },
+                    {
+                      "entity": "script.tv_launch_play_media",
+                      "name": "Launch Play Media"
+                    },
+                    {
+                      "entity": "script.tv_launch_select_source",
+                      "name": "Launch Source"
+                    },
+                    {
+                      "entity": "script.tv_launch_market_link",
+                      "name": "Launch Market"
+                    },
+                    {
+                      "entity": "script.tv_launch_intent_uri",
+                      "name": "Launch Intent"
+                    },
+                    {
+                      "entity": "script.tv_launch_adb",
+                      "name": "Launch ADB"
+                    },
+                    {
+                      "entity": "script.tv_channel_cartoons",
+                      "name": "Ch Cartoons"
+                    },
+                    {
+                      "entity": "script.tv_channel_weather",
+                      "name": "Ch Weather"
+                    },
+                    {
+                      "entity": "script.tv_channel_news",
+                      "name": "Ch News"
+                    },
+                    {
+                      "entity": "script.tv_channel_south_park",
+                      "name": "Ch South Park"
+                    },
+                    {
+                      "entity": "script.tv_channel_star_wars",
+                      "name": "Ch Star Wars"
+                    },
+                    {
+                      "entity": "script.tv_channel_funny_movies",
+                      "name": "Ch Funny"
+                    },
+                    {
+                      "entity": "script.tv_channel_dinos",
+                      "name": "Ch Dinos"
+                    },
+                    {
+                      "entity": "script.tv_channel_pawn_stars",
+                      "name": "Ch Pawn Stars"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Trends & Analytics",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Home Climate & TV Activity (24h)",
+                  "entities": [
+                    {
+                      "entity": "sensor.my_ecobee_temperature",
+                      "name": "Indoor \u00b0F",
+                      "color": "#26c6da"
+                    },
+                    {
+                      "entity": "sensor.tv_playing_today",
+                      "name": "TV Hours Today",
+                      "color": "#ab47bc",
+                      "y_axis": "secondary"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": true,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Climate & Energy",
+          "path": "climate-energy",
+          "icon": "mdi:thermometer",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Climate & Circadian",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.climate_presence_presets",
+                      "name": "Presence Presets"
+                    },
+                    {
+                      "entity": "input_boolean.climate_fan_with_cooling",
+                      "name": "Fan w/ Cooling"
+                    },
+                    {
+                      "entity": "input_boolean.climate_circulate",
+                      "name": "Circulate"
+                    },
+                    {
+                      "entity": "input_boolean.climate_kitchen_fan_humidity",
+                      "name": "Kitchen Humid"
+                    },
+                    {
+                      "entity": "input_boolean.climate_fan_by_ac",
+                      "name": "Fan by AC"
+                    },
+                    {
+                      "entity": "input_boolean.climate_kitchen_fan_auto",
+                      "name": "Kitchen Auto"
+                    },
+                    {
+                      "entity": "input_number.climate_away_delay_minutes",
+                      "name": "Away Delay (m)"
+                    },
+                    {
+                      "entity": "input_number.climate_circulate_diff",
+                      "name": "Circulate Diff"
+                    },
+                    {
+                      "entity": "input_number.climate_humidity_on",
+                      "name": "Humid On %"
+                    },
+                    {
+                      "entity": "input_number.climate_humidity_off",
+                      "name": "Humid Off %"
+                    },
+                    {
+                      "entity": "input_number.climate_kitchen_fan_max_minutes",
+                      "name": "Kitchen Max (m)"
+                    },
+                    {
+                      "entity": "input_boolean.circadian_enabled",
+                      "name": "Circadian"
+                    },
+                    {
+                      "entity": "input_number.circadian_day_kelvin",
+                      "name": "Day (K)"
+                    },
+                    {
+                      "entity": "input_number.circadian_evening_kelvin",
+                      "name": "Evening (K)"
+                    },
+                    {
+                      "entity": "input_number.circadian_night_kelvin",
+                      "name": "Night (K)"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Power Saving & Maintenance",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.home_power_saving",
+                      "name": "Power Saving"
+                    },
+                    {
+                      "entity": "input_boolean.power_save_limit_lights",
+                      "name": "Limit Lights"
+                    },
+                    {
+                      "entity": "input_boolean.power_save_block_hvac",
+                      "name": "Block HVAC"
+                    },
+                    {
+                      "entity": "input_boolean.power_save_block_diffuser",
+                      "name": "Block Diffuser"
+                    },
+                    {
+                      "entity": "input_boolean.power_save_schedule",
+                      "name": "Peak Schedule"
+                    },
+                    {
+                      "entity": "input_boolean.power_save_skip_today",
+                      "name": "Skip Today"
+                    },
+                    {
+                      "entity": "input_boolean.power_save_by_schedule",
+                      "name": "By Schedule"
+                    },
+                    {
+                      "entity": "input_number.power_save_light_minutes",
+                      "name": "Light Limit (m)"
+                    },
+                    {
+                      "entity": "input_number.power_save_min_temp",
+                      "name": "Min Temp"
+                    },
+                    {
+                      "entity": "input_number.power_save_max_temp",
+                      "name": "Max Temp"
+                    },
+                    {
+                      "entity": "input_text.power_save_prev_hvac",
+                      "name": "Prev HVAC"
+                    },
+                    {
+                      "entity": "input_datetime.power_save_peak_start",
+                      "name": "Peak Start"
+                    },
+                    {
+                      "entity": "input_datetime.power_save_peak_end",
+                      "name": "Peak End"
+                    },
+                    {
+                      "entity": "input_boolean.maintenance_alerts",
+                      "name": "Maint Alerts"
+                    },
+                    {
+                      "entity": "input_number.maintenance_battery_threshold",
+                      "name": "Batt Thresh %"
+                    },
+                    {
+                      "entity": "input_number.maintenance_disk_threshold",
+                      "name": "Disk Thresh %"
+                    },
+                    {
+                      "entity": "input_number.maintenance_backup_days",
+                      "name": "Backup Days"
+                    },
+                    {
+                      "entity": "input_text.maintenance_disk_entity",
+                      "name": "Disk Entity"
+                    },
+                    {
+                      "entity": "input_datetime.maintenance_digest_time",
+                      "name": "Digest Time"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Weather Helpers",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.weather_alerts_master",
+                      "name": "Wx Master"
+                    },
+                    {
+                      "entity": "input_boolean.weather_nws",
+                      "name": "NWS"
+                    },
+                    {
+                      "entity": "input_boolean.weather_quakes",
+                      "name": "Quakes"
+                    },
+                    {
+                      "entity": "input_boolean.weather_brief",
+                      "name": "Brief"
+                    },
+                    {
+                      "entity": "input_boolean.weather_conditions",
+                      "name": "Conditions"
+                    },
+                    {
+                      "entity": "input_boolean.weather_pollen",
+                      "name": "Pollen"
+                    },
+                    {
+                      "entity": "input_boolean.weather_sky",
+                      "name": "Sky"
+                    },
+                    {
+                      "entity": "input_boolean.weather_iss",
+                      "name": "ISS"
+                    },
+                    {
+                      "entity": "input_boolean.weather_comfort",
+                      "name": "Comfort"
+                    },
+                    {
+                      "entity": "input_boolean.weather_uv",
+                      "name": "UV"
+                    },
+                    {
+                      "entity": "input_boolean.weather_gdacs",
+                      "name": "GDACS"
+                    },
+                    {
+                      "entity": "input_datetime.weather_brief_time",
+                      "name": "Brief Time"
+                    },
+                    {
+                      "entity": "input_datetime.weather_nws_last_ok",
+                      "name": "NWS Last OK"
+                    },
+                    {
+                      "entity": "input_datetime.weather_usgs_last_ok",
+                      "name": "USGS Last OK"
+                    },
+                    {
+                      "entity": "input_text.weather_nws_seen",
+                      "name": "NWS Seen"
+                    },
+                    {
+                      "entity": "input_text.weather_usgs_seen",
+                      "name": "USGS Seen"
+                    },
+                    {
+                      "entity": "input_text.weather_active_alerts",
+                      "name": "Active Alerts"
+                    },
+                    {
+                      "entity": "input_text.weather_last_quake",
+                      "name": "Last Quake"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Climate & Circadian Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.circadian_update_lamp_color_temperature",
+                      "name": "Circadian Lamps"
+                    },
+                    {
+                      "entity": "automation.climate_ecobee_away_when_everyone_leaves",
+                      "name": "Ecobee Away"
+                    },
+                    {
+                      "entity": "automation.climate_ecobee_back_to_schedule_on_arrival",
+                      "name": "Ecobee Home"
+                    },
+                    {
+                      "entity": "automation.climate_ecobee_sleep_when_sleep_mode_starts",
+                      "name": "Ecobee Sleep"
+                    },
+                    {
+                      "entity": "automation.climate_ecobee_back_to_schedule_when_sleep_mode_ends",
+                      "name": "Ecobee Wake"
+                    },
+                    {
+                      "entity": "automation.climate_bedroom_fan_on_while_ac_cools",
+                      "name": "Bed Fan on AC"
+                    },
+                    {
+                      "entity": "automation.climate_bedroom_fan_off_after_ac_stops",
+                      "name": "Bed Fan Off"
+                    },
+                    {
+                      "entity": "automation.climate_circulate_air_when_rooms_differ",
+                      "name": "Circulate Start"
+                    },
+                    {
+                      "entity": "automation.climate_stop_circulating_air",
+                      "name": "Circulate Stop"
+                    },
+                    {
+                      "entity": "automation.climate_kitchen_fan_on_for_high_humidity",
+                      "name": "Kitchen Fan On"
+                    },
+                    {
+                      "entity": "automation.climate_kitchen_fan_off_when_humidity_drops",
+                      "name": "Kitchen Fan Off"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Power & Maint Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.power_saving_mode_turned_on",
+                      "name": "Power Save On"
+                    },
+                    {
+                      "entity": "automation.power_saving_mode_turned_off",
+                      "name": "Power Save Off"
+                    },
+                    {
+                      "entity": "automation.power_saving_daytime_lights_limit",
+                      "name": "Daytime Lights"
+                    },
+                    {
+                      "entity": "automation.power_saving_keep_the_thermostat_off",
+                      "name": "Keep HVAC Off"
+                    },
+                    {
+                      "entity": "automation.power_saving_keep_the_diffuser_off",
+                      "name": "Keep Diffuser Off"
+                    },
+                    {
+                      "entity": "automation.power_saving_peak_hours_start",
+                      "name": "Peak Start"
+                    },
+                    {
+                      "entity": "automation.power_saving_peak_hours_end",
+                      "name": "Peak End"
+                    },
+                    {
+                      "entity": "automation.power_saving_peak_hours_cancelled",
+                      "name": "Peak Cancelled"
+                    },
+                    {
+                      "entity": "automation.power_saving_peak_hours_check_after_startup",
+                      "name": "Peak Boot Check"
+                    },
+                    {
+                      "entity": "automation.power_saving_schedule_flag_cleared",
+                      "name": "Flag Cleared"
+                    },
+                    {
+                      "entity": "automation.power_saving_skip_today_resets",
+                      "name": "Skip Reset"
+                    },
+                    {
+                      "entity": "automation.power_saving_temperature_warning",
+                      "name": "Temp Warning"
+                    },
+                    {
+                      "entity": "automation.maintenance_daily_digest",
+                      "name": "Daily Digest"
+                    },
+                    {
+                      "entity": "automation.maintenance_backup_stale",
+                      "name": "Backup Stale"
+                    },
+                    {
+                      "entity": "automation.maintenance_disk_space_high",
+                      "name": "Disk High"
+                    },
+                    {
+                      "entity": "automation.maintenance_new_low_battery",
+                      "name": "Low Battery"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Weather Automations & Scripts",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.weather_poll_nws_every_5_min",
+                      "name": "Poll NWS (5m)"
+                    },
+                    {
+                      "entity": "automation.weather_poll_usgs_every_5_min",
+                      "name": "Poll USGS (5m)"
+                    },
+                    {
+                      "entity": "automation.weather_alert_feed_down",
+                      "name": "Feed Down"
+                    },
+                    {
+                      "entity": "automation.weather_morning_brief",
+                      "name": "Morning Brief"
+                    },
+                    {
+                      "entity": "automation.weather_enable_echo_weather_speech_after_startup",
+                      "name": "Echo Speech Boot"
+                    },
+                    {
+                      "entity": "automation.weather_heat_alert",
+                      "name": "Heat Alert"
+                    },
+                    {
+                      "entity": "automation.weather_rain_or_storm_heads_up",
+                      "name": "Rain / Storm"
+                    },
+                    {
+                      "entity": "automation.weather_open_the_windows_nudge",
+                      "name": "Open Windows"
+                    },
+                    {
+                      "entity": "automation.weather_pollen_very_high",
+                      "name": "High Pollen"
+                    },
+                    {
+                      "entity": "automation.weather_uv_very_high",
+                      "name": "High UV"
+                    },
+                    {
+                      "entity": "automation.weather_uv_protection_window_started",
+                      "name": "UV Window"
+                    },
+                    {
+                      "entity": "automation.weather_aurora_visible",
+                      "name": "Aurora Visible"
+                    },
+                    {
+                      "entity": "automation.weather_iss_passing_nearby",
+                      "name": "ISS Overhead"
+                    },
+                    {
+                      "entity": "automation.weather_good_night_for_stargazing",
+                      "name": "Stargazing"
+                    },
+                    {
+                      "entity": "automation.weather_gdacs_disaster_alert",
+                      "name": "GDACS Alert"
+                    },
+                    {
+                      "entity": "script.weather_poll_nws",
+                      "name": "Script: Poll NWS"
+                    },
+                    {
+                      "entity": "script.weather_poll_usgs",
+                      "name": "Script: Poll USGS"
+                    },
+                    {
+                      "entity": "script.weather_morning_brief",
+                      "name": "Script: Brief"
+                    },
+                    {
+                      "entity": "script.weather_test_alert",
+                      "name": "Script: Test Alert"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Kitchen & Media",
+          "path": "kitchen-media",
+          "icon": "mdi:television",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Kitchen & Appliances",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.home_auto_kitchen_lights",
+                      "name": "Kitchen Lights"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_kitchen_dining",
+                      "name": "Kitchen + Dining"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_override_kitchen",
+                      "name": "Kitchen Override"
+                    },
+                    {
+                      "entity": "input_number.home_auto_kitchen_off_minutes",
+                      "name": "Off Delay (m)"
+                    },
+                    {
+                      "entity": "input_number.home_auto_kitchen_night_pct",
+                      "name": "Night Level %"
+                    },
+                    {
+                      "entity": "input_boolean.appliance_alerts",
+                      "name": "Appliance Alerts"
+                    },
+                    {
+                      "entity": "input_boolean.appliance_washer_reminder",
+                      "name": "Washer Remind"
+                    },
+                    {
+                      "entity": "input_boolean.appliance_robot_cleaning_flag",
+                      "name": "Cleaning Flag"
+                    },
+                    {
+                      "entity": "input_boolean.appliance_robot_auto_clean",
+                      "name": "Auto Clean"
+                    },
+                    {
+                      "entity": "input_number.appliance_robot_low_battery",
+                      "name": "Robot Low Batt %"
+                    },
+                    {
+                      "entity": "input_datetime.appliance_washer_last_done",
+                      "name": "Washer Done"
+                    },
+                    {
+                      "entity": "input_datetime.appliance_robot_last_clean",
+                      "name": "Robot Clean"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Streaming & Jellyfin",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.streaming_monitor",
+                      "name": "Monitor"
+                    },
+                    {
+                      "entity": "input_boolean.streaming_free_cpu",
+                      "name": "Free CPU"
+                    },
+                    {
+                      "entity": "input_boolean.streaming_nightly_rebuild",
+                      "name": "Nightly Rebuild"
+                    },
+                    {
+                      "entity": "input_datetime.streaming_rebuild_time",
+                      "name": "Rebuild Time"
+                    },
+                    {
+                      "entity": "input_datetime.streaming_directcast_alert_last",
+                      "name": "Last Alert"
+                    },
+                    {
+                      "entity": "input_text.jellyfin_server_url",
+                      "name": "Jellyfin URL"
+                    },
+                    {
+                      "entity": "input_text.jellyfin_server_url",
+                      "name": "Jellyfin URL"
+                    },
+                    {
+                      "entity": "input_text.jellyfin_server_url",
+                      "name": "Jellyfin URL"
+                    },
+                    {
+                      "entity": "input_text.jellyfin_api_key",
+                      "name": "Jellyfin Key"
+                    },
+                    {
+                      "entity": "input_text.directcast_last_event",
+                      "name": "Last Event"
+                    },
+                    {
+                      "entity": "input_boolean.jellyfin_cinema_mode",
+                      "name": "Cinema Mode"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_living_movie",
+                      "name": "Room Sync"
+                    },
+                    {
+                      "entity": "input_boolean.jellyfin_aquarium_accent",
+                      "name": "Tank Accent"
+                    },
+                    {
+                      "entity": "input_boolean.jellyfin_lighting_session_active",
+                      "name": "Session Active"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Scene Helpers",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.scene_hold",
+                      "name": "Scene Hold"
+                    },
+                    {
+                      "entity": "input_number.scene_hold_minutes",
+                      "name": "Hold (min)"
+                    },
+                    {
+                      "entity": "input_boolean.scene_effect_active",
+                      "name": "Effect Active"
+                    },
+                    {
+                      "entity": "input_number.scene_color_brightness",
+                      "name": "Color Bright %"
+                    },
+                    {
+                      "entity": "input_number.scene_effect_minutes",
+                      "name": "Effect (min)"
+                    },
+                    {
+                      "entity": "input_boolean.scene_party_active",
+                      "name": "Party Active"
+                    },
+                    {
+                      "entity": "input_number.scene_party_minutes",
+                      "name": "Party (min)"
+                    },
+                    {
+                      "entity": "input_boolean.scene_quiet",
+                      "name": "Quiet House"
+                    },
+                    {
+                      "entity": "input_number.scene_quiet_minutes",
+                      "name": "Quiet (min)"
+                    },
+                    {
+                      "entity": "input_number.scene_snack_minutes",
+                      "name": "Snack (min)"
+                    },
+                    {
+                      "entity": "input_boolean.scene_cleaning_starts_robot",
+                      "name": "Clean Starts Robot"
+                    },
+                    {
+                      "entity": "input_boolean.scene_leaving_check_enabled",
+                      "name": "Leaving Check"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Kitchen & Media Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.home_auto_kitchen_lights_on_with_kitchen_motion",
+                      "name": "Kitchen Motion On"
+                    },
+                    {
+                      "entity": "automation.home_auto_kitchen_lights_off_after_no_motion",
+                      "name": "Kitchen Motion Off"
+                    },
+                    {
+                      "entity": "automation.home_auto_kitchen_light_turned_off_by_hand",
+                      "name": "Kitchen Manual Off"
+                    },
+                    {
+                      "entity": "automation.home_auto_kitchen_manual_override_clears",
+                      "name": "Kitchen Override"
+                    },
+                    {
+                      "entity": "automation.appliances_washer_finished",
+                      "name": "Washer Done"
+                    },
+                    {
+                      "entity": "automation.appliances_robot_cleaning_started",
+                      "name": "Robot Started"
+                    },
+                    {
+                      "entity": "automation.appliances_robot_cleaning_finished",
+                      "name": "Robot Done"
+                    },
+                    {
+                      "entity": "automation.appliances_robot_cleans_while_everyone_is_out",
+                      "name": "Robot Away Clean"
+                    },
+                    {
+                      "entity": "automation.appliances_robot_battery_low",
+                      "name": "Robot Low Batt"
+                    },
+                    {
+                      "entity": "automation.appliances_robot_error_or_stuck",
+                      "name": "Robot Stuck"
+                    },
+                    {
+                      "entity": "automation.appliances_clear_stale_cleaning_flag",
+                      "name": "Clear Clean Flag"
+                    },
+                    {
+                      "entity": "automation.jellyfin_cinema_lighting_on",
+                      "name": "Cinema On"
+                    },
+                    {
+                      "entity": "automation.jellyfin_apply_cinema_lighting_when_enabled_during_playback",
+                      "name": "Apply Playback"
+                    },
+                    {
+                      "entity": "automation.jellyfin_apply_room_dim_when_room_sync_is_enabled",
+                      "name": "Apply Room Dim"
+                    },
+                    {
+                      "entity": "automation.jellyfin_apply_optional_aquarium_accent_when_enabled",
+                      "name": "Apply Tank Accent"
+                    },
+                    {
+                      "entity": "automation.jellyfin_restore_lighting_when_playback_stops",
+                      "name": "Restore on Stop"
+                    },
+                    {
+                      "entity": "automation.jellyfin_restore_when_cinema_mode_is_disabled",
+                      "name": "Restore Cinema Off"
+                    },
+                    {
+                      "entity": "automation.jellyfin_restore_room_when_room_sync_is_disabled",
+                      "name": "Restore Sync Off"
+                    },
+                    {
+                      "entity": "automation.jellyfin_restore_aquarium_accent_when_disabled",
+                      "name": "Restore Tank Off"
+                    },
+                    {
+                      "entity": "automation.streaming_directcasttv_webhook",
+                      "name": "DirectCastTV Hook"
+                    },
+                    {
+                      "entity": "automation.streaming_directcasttv_not_responding",
+                      "name": "DirectCastTV Down"
+                    },
+                    {
+                      "entity": "automation.streaming_directcasttv_not_responding",
+                      "name": "DirectCastTV Down"
+                    },
+                    {
+                      "entity": "automation.streaming_nightly_directcasttv_guide_refresh",
+                      "name": "Nightly Rebuild"
+                    },
+                    {
+                      "entity": "automation.streaming_stop_directcasttv_relays_when_nobody_is_watching",
+                      "name": "Stop Idle Streams"
+                    },
+                    {
+                      "entity": "automation.scene_hold_expires",
+                      "name": "Hold Expires"
+                    },
+                    {
+                      "entity": "automation.scene_leaving_checklist_after_everyone_leaves",
+                      "name": "Leaving Check"
+                    },
+                    {
+                      "entity": "automation.scene_quiet_house_ends",
+                      "name": "Quiet Ends"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Streaming & Jellyfin Scripts",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "script.jellyfin_refresh_guide",
+                      "name": "Refresh Guide"
+                    },
+                    {
+                      "entity": "script.directcast_stop_relays",
+                      "name": "Stop Relays"
+                    },
+                    {
+                      "entity": "script.directcast_sync_chronolists",
+                      "name": "Rebuild Playouts"
+                    },
+                    {
+                      "entity": "script.jellyfin_lighting_enter",
+                      "name": "Enter Cinema"
+                    },
+                    {
+                      "entity": "script.jellyfin_lighting_restore",
+                      "name": "Restore Cinema"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Scene Scripts",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "script.scene_release",
+                      "name": "Release"
+                    },
+                    {
+                      "entity": "script.scene_good_morning",
+                      "name": "Good Morning"
+                    },
+                    {
+                      "entity": "script.scene_sunrise",
+                      "name": "Sunrise"
+                    },
+                    {
+                      "entity": "script.scene_im_home",
+                      "name": "I'm Home"
+                    },
+                    {
+                      "entity": "script.scene_im_leaving",
+                      "name": "I'm Leaving"
+                    },
+                    {
+                      "entity": "script.scene_wind_down",
+                      "name": "Wind Down"
+                    },
+                    {
+                      "entity": "script.scene_sunset_fade",
+                      "name": "Sunset Fade"
+                    },
+                    {
+                      "entity": "script.scene_nap",
+                      "name": "Nap"
+                    },
+                    {
+                      "entity": "script.scene_relax",
+                      "name": "Relax"
+                    },
+                    {
+                      "entity": "script.scene_reading",
+                      "name": "Reading"
+                    },
+                    {
+                      "entity": "script.scene_focus",
+                      "name": "Focus"
+                    },
+                    {
+                      "entity": "script.scene_date_night",
+                      "name": "Date Night"
+                    },
+                    {
+                      "entity": "script.scene_game_time",
+                      "name": "Game Time"
+                    },
+                    {
+                      "entity": "script.scene_movie_night",
+                      "name": "Movie Night"
+                    },
+                    {
+                      "entity": "script.scene_dinner",
+                      "name": "Dinner"
+                    },
+                    {
+                      "entity": "script.scene_party",
+                      "name": "Party"
+                    },
+                    {
+                      "entity": "script.scene_cooking",
+                      "name": "Cooking"
+                    },
+                    {
+                      "entity": "script.scene_night_snack",
+                      "name": "Night Snack"
+                    },
+                    {
+                      "entity": "script.scene_cleaning",
+                      "name": "Cleaning"
+                    },
+                    {
+                      "entity": "script.scene_guests",
+                      "name": "Guests On"
+                    },
+                    {
+                      "entity": "script.scene_guests_leave",
+                      "name": "Guests Off"
+                    },
+                    {
+                      "entity": "script.scene_vacation_start",
+                      "name": "Vacation Start"
+                    },
+                    {
+                      "entity": "script.scene_vacation_end",
+                      "name": "Vacation End"
+                    },
+                    {
+                      "entity": "script.scene_quiet_house",
+                      "name": "Quiet House"
+                    },
+                    {
+                      "entity": "script.scene_bedroom_movie",
+                      "name": "Bed Movie"
+                    },
+                    {
+                      "entity": "script.scene_outdoor_party",
+                      "name": "Backyard"
+                    },
+                    {
+                      "entity": "script.scene_all_lights_on",
+                      "name": "All Lights On"
+                    },
+                    {
+                      "entity": "script.scene_lights_off",
+                      "name": "All Lights Off"
+                    },
+                    {
+                      "entity": "script.scene_leaving_checklist",
+                      "name": "Leaving Checklist"
+                    },
+                    {
+                      "entity": "script.scene_panic",
+                      "name": "Panic"
+                    },
+                    {
+                      "entity": "script.scene_apply",
+                      "name": "Apply (Helper)"
+                    },
+                    {
+                      "entity": "script.scene_diffuser",
+                      "name": "Diffuser (Helper)"
+                    },
+                    {
+                      "entity": "script.scene_color_loop",
+                      "name": "Color Loop"
+                    },
+                    {
+                      "entity": "script.scene_flicker",
+                      "name": "Flicker"
+                    },
+                    {
+                      "entity": "script.scene_fireplace",
+                      "name": "Fireplace"
+                    },
+                    {
+                      "entity": "script.scene_candlelight",
+                      "name": "Candlelight"
+                    },
+                    {
+                      "entity": "script.scene_sunset_glow",
+                      "name": "Sunset Glow"
+                    },
+                    {
+                      "entity": "script.scene_ocean",
+                      "name": "Ocean"
+                    },
+                    {
+                      "entity": "script.scene_forest",
+                      "name": "Forest"
+                    },
+                    {
+                      "entity": "script.scene_aurora",
+                      "name": "Aurora"
+                    },
+                    {
+                      "entity": "script.scene_lava_lamp",
+                      "name": "Lava Lamp"
+                    },
+                    {
+                      "entity": "script.scene_rainbow",
+                      "name": "Rainbow"
+                    },
+                    {
+                      "entity": "script.scene_thunderstorm",
+                      "name": "Thunderstorm"
+                    },
+                    {
+                      "entity": "script.scene_halloween",
+                      "name": "Halloween"
+                    },
+                    {
+                      "entity": "script.scene_thanksgiving",
+                      "name": "Thanksgiving"
+                    },
+                    {
+                      "entity": "script.scene_christmas",
+                      "name": "Christmas"
+                    },
+                    {
+                      "entity": "script.scene_hanukkah",
+                      "name": "Hanukkah"
+                    },
+                    {
+                      "entity": "script.scene_july_4th",
+                      "name": "July 4th"
+                    },
+                    {
+                      "entity": "script.scene_valentines",
+                      "name": "Valentine's"
+                    },
+                    {
+                      "entity": "script.scene_color_red",
+                      "name": "Color Red"
+                    },
+                    {
+                      "entity": "script.scene_color_orange",
+                      "name": "Color Orange"
+                    },
+                    {
+                      "entity": "script.scene_color_yellow",
+                      "name": "Color Yellow"
+                    },
+                    {
+                      "entity": "script.scene_color_green",
+                      "name": "Color Green"
+                    },
+                    {
+                      "entity": "script.scene_color_teal",
+                      "name": "Color Teal"
+                    },
+                    {
+                      "entity": "script.scene_color_blue",
+                      "name": "Color Blue"
+                    },
+                    {
+                      "entity": "script.scene_color_purple",
+                      "name": "Color Purple"
+                    },
+                    {
+                      "entity": "script.scene_color_pink",
+                      "name": "Color Pink"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Routines",
+          "path": "routines",
+          "icon": "mdi:calendar-home",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Arrival, Calendar & Phones",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.arrival_greeting_enabled",
+                      "name": "Greeting"
+                    },
+                    {
+                      "entity": "input_boolean.arrival_greeting_ai",
+                      "name": "AI Greeting"
+                    },
+                    {
+                      "entity": "input_boolean.arrival_greeting_tv",
+                      "name": "TV Greeting"
+                    },
+                    {
+                      "entity": "input_boolean.arrival_greeting_wifi_fallback",
+                      "name": "Wi-Fi Fallback"
+                    },
+                    {
+                      "entity": "input_number.arrival_greeting_delay_minutes",
+                      "name": "Delay (min)"
+                    },
+                    {
+                      "entity": "input_number.arrival_tv_start_hour",
+                      "name": "TV Start (hr)"
+                    },
+                    {
+                      "entity": "input_number.arrival_tv_end_hour",
+                      "name": "TV End (hr)"
+                    },
+                    {
+                      "entity": "input_datetime.arrival_last_karl",
+                      "name": "Last Karl"
+                    },
+                    {
+                      "entity": "input_datetime.arrival_last_tascha",
+                      "name": "Last Tascha"
+                    },
+                    {
+                      "entity": "input_boolean.calendar_modes",
+                      "name": "Cal Modes"
+                    },
+                    {
+                      "entity": "input_boolean.calendar_reminders",
+                      "name": "Cal Reminders"
+                    },
+                    {
+                      "entity": "input_boolean.calendar_vacation_active",
+                      "name": "Cal Vacation"
+                    },
+                    {
+                      "entity": "input_boolean.calendar_guest_active",
+                      "name": "Cal Guest"
+                    },
+                    {
+                      "entity": "input_boolean.phone_alarm_wake",
+                      "name": "Phone Alarm Wake"
+                    },
+                    {
+                      "entity": "input_boolean.phone_sleep_detection",
+                      "name": "Sleep Detection"
+                    },
+                    {
+                      "entity": "input_boolean.phone_sleep_goodnight",
+                      "name": "Sleep Goodnight"
+                    },
+                    {
+                      "entity": "input_number.phone_sleep_confidence_min",
+                      "name": "Sleep Conf Min"
+                    },
+                    {
+                      "entity": "input_number.phone_sleep_minutes",
+                      "name": "Sleep (min)"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Journal & Recovery",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.journal_enabled",
+                      "name": "Journal"
+                    },
+                    {
+                      "entity": "input_boolean.journal_use_ai",
+                      "name": "Journal AI"
+                    },
+                    {
+                      "entity": "input_number.journal_ai_timeout",
+                      "name": "AI Timeout (s)"
+                    },
+                    {
+                      "entity": "input_datetime.journal_time",
+                      "name": "Journal Time"
+                    },
+                    {
+                      "entity": "input_text.journal_highlights",
+                      "name": "Highlights"
+                    },
+                    {
+                      "entity": "input_text.journal_last_entry",
+                      "name": "Last Entry"
+                    },
+                    {
+                      "entity": "input_boolean.post_restart_recovery_enabled",
+                      "name": "Recovery"
+                    },
+                    {
+                      "entity": "input_boolean.post_restart_recovery_startup_reports",
+                      "name": "Startup Reports"
+                    },
+                    {
+                      "entity": "input_number.post_restart_recovery_stabilization_seconds",
+                      "name": "Stabilize (s)"
+                    },
+                    {
+                      "entity": "input_number.post_restart_recovery_timeout_seconds",
+                      "name": "Timeout (s)"
+                    },
+                    {
+                      "entity": "input_datetime.post_restart_recovery_last_audit",
+                      "name": "Last Audit"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_last_result",
+                      "name": "Last Result"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_last_start",
+                      "name": "Last Start"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_last_host_boot",
+                      "name": "Last Host Boot"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_host_boot_entity",
+                      "name": "Boot Entity"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_critical_entities",
+                      "name": "Critical Entities"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_critical_entities_2",
+                      "name": "Critical Entities 2"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_critical_automations",
+                      "name": "Critical Autos"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_recent_history",
+                      "name": "Recovery History"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Routine & Sports Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.arrival_spoken_welcome_and_tv",
+                      "name": "Welcome & TV"
+                    },
+                    {
+                      "entity": "automation.arrival_enable_alexa_general_alerts_after_startup",
+                      "name": "Alexa Gen Boot"
+                    },
+                    {
+                      "entity": "automation.calendar_event_starts_sets_vacation_or_guest_mode",
+                      "name": "Cal Event Start"
+                    },
+                    {
+                      "entity": "automation.calendar_event_ends_clears_vacation_or_guest_mode",
+                      "name": "Cal Event End"
+                    },
+                    {
+                      "entity": "automation.calendar_reminder_15_minutes_before",
+                      "name": "Cal 15m Remind"
+                    },
+                    {
+                      "entity": "automation.calendar_sync_modes_after_startup",
+                      "name": "Cal Boot Sync"
+                    },
+                    {
+                      "entity": "automation.journal_write_today_s_entry",
+                      "name": "Write Journal"
+                    },
+                    {
+                      "entity": "automation.journal_reset_for_a_new_day",
+                      "name": "Journal Reset"
+                    },
+                    {
+                      "entity": "automation.journal_count_doorbell_packages_appliances",
+                      "name": "Count Events"
+                    },
+                    {
+                      "entity": "automation.journal_log_alarm_changes",
+                      "name": "Log Alarms"
+                    },
+                    {
+                      "entity": "automation.journal_log_arrivals_and_departures",
+                      "name": "Log Arrivals"
+                    },
+                    {
+                      "entity": "automation.journal_log_notifications",
+                      "name": "Log Notify"
+                    },
+                    {
+                      "entity": "automation.phones_alarm_time_ends_sleep_mode",
+                      "name": "Alarm Ends Sleep"
+                    },
+                    {
+                      "entity": "automation.phones_sleep_detected",
+                      "name": "Sleep Detected"
+                    },
+                    {
+                      "entity": "automation.phones_wake_ramp_before_next_alarm",
+                      "name": "Wake Ramp"
+                    },
+                    {
+                      "entity": "automation.post_restart_recovery_startup_audit",
+                      "name": "Startup Audit"
+                    },
+                    {
+                      "entity": "automation.sports_game_start",
+                      "name": "Sports Start"
+                    },
+                    {
+                      "entity": "automation.sports_halftime",
+                      "name": "Sports Halftime"
+                    },
+                    {
+                      "entity": "automation.sports_final",
+                      "name": "Sports Final"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Routine Scripts",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "script.journal_write_now",
+                      "name": "Write Journal"
+                    },
+                    {
+                      "entity": "script.journal_add",
+                      "name": "Add Note"
+                    },
+                    {
+                      "entity": "script.journal_ai_write",
+                      "name": "AI Write"
+                    },
+                    {
+                      "entity": "script.journal_publish",
+                      "name": "Publish"
+                    },
+                    {
+                      "entity": "script.sports_notify",
+                      "name": "Sports Notify"
+                    },
+                    {
+                      "entity": "script.sports_lamp_color",
+                      "name": "Sports Lamp"
+                    },
+                    {
+                      "entity": "script.post_restart_recovery_run_audit",
+                      "name": "Run Audit"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Packages",
+          "path": "packages",
+          "icon": "mdi:apps",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Home & Rooms",
+                  "icon": "mdi:home"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Home Auto",
+                      "icon": "mdi:home-automation",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-automations-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Scenes",
+                      "icon": "mdi:palette",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-scenes-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Color Scenes",
+                      "icon": "mdi:palette-swatch",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-scenes-color-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Extra Scenes",
+                      "icon": "mdi:palette-outline",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-scenes-extra-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Kitchen",
+                      "icon": "mdi:countertop",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-kitchen-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Appliances",
+                      "icon": "mdi:washing-machine",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-appliances-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Circadian",
+                      "icon": "mdi:lightbulb-auto",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-circadian-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Climate",
+                      "icon": "mdi:thermostat",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-climate-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Power Saving",
+                      "icon": "mdi:leaf",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-power-saving-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Calendar",
+                      "icon": "mdi:calendar-month",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-calendar-package/overview"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Presence, Security & Media",
+                  "icon": "mdi:shield-home"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Room Presence",
+                      "icon": "mdi:map-marker-account",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-room-presence-ha-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Arrival",
+                      "icon": "mdi:account-group",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-arrival-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Phone Sensors",
+                      "icon": "mdi:cellphone",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-phone-sensors-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Security",
+                      "icon": "mdi:shield-home",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-security-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Doorbell",
+                      "icon": "mdi:doorbell-video",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-doorbell-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "AI Summary",
+                      "icon": "mdi:brain",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-ai-event-summary/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Notifications",
+                      "icon": "mdi:bell-badge",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-central-notification-system/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Streaming",
+                      "icon": "mdi:server-network",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-streaming-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Jellyfin Lights",
+                      "icon": "mdi:movie-open",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-jellyfin-entertainment-lighting/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Sports",
+                      "icon": "mdi:scoreboard",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-sports-package/overview"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "heading": "Weather, Aquarium & System",
+                  "icon": "mdi:cog"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Weather Alerts",
+                      "icon": "mdi:weather-cloudy-alert",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-weather-alerts-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Tank Care",
+                      "icon": "mdi:fishbowl",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-aquarium-os-care/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Tank AI",
+                      "icon": "mdi:robot",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-aquarium-ai-observer/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Insights",
+                      "icon": "mdi:chart-box",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-insights-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Journal",
+                      "icon": "mdi:book-open-page-variant",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-journal-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Maintenance",
+                      "icon": "mdi:wrench",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-home-maintenance-package/overview"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Recovery",
+                      "icon": "mdi:restart-alert",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-package-post-restart-recovery/overview"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

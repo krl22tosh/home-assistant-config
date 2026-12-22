@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to RomM",
+        "description": "Enter your RomM server URL and credentials so Home Assistant can proxy your ROMs and cover art securely. {error_detail}",
+        "data": {
+          "url": "RomM Server URL (e.g. http://192.168.1.50:8080)",
+          "username": "Username",
+          "password": "Password",
+          "verify_ssl": "Verify SSL certificate",
+          "enable_panel": "Add sidebar Arcade panel",
+          "panel_title": "Sidebar panel title",
+          "panel_icon": "Sidebar panel icon"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the RomM server. Check the URL and network.",
+      "invalid_auth": "Invalid username or password.",
+      "api_error": "RomM returned an unexpected API response. Check the URL and RomM server status.",
+      "unknown": "Unexpected error occurred. Check Home Assistant logs for details."
+    },
+    "abort": {
+      "already_configured": "This RomM server is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "RomM Arcade Options",
+        "data": {
+          "enable_panel": "Show sidebar Arcade panel",
+          "panel_title": "Sidebar panel title",
+          "panel_icon": "Sidebar panel icon",
+          "ejs_cdn": "EmulatorJS data CDN URL",
+          "verify_ssl": "Verify SSL certificate"
+        }
+      }
+    }
+  }
+}

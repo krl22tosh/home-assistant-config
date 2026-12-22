@@ -1,0 +1,188 @@
+# =====================================================================
+# HOME KITCHEN PACKAGE (v1)
+# Put this at: /config/packages/home_kitchen.yaml
+# Needs: home_automations_package.yaml, room_presence_ha_package.yaml
+#
+# The camera and motion sensor named "bonus room" are in the kitchen:
+#   camera.bonus_room, binary_sensor.bonus_room_motion
+# (the entity IDs keep the old name; every label now says Kitchen).
+#
+# Kitchen motion turns light.kitchen_lights (and the LED strip under the
+# cabinets, light.kitchen_led) on when it is dark and off
+# again after a few minutes without motion. Late at night, or in Sleep
+# Mode, only the LED strip comes on, dim. The dining room light
+# (light.dinning_light_2) can join in the evening if you switch that on. A light you switch off by hand is left off while
+# you are still moving around the kitchen (Manual Override).
+# =====================================================================
+
+input_boolean:
+  home_auto_kitchen_lights:
+    name: Kitchen Lights Follow Kitchen Motion
+    icon: mdi:countertop
+    initial: true
+  home_auto_kitchen_dining:
+    name: Dining Light Joins Kitchen Motion (evening)
+    icon: mdi:table-furniture
+    initial: false
+  home_auto_override_kitchen:
+    name: Kitchen Manual Override
+    icon: mdi:hand-back-left
+
+input_number:
+  home_auto_kitchen_off_minutes:
+    name: Kitchen Lights Off After No Motion (min)
+    min: 1
+    max: 30
+    step: 1
+    mode: slider
+    initial: 5
+  home_auto_kitchen_night_pct:
+    name: Kitchen Night Brightness (%)
+    min: 1
+    max: 50
+    step: 1
+    mode: slider
+    unit_of_measurement: "%"
+    initial: 12
+
+automation:
+  - id: home_auto_kitchen_on
+    alias: Home Auto - Kitchen Lights On With Kitchen Motion
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.bonus_room_motion
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_kitchen_lights
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_override_kitchen
+        state: "off"
+      # Someone is home (when nobody is, the security package handles motion)
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+      # Dark: after sunset, or a dark/overcast day
+      - condition: or
+        conditions:
+          - condition: state
+            entity_id: sun.sun
+            state: below_horizon
+          - condition: template
+            value_template: >-
+              {{ is_state('input_boolean.home_auto_overcast_lights', 'on')
+                 and states('weather.kccr') in ['cloudy', 'fog', 'rainy', 'pouring', 'lightning',
+                                                'lightning-rainy', 'snowy', 'snowy-rainy', 'hail'] }}
+    actions:
+      - variables:
+          late: >-
+            {{ is_state('input_boolean.home_auto_sleep_mode', 'on')
+               or now().hour < 5 or (now().hour == 5 and now().minute < 30) }}
+          pct: >-
+            {% if late %}{{ states('input_number.home_auto_kitchen_night_pct') | int(12) }}
+            {% else %}{{ states('sensor.home_auto_target_brightness') | int(60) }}{% endif %}
+      - choose:
+          # Small hours or Sleep Mode: only the LED strip, dim
+          - conditions: "{{ late }}"
+            sequence:
+              - action: light.turn_on
+                target:
+                  entity_id: light.kitchen_led
+                data:
+                  brightness_pct: "{{ pct }}"
+        default:
+          - action: light.turn_on
+            target:
+              entity_id:
+                - light.kitchen_lights
+                - light.kitchen_led
+            data:
+              brightness_pct: "{{ pct }}"
+          - if:
+              - condition: state
+                entity_id: input_boolean.home_auto_kitchen_dining
+                state: "on"
+              - condition: state
+                entity_id: binary_sensor.home_auto_night_dim
+                state: "off"
+            then:
+              - action: light.turn_on
+                target:
+                  entity_id: light.dinning_light_2
+                data:
+                  brightness_pct: "{{ pct }}"
+
+  - id: home_auto_kitchen_off
+    alias: Home Auto - Kitchen Lights Off After No Motion
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.bonus_room_motion
+        to: "off"
+        for:
+          minutes: "{{ states('input_number.home_auto_kitchen_off_minutes') | int(5) }}"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.scene_hold
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_auto_kitchen_lights
+        state: "on"
+    actions:
+      - action: light.turn_off
+        target:
+          entity_id:
+            - light.kitchen_lights
+            - light.kitchen_led
+      - if:
+          - condition: state
+            entity_id: input_boolean.home_auto_kitchen_dining
+            state: "on"
+        then:
+          - action: light.turn_off
+            target:
+              entity_id: light.dinning_light_2
+
+  # A change with no parent context was made by a person, not an automation
+  - id: home_auto_manual_off_kitchen
+    alias: Home Auto - Kitchen Light Turned Off By Hand
+    triggers:
+      - trigger: state
+        entity_id:
+          - light.kitchen_lights
+          - light.kitchen_led
+        from: "on"
+        to: "off"
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.to_state.context.parent_id is none }}"
+      - condition: state
+        entity_id: binary_sensor.bonus_room_motion
+        state: "on"
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.home_auto_override_kitchen
+
+  - id: home_auto_kitchen_override_clear
+    alias: Home Auto - Kitchen Manual Override Clears
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.home_auto_override_kitchen
+        to: "on"
+        for:
+          minutes: "{{ states('input_number.home_auto_override_minutes') | int(45) }}"
+      - trigger: state
+        entity_id: binary_sensor.bonus_room_motion
+        to: "off"
+        for: "00:05:00"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.home_auto_override_kitchen

@@ -1,0 +1,314 @@
+input_boolean:
+  climate_presence_presets:
+    name: Ecobee Follows Presence And Sleep
+    icon: mdi:thermostat-auto
+    initial: true
+  climate_fan_with_cooling:
+    name: Bedroom Fan Runs While AC Cools
+    icon: mdi:fan-auto
+    initial: true
+  climate_circulate:
+    name: Circulate Air Between Rooms (ecobee fan)
+    icon: mdi:fan-clock
+    initial: false
+  climate_kitchen_fan_humidity:
+    name: Kitchen Fan By Humidity
+    icon: mdi:water-percent-alert
+    initial: false
+  climate_fan_by_ac:
+    name: Bedroom Fan Started By AC (internal)
+    icon: mdi:fan
+  climate_kitchen_fan_auto:
+    name: Kitchen Fan Started By Humidity (internal)
+    icon: mdi:fan
+input_number:
+  climate_away_delay_minutes:
+    name: Ecobee Away After Everyone Gone (min)
+    min: 5
+    max: 120
+    step: 5
+    mode: slider
+    initial: 20
+  climate_circulate_diff:
+    name: Circulate When Rooms Differ By (degrees)
+    min: 1
+    max: 10
+    step: 0.5
+    mode: slider
+    initial: 3
+  climate_humidity_on:
+    name: Kitchen Fan On Above (% humidity)
+    min: 40
+    max: 90
+    step: 1
+    mode: slider
+    initial: 60
+  climate_humidity_off:
+    name: Kitchen Fan Off Below (% humidity)
+    min: 30
+    max: 80
+    step: 1
+    mode: slider
+    initial: 52
+  climate_kitchen_fan_max_minutes:
+    name: Kitchen Fan Maximum Run (min)
+    min: 10
+    max: 240
+    step: 10
+    mode: slider
+    initial: 60
+automation:
+- id: climate_away_preset
+  alias: Climate - Ecobee Away When Everyone Leaves
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.anyone_home_ble
+    to: 'off'
+    for:
+      minutes: '{{ states(''input_number.climate_away_delay_minutes'') | int(20) }}'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.home_auto_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.climate_presence_presets
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_guest_mode
+    state: 'off'
+  - condition: state
+    entity_id: input_boolean.home_power_saving
+    state: 'off'
+  - condition: template
+    value_template: '{{ state_attr(''climate.my_ecobee'', ''preset_mode'') != ''away''
+      }}'
+  actions:
+  - action: climate.set_preset_mode
+    target:
+      entity_id: climate.my_ecobee
+    data:
+      preset_mode: away
+    continue_on_error: true
+- id: climate_home_on_arrival
+  alias: Climate - Ecobee Back To Schedule On Arrival
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.anyone_home_ble
+    from: 'off'
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.climate_presence_presets
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_power_saving
+    state: 'off'
+  - condition: template
+    value_template: '{{ state_attr(''climate.my_ecobee'', ''preset_mode'') == ''away''
+      }}'
+  actions:
+  - action: climate.set_preset_mode
+    target:
+      entity_id: climate.my_ecobee
+    data:
+      preset_mode: home
+    continue_on_error: true
+- id: climate_sleep_preset
+  alias: Climate - Ecobee Sleep When Sleep Mode Starts
+  triggers:
+  - trigger: state
+    entity_id: input_boolean.home_auto_sleep_mode
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.climate_presence_presets
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_power_saving
+    state: 'off'
+  actions:
+  - action: climate.set_preset_mode
+    target:
+      entity_id: climate.my_ecobee
+    data:
+      preset_mode: sleep
+    continue_on_error: true
+- id: climate_sleep_ends
+  alias: Climate - Ecobee Back To Schedule When Sleep Mode Ends
+  triggers:
+  - trigger: state
+    entity_id: input_boolean.home_auto_sleep_mode
+    to: 'off'
+  conditions:
+  - condition: state
+    entity_id: input_boolean.climate_presence_presets
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_power_saving
+    state: 'off'
+  - condition: state
+    entity_id: binary_sensor.anyone_home_ble
+    state: 'on'
+  - condition: template
+    value_template: '{{ state_attr(''climate.my_ecobee'', ''preset_mode'') == ''sleep''
+      }}'
+  actions:
+  - action: climate.set_preset_mode
+    target:
+      entity_id: climate.my_ecobee
+    data:
+      preset_mode: home
+    continue_on_error: true
+- id: climate_fan_with_ac_on
+  alias: Climate - Bedroom Fan On While AC Cools
+  triggers:
+  - trigger: state
+    entity_id: climate.my_ecobee
+    attribute: hvac_action
+    to: cooling
+    for: 00:02:00
+  conditions:
+  - condition: state
+    entity_id: input_boolean.climate_fan_with_cooling
+    state: 'on'
+  - condition: state
+    entity_id: fan.bedroom_light_main_fan
+    state: 'off'
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: binary_sensor.bedroom_occupied
+      state: 'on'
+    - condition: state
+      entity_id: input_boolean.home_auto_sleep_mode
+      state: 'on'
+  actions:
+  - action: input_boolean.turn_on
+    target:
+      entity_id: input_boolean.climate_fan_by_ac
+  - action: fan.turn_on
+    target:
+      entity_id: fan.bedroom_light_main_fan
+    data:
+      percentage: 33
+- id: climate_fan_with_ac_off
+  alias: Climate - Bedroom Fan Off After AC Stops
+  triggers:
+  - trigger: state
+    entity_id: climate.my_ecobee
+    attribute: hvac_action
+    from: cooling
+    for: 00:10:00
+  conditions:
+  - condition: state
+    entity_id: input_boolean.climate_fan_by_ac
+    state: 'on'
+  actions:
+  - if:
+    - condition: template
+      value_template: "{{ is_state('input_boolean.home_auto_bedroom_fan', 'off')\n\
+        \   or is_state('binary_sensor.bedroom_occupied', 'off')\n   or (states('sensor.my_ecobee_temperature')\
+        \ | float(0)) <= (states('input_number.home_auto_fan_on_temp') | float(76))\
+        \ }}"
+    then:
+    - action: fan.turn_off
+      target:
+        entity_id: fan.bedroom_light_main_fan
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.climate_fan_by_ac
+- id: climate_circulate_on
+  alias: Climate - Circulate Air When Rooms Differ
+  triggers:
+  - trigger: template
+    value_template: "{{ ((states('sensor.my_ecobee_temperature') | float(0))\n   \
+      \ - (states('sensor.living_room_lv_ble_proxy_living_room_temperature') | float(0)))\
+      \ | abs\n   >= states('input_number.climate_circulate_diff') | float(3) }}"
+    for: 00:10:00
+  conditions:
+  - condition: state
+    entity_id: input_boolean.climate_circulate
+    state: 'on'
+  - condition: state
+    entity_id: binary_sensor.anyone_home_ble
+    state: 'on'
+  actions:
+  - action: climate.set_fan_mode
+    target:
+      entity_id: climate.my_ecobee
+    data:
+      fan_mode: 'on'
+    continue_on_error: true
+- id: climate_circulate_off
+  alias: Climate - Stop Circulating Air
+  triggers:
+  - trigger: template
+    value_template: "{{ ((states('sensor.my_ecobee_temperature') | float(0))\n   \
+      \ - (states('sensor.living_room_lv_ble_proxy_living_room_temperature') | float(0)))\
+      \ | abs\n   < states('input_number.climate_circulate_diff') | float(3) / 2 }}"
+    for: 00:10:00
+  conditions:
+  - condition: state
+    entity_id: input_boolean.climate_circulate
+    state: 'on'
+  actions:
+  - action: climate.set_fan_mode
+    target:
+      entity_id: climate.my_ecobee
+    data:
+      fan_mode: auto
+    continue_on_error: true
+- id: climate_kitchen_fan_on
+  alias: Climate - Kitchen Fan On For High Humidity
+  mode: restart
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.my_ecobee_humidity
+    above: input_number.climate_humidity_on
+    for: 00:10:00
+  conditions:
+  - condition: state
+    entity_id: input_boolean.climate_kitchen_fan_humidity
+    state: 'on'
+  - condition: state
+    entity_id: switch.kitchen_fan_2
+    state: 'off'
+  actions:
+  - action: input_boolean.turn_on
+    target:
+      entity_id: input_boolean.climate_kitchen_fan_auto
+  - action: switch.turn_on
+    target:
+      entity_id: switch.kitchen_fan_2
+  - delay:
+      minutes: '{{ states(''input_number.climate_kitchen_fan_max_minutes'') | int(60)
+        }}'
+  - if:
+    - condition: state
+      entity_id: input_boolean.climate_kitchen_fan_auto
+      state: 'on'
+    then:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.kitchen_fan_2
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.climate_kitchen_fan_auto
+- id: climate_kitchen_fan_off
+  alias: Climate - Kitchen Fan Off When Humidity Drops
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.my_ecobee_humidity
+    below: input_number.climate_humidity_off
+    for: 00:10:00
+  conditions:
+  - condition: state
+    entity_id: input_boolean.climate_kitchen_fan_auto
+    state: 'on'
+  actions:
+  - action: switch.turn_off
+    target:
+      entity_id: switch.kitchen_fan_2
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.climate_kitchen_fan_auto

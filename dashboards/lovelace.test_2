@@ -1,0 +1,3667 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.test_2",
+  "data": {
+    "config": {
+      "views": [
+        {
+          "title": "COM//CEN",
+          "path": "home",
+          "type": "sections",
+          "max_columns": 4,
+          "icon": "mdi:monitor-dashboard",
+          "card_mod": {
+            "style": "ha-app-layout, hui-view, .view {\n  background: radial-gradient(1200px 800px at 20% 10%, rgba(0,255,128,0.12), transparent 60%),\n              radial-gradient(1000px 700px at 80% 20%, rgba(0,180,255,0.10), transparent 55%),\n              #050505 !important;\n}\n#view { --masonry-view-card-margin: 10px; }\n"
+          },
+          "badges": [
+            {
+              "type": "entity",
+              "show_name": false,
+              "show_state": true,
+              "show_icon": true,
+              "entity": "weather.kccr"
+            },
+            {
+              "type": "entity",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true,
+              "entity": "sensor.my_ecobee_temperature",
+              "name": "eco temp",
+              "show_entity_picture": false
+            },
+            {
+              "type": "entity",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true,
+              "name": "Living temp",
+              "entity": "sensor.livingroom_temperature"
+            },
+            {
+              "type": "entity",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true,
+              "entity": "sensor.weathersense_feels_like_temperature",
+              "name": "feels like"
+            },
+            {
+              "type": "entity",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true,
+              "entity": "sensor.my_ecobee_humidity",
+              "name": "eco humidity"
+            },
+            {
+              "type": "entity",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true,
+              "entity": "sensor.dynamic_weather_karl_weather_tracker_air_quality_aqi",
+              "name": "aqi"
+            },
+            {
+              "type": "entity",
+              "entity": "binary_sensor.backdoor_motion_detected",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "binary_sensor.front_door_motion_detected",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true,
+              "entity": "person.member_1",
+              "icon": "mdi:account-cowboy-hat"
+            },
+            {
+              "type": "entity",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true,
+              "entity": "person.member_2",
+              "icon": "mdi:face-woman-shimmer"
+            }
+          ],
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "\ud83c\udfe0 QUICK CONTROLS",
+                  "card_mod": {
+                    "style": "ha-card {\n  border: 1px solid rgba(0,255,170,0.35) !important;\n  background: linear-gradient(180deg, rgba(0,25,15,0.75), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important;\n  position: relative;\n}\n.title { \n  color: #00FFaa !important; \n  font-family: monospace !important;\n  letter-spacing: 2px; \n  font-weight: bold;\n}\n.subtitle {\n  font-family: monospace !important;\n  letter-spacing: 1px;\n}\n"
+                  }
+                },
+                {
+                  "states": [
+                    "arm_home",
+                    "arm_away",
+                    "arm_night"
+                  ],
+                  "type": "alarm-panel",
+                  "entity": "alarm_control_panel.home_base"
+                },
+                {
+                  "type": "grid",
+                  "cards": [
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.kitchen_lights",
+                      "content_info": "name",
+                      "use_light_color": true,
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          }
+                        ]
+                      },
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0, 255, 120, 0.22)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(0, 255, 120, 0.35)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(0, 255, 120, 1)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(100, 100, 100, 0.12)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(100, 100, 100, 0.2)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(150, 150, 150, 1)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.living_room_lights",
+                      "content_info": "name",
+                      "use_light_color": true,
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          }
+                        ]
+                      },
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0, 255, 120, 0.22)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(0, 255, 120, 0.35)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(0, 255, 120, 1)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(100, 100, 100, 0.12)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(100, 100, 100, 0.2)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(150, 150, 150, 1)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.outdoor_lights",
+                      "content_info": "name",
+                      "use_light_color": true,
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info",
+                        "haptic": "light"
+                      },
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          },
+                          {
+                            "cursor": "pointer"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "font-size": "9px"
+                          },
+                          {
+                            "opacity": 0.6
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0, 255, 120, 0.22)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(0, 255, 120, 0.35)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(0, 255, 120, 1)"
+                              }
+                            ],
+                            "name": [
+                              {
+                                "color": "var(--accent-color)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(100, 100, 100, 0.12)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(100, 100, 100, 0.2)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(150, 150, 150, 1)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.tp_link_smart_dimmer_d16a",
+                      "content_info": "name",
+                      "use_light_color": true,
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info",
+                        "haptic": "light"
+                      },
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          },
+                          {
+                            "cursor": "pointer"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "font-size": "9px"
+                          },
+                          {
+                            "opacity": 0.6
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0, 255, 120, 0.22)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(0, 255, 120, 0.35)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(0, 255, 120, 1)"
+                              }
+                            ],
+                            "name": [
+                              {
+                                "color": "var(--accent-color)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(100, 100, 100, 0.12)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(100, 100, 100, 0.2)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(150, 150, 150, 1)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.bedroom_light_main_light",
+                      "name": "\ud83d\udca1 Fan Light",
+                      "icon": "mdi:lightbulb",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "hold_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#664400,#ffaa00)"
+                              },
+                              {
+                                "box-shadow": "0 0 20px rgba(255,170,0,0.4)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "switch.heartlight",
+                      "name": "heart light",
+                      "icon": "mdi:heart-box-outline",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"i\" \"n\""
+                          },
+                          {
+                            "grid-template-rows": "1fr min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "24px"
+                          },
+                          {
+                            "transition": "all 0.35s ease"
+                          },
+                          {
+                            "backdrop-filter": "blur(8px)"
+                          },
+                          {
+                            "border": "1px solid rgba(255,255,255,0.08)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": 700
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "letter-spacing": "1.5px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "34px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(30,30,80,0.95), rgba(0,140,255,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 28px rgba(0,140,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(25,25,25,0.95), rgba(70,70,70,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 14px rgba(255,255,255,0.08)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.outdoor_lights",
+                      "name": "\ud83c\udf03 Outdoor Lights",
+                      "icon": "mdi:coach-lamp",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#664400,#ffaa00)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "input_boolean.living_room_sync",
+                      "name": "living_room_sync",
+                      "icon": "mdi:weather-lightning-rainy",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"i\" \"n\""
+                          },
+                          {
+                            "grid-template-rows": "1fr min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "24px"
+                          },
+                          {
+                            "transition": "all 0.35s ease"
+                          },
+                          {
+                            "backdrop-filter": "blur(8px)"
+                          },
+                          {
+                            "border": "1px solid rgba(255,255,255,0.08)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": 700
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "letter-spacing": "1.5px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "34px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(30,30,80,0.95), rgba(0,140,255,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 28px rgba(0,140,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(25,25,25,0.95), rgba(70,70,70,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 14px rgba(255,255,255,0.08)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "climate.my_ecobee",
+                      "name": "hvac",
+                      "icon": "mdi:thermometer-alert",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          }
+                        ]
+                      },
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0,255,120,0.25)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(0,255,120,0.35)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(0,255,120,1)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(255,0,0,0.12)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(255,0,0,0.2)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(255,0,0,1)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "fan.bedroom_light_main_fan",
+                      "name": "\ud83c\udf00 Ceiling Fan",
+                      "icon": "mdi:fan",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "hold_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "spin": true,
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#002c5c,#00b4ff)"
+                              },
+                              {
+                                "box-shadow": "0 0 22px rgba(0,180,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "media_player.shield",
+                      "name": "sheild jelly",
+                      "icon": "[[[\n  if (entity.attributes.media_title) return 'mdi:movie-open';\n  return 'mdi:jellyfish';\n]]]\n",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_label": true,
+                      "label": "[[[ return entity.attributes.media_title ? entity.attributes.media_title : 'STANDBY'; ]]]",
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          },
+                          {
+                            "border": "1px solid var(--muthur-accent-color)"
+                          },
+                          {
+                            "background": "rgba(var(--muthur-rgb-dark), 0.4)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "color": "var(--muthur-amber-color)"
+                          }
+                        ],
+                        "label": [
+                          {
+                            "font-size": "9px"
+                          },
+                          {
+                            "opacity": 0.8
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          },
+                          {
+                            "color": "var(--muthur-accent-color)"
+                          }
+                        ]
+                      },
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "playing",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0, 255, 120, 0.15)"
+                              },
+                              {
+                                "box-shadow": "0 0 15px rgba(0, 255, 120, 0.2)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "var(--muthur-success-color)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0, 255, 120, 0.1)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(255, 60, 60, 0.1)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "var(--muthur-alert-color)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "switch.kitchen_fan_2",
+                      "name": "\ud83c\udf00 Kitchen Fan",
+                      "icon": "mdi:fan",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "spin": true,
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#002c5c,#00b4ff)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "sensor.livingroom_temperature",
+                      "name": "\ud83c\udf21\ufe0f livingroom Temp",
+                      "icon": "mdi:thermometer",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          },
+                          {
+                            "background": "[[[\n  const t = parseFloat(entity.state || 0);\n  if (t >= 85) return \"linear-gradient(145deg,#5c0000,#ff0000)\";\n  if (t >= 76) return \"linear-gradient(145deg,#664400,#ffaa00)\";\n  return \"linear-gradient(145deg,#003b1f,#00c853)\";\n]]]\n"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-select-card",
+                  "entity": "select.aquarium_lighting_v2_preset"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "New section",
+                  "icon": "mdi:view-dashboard"
+                },
+                {
+                  "show_current": true,
+                  "show_forecast": true,
+                  "type": "weather-forecast",
+                  "entity": "weather.forecast_home",
+                  "forecast_type": "hourly",
+                  "forecast_slots": 5,
+                  "secondary_info_attribute": "humidity",
+                  "theme": "aurora_reef"
+                },
+                {
+                  "type": "custom:weather-alerts-card",
+                  "entity": "sensor.weatheralerts_east_bay_interior_valleys_caz510_cac013",
+                  "provider": "nws"
+                },
+                {
+                  "type": "markdown",
+                  "title": "\ud83d\udea8 GDACS Alerts",
+                  "content": "type: markdown\ntitle: \ud83d\udea8 GDACS Alerts\ncontent: |\n  {% set alerts = states.geo_location\n      | selectattr('attributes.source', 'defined')\n      | selectattr('attributes.source', 'eq', 'gdacs')\n      | list %}\n\n  {% if alerts | length == 0 %}\n\n  ## \u2705 No GDACS Alerts\n\n  No active GDACS events are currently being reported.\n\n  {% else %}\n\n  {% for alert in alerts %}\n\n  ## \ud83d\udea8 {{ alert.attributes.get('event_type', 'Disaster') }}\n\n  ### {{ alert.name }}\n\n  **\ud83d\udccd Coordinates:**  \n  [{{ alert.attributes.get('latitude') }}, {{ alert.attributes.get('longitude') }}](https://www.google.com/maps/search/?api=1&query={{ alert.attributes.get('latitude') }},{{ alert.attributes.get('longitude') }})\n\n  **\ud83d\udea8 Alert Level:**  \n  {{ alert.attributes.get('alert_level', 'Unknown') }}\n\n  **\ud83d\udcca Severity:**  \n  {{ alert.attributes.get('severity', 'Unknown') }}\n\n  **\ud83c\udf0e Country:**  \n  {{ alert.attributes.get('country', 'Unknown') }}\n\n  **\ud83d\udd25 Area:**  \n  {{ alert.attributes.get('severity', 'Unknown') }}\n\n  **\ud83d\udcdd Description:**  \n  {{ alert.attributes.get('description', 'No description available') }}\n\n  **\ud83d\udc65 Population Affected:**  \n  {{ alert.attributes.get('population', 'Unknown') }}\n\n  **\ud83d\udcc5 Started:**  \n  {{ alert.attributes.get('from_date', 'Unknown') }}\n\n  **\ud83d\udcc5 Ended:**  \n  {{ alert.attributes.get('to_date', 'Unknown') }}\n\n  **\ud83c\udd94 GDACS ID:**  \n  {{ alert.attributes.get('external_id', 'Unknown') }}\n\n  ---\n\n  {% endfor %}\n  {% endif %}"
+                }
+              ]
+            },
+            {
+              "strategy": {
+                "type": "device",
+                "device_id": "c8c55eba4b046803e8dd29b74d924bc3",
+                "categories": [
+                  "control",
+                  "sensor"
+                ],
+                "display": "list",
+                "heading": "device"
+              }
+            }
+          ],
+          "theme": "muthur_system_telemetry",
+          "cards": []
+        },
+        {
+          "title": "HABITAT",
+          "path": "habitat",
+          "type": "sections",
+          "max_columns": 4,
+          "icon": "mdi:sofa",
+          "card_mod": {
+            "style": "ha-app-layout, hui-view, .view {\n  background: radial-gradient(1200px 800px at 20% 10%, rgba(0,255,128,0.12), transparent 60%),\n              radial-gradient(1000px 700px at 80% 20%, rgba(0,180,255,0.10), transparent 55%),\n              #050505 !important;\n}\n#view { --masonry-view-card-margin: 10px; }\n"
+          },
+          "sections": [
+            {
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "\ud83d\udecb\ufe0f LIVING ROOM",
+                  "subtitle": "REC MODULE // ENTERTAINMENT BUS",
+                  "card_mod": {
+                    "style": "ha-card { \n  border: 1px solid rgba(0,180,255,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,15,30,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00B0FF !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
+                  }
+                },
+                {
+                  "type": "grid",
+                  "cards": [
+                    {
+                      "type": "custom:button-card",
+                      "entity": "media_player.shield",
+                      "name": "sheild jelly",
+                      "icon": "[[[\n  if (entity.attributes.media_title) return 'mdi:movie-open';\n  return 'mdi:jellyfish';\n]]]\n",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_label": true,
+                      "label": "[[[ return entity.attributes.media_title ? entity.attributes.media_title : 'STANDBY'; ]]]",
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          },
+                          {
+                            "border": "1px solid var(--muthur-accent-color)"
+                          },
+                          {
+                            "background": "rgba(var(--muthur-rgb-dark), 0.4)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "color": "var(--muthur-amber-color)"
+                          }
+                        ],
+                        "label": [
+                          {
+                            "font-size": "9px"
+                          },
+                          {
+                            "opacity": 0.8
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          },
+                          {
+                            "color": "var(--muthur-accent-color)"
+                          }
+                        ]
+                      },
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "playing",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0, 255, 120, 0.15)"
+                              },
+                              {
+                                "box-shadow": "0 0 15px rgba(0, 255, 120, 0.2)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "var(--muthur-success-color)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0, 255, 120, 0.1)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(255, 60, 60, 0.1)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "var(--muthur-alert-color)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "media_player.echo_plus",
+                      "name": "echo plus",
+                      "icon": "mdi:play",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          },
+                          {
+                            "border": "2px solid"
+                          },
+                          {
+                            "border-color": "[[[\n  if (!entity || !entity.last_changed) return 'rgba(128, 128, 128, 0.5)';\n  const diff = (new Date() - new Date(entity.last_changed)) / 3600000;\n  return diff < 15 ? 'rgba(0, 255, 120, 0.8)' : 'rgba(255, 50, 50, 0.5)';\n]]]\n"
+                          },
+                          {
+                            "background": "[[[\n  if (!entity || !entity.last_changed) return 'rgba(128, 128, 128, 0.05)';\n  const diff = (new Date() - new Date(entity.last_changed)) / 3600000;\n  return diff < 15 ? 'rgba(0, 255, 120, 0.12)' : 'rgba(255, 50, 50, 0.05)';\n]]]\n"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          },
+                          {
+                            "color": "[[[\n  if (!entity || !entity.last_changed) return '#808080';\n  const diff = (new Date() - new Date(entity.last_changed)) / 3600000;\n  return diff < 15 ? '#00FF78' : '#FF5050';\n]]]\n"
+                          }
+                        ]
+                      },
+                      "tap_action": {
+                        "action": "more-info"
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "media_player.55_crystal_uhd_4",
+                      "name": "\ud83d\udda5\ufe0f 55 Crystal UHD",
+                      "icon": "mdi:television",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info",
+                        "haptic": "light"
+                      },
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          },
+                          {
+                            "cursor": "pointer"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "color": "var(--secondary-text-color)"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "font-size": "9px"
+                          },
+                          {
+                            "opacity": 0.6
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0,255,120,0.12)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(0,180,255,0.35)"
+                              }
+                            ],
+                            "name": [
+                              {
+                                "color": "var(--accent-color)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.living_room_lights",
+                      "name": "\ud83d\udca1 Living Lights",
+                      "icon": "mdi:lightbulb",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"i\" \"n\""
+                          },
+                          {
+                            "grid-template-rows": "1fr min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "24px"
+                          },
+                          {
+                            "transition": "all 0.35s ease"
+                          },
+                          {
+                            "backdrop-filter": "blur(8px)"
+                          },
+                          {
+                            "border": "1px solid rgba(255,255,255,0.08)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": 700
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "letter-spacing": "1.5px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "34px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(30,30,80,0.95), rgba(0,140,255,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 28px rgba(0,140,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(25,25,25,0.95), rgba(70,70,70,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 14px rgba(255,255,255,0.08)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "script.lvjelly",
+                      "name": "jellyfin on",
+                      "icon": "mdi:jellyfish",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"i\" \"n\""
+                          },
+                          {
+                            "grid-template-rows": "1fr min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "24px"
+                          },
+                          {
+                            "transition": "all 0.35s ease"
+                          },
+                          {
+                            "backdrop-filter": "blur(8px)"
+                          },
+                          {
+                            "border": "1px solid rgba(255,255,255,0.08)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": 700
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "letter-spacing": "1.5px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "34px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(30,30,80,0.95), rgba(0,140,255,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 28px rgba(0,140,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(25,25,25,0.95), rgba(70,70,70,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 14px rgba(255,255,255,0.08)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "script.lvmediaon",
+                      "name": "lv tv on",
+                      "icon": "mdi:remote-tv",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"i\" \"n\""
+                          },
+                          {
+                            "grid-template-rows": "1fr min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "24px"
+                          },
+                          {
+                            "transition": "all 0.35s ease"
+                          },
+                          {
+                            "backdrop-filter": "blur(8px)"
+                          },
+                          {
+                            "border": "1px solid rgba(255,255,255,0.08)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": 700
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "letter-spacing": "1.5px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "34px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(30,30,80,0.95), rgba(0,140,255,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 28px rgba(0,140,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(25,25,25,0.95), rgba(70,70,70,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 14px rgba(255,255,255,0.08)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "script.vmediaoff",
+                      "name": "lv tv off",
+                      "icon": "mdi:television",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"i\" \"n\""
+                          },
+                          {
+                            "grid-template-rows": "1fr min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "24px"
+                          },
+                          {
+                            "transition": "all 0.35s ease"
+                          },
+                          {
+                            "backdrop-filter": "blur(8px)"
+                          },
+                          {
+                            "border": "1px solid rgba(255,255,255,0.08)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": 700
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "letter-spacing": "1.5px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "34px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(30,30,80,0.95), rgba(0,140,255,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 28px rgba(0,140,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(25,25,25,0.95), rgba(70,70,70,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 14px rgba(255,255,255,0.08)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "\ud83d\udecf\ufe0f BEDROOM",
+                  "subtitle": "HAB MODULE // ENV CONTROL",
+                  "card_mod": {
+                    "style": "ha-card { \n  border: 1px solid rgba(0,180,255,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,15,30,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00B0FF !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
+                  }
+                },
+                {
+                  "type": "grid",
+                  "columns": 3,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:button-card",
+                      "entity": "fan.bedroom_light_main_fan",
+                      "name": "\ud83c\udf00 Ceiling Fan",
+                      "icon": "mdi:fan",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "hold_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "spin": true,
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#002c5c,#00b4ff)"
+                              },
+                              {
+                                "box-shadow": "0 0 22px rgba(0,180,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.bedroom_light_main_light",
+                      "name": "\ud83d\udca1 Fan Light",
+                      "icon": "mdi:lightbulb",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "hold_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#664400,#ffaa00)"
+                              },
+                              {
+                                "box-shadow": "0 0 20px rgba(255,170,0,0.4)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "media_player.hy300pro_2",
+                      "name": "\ud83c\udf9b\ufe0f projector",
+                      "icon": "mdi:remote",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          },
+                          {
+                            "background": "linear-gradient(145deg,#004d4d,#00c2c7)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "switch.heartlight",
+                      "name": "heart light",
+                      "icon": "mdi:heart-box-outline",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"i\" \"n\""
+                          },
+                          {
+                            "grid-template-rows": "1fr min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "24px"
+                          },
+                          {
+                            "transition": "all 0.35s ease"
+                          },
+                          {
+                            "backdrop-filter": "blur(8px)"
+                          },
+                          {
+                            "border": "1px solid rgba(255,255,255,0.08)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": 700
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "letter-spacing": "1.5px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "34px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(30,30,80,0.95), rgba(0,140,255,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 28px rgba(0,140,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(25,25,25,0.95), rgba(70,70,70,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 14px rgba(255,255,255,0.08)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "content": "<font color=\"#ffb000\">### MU/TH/UR 6000 // ATMOSPHERIC DECONTAMINATION ARRAY</font>\n**STATUS:** {% if is_state('fan.bedroom_diffuser_oil_diffuser_mist', 'on') %} <font color=\"#00ff00\">DISPERSING ACTIVE MATRIX</font> {% else %} <font color=\"#ff0000\">IDLE</font> {% endif %}\n"
+                },
+                {
+                  "type": "entities",
+                  "title": "Atmospheric Diffuser (MU/TH/UR)",
+                  "icon": "mdi:scent",
+                  "show_header_toggle": false,
+                  "card_mod": {
+                    "style": "ha-card {\n  background: var(--card-background-color, rgba(28, 28, 38, 0.85));\n  border-radius: 16px;\n  border: 1px solid rgba(179, 136, 255, 0.25);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);\n}\n.card-header {\n  font-weight: 700;\n  color: #b388ff;\n  letter-spacing: 0.5px;\n  padding-bottom: 12px;\n}\n.card-content {\n  padding-top: 0;\n}\n"
+                  },
+                  "entities": [
+                    {
+                      "type": "section",
+                      "label": "Controls & Power"
+                    },
+                    {
+                      "entity": "input_boolean.muthur_diffuser_master_control",
+                      "name": "Master Control",
+                      "icon": "mdi:power-settings",
+                      "card_mod": {
+                        "style": ":host {\n  --paper-item-icon-color: #b388ff;\n}\n"
+                      }
+                    },
+                    {
+                      "entity": "fan.bedroom_diffuser_oil_diffuser_mist",
+                      "name": "Mist Fan",
+                      "icon": "mdi:weather-fog",
+                      "card_mod": {
+                        "style": ":host {\n  --paper-item-icon-color: #00e5ff;\n}\n"
+                      }
+                    },
+                    {
+                      "entity": "light.bedroom_diffuser_bed_diffuser_light",
+                      "name": "Diffuser Light",
+                      "icon": "mdi:lightbulb-outline",
+                      "card_mod": {
+                        "style": ":host {\n  --paper-item-icon-color: #ffd700;\n}\n"
+                      }
+                    },
+                    {
+                      "entity": "switch.bedroom_diffuser",
+                      "name": "Main Power Switch",
+                      "icon": "mdi:toggle-switch-outline"
+                    },
+                    {
+                      "entity": "switch.diffuser_on",
+                      "name": "Diffuser Relay",
+                      "icon": "mdi:air-purifier"
+                    },
+                    {
+                      "entity": "switch.bed_diffuser_on",
+                      "name": "Bed Diffuser Relay",
+                      "icon": "mdi:bed-outline"
+                    },
+                    {
+                      "type": "section",
+                      "label": "Status & Water Level"
+                    },
+                    {
+                      "entity": "binary_sensor.oil_diffuser_diffuser_water_level",
+                      "name": "Water Level",
+                      "icon": "mdi:water-opacity",
+                      "card_mod": {
+                        "style": ":host {\n  --paper-item-icon-color: {{ '#ff5252' if is_state('binary_sensor.oil_diffuser_diffuser_water_level', 'off') else '#29b6f6' }};\n}\n"
+                      }
+                    },
+                    {
+                      "entity": "input_boolean.muthur_diffuser_depletion_fault",
+                      "name": "Hydro Depletion Fault",
+                      "icon": "mdi:alert-rhombus",
+                      "card_mod": {
+                        "style": ":host {\n  --paper-item-icon-color: {{ '#ff1744' if is_state('input_boolean.muthur_diffuser_depletion_fault', 'on') else '#4caf50' }};\n}\n"
+                      }
+                    },
+                    {
+                      "entity": "sensor.oil_diffuser_diffuser_time_left",
+                      "name": "Time Remaining",
+                      "icon": "mdi:timer-sand"
+                    },
+                    {
+                      "entity": "sensor.bedroom_diffuser_oil_diffuser_timer_mode",
+                      "name": "Timer Mode",
+                      "icon": "mdi:clock-outline"
+                    },
+                    {
+                      "entity": "sensor.humidifiers",
+                      "name": "Active Humidifiers",
+                      "icon": "mdi:humidity-high"
+                    },
+                    {
+                      "entity": "input_text.diffuser_last_event",
+                      "name": "Last Event Log",
+                      "icon": "mdi:history"
+                    },
+                    {
+                      "type": "section",
+                      "label": "Settings & Automations"
+                    },
+                    {
+                      "entity": "input_number.muthur_diffuser_runtime_minutes",
+                      "name": "Runtime (Minutes)",
+                      "icon": "mdi:clock-start"
+                    },
+                    {
+                      "entity": "input_number.muthur_diffuser_frequency_per_hour",
+                      "name": "Frequency (Per Hour)",
+                      "icon": "mdi:repeat"
+                    },
+                    {
+                      "entity": "automation.mu_th_ur_diffuser_hydro_depletion_detection",
+                      "name": "Auto: Depletion Detection",
+                      "icon": "mdi:robot-industrial"
+                    },
+                    {
+                      "entity": "automation.mu_th_ur_atmospheric_diffuser_variable_cycle",
+                      "name": "Auto: Variable Cycle",
+                      "icon": "mdi:sync"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.warriors",
+                  "outline": true,
+                  "outline_color": "deeppink"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.49ers",
+                  "outline": true,
+                  "outline_color": "deeppink"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.celtic",
+                  "outline": true,
+                  "outline_color": "deeppink"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.germany",
+                  "outline": true,
+                  "outline_color": "deeppink"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.knicks",
+                  "outline": true,
+                  "outline_color": "deeppink"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.nets",
+                  "outline": true,
+                  "outline_color": "deeppink"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.sf_giants",
+                  "outline": true,
+                  "outline_color": "deeppink"
+                },
+                {
+                  "type": "custom:teamtracker-card",
+                  "entity": "sensor.sharks",
+                  "outline": true,
+                  "outline_color": "deeppink"
+                }
+              ]
+            }
+          ],
+          "theme": "venusian_greenhouse",
+          "cards": []
+        },
+        {
+          "title": "GALLEY",
+          "path": "galley",
+          "type": "sections",
+          "max_columns": 4,
+          "icon": "mdi:stove",
+          "card_mod": {
+            "style": "ha-app-layout, hui-view, .view {\n  background: radial-gradient(1200px 800px at 20% 10%, rgba(0,255,128,0.12), transparent 60%),\n              radial-gradient(1000px 700px at 80% 20%, rgba(0,180,255,0.10), transparent 55%),\n              #050505 !important;\n}\n#view { --masonry-view-card-margin: 10px; }\n"
+          },
+          "sections": [
+            {
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "\ud83c\udf73 KITCHEN",
+                  "subtitle": "GALLEY // CLIMATE TELEMETRY",
+                  "card_mod": {
+                    "style": "ha-card { \n  border: 1px solid rgba(0,255,170,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,25,12,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00FFaa !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
+                  }
+                },
+                {
+                  "type": "grid",
+                  "columns": 3,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:button-card",
+                      "entity": "sensor.livingroom_temperature",
+                      "name": "\ud83c\udf21\ufe0f livingroom Temp",
+                      "icon": "mdi:thermometer",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          },
+                          {
+                            "background": "[[[\n  const t = parseFloat(entity.state || 0);\n  if (t >= 85) return \"linear-gradient(145deg,#5c0000,#ff0000)\";\n  if (t >= 76) return \"linear-gradient(145deg,#664400,#ffaa00)\";\n  return \"linear-gradient(145deg,#003b1f,#00c853)\";\n]]]\n"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.kitchen_led",
+                      "name": "Kitchen LED",
+                      "icon": "mdi:led-strip-variant",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#004b23,#38b000)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.entrance_light_2",
+                      "name": "\ud83d\udeaa Entrance",
+                      "icon": "mdi:lightbulb",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#664400,#ffaa00)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "switch.kitchen_lamp",
+                      "name": "\ud83e\ude94 Kitchen Lamp",
+                      "icon": "mdi:lamp",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#664400,#ffaa00)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "switch.kitchen_fan_2",
+                      "name": "\ud83c\udf00 Kitchen Fan",
+                      "icon": "mdi:fan",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "spin": true,
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#002c5c,#00b4ff)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.kitchen_lights",
+                      "name": "\ud83d\udca1 Kitchen Lights",
+                      "icon": "mdi:ceiling-light",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#664400,#ffaa00)"
+                              },
+                              {
+                                "box-shadow": "0 0 20px rgba(255,170,0,0.4)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.dinning_light_2",
+                      "name": "\ud83c\udf7d\ufe0f Dining Light",
+                      "icon": "mdi:chandelier",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#664400,#ffaa00)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "light.outdoor_lights",
+                      "name": "\ud83c\udf03 Outdoor Lights",
+                      "icon": "mdi:coach-lamp",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#664400,#ffaa00)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg,#202020,#505050)"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "22px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:vacuum-agent-dashboard",
+                  "vacuum_entity_id": "vacuum.roborock_q5_pro"
+                },
+                {
+                  "type": "custom:jjs-birthday-card",
+                  "birthdays": [
+                    {
+                      "name": "karl",
+                      "date": "1987-01-22"
+                    }
+                  ],
+                  "days_ahead": 90,
+                  "sort_by": "date",
+                  "show_header": true,
+                  "custom_header": "",
+                  "hide_if_empty": false,
+                  "show_days_indicator": true,
+                  "days_indicator_style": "badge",
+                  "days_badge_bg_color": "#03a9f4",
+                  "days_badge_text_color": "#ffffff",
+                  "days_text_color": "#03a9f4",
+                  "today_color": "#0edd30",
+                  "transparent_background": true,
+                  "card_background": "transparent"
+                },
+                {
+                  "layout": "vertical",
+                  "show_layout_toggle": true,
+                  "max_events": 50,
+                  "days_back": 7,
+                  "time_format": "24h",
+                  "show_header": true,
+                  "filters": {
+                    "categories": [],
+                    "severities": [],
+                    "sources": [],
+                    "entities": [],
+                    "search": "",
+                    "exclude_categories": [],
+                    "exclude_severities": [],
+                    "exclude_sources": [],
+                    "exclude_entities": [],
+                    "exclude_search": ""
+                  },
+                  "grouping": {
+                    "enabled": true,
+                    "window_seconds": 120,
+                    "min_group_size": 3,
+                    "group_by": "category"
+                  },
+                  "appearance": {
+                    "card_height": "400px",
+                    "compact": true,
+                    "show_images": true,
+                    "show_icons": true,
+                    "show_severity_badge": true,
+                    "show_source_badge": false,
+                    "show_category": true,
+                    "animate_new_events": true,
+                    "severity_colors": {
+                      "critical": "#D32F2F",
+                      "warning": "#FF9800",
+                      "info": "#2196F3",
+                      "debug": "#9E9E9E"
+                    }
+                  },
+                  "type": "custom:chronicle-card",
+                  "title": "Home Timeline",
+                  "sources": [
+                    {
+                      "type": "calendar",
+                      "entity": "calendar.family"
+                    },
+                    {
+                      "type": "history",
+                      "name": "Entity State",
+                      "entities": [
+                        "image.backdoor_event_image"
+                      ],
+                      "tap_action": {
+                        "action": "more-info"
+                      }
+                    },
+                    {
+                      "type": "logbook",
+                      "name": "Logbook",
+                      "entities": [
+                        "image.backdoor_event_image"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "theme": "xeno_hive",
+          "cards": []
+        },
+        {
+          "title": "XENO BIOME",
+          "path": "xeno-biome",
+          "type": "sections",
+          "max_columns": 4,
+          "icon": "mdi:fish",
+          "card_mod": {
+            "style": "ha-app-layout, hui-view, .view {\n  background: radial-gradient(1200px 800px at 20% 10%, rgba(0,255,128,0.12), transparent 60%),\n              radial-gradient(1000px 700px at 80% 20%, rgba(0,180,255,0.10), transparent 55%),\n              #050505 !important;\n}\n#view { --masonry-view-card-margin: 10px; }\n"
+          },
+          "sections": [
+            {
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "\ud83c\udf0a AQUATIC BIOSPHERE",
+                  "subtitle": "XENO BIOME // LIFE SUPPORT",
+                  "card_mod": {
+                    "style": "ha-card { \n  border: 1px solid rgba(0,255,170,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,25,12,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00FFaa !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
+                  }
+                },
+                {
+                  "type": "grid",
+                  "cards": [
+                    {
+                      "type": "custom:button-card",
+                      "entity": "input_boolean.storm_active",
+                      "name": "storm_active",
+                      "icon": "mdi:lightning-bolt-circle",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          }
+                        ]
+                      },
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0,255,120,0.22)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(0,255,120,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(255,60,60,0.18)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "input_boolean.aquarium_random_storms",
+                      "name": "aquarium_random_storms",
+                      "icon": "mdi:weather-partly-lightning",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          }
+                        ]
+                      },
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0, 255, 120, 0.22)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(0, 255, 120, 0.35)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(0, 255, 120, 1)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(255, 0, 0, 0.12)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(255, 0, 0, 0.2)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(255, 0, 0, 1)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "switch.glowrium",
+                      "name": "glowrium",
+                      "icon": "mdi:lightning-bolt-circle",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          }
+                        ]
+                      },
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0,255,120,0.25)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(0,255,120,0.35)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(0,255,120,1)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(255,0,0,0.12)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(255,0,0,0.2)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "color": "rgba(255,0,0,1)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "script.aquarium_feeding",
+                      "name": "Feed/NoFiltr",
+                      "icon": "mdi:food",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          },
+                          {
+                            "border": "2px solid"
+                          },
+                          {
+                            "border-color": "[[[\n  if (!entity.last_changed) return 'red';\n  const diff = (new Date() - new Date(entity.last_changed)) / 3600000;\n  return diff > 15 ? 'rgba(0, 255, 120, 0.8)' : 'rgba(255, 0, 0, 0.8)';\n]]]\n"
+                          },
+                          {
+                            "background": "[[[\n  if (!entity.last_changed) return 'rgba(255, 0, 0, 0.1)';\n  const diff = (new Date() - new Date(entity.last_changed)) / 3600000;\n  return diff > 15 ? 'rgba(0, 255, 120, 0.12)' : 'rgba(255, 0, 0, 0.12)';\n]]]\n"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          },
+                          {
+                            "color": "[[[\n  if (!entity.last_changed) return 'red';\n  const diff = (new Date() - new Date(entity.last_changed)) / 3600000;\n  return diff > 15 ? '#00FF78' : '#FF0000';\n]]]\n"
+                          }
+                        ]
+                      },
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "service_data": {
+                          "entity_id": "script.aquarium_feeding"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "switch.fluvalble_bigtank_led_switch",
+                      "name": "fluval",
+                      "icon": "mdi:light-flood-down",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": true,
+                      "tap_action": {
+                        "action": "more-info",
+                        "haptic": "light"
+                      },
+                      "styles": {
+                        "card": [
+                          {
+                            "padding": "6px"
+                          },
+                          {
+                            "cursor": "pointer"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": "bold"
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "color": "var(--secondary-text-color)"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "28px"
+                          }
+                        ],
+                        "state": [
+                          {
+                            "font-size": "9px"
+                          },
+                          {
+                            "opacity": 0.6
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "rgba(0,255,120,0.12)"
+                              },
+                              {
+                                "box-shadow": "0 0 25px rgba(0,180,255,0.35)"
+                              }
+                            ],
+                            "name": [
+                              {
+                                "color": "var(--accent-color)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "script.aos_water_change",
+                      "name": "H2O",
+                      "icon": "mdi:water-sync",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_label": true,
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.aquarium_perform_water_change"
+                      },
+                      "label": "[[[\n  // MUTHUR AQUATIC THREAT LOGIC PRESERVED\n  const nitrate = parseFloat(states['sensor.aquarium_estimated_nitrate']?.state || 0);\n  const manualNitrate = parseFloat(states['input_number.aquarium_nitrate']?.state || 0);\n  const ammonia = parseFloat(states['input_number.aquarium_ammonia']?.state || 0);\n  const ph = parseFloat(states['input_number.aquarium_ph']?.state || 7);\n  const biomass = parseFloat(states['sensor.aquarium_biomass_index']?.state || 0);\n  const wcPercent = parseFloat(states['input_number.aquarium_water_change_percentage']?.state || 0);\n  const lastWC = states['input_datetime.last_water_change']?.state;\n  let days = 0;\n  if (lastWC && lastWC !== 'unknown') days = (Date.now() - new Date(lastWC).getTime()) / 86400000;\n  \n  let score = 0;\n  if (nitrate > 60) score += 50; else if (nitrate > 40) score += 35; else if (nitrate > 25) score += 20; else if (nitrate > 15) score += 8;\n  if (manualNitrate > 50) score += 25; else if (manualNitrate > 25) score += 10;\n  if (ammonia >= 0.5) score += 60; else if (ammonia >= 0.25) score += 35; else if (ammonia > 0.05) score += 10;\n  if (ph < 6.4 || ph > 8.4) score += 20; else if (ph < 6.8 || ph > 8.0) score += 10;\n  if (biomass > 90) score += 20; else if (biomass > 70) score += 10;\n  if (days > 30) score += 35; else if (days > 21) score += 20; else if (days > 14) score += 12; else if (days > 7) score += 5;\n  if (wcPercent >= 50) score -= 20; else if (wcPercent >= 30) score -= 10;\n  \n  score = Math.max(0, Math.min(score, 100));\n  if (score >= 70) return `\ud83d\udea8 CHANGE WATER NOW \u2022 Threat ${score}%`;\n  if (score >= 45) return `\u26a0\ufe0f Water Change Recommended \u2022 ${score}%`;\n  if (score >= 25) return `\ud83d\udfe1 Monitor Closely \u2022 ${score}%`;\n  return `\u2705 Stable Biosphere \u2022 ${score}%`;\n]]]\n",
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"i\" \"n\" \"l\""
+                          },
+                          {
+                            "grid-template-rows": "1fr min-content min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "24px"
+                          },
+                          {
+                            "transition": "all 0.4s ease"
+                          },
+                          {
+                            "backdrop-filter": "blur(8px)"
+                          },
+                          {
+                            "border": "1px solid rgba(255,255,255,0.08)"
+                          },
+                          {
+                            "background": "[[[\n  // MATCHES LOGIC FROM ABOVE\n  const nitrate = parseFloat(states['sensor.aquarium_estimated_nitrate']?.state || 0);\n  const ammonia = parseFloat(states['input_number.aquarium_ammonia']?.state || 0);\n  const biomass = parseFloat(states['sensor.aquarium_biomass_index']?.state || 0);\n  const ph = parseFloat(states['input_number.aquarium_ph']?.state || 7);\n  const lastWC = states['input_datetime.last_water_change']?.state;\n  let days = 0;\n  if (lastWC && lastWC !== 'unknown') days = (Date.now() - new Date(lastWC).getTime()) / 86400000;\n  \n  let score = 0;\n  if (nitrate > 60) score += 50; else if (nitrate > 40) score += 35; else if (nitrate > 25) score += 20;\n  if (ammonia >= 0.5) score += 60; else if (ammonia >= 0.25) score += 35;\n  if (biomass > 90) score += 20; else if (biomass > 70) score += 10;\n  if (ph < 6.4 || ph > 8.4) score += 20;\n  if (days > 30) score += 35; else if (days > 21) score += 20; else if (days > 14) score += 12;\n  \n  if (score >= 70) return \"linear-gradient(145deg, rgba(90,0,0,0.95), rgba(255,0,0,0.75))\";\n  if (score >= 45) return \"linear-gradient(145deg, rgba(90,50,0,0.95), rgba(255,140,0,0.75))\";\n  if (score >= 25) return \"linear-gradient(145deg, rgba(70,70,0,0.95), rgba(220,220,0,0.75))\";\n  return \"linear-gradient(145deg, rgba(0,60,25,0.95), rgba(0,220,120,0.75))\";\n]]]\n"
+                          },
+                          {
+                            "box-shadow": "[[[\n  const nitrate = parseFloat(states['sensor.aquarium_estimated_nitrate']?.state || 0);\n  if (nitrate > 40) return \"0 0 28px rgba(255,0,0,0.55)\";\n  if (nitrate > 25) return \"0 0 24px rgba(255,170,0,0.45)\";\n  return \"0 0 22px rgba(0,255,140,0.35)\";\n]]]\n"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": 700
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "letter-spacing": "1.5px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "label": [
+                          {
+                            "font-size": "10px"
+                          },
+                          {
+                            "padding-top": "4px"
+                          },
+                          {
+                            "color": "rgba(255,255,255,0.92)"
+                          },
+                          {
+                            "white-space": "normal"
+                          },
+                          {
+                            "text-align": "center"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "34px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      },
+                      "extra_styles": "@keyframes muthurPulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.03); }\n  100% { transform: scale(1); }\n}\nha-card { animation: muthurPulse 4s infinite ease-in-out; }\n"
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "input_boolean.notify_aquarium_weather",
+                      "name": "alerts",
+                      "icon": "mdi:weather-lightning-rainy",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"i\" \"n\""
+                          },
+                          {
+                            "grid-template-rows": "1fr min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "24px"
+                          },
+                          {
+                            "transition": "all 0.35s ease"
+                          },
+                          {
+                            "backdrop-filter": "blur(8px)"
+                          },
+                          {
+                            "border": "1px solid rgba(255,255,255,0.08)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": 700
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "letter-spacing": "1.5px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "34px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(30,30,80,0.95), rgba(0,140,255,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 28px rgba(0,140,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(25,25,25,0.95), rgba(70,70,70,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 14px rgba(255,255,255,0.08)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "input_boolean.auto_atmosphere",
+                      "name": "auto_atmosphere",
+                      "icon": "mdi:weather-lightning-rainy",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"i\" \"n\""
+                          },
+                          {
+                            "grid-template-rows": "1fr min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "24px"
+                          },
+                          {
+                            "transition": "all 0.35s ease"
+                          },
+                          {
+                            "backdrop-filter": "blur(8px)"
+                          },
+                          {
+                            "border": "1px solid rgba(255,255,255,0.08)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": 700
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "letter-spacing": "1.5px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "34px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(30,30,80,0.95), rgba(0,140,255,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 28px rgba(0,140,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(25,25,25,0.95), rgba(70,70,70,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 14px rgba(255,255,255,0.08)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:button-card",
+                      "entity": "input_boolean.living_room_sync",
+                      "name": "living_room_sync",
+                      "icon": "mdi:weather-lightning-rainy",
+                      "aspect_ratio": "1/1",
+                      "layout": "vertical",
+                      "show_state": false,
+                      "tap_action": {
+                        "action": "toggle"
+                      },
+                      "styles": {
+                        "grid": [
+                          {
+                            "grid-template-areas": "\"i\" \"n\""
+                          },
+                          {
+                            "grid-template-rows": "1fr min-content"
+                          }
+                        ],
+                        "card": [
+                          {
+                            "padding": "10px"
+                          },
+                          {
+                            "border-radius": "24px"
+                          },
+                          {
+                            "transition": "all 0.35s ease"
+                          },
+                          {
+                            "backdrop-filter": "blur(8px)"
+                          },
+                          {
+                            "border": "1px solid rgba(255,255,255,0.08)"
+                          }
+                        ],
+                        "name": [
+                          {
+                            "font-size": "11px"
+                          },
+                          {
+                            "font-weight": 700
+                          },
+                          {
+                            "text-transform": "uppercase"
+                          },
+                          {
+                            "letter-spacing": "1.5px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ],
+                        "icon": [
+                          {
+                            "width": "34px"
+                          },
+                          {
+                            "color": "white"
+                          }
+                        ]
+                      },
+                      "state": [
+                        {
+                          "value": "on",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(30,30,80,0.95), rgba(0,140,255,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 28px rgba(0,140,255,0.45)"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "value": "off",
+                          "styles": {
+                            "card": [
+                              {
+                                "background": "linear-gradient(145deg, rgba(25,25,25,0.95), rgba(70,70,70,0.75))"
+                              },
+                              {
+                                "box-shadow": "0 0 14px rgba(255,255,255,0.08)"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-select-card",
+                  "entity": "input_select.aquarium_atmosphere",
+                  "name": "Atmosphere Theme",
+                  "icon": "mdi:palette",
+                  "grid_options": {
+                    "columns": 9,
+                    "rows": 2
+                  }
+                }
+              ]
+            }
+          ],
+          "theme": "aetherial_rift",
+          "cards": []
+        },
+        {
+          "title": "INTEL/SEC",
+          "path": "intel-sec",
+          "type": "sections",
+          "max_columns": 4,
+          "icon": "mdi:shield-cross",
+          "card_mod": {
+            "style": "ha-app-layout, hui-view, .view {\n  background: radial-gradient(1200px 800px at 20% 10%, rgba(0,255,128,0.12), transparent 60%),\n              radial-gradient(1000px 700px at 80% 20%, rgba(0,180,255,0.10), transparent 55%),\n              #050505 !important;\n}\n#view { --masonry-view-card-margin: 10px; }\n"
+          },
+          "sections": [
+            {
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "\ud83d\udee1\ufe0f SECURITY OVERWATCH",
+                  "subtitle": "TACTICAL // PERIMETER DEFENSE",
+                  "card_mod": {
+                    "style": "ha-card { \n  border: 1px solid rgba(0,255,170,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,25,12,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00FFaa !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:llmvision-card",
+                  "number_of_days": 24,
+                  "number_of_events": 5,
+                  "language": "en",
+                  "time_format": "24h",
+                  "filter_false_positives": true
+                },
+                {
+                  "type": "custom:llmvision-preview-card",
+                  "language": "en",
+                  "time_format": "12h",
+                  "filter_false_positives": true
+                },
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "\ud83d\udce1 INTEL FEED",
+                  "subtitle": "DATA // GLOBAL COMMS LINK",
+                  "card_mod": {
+                    "style": "ha-card { \n  border: 1px solid rgba(0,255,170,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,25,12,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00FFaa !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:rss-accordion",
+                  "title": "News Aggregator",
+                  "entities": [
+                    "event.concord_ca_pages",
+                    "event.101_cookbooks",
+                    "event.backup_automatic_backup",
+                    "event.global_disaster_services",
+                    "event.nyt_opinion",
+                    "event.nyt_top_stories",
+                    "event.serious_eats_recipes",
+                    "event.us_top_news_and_analysis",
+                    "event.world_news",
+                    "sensor.sky_calendar_event",
+                    "sensor.moon_astro_calendar_event",
+                    "event.world_news"
+                  ],
+                  "max_items": 20,
+                  "max_items_per_entity": 20,
+                  "show_bookmarks": true,
+                  "open_behavior": "all"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "\ud83d\udee0\ufe0f EXPANSION BAY",
+                  "subtitle": "SYSTEM // UNALLOCATED",
+                  "card_mod": {
+                    "style": "ha-card { \n  border: 1px solid rgba(0,180,255,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,15,30,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00B0FF !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
+                  }
+                }
+              ]
+            }
+          ],
+          "theme": "bioluminescent_night",
+          "cards": []
+        },
+        {
+          "type": "sections",
+          "theme": "muthur_server_scripts",
+          "max_columns": 4,
+          "title": "pets",
+          "path": "pets",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:pawsistant-card",
+                  "dog": "raven",
+                  "weight_unit": "lbs"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:pawsistant-card",
+                  "dog": "Stormy",
+                  "weight_unit": "lbs"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "New section",
+                  "icon": "mdi:view-dashboard"
+                }
+              ]
+            }
+          ],
+          "cards": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1001 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_weather",
+  "data": {
+    "config": {
+      "title": "Weather & Alerts",
+      "views": [
+        {
+          "title": "Weather",
+          "path": "weather",
+          "icon": "mdi:weather-partly-cloudy",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Forecast",
+                  "icon": "mdi:weather-partly-cloudy"
+                },
+                {
+                  "type": "weather-forecast",
+                  "entity": "weather.kccr",
+                  "forecast_type": "twice_daily",
+                  "show_current": true,
+                  "show_forecast": true
+                },
+                {
+                  "type": "weather-forecast",
+                  "entity": "weather.kccr",
+                  "forecast_type": "hourly",
+                  "show_current": false,
+                  "show_forecast": true
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Conditions",
+                  "icon": "mdi:thermometer"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.weathersense_feels_like_temperature",
+                  "name": "Feels Like",
+                  "color": "cyan"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.my_ecobee_temperature",
+                  "name": "Bedroom",
+                  "icon": "mdi:bed",
+                  "color": "cyan"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.living_room_lv_ble_proxy_living_room_temperature",
+                  "name": "Living Rm",
+                  "icon": "mdi:sofa",
+                  "color": "cyan"
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "weather.kccr",
+                      "type": "attribute",
+                      "attribute": "humidity",
+                      "name": "Humidity",
+                      "suffix": "%",
+                      "icon": "mdi:water-percent"
+                    },
+                    {
+                      "entity": "weather.kccr",
+                      "type": "attribute",
+                      "attribute": "wind_speed",
+                      "name": "Wind",
+                      "suffix": "mph",
+                      "icon": "mdi:weather-windy"
+                    },
+                    {
+                      "entity": "weather.kccr",
+                      "type": "attribute",
+                      "attribute": "pressure",
+                      "name": "Pressure",
+                      "suffix": "inHg",
+                      "icon": "mdi:gauge"
+                    },
+                    {
+                      "entity": "weather.kccr",
+                      "type": "attribute",
+                      "attribute": "visibility",
+                      "name": "Visibility",
+                      "suffix": "mi",
+                      "icon": "mdi:eye"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "24h Temps & Radar",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "history-graph",
+                  "hours_to_show": 24,
+                  "entities": [
+                    {
+                      "entity": "sensor.weathersense_feels_like_temperature",
+                      "name": "Outside"
+                    },
+                    {
+                      "entity": "sensor.my_ecobee_temperature",
+                      "name": "Bedroom"
+                    },
+                    {
+                      "entity": "sensor.living_room_lv_ble_proxy_living_room_temperature",
+                      "name": "Living Rm"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:weather-radar-card",
+                  "height": "220px",
+                  "wind_source": "ndfd_wind",
+                  "markers": [
+                    {
+                      "entity": "zone.home"
+                    }
+                  ],
+                  "data_source": "NOAA",
+                  "extra_labels": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Alerts",
+          "path": "alerts",
+          "icon": "mdi:alert-octagon",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Active Alerts",
+                  "icon": "mdi:alert-octagon"
+                },
+                {
+                  "type": "markdown",
+                  "title": "NWS",
+                  "content": "{% set a = states('input_text.weather_active_alerts') %} {% if a in ['No active alerts', 'No data yet'] %} \ud83d\udfe2 {{ a }} {% else %} \ud83d\udd34 {{ a }} {% endif %}\nChecked: {{ state_attr('input_datetime.weather_nws_last_ok', 'timestamp') | int(0) | timestamp_custom('%b %-d, %-I:%M %p') }}"
+                },
+                {
+                  "type": "markdown",
+                  "title": "Last Quake",
+                  "content": "{{ states('input_text.weather_last_quake') }}\nChecked: {{ state_attr('input_datetime.weather_usgs_last_ok', 'timestamp') | int(0) | timestamp_custom('%b %-d, %-I:%M %p') }}"
+                },
+                {
+                  "type": "markdown",
+                  "title": "GDACS Nearby",
+                  "content": "{% set ev = states.geo_location | selectattr('attributes.source', 'eq', 'gdacs') | list %}\n{% if ev | length == 0 %}\n\ud83d\udfe2 No active GDACS events nearby\n{% else %}\n{% for s in ev %}\n- **{{ s.attributes.get('event_type', 'Event') }}** ({{ s.attributes.get('alert_level', '?') }}), {{ s.state }} {{ s.attributes.get('unit_of_measurement', '') }} away: {{ s.attributes.get('title', s.name) }}\n{% endfor %}\n{% endif %}"
+                },
+                {
+                  "type": "map",
+                  "geo_location_sources": [
+                    "gdacs"
+                  ],
+                  "entities": [
+                    "zone.home"
+                  ],
+                  "default_zoom": 5,
+                  "hours_to_show": 0,
+                  "aspect_ratio": "16:9"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Alert Details",
+                  "icon": "mdi:text-box-search"
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.nws_alert_count",
+                      "state": "0"
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "\ud83d\udfe2 No active NWS alerts."
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.nws_alert_1",
+                      "state_not": "No alert"
+                    },
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.nws_alert_1",
+                      "state_not": "unavailable"
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "{% set e = 'sensor.nws_alert_1' %}\n### {{ states(e) }}{% if state_attr(e, 'severity') %} ({{ state_attr(e, 'severity') }}){% endif %}\n\n**{{ state_attr(e, 'headline') }}**\n\n**Area:** {{ state_attr(e, 'areaDesc') }}\n{% set until = state_attr(e, 'ends') or state_attr(e, 'expires') %}\n{% if until %}\n**Until:** {{ until | as_timestamp | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n{% endif %}\n\n{{ state_attr(e, 'description') }}\n{% if state_attr(e, 'instruction') %}\n\n**What to do:** {{ state_attr(e, 'instruction') }}\n{% endif %}\n{% if state_attr(e, 'senderName') %}\n\n*{{ state_attr(e, 'senderName') }}*\n{% endif %}"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.nws_alert_2",
+                      "state_not": "No alert"
+                    },
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.nws_alert_2",
+                      "state_not": "unavailable"
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "{% set e = 'sensor.nws_alert_2' %}\n### {{ states(e) }}{% if state_attr(e, 'severity') %} ({{ state_attr(e, 'severity') }}){% endif %}\n\n**{{ state_attr(e, 'headline') }}**\n\n**Area:** {{ state_attr(e, 'areaDesc') }}\n{% set until = state_attr(e, 'ends') or state_attr(e, 'expires') %}\n{% if until %}\n**Until:** {{ until | as_timestamp | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n{% endif %}\n\n{{ state_attr(e, 'description') }}\n{% if state_attr(e, 'instruction') %}\n\n**What to do:** {{ state_attr(e, 'instruction') }}\n{% endif %}\n{% if state_attr(e, 'senderName') %}\n\n*{{ state_attr(e, 'senderName') }}*\n{% endif %}"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.nws_alert_3",
+                      "state_not": "No alert"
+                    },
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.nws_alert_3",
+                      "state_not": "unavailable"
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "{% set e = 'sensor.nws_alert_3' %}\n### {{ states(e) }}{% if state_attr(e, 'severity') %} ({{ state_attr(e, 'severity') }}){% endif %}\n\n**{{ state_attr(e, 'headline') }}**\n\n**Area:** {{ state_attr(e, 'areaDesc') }}\n{% set until = state_attr(e, 'ends') or state_attr(e, 'expires') %}\n{% if until %}\n**Until:** {{ until | as_timestamp | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n{% endif %}\n\n{{ state_attr(e, 'description') }}\n{% if state_attr(e, 'instruction') %}\n\n**What to do:** {{ state_attr(e, 'instruction') }}\n{% endif %}\n{% if state_attr(e, 'senderName') %}\n\n*{{ state_attr(e, 'senderName') }}*\n{% endif %}"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.nws_alert_4",
+                      "state_not": "No alert"
+                    },
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.nws_alert_4",
+                      "state_not": "unavailable"
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "{% set e = 'sensor.nws_alert_4' %}\n### {{ states(e) }}{% if state_attr(e, 'severity') %} ({{ state_attr(e, 'severity') }}){% endif %}\n\n**{{ state_attr(e, 'headline') }}**\n\n**Area:** {{ state_attr(e, 'areaDesc') }}\n{% set until = state_attr(e, 'ends') or state_attr(e, 'expires') %}\n{% if until %}\n**Until:** {{ until | as_timestamp | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n{% endif %}\n\n{{ state_attr(e, 'description') }}\n{% if state_attr(e, 'instruction') %}\n\n**What to do:** {{ state_attr(e, 'instruction') }}\n{% endif %}\n{% if state_attr(e, 'senderName') %}\n\n*{{ state_attr(e, 'senderName') }}*\n{% endif %}"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "numeric_state",
+                      "entity": "sensor.nws_alert_count",
+                      "above": 4
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "More than 4 alerts active. Check notification history below."
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Recent Quakes (7d \u00b7 150 km \u00b7 M2.5+)",
+                  "icon": "mdi:waveform"
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.quake_count",
+                      "state": "0"
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "\ud83d\udfe2 No M2.5+ quakes within 150 km in the last 7 days."
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.quake_1",
+                      "state_not": "No quake"
+                    },
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.quake_1",
+                      "state_not": "unavailable"
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "{% set e = 'sensor.quake_1' %}\n### {{ states(e) }}\n\n**Mag:** {{ state_attr(e, 'mag') }}{% if state_attr(e, 'magType') %} ({{ state_attr(e, 'magType') }}){% endif %}\n\n**When:** {{ ((state_attr(e, 'time') | float(0)) / 1000) | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n\n**Place:** {{ state_attr(e, 'place') }}\n{% if state_attr(e, 'felt') %}\n\n**Felt:** {{ state_attr(e, 'felt') }}\n{% endif %}\n{% if state_attr(e, 'alert') %}\n\n**PAGER:** {{ state_attr(e, 'alert') }}\n{% endif %}\n{% if state_attr(e, 'tsunami') | int(0) == 1 %}\n\n\ud83c\udf0a **Tsunami flag set by NOAA**\n{% endif %}\n\n[USGS event]({{ state_attr(e, 'url') }})"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.quake_2",
+                      "state_not": "No quake"
+                    },
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.quake_2",
+                      "state_not": "unavailable"
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "{% set e = 'sensor.quake_2' %}\n### {{ states(e) }}\n\n**Mag:** {{ state_attr(e, 'mag') }}{% if state_attr(e, 'magType') %} ({{ state_attr(e, 'magType') }}){% endif %}\n\n**When:** {{ ((state_attr(e, 'time') | float(0)) / 1000) | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n\n**Place:** {{ state_attr(e, 'place') }}\n{% if state_attr(e, 'felt') %}\n\n**Felt:** {{ state_attr(e, 'felt') }}\n{% endif %}\n{% if state_attr(e, 'alert') %}\n\n**PAGER:** {{ state_attr(e, 'alert') }}\n{% endif %}\n{% if state_attr(e, 'tsunami') | int(0) == 1 %}\n\n\ud83c\udf0a **Tsunami flag set by NOAA**\n{% endif %}\n\n[USGS event]({{ state_attr(e, 'url') }})"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.quake_3",
+                      "state_not": "No quake"
+                    },
+                    {
+                      "condition": "state_not",
+                      "entity": "sensor.quake_3",
+                      "state_not": "unavailable"
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "{% set e = 'sensor.quake_3' %}\n### {{ states(e) }}\n\n**Mag:** {{ state_attr(e, 'mag') }}{% if state_attr(e, 'magType') %} ({{ state_attr(e, 'magType') }}){% endif %}\n\n**When:** {{ ((state_attr(e, 'time') | float(0)) / 1000) | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n\n**Place:** {{ state_attr(e, 'place') }}\n{% if state_attr(e, 'felt') %}\n\n**Felt:** {{ state_attr(e, 'felt') }}\n{% endif %}\n{% if state_attr(e, 'alert') %}\n\n**PAGER:** {{ state_attr(e, 'alert') }}\n{% endif %}\n{% if state_attr(e, 'tsunami') | int(0) == 1 %}\n\n\ud83c\udf0a **Tsunami flag set by NOAA**\n{% endif %}\n\n[USGS event]({{ state_attr(e, 'url') }})"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Last Alert",
+                  "icon": "mdi:bell-alert"
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "input_text.central_notify_last_category",
+                      "state": "weather"
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "**{{ states('input_text.central_notify_last_title') }}** ({{ states('input_text.central_notify_last_severity') }})\n{{ states('input_text.central_notify_last_message') }}"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state_not",
+                      "entity": "input_text.central_notify_last_category",
+                      "state_not": "weather"
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "content": "Latest notification wasn't a weather alert. See history below."
+                  }
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_text.central_notify_last_status",
+                      "name": "Status"
+                    },
+                    {
+                      "entity": "counter.central_notify_events",
+                      "name": "Sent Count"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Test Weather Alert",
+                  "icon": "mdi:bell-ring",
+                  "icon_color": "red",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.weather_test_alert"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "History",
+                  "icon": "mdi:history"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% for line in states('input_text.central_notify_recent_history').split(' | ') %}\n- {{ line }}\n{% endfor %}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Air & Sky",
+          "path": "sky",
+          "icon": "mdi:telescope",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Pollen",
+                  "icon": "mdi:flower-pollen"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.kleenex_pollen_radar_concord_trees_level",
+                  "name": "Trees",
+                  "icon": "mdi:tree",
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.kleenex_pollen_radar_concord_grass_level",
+                  "name": "Grass",
+                  "icon": "mdi:grass",
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.kleenex_pollen_radar_concord_weeds_level",
+                  "name": "Weeds",
+                  "icon": "mdi:flower-pollen",
+                  "color": "teal"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "UV",
+                  "icon": "mdi:sun-wireless"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.openuv_current_uv_index",
+                  "name": "UV Now",
+                  "icon": "mdi:sun-wireless",
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.openuv_max_uv_index",
+                  "name": "UV Peak",
+                  "icon": "mdi:weather-sunny-alert",
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.openuv_protection_window",
+                  "name": "UV Shield",
+                  "icon": "mdi:shield-sun",
+                  "color": "blue"
+                },
+                {
+                  "type": "heading",
+                  "heading": "Night Sky",
+                  "icon": "mdi:telescope"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.aurora_visibility_visibility_alert",
+                  "name": "Aurora",
+                  "icon": "mdi:weather-night",
+                  "color": "red"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.iss",
+                  "name": "ISS",
+                  "icon": "mdi:satellite-variant",
+                  "color": "teal"
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "weather.astroweather_home",
+                      "type": "attribute",
+                      "attribute": "condition_plain",
+                      "name": "Conditions"
+                    },
+                    {
+                      "entity": "weather.astroweather_home",
+                      "type": "attribute",
+                      "attribute": "condition_percentage",
+                      "name": "Score",
+                      "suffix": "%"
+                    },
+                    {
+                      "entity": "weather.astroweather_home",
+                      "type": "attribute",
+                      "attribute": "cloudcover_percentage",
+                      "name": "Clouds",
+                      "suffix": "%"
+                    },
+                    {
+                      "entity": "weather.astroweather_home",
+                      "type": "attribute",
+                      "attribute": "seeing_percentage",
+                      "name": "Seeing",
+                      "suffix": "%"
+                    },
+                    {
+                      "entity": "weather.astroweather_home",
+                      "type": "attribute",
+                      "attribute": "transparency_percentage",
+                      "name": "Clarity",
+                      "suffix": "%"
+                    },
+                    {
+                      "entity": "weather.astroweather_home",
+                      "type": "attribute",
+                      "attribute": "moon_phase",
+                      "name": "Moon",
+                      "suffix": "%"
+                    },
+                    {
+                      "entity": "weather.astroweather_home",
+                      "type": "attribute",
+                      "attribute": "deepsky_forecast_today_desc",
+                      "name": "Tonight"
+                    },
+                    {
+                      "entity": "weather.astroweather_home",
+                      "type": "attribute",
+                      "attribute": "deepsky_forecast_tomorrow_desc",
+                      "name": "Tomorrow"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Controls",
+          "path": "controls",
+          "icon": "mdi:tune",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Actions",
+                  "icon": "mdi:flash"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Poll NWS",
+                      "icon": "mdi:weather-cloudy-alert",
+                      "icon_color": "primary",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.weather_poll_nws"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Poll USGS",
+                      "icon": "mdi:waveform",
+                      "icon_color": "orange",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.weather_poll_usgs"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Morning Brief",
+                      "icon": "mdi:weather-sunset-up",
+                      "icon_color": "amber",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.weather_morning_brief"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Test Alert",
+                      "icon": "mdi:bell-ring",
+                      "icon_color": "red",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.weather_test_alert"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "heading": "Alert Switches",
+                  "icon": "mdi:toggle-switch"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.weather_alerts_master",
+                      "name": "Master",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.weather_nws",
+                      "name": "NWS",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.weather_quakes",
+                      "name": "Quakes",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.weather_brief",
+                      "name": "Brief",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.weather_conditions",
+                      "name": "Conditions",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.weather_pollen",
+                      "name": "Pollen",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.weather_sky",
+                      "name": "Sky",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.weather_iss",
+                      "name": "ISS",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.weather_comfort",
+                      "name": "Comfort",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.weather_uv",
+                      "name": "UV",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.weather_gdacs",
+                      "name": "GDACS",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Echo, TV & Timing",
+                  "icon": "mdi:account-voice"
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_datetime.weather_brief_time",
+                      "name": "Brief Time"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_weather_normal",
+                      "name": "Alexa Normal"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_weather_warning",
+                      "name": "Alexa Warning"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_weather_info",
+                      "name": "Alexa Info"
+                    },
+                    {
+                      "entity": "input_boolean.home_auto_weather_tv",
+                      "name": "TV Alerts"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_quiet_hours_enabled",
+                      "name": "Quiet Hours"
+                    },
+                    {
+                      "entity": "input_datetime.central_notify_quiet_start",
+                      "name": "Quiet Start"
+                    },
+                    {
+                      "entity": "input_datetime.central_notify_quiet_end",
+                      "name": "Quiet End"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Feed State",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_text.weather_nws_seen",
+                      "name": "NWS Seen"
+                    },
+                    {
+                      "entity": "input_text.weather_usgs_seen",
+                      "name": "USGS Seen"
+                    },
+                    {
+                      "entity": "input_text.weather_active_alerts",
+                      "name": "Active Alerts"
+                    },
+                    {
+                      "entity": "input_text.weather_last_quake",
+                      "name": "Last Quake"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.weather_alert_feed_down",
+                      "name": "Feed Down Alert"
+                    },
+                    {
+                      "entity": "automation.weather_aurora_visible",
+                      "name": "Aurora Visible"
+                    },
+                    {
+                      "entity": "automation.weather_enable_echo_weather_speech_after_startup",
+                      "name": "Echo Speech on Boot"
+                    },
+                    {
+                      "entity": "automation.weather_gdacs_disaster_alert",
+                      "name": "GDACS Alert"
+                    },
+                    {
+                      "entity": "automation.weather_good_night_for_stargazing",
+                      "name": "Stargazing Night"
+                    },
+                    {
+                      "entity": "automation.weather_heat_alert",
+                      "name": "Heat Alert"
+                    },
+                    {
+                      "entity": "automation.weather_iss_passing_nearby",
+                      "name": "ISS Overhead"
+                    },
+                    {
+                      "entity": "automation.weather_morning_brief",
+                      "name": "Morning Brief"
+                    },
+                    {
+                      "entity": "automation.weather_open_the_windows_nudge",
+                      "name": "Open Windows"
+                    },
+                    {
+                      "entity": "automation.weather_poll_nws_every_5_min",
+                      "name": "Poll NWS (5m)"
+                    },
+                    {
+                      "entity": "automation.weather_poll_usgs_every_5_min",
+                      "name": "Poll USGS (5m)"
+                    },
+                    {
+                      "entity": "automation.weather_pollen_very_high",
+                      "name": "High Pollen"
+                    },
+                    {
+                      "entity": "automation.weather_rain_or_storm_heads_up",
+                      "name": "Rain / Storm"
+                    },
+                    {
+                      "entity": "automation.weather_uv_protection_window_started",
+                      "name": "UV Window Start"
+                    },
+                    {
+                      "entity": "automation.weather_uv_very_high",
+                      "name": "High UV"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,534 @@
+# =====================================================================
+# HOME POWER SAVING PACKAGE (v1)
+# Put this at: /config/packages/home_power_saving.yaml
+# Needs: home_climate_package.yaml, home_security_package.yaml,
+#        central_notification_system.yaml
+#
+# One switch: Power Saving Mode (input_boolean.home_power_saving).
+# While it is on:
+#   LIGHTS  when the sun is up, any indoor light that comes on is turned
+#           off again after 5 minutes (adjustable). After sunset lights work
+#           normally. Includes hallway & clock (light.outdoor_lights); aquarium lights excluded.
+#           A light you turn off and on again gets a fresh 5 minutes.
+#   DIFFUSER the living room diffuser (fan.bedroom_diffuser_oil_diffuser_mist) is
+#           switched off and kept off (switch below).
+#   HVAC    the ecobee is set to Off, and anything that tries to turn it
+#           back on (the app, a schedule, a person) is put back to Off. The
+#           ecobee fan is kept on Auto and the air-circulation automation
+#           is paused.
+# When the mode ends, the thermostat returns to the mode it was in before.
+#
+# SAFETY: an off thermostat lets the house get very cold or hot. If the
+# bedroom sensor stays below the minimum or above the maximum temperature
+# below for 10 minutes you get a warning (it does NOT turn HVAC back on by
+# itself; you decide).
+#
+# PEAK HOURS: Power Saving turns itself on Monday to Friday from 17:00 to
+# 20:00 (times adjustable) while "Peak Hours Schedule" is on. It only turns off
+# what the schedule turned on, so a mode you started by hand is left running.
+# "Skip Today" cancels today's window and resets at midnight. Note that in
+# winter the sun is already down by 17:00, so the daylight lights limit does
+# nothing then; the thermostat and diffuser holds still apply.
+#
+# This does not change the scenes: a scene run in daylight while the mode
+# is on has its lights turned off after the time limit like any others.
+# =====================================================================
+
+input_boolean:
+  home_power_saving:
+    name: Power Saving Mode
+    icon: mdi:leaf
+    # no "initial": the mode survives a restart
+  power_save_limit_lights:
+    name: Power Saving Limits Daytime Lights
+    icon: mdi:lightbulb-off-outline
+    initial: true
+  power_save_block_hvac:
+    name: Power Saving Blocks The Thermostat
+    icon: mdi:thermostat-off
+    initial: true
+  power_save_block_diffuser:
+    name: Power Saving Keeps The Diffuser Off
+    icon: mdi:air-humidifier-off
+    initial: true
+  power_save_schedule:
+    name: Peak Hours Schedule (Mon-Fri)
+    icon: mdi:calendar-clock
+    initial: true
+  power_save_skip_today:
+    name: Skip Today's Peak Hours
+    icon: mdi:calendar-remove
+    # resets at midnight
+  # internal: the schedule (not you) turned Power Saving on
+  power_save_by_schedule:
+    name: Power Saving Started By Schedule (internal)
+    icon: mdi:calendar-check
+
+input_number:
+  power_save_light_minutes:
+    name: Daytime Lights Allowed For (min)
+    min: 1
+    max: 60
+    step: 1
+    mode: slider
+    initial: 5
+  power_save_min_temp:
+    name: Warn If Colder Than (degrees)
+    min: 35
+    max: 65
+    step: 1
+    mode: slider
+    initial: 50
+  power_save_max_temp:
+    name: Warn If Hotter Than (degrees)
+    min: 80
+    max: 110
+    step: 1
+    mode: slider
+    initial: 95
+
+input_datetime:
+  power_save_peak_start:
+    name: Peak Hours Start
+    has_date: false
+    has_time: true
+    initial: "17:00:00"
+  power_save_peak_end:
+    name: Peak Hours End
+    has_date: false
+    has_time: true
+    initial: "20:00:00"
+
+input_text:
+  power_save_prev_hvac:
+    name: Thermostat Mode Before Power Saving
+    icon: mdi:thermostat
+    max: 30
+    initial: ""
+
+automation:
+  # ===== TURNING THE MODE ON ==========================================
+  - id: power_save_on
+    alias: Power Saving - Mode Turned On
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.home_power_saving
+        to: "on"
+    actions:
+      # Remember the thermostat mode, then switch it off
+      - if:
+          - condition: state
+            entity_id: input_boolean.power_save_block_hvac
+            state: "on"
+          - condition: template
+            value_template: "{{ states('climate.my_ecobee') not in ['off', 'unavailable', 'unknown'] }}"
+        then:
+          - action: input_text.set_value
+            target:
+              entity_id: input_text.power_save_prev_hvac
+            data:
+              value: "{{ states('climate.my_ecobee') }}"
+          - action: climate.set_hvac_mode
+            target:
+              entity_id: climate.my_ecobee
+            data:
+              hvac_mode: "off"
+            continue_on_error: true
+          - action: climate.set_fan_mode
+            target:
+              entity_id: climate.my_ecobee
+            data:
+              fan_mode: auto
+            continue_on_error: true
+      - if:
+          - condition: state
+            entity_id: input_boolean.power_save_block_diffuser
+            state: "on"
+        then:
+          - action: fan.turn_off
+            target:
+              entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+            continue_on_error: true
+      - action: script.central_notify
+        data:
+          title: "Power saving mode is on"
+          message: >-
+            {% if is_state('input_boolean.power_save_limit_lights', 'on') %}Indoor lights stay on for
+            {{ states('input_number.power_save_light_minutes') | int(5) }} minutes while the sun is up.{% endif %}
+            {% if is_state('input_boolean.power_save_block_hvac', 'on') %} The thermostat is off.{% endif %}
+            {% if is_state('input_boolean.power_save_block_diffuser', 'on') %} The diffuser is off.{% endif %}
+          category: general
+          severity: info
+          ai_rewrite: false
+      # Lights already on right now get the same time limit
+      - if:
+          - condition: state
+            entity_id: input_boolean.power_save_limit_lights
+            state: "on"
+          - condition: state
+            entity_id: sun.sun
+            state: above_horizon
+        then:
+          - delay:
+              minutes: "{{ states('input_number.power_save_light_minutes') | int(5) }}"
+          - if:
+              - condition: state
+                entity_id: input_boolean.home_power_saving
+                state: "on"
+              - condition: state
+                entity_id: sun.sun
+                state: above_horizon
+            then:
+              - repeat:
+                  for_each:
+                    - light.living_room_lights
+                    - light.tp_link_smart_dimmer_d16a
+                    - light.kitchen_lights
+                    - light.kitchen_led
+                    - light.dinning_light_2
+                    - light.entrance_light_2
+                    - light.bedroom_light_main_light
+                    - light.outdoor_lights
+                  sequence:
+                    - if:
+                        - condition: template
+                          value_template: >-
+                            {{ is_state(repeat.item, 'on')
+                               and (now() - (expand(repeat.item) | first).last_changed).total_seconds()
+                                   >= (states('input_number.power_save_light_minutes') | int(5)) * 60 - 5 }}
+                      then:
+                        - action: light.turn_off
+                          target:
+                            entity_id: "{{ repeat.item }}"
+                          continue_on_error: true
+
+  # ===== TURNING THE MODE OFF =========================================
+  - id: power_save_off
+    alias: Power Saving - Mode Turned Off
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.home_power_saving
+        to: "off"
+    actions:
+      - if:
+          - condition: template
+            value_template: >-
+              {{ states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off']
+                 and states('climate.my_ecobee') == 'off' }}
+        then:
+          - action: climate.set_hvac_mode
+            target:
+              entity_id: climate.my_ecobee
+            data:
+              hvac_mode: "{{ states('input_text.power_save_prev_hvac') }}"
+            continue_on_error: true
+      - action: script.central_notify
+        data:
+          title: "Power saving mode is off"
+          message: >-
+            Lights are back to normal.
+            {% if states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off'] %}The thermostat returned to
+            {{ states('input_text.power_save_prev_hvac') | replace('_', ' ') }}.{% endif %}
+          category: general
+          severity: info
+          ai_rewrite: false
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.power_save_prev_hvac
+        data:
+          value: ""
+
+  # ===== DAYTIME LIGHT LIMIT ==========================================
+  - id: power_save_lights_limit
+    alias: Power Saving - Daytime Lights Limit
+    mode: parallel
+    max: 20
+    max_exceeded: silent
+    triggers:
+      - trigger: state
+        entity_id:
+          - light.living_room_lights
+          - light.tp_link_smart_dimmer_d16a
+          - light.kitchen_lights
+          - light.kitchen_led
+          - light.dinning_light_2
+          - light.entrance_light_2
+          - light.bedroom_light_main_light
+          - light.outdoor_lights
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_power_saving
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.power_save_limit_lights
+        state: "on"
+      - condition: state
+        entity_id: sun.sun
+        state: above_horizon
+      # Lights turned on for a security alert are left alone for 15 minutes
+      - condition: template
+        value_template: >-
+          {{ now().timestamp() - (state_attr('input_datetime.security_escalation_last', 'timestamp') | float(0)) > 900 }}
+    actions:
+      - delay:
+          minutes: "{{ states('input_number.power_save_light_minutes') | int(5) }}"
+      # Only if it has really been on for the full time (a light switched off
+      # and on again in between got a fresh timer from its own run)
+      - condition: template
+        value_template: >-
+          {{ is_state(trigger.entity_id, 'on')
+             and is_state('input_boolean.home_power_saving', 'on')
+             and is_state('sun.sun', 'above_horizon')
+             and (now() - (expand(trigger.entity_id) | first).last_changed).total_seconds()
+                 >= (states('input_number.power_save_light_minutes') | int(5)) * 60 - 5 }}
+      - action: light.turn_off
+        target:
+          entity_id: "{{ trigger.entity_id }}"
+        continue_on_error: true
+
+  # ===== HVAC STAYS OFF ===============================================
+  - id: power_save_hvac_enforce
+    alias: Power Saving - Keep The Thermostat Off
+    triggers:
+      - trigger: state
+        entity_id: climate.my_ecobee
+        not_to:
+          - "off"
+          - unavailable
+          - unknown
+      - trigger: state
+        id: fan
+        entity_id: climate.my_ecobee
+        attribute: fan_mode
+        to: "on"
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_power_saving
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.power_save_block_hvac
+        state: "on"
+    actions:
+      - delay: "00:00:20"
+      - if:
+          - condition: template
+            value_template: "{{ states('climate.my_ecobee') not in ['off', 'unavailable', 'unknown'] }}"
+        then:
+          - action: climate.set_hvac_mode
+            target:
+              entity_id: climate.my_ecobee
+            data:
+              hvac_mode: "off"
+            continue_on_error: true
+          - action: script.central_notify
+            data:
+              title: "Thermostat held off"
+              message: "Something turned the thermostat on while Power Saving Mode is on, so it was switched off again."
+              category: general
+              severity: info
+              ai_rewrite: false
+      - if:
+          - condition: template
+            value_template: "{{ state_attr('climate.my_ecobee', 'fan_mode') == 'on' }}"
+        then:
+          - action: climate.set_fan_mode
+            target:
+              entity_id: climate.my_ecobee
+            data:
+              fan_mode: auto
+            continue_on_error: true
+
+  # ===== DIFFUSER STAYS OFF ===========================================
+  - id: power_save_diffuser_enforce
+    alias: Power Saving - Keep The Diffuser Off
+    triggers:
+      - trigger: state
+        entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_power_saving
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.power_save_block_diffuser
+        state: "on"
+    actions:
+      - action: fan.turn_off
+        target:
+          entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+        continue_on_error: true
+
+  # ===== PEAK HOURS SCHEDULE (Mon-Fri) ================================
+  - id: power_save_schedule_start
+    alias: Power Saving - Peak Hours Start
+    triggers:
+      - trigger: time
+        at: input_datetime.power_save_peak_start
+    conditions:
+      - condition: time
+        weekday:
+          - mon
+          - tue
+          - wed
+          - thu
+          - fri
+      - condition: state
+        entity_id: input_boolean.power_save_schedule
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.power_save_skip_today
+        state: "off"
+      # If you already started it by hand, leave it as yours
+      - condition: state
+        entity_id: input_boolean.home_power_saving
+        state: "off"
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.power_save_by_schedule
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.home_power_saving
+
+  - id: power_save_schedule_end
+    alias: Power Saving - Peak Hours End
+    triggers:
+      - trigger: time
+        at: input_datetime.power_save_peak_end
+    conditions:
+      - condition: state
+        entity_id: input_boolean.power_save_by_schedule
+        state: "on"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.home_power_saving
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.power_save_by_schedule
+
+  # Skipping today (or switching the schedule off) during the window ends it now
+  - id: power_save_schedule_cancelled
+    alias: Power Saving - Peak Hours Cancelled
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.power_save_skip_today
+        to: "on"
+      - trigger: state
+        entity_id: input_boolean.power_save_schedule
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.power_save_by_schedule
+        state: "on"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.home_power_saving
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.power_save_by_schedule
+
+  # If you turn Power Saving off yourself, the schedule no longer owns it
+  - id: power_save_schedule_released
+    alias: Power Saving - Schedule Flag Cleared
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.home_power_saving
+        to: "off"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.power_save_by_schedule
+
+  - id: power_save_skip_reset
+    alias: Power Saving - Skip Today Resets
+    triggers:
+      - trigger: time
+        at: "00:05:00"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.power_save_skip_today
+
+  # After a restart, join or leave the peak window correctly
+  - id: power_save_schedule_startup
+    alias: Power Saving - Peak Hours Check After Startup
+    triggers:
+      - trigger: homeassistant
+        event: start
+    actions:
+      - delay: "00:01:30"
+      - variables:
+          in_window: >-
+            {{ now().weekday() < 5
+               and states('input_datetime.power_save_peak_start') <= now().strftime('%H:%M:%S')
+               < states('input_datetime.power_save_peak_end') }}
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ in_window }}"
+              - condition: state
+                entity_id: input_boolean.power_save_schedule
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.power_save_skip_today
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.home_power_saving
+                state: "off"
+            sequence:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.power_save_by_schedule
+              - action: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.home_power_saving
+          - conditions:
+              - condition: template
+                value_template: "{{ not in_window }}"
+              - condition: state
+                entity_id: input_boolean.power_save_by_schedule
+                state: "on"
+            sequence:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.home_power_saving
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.power_save_by_schedule
+
+  # ===== SAFETY =======================================================
+  - id: power_save_temperature_warning
+    alias: Power Saving - Temperature Warning
+    triggers:
+      - trigger: template
+        value_template: >-
+          {% set t = states('sensor.my_ecobee_temperature') | float(0) %}
+          {{ t > 0 and (t < states('input_number.power_save_min_temp') | float(50)
+                        or t > states('input_number.power_save_max_temp') | float(95)) }}
+        for: "00:10:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_power_saving
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.power_save_block_hvac
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ this.attributes.last_triggered is none
+             or (now() - this.attributes.last_triggered).total_seconds() > 10800 }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Power saving: the house is getting extreme"
+          message: >-
+            The bedroom sensor reads {{ states('sensor.my_ecobee_temperature') | float(0) | round(0) | int }} degrees
+            and the thermostat is held off by Power Saving Mode. Turn Power Saving off if you want heating or cooling back.
+          category: general
+          severity: warning
+          ai_rewrite: false

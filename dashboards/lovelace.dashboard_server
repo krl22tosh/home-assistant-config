@@ -1,0 +1,827 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_server",
+  "data": {
+    "config": {
+      "views": [
+        {
+          "type": "sections",
+          "title": "Node Telemetry Matrix",
+          "path": "main",
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title",
+                  "heading": "\ud83d\udda5\ufe0f Node Alpha (Main Server - 192.168.1.182)",
+                  "icon": "mdi:view-dashboard"
+                },
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "System Health & Load",
+                  "subtitle": "CPU, Memory, GPU & Thermal Specs"
+                },
+                {
+                  "type": "gauge",
+                  "entity": "sensor.192_168_1_182_cpu_usage",
+                  "name": "CPU Usage",
+                  "needle": true,
+                  "severity": {
+                    "green": 0,
+                    "yellow": 65,
+                    "red": 85
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  background: var(--card-background-color);\n  border-radius: 12px;\n}\n"
+                  }
+                },
+                {
+                  "type": "gauge",
+                  "entity": "sensor.192_168_1_182_intel_gpu_gpu_intel0_processor_usage",
+                  "name": "iGPU Usage",
+                  "needle": true,
+                  "severity": {
+                    "green": 0,
+                    "yellow": 60,
+                    "red": 85
+                  }
+                },
+                {
+                  "type": "gauge",
+                  "entity": "sensor.192_168_1_182_containers_cpu_usage",
+                  "name": "Container CPU Load",
+                  "needle": true,
+                  "severity": {
+                    "green": 0,
+                    "yellow": 70,
+                    "red": 90
+                  }
+                },
+                {
+                  "type": "gauge",
+                  "entity": "sensor.192_168_1_182_swap_usage",
+                  "name": "Swap Memory",
+                  "needle": true,
+                  "severity": {
+                    "green": 0,
+                    "yellow": 40,
+                    "red": 75
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.192_168_1_182_containers_active",
+                  "name": "Active Containers",
+                  "icon": "mdi:docker",
+                  "card_mod": {
+                    "style": "ha-card {\n  --card-mod-icon-color: #2496ED;\n}\n"
+                  },
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.192_168_1_182_containers_memory_used",
+                  "name": "Container RAM Usage",
+                  "icon": "mdi:memory",
+                  "color": "teal"
+                },
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Storage & Network I/O",
+                  "subtitle": "Seagate Array & Ethernet Throughput"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.192_168_1_182_etc_hostname_disk_usage",
+                  "name": "Host Root Usage",
+                  "features": [
+                    {
+                      "type": "bar-gauge"
+                    }
+                  ],
+                  "color": "teal"
+                },
+                {
+                  "type": "gauge",
+                  "entity": "sensor.192_168_1_182_rootfs_home_karl_drives_seagate_disk_usage",
+                  "name": "Seagate Storage Array",
+                  "needle": true,
+                  "severity": {
+                    "green": 0,
+                    "yellow": 75,
+                    "red": 90
+                  }
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "entity": "sensor.192_168_1_182_dm_0_disk_read",
+                  "name": "Disk Read Rate",
+                  "button_type": "state",
+                  "sub_button": {
+                    "bottom": [
+                      {
+                        "name": "Controls",
+                        "group": [
+                          {
+                            "name": "State",
+                            "css_class": "highlight",
+                            "show_icon": false,
+                            "state_content": "state"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "styles": ".highlight {\n  font-size: 14px !important;\n  font-weight: 600 !important;\n  color: #4CAF50 !important;\n}",
+                  "grid_options": {
+                    "rows": "1.656",
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "entity": "sensor.192_168_1_182_dm_0_disk_write",
+                  "name": "Disk Write Rate",
+                  "button_type": "state",
+                  "sub_button": {
+                    "bottom": [
+                      {
+                        "name": "Controls",
+                        "group": [
+                          {
+                            "name": "State",
+                            "css_class": "highlight",
+                            "show_icon": false,
+                            "state_content": "state"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "styles": ".highlight {\n  font-size: 14px !important;\n  font-weight: 600 !important;\n  color: #FF9800 !important;\n}",
+                  "grid_options": {
+                    "rows": "1.656",
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.192_168_1_182_enp1s0_rx",
+                  "name": "Network In (RX)",
+                  "icon": "mdi:download-network",
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.192_168_1_182_enp1s0_tx",
+                  "name": "Network Out (TX)",
+                  "icon": "mdi:upload-network",
+                  "color": "teal"
+                },
+                {
+                  "type": "statistics-graph",
+                  "title": "Host Core & iGPU Thermal Profile",
+                  "entities": [
+                    "sensor.192_168_1_182_core_0_temperature",
+                    "sensor.192_168_1_182_core_1_temperature",
+                    "sensor.192_168_1_182_core_2_temperature",
+                    "sensor.192_168_1_182_core_3_temperature",
+                    "sensor.192_168_1_182_core_4_temperature",
+                    "sensor.192_168_1_182_core_5_temperature",
+                    "sensor.192_168_1_182_intel_gpu_gpu_intel0_temperature",
+                    "sensor.192_168_1_182_pch_cannonlake_1_0_temperature"
+                  ],
+                  "days_to_show": 1,
+                  "period": "hour",
+                  "chart_type": "line",
+                  "stat_types": [
+                    "mean"
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Container Fleet Controls",
+                  "subtitle": "Node Alpha Services"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_muthur_media_matrix",
+                  "name": "MU/TH/UR Media Matrix",
+                  "icon": "mdi:server-network",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  background: {{ 'rgba(76, 175, 80, 0.15)' if is_state('switch.server_muthur_media_matrix', 'on') else 'rgba(244, 67, 54, 0.15)' }};\n  --card-mod-icon-color: {{ '#4CAF50' if is_state('switch.server_muthur_media_matrix', 'on') else '#F44336' }};\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_muthur_navidrome_engine",
+                  "name": "Navidrome Audio Engine",
+                  "icon": "mdi:music-box",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  background: {{ 'rgba(76, 175, 80, 0.15)' if is_state('switch.server_muthur_navidrome_engine', 'on') else 'rgba(244, 67, 54, 0.15)' }};\n  --card-mod-icon-color: {{ '#4CAF50' if is_state('switch.server_muthur_navidrome_engine', 'on') else '#F44336' }};\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_dockge",
+                  "name": "Dockge Stack Controller",
+                  "icon": "mdi:docker",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_dispatcharr",
+                  "name": "Dispatcharr",
+                  "icon": "mdi:list-status",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_ersatztv",
+                  "name": "ErsatzTV",
+                  "icon": "mdi:television-classic",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_searxng",
+                  "name": "SearXNG Search Engine",
+                  "icon": "mdi:magnify-expand",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_flaresolverr",
+                  "name": "FlareSolverr",
+                  "icon": "mdi:shield-check",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_freshrss",
+                  "name": "FreshRSS",
+                  "icon": "mdi:rss",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_glances",
+                  "name": "Glances Telemetry",
+                  "icon": "mdi:monitor-dashboard",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_hermes_agent",
+                  "name": "Hermes Agent",
+                  "icon": "mdi:robot",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_linearr",
+                  "name": "Linearr",
+                  "icon": "mdi:playlist-play",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_mcp_docker",
+                  "name": "MCP Docker Protocol",
+                  "icon": "mdi:api",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_mcp_filesystem",
+                  "name": "MCP Filesystem",
+                  "icon": "mdi:folder-network",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_nextcloud",
+                  "name": "Nextcloud Hub",
+                  "icon": "mdi:cloud",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_openclaw_gateway",
+                  "name": "OpenClaw Gateway",
+                  "icon": "mdi:gateway",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_samsung_tvplus_for_channels",
+                  "name": "Samsung TV+ Engine",
+                  "icon": "mdi:television-play",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_standalone_ollama",
+                  "name": "Ollama LLM Core",
+                  "icon": "mdi:brain",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.server_wg_easy",
+                  "name": "WireGuard VPN Easy",
+                  "icon": "mdi:vpn",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title",
+                  "heading": "\u26a1 Node Beta (Worker Node - YOUR_NODE_BETA_IP)",
+                  "icon": "mdi:view-dashboard"
+                },
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "System Health & Hardware Load",
+                  "subtitle": "Processing & Compute Node Metrics"
+                },
+                {
+                  "type": "gauge",
+                  "entity": "sensor.worker_cpu_usage",
+                  "name": "Worker CPU Usage",
+                  "needle": true,
+                  "severity": {
+                    "green": 0,
+                    "yellow": 65,
+                    "red": 85
+                  }
+                },
+                {
+                  "type": "gauge",
+                  "entity": "sensor.worker_intel_gpu_gpu_intel0_processor_usage",
+                  "name": "Worker iGPU Usage",
+                  "needle": true,
+                  "severity": {
+                    "green": 0,
+                    "yellow": 60,
+                    "red": 85
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.worker_containers_active",
+                  "name": "Active Worker Vessels",
+                  "icon": "mdi:docker-switch",
+                  "card_mod": {
+                    "style": "ha-card {\n  --card-mod-icon-color: #00BCD4;\n}\n"
+                  },
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.worker_etc_hostname_disk_usage",
+                  "name": "Worker Root Usage",
+                  "features": [
+                    {
+                      "type": "bar-gauge"
+                    }
+                  ],
+                  "color": "teal"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "entity": "sensor.worker_etc_hostname_disk_free",
+                  "name": "Free Disk Space",
+                  "button_type": "state",
+                  "grid_options": {
+                    "rows": "1.656",
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "entity": "sensor.worker_dm_0_disk_read",
+                  "name": "Disk Read Speed",
+                  "button_type": "state",
+                  "grid_options": {
+                    "rows": "1.656",
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "entity": "sensor.worker_dm_0_disk_write",
+                  "name": "Disk Write Speed",
+                  "button_type": "state",
+                  "grid_options": {
+                    "rows": "1.656",
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Worker Container Controls",
+                  "subtitle": "Node Beta Execution Stacks"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.worker_muthur_socket_proxy_engine",
+                  "name": "Socket Proxy Core Engine",
+                  "icon": "mdi:pipe",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  background: {{ 'rgba(76, 175, 80, 0.15)' if is_state('switch.worker_muthur_socket_proxy_engine', 'on') else 'rgba(244, 67, 54, 0.15)' }};\n  --card-mod-icon-color: {{ '#4CAF50' if is_state('switch.worker_muthur_socket_proxy_engine', 'on') else '#F44336' }};\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.worker_ollama",
+                  "name": "Ollama Worker Node",
+                  "icon": "mdi:brain",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.worker_open_webui",
+                  "name": "Open-WebUI Platform",
+                  "icon": "mdi:web",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.worker_anythingllm",
+                  "name": "AnythingLLM Vector Hub",
+                  "icon": "mdi:file-document-multiple",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.worker_litellm",
+                  "name": "LiteLLM Proxy Gateway",
+                  "icon": "mdi:swap-horizontal-bold",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.worker_n8n",
+                  "name": "n8n Workflow Automation",
+                  "icon": "mdi:transit-connection-variant",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.worker_ac_worldserver",
+                  "name": "AzerothCore Worldserver",
+                  "icon": "mdi:sword-cross",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.worker_ac_authserver",
+                  "name": "AzerothCore Authserver",
+                  "icon": "mdi:shield-lock",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.worker_ac_database",
+                  "name": "AzerothCore MySQL DB",
+                  "icon": "mdi:database",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.worker_gamenest_portal",
+                  "name": "GameNest Portal Nginx",
+                  "icon": "mdi:controller-classic",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.worker_dockge",
+                  "name": "Worker Dockge",
+                  "icon": "mdi:docker",
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "sections",
+          "title": "Detailed Telemetry",
+          "path": "stats",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Primary Media Stack State Vectors",
+                  "icon": "mdi:television-play"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_muthur_media_matrix_state",
+                  "name": "Matrix State"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_muthur_media_matrix_health",
+                  "name": "Matrix Health"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_muthur_media_matrix_cpu",
+                  "name": "Matrix CPU %"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_muthur_media_matrix_memory_percent",
+                  "name": "Matrix RAM %"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Broadcast & Streaming Telemetry",
+                  "icon": "mdi:television-play"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_ersatztv_state",
+                  "name": "ErsatzTV State"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_ersatztv_health",
+                  "name": "ErsatzTV Health"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_ersatztv_cpu",
+                  "name": "ErsatzTV CPU %"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_ersatztv_memory_percent",
+                  "name": "ErsatzTV RAM %"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Broadcast & Streaming Telemetry",
+                  "icon": "mdi:television-play"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_dispatcharr_state",
+                  "name": "Dispatcharr State"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_ersatztv_health",
+                  "name": "Dispatcharr  Health"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_ersatztv_cpu",
+                  "name": "Dispatcharr CPU %"
+                },
+                {
+                  "type": "custom:bubble-card",
+                  "card_type": "button",
+                  "button_type": "state",
+                  "grid_options": {
+                    "columns": 6
+                  },
+                  "entity": "sensor.server_ersatztv_memory_percent",
+                  "name": "Dispatcharr RAM %"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "LLM Engine Metrics (Worker Node)",
+                  "icon": "mdi:view-dashboard"
+                },
+                {
+                  "type": "gauge",
+                  "entity": "sensor.worker_ollama_cpu",
+                  "name": "Worker Ollama CPU",
+                  "needle": true,
+                  "severity": {
+                    "green": 0,
+                    "yellow": 70,
+                    "red": 90
+                  }
+                },
+                {
+                  "type": "gauge",
+                  "entity": "sensor.worker_ollama_memory_percent",
+                  "name": "Worker Ollama RAM %",
+                  "needle": true,
+                  "severity": {
+                    "green": 0,
+                    "yellow": 70,
+                    "red": 90
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

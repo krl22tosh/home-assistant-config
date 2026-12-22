@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_climate",
+  "data": {
+    "config": {
+      "title": "Climate Control",
+      "views": [
+        {
+          "title": "Climate Control",
+          "path": "climate-control",
+          "icon": "mdi:thermometer",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Controls",
+                  "icon": "mdi:tune-variant"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.climate_presence_presets",
+                      "name": "Presence",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.climate_fan_with_cooling",
+                      "name": "Cool + Fan",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.climate_circulate",
+                      "name": "Circulate",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.climate_kitchen_fan_humidity",
+                      "name": "Kitchen Humid",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.climate_fan_by_ac",
+                      "name": "Fan by AC",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.climate_kitchen_fan_auto",
+                      "name": "Kitchen Auto",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.climate_away_delay_minutes",
+                  "name": "Away Delay (min)"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.climate_circulate_diff",
+                  "name": "Circulate Diff"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.climate_humidity_on",
+                  "name": "Humidity On (%)"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.climate_humidity_off",
+                  "name": "Humidity Off (%)"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.climate_kitchen_fan_max_minutes",
+                  "name": "Kitchen Max (min)"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.climate_ecobee_away_when_everyone_leaves",
+                      "name": "Ecobee Away"
+                    },
+                    {
+                      "entity": "automation.climate_ecobee_back_to_schedule_on_arrival",
+                      "name": "Ecobee Home"
+                    },
+                    {
+                      "entity": "automation.climate_ecobee_sleep_when_sleep_mode_starts",
+                      "name": "Ecobee Sleep"
+                    },
+                    {
+                      "entity": "automation.climate_ecobee_back_to_schedule_when_sleep_mode_ends",
+                      "name": "Ecobee Wake"
+                    },
+                    {
+                      "entity": "automation.climate_bedroom_fan_on_while_ac_cools",
+                      "name": "Bed Fan on AC"
+                    },
+                    {
+                      "entity": "automation.climate_bedroom_fan_off_after_ac_stops",
+                      "name": "Bed Fan Off"
+                    },
+                    {
+                      "entity": "automation.climate_circulate_air_when_rooms_differ",
+                      "name": "Circulate Start"
+                    },
+                    {
+                      "entity": "automation.climate_stop_circulating_air",
+                      "name": "Circulate Stop"
+                    },
+                    {
+                      "entity": "automation.climate_kitchen_fan_on_for_high_humidity",
+                      "name": "Kitchen Fan On"
+                    },
+                    {
+                      "entity": "automation.climate_kitchen_fan_off_when_humidity_drops",
+                      "name": "Kitchen Fan Off"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Trends & Analytics",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Indoor Temperature (24h)",
+                  "entities": [
+                    {
+                      "entity": "sensor.my_ecobee_temperature",
+                      "name": "Bedroom (Ecobee)"
+                    },
+                    {
+                      "entity": "sensor.living_room_lv_ble_proxy_living_room_temperature",
+                      "name": "Living Room"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": true,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  },
+                  "color_thresholds": [
+                    {
+                      "value": 64,
+                      "color": "#4fc3f7"
+                    },
+                    {
+                      "value": 72,
+                      "color": "#66bb6a"
+                    },
+                    {
+                      "value": 78,
+                      "color": "#ffa726"
+                    },
+                    {
+                      "value": 84,
+                      "color": "#ef5350"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Indoor Humidity (24h)",
+                  "entities": [
+                    {
+                      "entity": "sensor.my_ecobee_humidity",
+                      "name": "Humidity %",
+                      "color": "#26c6da"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": false,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

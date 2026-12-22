@@ -1,0 +1,1627 @@
+input_boolean:
+  scene_effect_active:
+    name: Color Effect Running (internal)
+    icon: mdi:palette-swatch-variant
+input_number:
+  scene_color_brightness:
+    name: Color Scene Brightness (%)
+    icon: mdi:brightness-6
+    min: 5
+    max: 100
+    step: 5
+    unit_of_measurement: '%'
+    mode: slider
+    initial: 50
+  scene_effect_minutes:
+    name: Color Effects Run For (min)
+    icon: mdi:timer-outline
+    min: 5
+    max: 480
+    step: 5
+    mode: slider
+    initial: 60
+script:
+  scene_color_loop:
+    alias: Scene - Color Loop Engine (internal)
+    mode: restart
+    fields:
+      palette:
+        description: List of [red, green, blue] colors
+      step_seconds:
+        description: Seconds on each color
+        default: 15
+      transition:
+        description: Fade time in seconds
+        default: 8
+      order:
+        description: cycle or random
+        default: cycle
+      spread:
+        description: true = the two lights are offset in the palette
+        default: false
+    sequence:
+    - variables:
+        lights:
+        - light.living_room_lights
+        - light.entrance_light_2
+        - light.backdoor_light_2
+        n: '{{ palette | length }}'
+        secs: '{{ step_seconds | default(15) | int(15) }}'
+        bri: '{{ states(''input_number.scene_color_brightness'') | int(50) }}'
+        steps: '{{ ((states(''input_number.scene_effect_minutes'') | int(60)) * 60
+          / secs) | int }}'
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.scene_party_active
+    - action: input_boolean.turn_on
+      target:
+        entity_id:
+        - input_boolean.scene_hold
+        - input_boolean.scene_effect_active
+    - action: light.turn_off
+      target:
+        entity_id: light.tp_link_smart_dimmer_d16a
+    - action: light.turn_on
+      target:
+        entity_id: light.porch_light_2
+      data:
+        brightness_pct: 18
+        color_temp_kelvin: 2400
+    - repeat:
+        while:
+        - condition: state
+          entity_id: input_boolean.scene_effect_active
+          state: 'on'
+        - condition: template
+          value_template: '{{ repeat.index <= steps }}'
+        sequence:
+        - variables:
+            step: '{{ repeat.index }}'
+        - repeat:
+            for_each: '{{ lights }}'
+            sequence:
+            - variables:
+                i: '{{ repeat.index - 1 }}'
+                idx: "{% if (order | default('cycle')) == 'random' %}\n  {{ range(0,\
+                  \ n | int) | random }}\n{% else %}\n  {{ ((step | int - 1) + ((i\
+                  \ * ((n | int) // 2)) if (spread | default(false) | bool) else 0))\
+                  \ % (n | int) }}\n{% endif %}"
+            - action: light.turn_on
+              target:
+                entity_id: '{{ repeat.item }}'
+              data:
+                rgb_color: '{{ palette[idx | int] }}'
+                brightness_pct: '{{ bri }}'
+                transition: '{{ transition | default(8) | int(8) }}'
+              continue_on_error: true
+        - delay:
+            seconds: '{{ secs }}'
+    - if:
+      - condition: state
+        entity_id: input_boolean.scene_effect_active
+        state: 'on'
+      then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.scene_effect_active
+      - action: light.turn_on
+        target:
+          entity_id:
+          - light.living_room_lights
+          - light.entrance_light_2
+          - light.porch_light_2
+        data:
+          brightness_pct: 40
+          color_temp_kelvin: 2700
+      - action: light.turn_on
+        target:
+          entity_id: light.backdoor_light_2
+        data:
+          brightness_pct: 30
+          rgb_color:
+          - 255
+          - 190
+          - 95
+  scene_flicker:
+    alias: Scene - Flicker Engine (internal)
+    mode: restart
+    fields:
+      kelvin_min:
+        default: 2000
+      kelvin_max:
+        default: 2400
+      bri_min:
+        default: 25
+      bri_max:
+        default: 60
+    sequence:
+    - variables:
+        steps: '{{ ((states(''input_number.scene_effect_minutes'') | int(60)) * 60
+          / 3) | int }}'
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.scene_party_active
+    - action: input_boolean.turn_on
+      target:
+        entity_id:
+        - input_boolean.scene_hold
+        - input_boolean.scene_effect_active
+    - action: light.turn_off
+      target:
+        entity_id:
+        - light.tp_link_smart_dimmer_d16a
+        - light.kitchen_lights
+        - light.dinning_light_2
+    - action: light.turn_on
+      target:
+        entity_id: light.porch_light_2
+      data:
+        brightness_pct: 15
+        color_temp_kelvin: 2200
+    - action: light.turn_on
+      target:
+        entity_id: light.backdoor_light_2
+      data:
+        brightness_pct: 30
+        rgb_color:
+        - 255
+        - 130
+        - 35
+    - repeat:
+        while:
+        - condition: state
+          entity_id: input_boolean.scene_effect_active
+          state: 'on'
+        - condition: template
+          value_template: '{{ repeat.index <= steps }}'
+        sequence:
+        - action: light.turn_on
+          target:
+            entity_id: light.living_room_lights
+          data:
+            color_temp_kelvin: '{{ range(kelvin_min | default(2000) | int, (kelvin_max
+              | default(2400) | int) + 1) | random }}'
+            brightness_pct: '{{ range(bri_min | default(25) | int, (bri_max | default(60)
+              | int) + 1) | random }}'
+            transition: 1
+          continue_on_error: true
+        - delay:
+            seconds: '{{ range(2, 5) | random }}'
+    - if:
+      - condition: state
+        entity_id: input_boolean.scene_effect_active
+        state: 'on'
+      then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.scene_effect_active
+      - action: light.turn_on
+        target:
+          entity_id: light.living_room_lights
+        data:
+          brightness_pct: 40
+          color_temp_kelvin: 2700
+  scene_fireplace:
+    alias: Scene - Fireplace
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Dragon Lair
+        world: Volcanic Lava Tube
+        mood: Warm
+      continue_on_error: true
+    - action: script.scene_flicker
+      data:
+        kelvin_min: 2000
+        kelvin_max: 2400
+        bri_min: 25
+        bri_max: 60
+  scene_candlelight:
+    alias: Scene - Candlelight
+    sequence:
+    - action: script.scene_flicker
+      data:
+        kelvin_min: 2000
+        kelvin_max: 2200
+        bri_min: 6
+        bri_max: 22
+  scene_sunset_glow:
+    alias: Scene - Sunset Glow
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Coral Sunrise
+        world: Titan
+        mood: Warm
+      continue_on_error: true
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 25
+        transition: 20
+        spread: true
+        palette:
+        - - 255
+          - 94
+          - 36
+        - - 255
+          - 60
+          - 90
+        - - 200
+          - 40
+          - 120
+        - - 120
+          - 40
+          - 150
+        - - 255
+          - 140
+          - 40
+  scene_ocean:
+    alias: Scene - Ocean
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Blue Lagoon
+        world: Caribbean Lagoon
+        mood: Relaxing
+      continue_on_error: true
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 20
+        transition: 15
+        spread: true
+        palette:
+        - - 0
+          - 90
+          - 200
+        - - 0
+          - 160
+          - 220
+        - - 0
+          - 200
+          - 200
+        - - 20
+          - 60
+          - 180
+        - - 0
+          - 120
+          - 160
+  scene_forest:
+    alias: Scene - Forest
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Rainforest Canopy
+        world: Misty Jungle
+        mood: Nature
+      continue_on_error: true
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 25
+        transition: 20
+        spread: true
+        palette:
+        - - 20
+          - 160
+          - 60
+        - - 90
+          - 190
+          - 40
+        - - 200
+          - 200
+          - 60
+        - - 10
+          - 120
+          - 80
+  scene_aurora:
+    alias: Scene - Aurora
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        world: Aurora Borealis
+        mood: Wonder
+      continue_on_error: true
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 18
+        transition: 14
+        spread: true
+        palette:
+        - - 0
+          - 255
+          - 120
+        - - 0
+          - 200
+          - 180
+        - - 120
+          - 60
+          - 220
+        - - 40
+          - 255
+          - 160
+        - - 180
+          - 60
+          - 200
+  scene_lava_lamp:
+    alias: Scene - Lava Lamp
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Dragon Lair
+        world: Volcanic Lava Tube
+        mood: Epic
+      continue_on_error: true
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 30
+        transition: 25
+        spread: true
+        palette:
+        - - 255
+          - 30
+          - 0
+        - - 255
+          - 90
+          - 0
+        - - 220
+          - 0
+          - 80
+        - - 255
+          - 50
+          - 50
+        - - 160
+          - 0
+          - 120
+  scene_rainbow:
+    alias: Scene - Rainbow
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Rainbow Ocean
+        world: Cosmic Rainbow
+        mood: Vibrant
+      continue_on_error: true
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 6
+        transition: 5
+        spread: true
+        palette:
+        - - 255
+          - 0
+          - 0
+        - - 255
+          - 128
+          - 0
+        - - 255
+          - 220
+          - 0
+        - - 128
+          - 255
+          - 0
+        - - 0
+          - 255
+          - 60
+        - - 0
+          - 255
+          - 200
+        - - 0
+          - 160
+          - 255
+        - - 40
+          - 60
+          - 255
+        - - 140
+          - 0
+          - 255
+        - - 255
+          - 0
+          - 200
+  scene_thunderstorm:
+    alias: Scene - Thunderstorm
+    mode: restart
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        world: Norwegian Fjord
+        weather: Storm
+        mood: Mysterious
+      continue_on_error: true
+    - variables:
+        steps: '{{ ((states(''input_number.scene_effect_minutes'') | int(60)) * 60
+          / 12) | int }}'
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.scene_party_active
+    - action: input_boolean.turn_on
+      target:
+        entity_id:
+        - input_boolean.scene_hold
+        - input_boolean.scene_effect_active
+    - action: light.turn_off
+      target:
+        entity_id:
+        - light.tp_link_smart_dimmer_d16a
+        - light.kitchen_lights
+        - light.dinning_light_2
+    - action: light.turn_on
+      target:
+        entity_id: light.porch_light_2
+      data:
+        brightness_pct: 12
+        color_temp_kelvin: 2400
+    - action: light.turn_on
+      target:
+        entity_id:
+        - light.living_room_lights
+        - light.backdoor_light_2
+      data:
+        rgb_color:
+        - 40
+        - 60
+        - 120
+        brightness_pct: 15
+        transition: 3
+    - repeat:
+        while:
+        - condition: state
+          entity_id: input_boolean.scene_effect_active
+          state: 'on'
+        - condition: template
+          value_template: '{{ repeat.index <= steps }}'
+        sequence:
+        - delay:
+            seconds: '{{ range(6, 20) | random }}'
+        - action: light.turn_on
+          target:
+            entity_id: light.living_room_lights
+          data:
+            rgb_color:
+            - 255
+            - 255
+            - 255
+            brightness_pct: 100
+            transition: 0
+          continue_on_error: true
+        - delay:
+            milliseconds: 200
+        - action: light.turn_on
+          target:
+            entity_id: light.living_room_lights
+          data:
+            rgb_color:
+            - 40
+            - 60
+            - 120
+            brightness_pct: 15
+            transition: 1
+          continue_on_error: true
+    - if:
+      - condition: state
+        entity_id: input_boolean.scene_effect_active
+        state: 'on'
+      then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.scene_effect_active
+      - action: light.turn_on
+        target:
+          entity_id: light.living_room_lights
+        data:
+          brightness_pct: 40
+          color_temp_kelvin: 2700
+  scene_halloween:
+    alias: Scene - Halloween
+    sequence:
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 10
+        transition: 4
+        spread: true
+        palette:
+        - - 255
+          - 100
+          - 0
+        - - 140
+          - 0
+          - 200
+        - - 255
+          - 100
+          - 0
+        - - 0
+          - 200
+          - 60
+  scene_thanksgiving:
+    alias: Scene - Thanksgiving
+    sequence:
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 30
+        transition: 20
+        spread: true
+        palette:
+        - - 230
+          - 110
+          - 20
+        - - 180
+          - 60
+          - 20
+        - - 220
+          - 160
+          - 30
+        - - 150
+          - 80
+          - 30
+  scene_christmas:
+    alias: Scene - Christmas
+    sequence:
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 8
+        transition: 3
+        spread: true
+        palette:
+        - - 255
+          - 0
+          - 0
+        - - 0
+          - 200
+          - 0
+  scene_hanukkah:
+    alias: Scene - Hanukkah
+    sequence:
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 10
+        transition: 4
+        spread: true
+        palette:
+        - - 0
+          - 60
+          - 255
+        - - 255
+          - 255
+          - 255
+  scene_july_4th:
+    alias: Scene - Fourth Of July
+    sequence:
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 8
+        transition: 3
+        spread: true
+        palette:
+        - - 255
+          - 0
+          - 0
+        - - 255
+          - 255
+          - 255
+        - - 0
+          - 40
+          - 255
+  scene_valentines:
+    alias: Scene - Valentine's
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Pink Nebula
+        world: Coral Garden
+        mood: Dreamy
+      continue_on_error: true
+    - action: script.scene_color_loop
+      data:
+        step_seconds: 20
+        transition: 12
+        spread: true
+        palette:
+        - - 255
+          - 20
+          - 80
+        - - 255
+          - 0
+          - 0
+        - - 255
+          - 100
+          - 160
+  scene_color_red:
+    alias: Scene - Color Red
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 255
+            - 0
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 255
+            - 0
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 255
+            - 0
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 255
+            - 0
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_orange:
+    alias: Scene - Color Orange
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 255
+            - 110
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 255
+            - 110
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 255
+            - 110
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 255
+            - 110
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_yellow:
+    alias: Scene - Color Yellow
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 255
+            - 210
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 255
+            - 210
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 255
+            - 210
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 255
+            - 210
+            - 0
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_green:
+    alias: Scene - Color Green
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 0
+            - 220
+            - 60
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 0
+            - 220
+            - 60
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 0
+            - 220
+            - 60
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 0
+            - 220
+            - 60
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_teal:
+    alias: Scene - Color Teal
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 0
+            - 210
+            - 190
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 0
+            - 210
+            - 190
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 0
+            - 210
+            - 190
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 0
+            - 210
+            - 190
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_blue:
+    alias: Scene - Color Blue
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 0
+            - 60
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 0
+            - 60
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 0
+            - 60
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 0
+            - 60
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_purple:
+    alias: Scene - Color Purple
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 150
+            - 0
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 150
+            - 0
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 150
+            - 0
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 150
+            - 0
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_pink:
+    alias: Scene - Color Pink
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 255
+            - 40
+            - 150
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 255
+            - 40
+            - 150
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 255
+            - 40
+            - 150
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 255
+            - 40
+            - 150
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_sunrise:
+    alias: Scene - Sunrise (10 minute wake-up)
+    description: Floor lamps and the bedroom light rise slowly from almost off. No
+      hold.
+    sequence:
+    - action: script.scene_apply
+      data:
+        hold: false
+        settings:
+          light.living_room_lights:
+            brightness_pct: 1
+            color_temp_kelvin: 2200
+          light.bedroom_light_main_light:
+            brightness_pct: 1
+    - delay: 00:00:02
+    - action: light.turn_on
+      target:
+        entity_id: light.living_room_lights
+      data:
+        brightness_pct: 70
+        color_temp_kelvin: 3000
+        transition: 600
+      continue_on_error: true
+    - action: light.turn_on
+      target:
+        entity_id: light.bedroom_light_main_light
+      data:
+        brightness_pct: 60
+        transition: 600
+      continue_on_error: true
+  scene_sunset_fade:
+    alias: Scene - Sunset (10 minute fade out)
+    description: Warms the floor lamps, then fades the indoor lights to off over 10
+      minutes.
+    sequence:
+    - action: light.turn_on
+      target:
+        entity_id: light.living_room_lights
+      data:
+        color_temp_kelvin: 2200
+        transition: 5
+      continue_on_error: true
+    - action: light.turn_off
+      target:
+        entity_id:
+        - light.living_room_lights
+        - light.tp_link_smart_dimmer_d16a
+        - light.kitchen_led
+        - light.dinning_light_2
+        - light.kitchen_lights
+      data:
+        transition: 600
+      continue_on_error: true
+  scene_color_turquoise:
+    alias: 'Scene - Color: Turquoise'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 0
+            - 220
+            - 195
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 0
+            - 220
+            - 195
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 0
+            - 220
+            - 195
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 0
+            - 220
+            - 195
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_coral:
+    alias: 'Scene - Color: Coral'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 255
+            - 95
+            - 70
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 255
+            - 95
+            - 70
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 255
+            - 95
+            - 70
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 255
+            - 95
+            - 70
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_gold:
+    alias: 'Scene - Color: Gold'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 255
+            - 195
+            - 40
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 255
+            - 195
+            - 40
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 255
+            - 195
+            - 40
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 255
+            - 195
+            - 40
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_magenta:
+    alias: 'Scene - Color: Magenta'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 235
+            - 0
+            - 190
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 235
+            - 0
+            - 190
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 235
+            - 0
+            - 190
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 235
+            - 0
+            - 190
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_indigo:
+    alias: 'Scene - Color: Indigo'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 75
+            - 0
+            - 180
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 75
+            - 0
+            - 180
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 75
+            - 0
+            - 180
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 75
+            - 0
+            - 180
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_lavender:
+    alias: 'Scene - Color: Lavender'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 180
+            - 145
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 180
+            - 145
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 180
+            - 145
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 180
+            - 145
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_peach:
+    alias: 'Scene - Color: Peach'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 255
+            - 165
+            - 115
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 255
+            - 165
+            - 115
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 255
+            - 165
+            - 115
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 255
+            - 165
+            - 115
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_mint:
+    alias: 'Scene - Color: Mint'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 115
+            - 245
+            - 175
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 115
+            - 245
+            - 175
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 115
+            - 245
+            - 175
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 115
+            - 245
+            - 175
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_ruby:
+    alias: 'Scene - Color: Ruby'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 195
+            - 15
+            - 45
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 195
+            - 15
+            - 45
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 195
+            - 15
+            - 45
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 195
+            - 15
+            - 45
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_sapphire:
+    alias: 'Scene - Color: Sapphire'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 25
+            - 95
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 25
+            - 95
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 25
+            - 95
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 25
+            - 95
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_emerald:
+    alias: 'Scene - Color: Emerald'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 0
+            - 195
+            - 95
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 0
+            - 195
+            - 95
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 0
+            - 195
+            - 95
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 0
+            - 195
+            - 95
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_sunset_orange:
+    alias: 'Scene - Color: Sunset Orange'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 255
+            - 75
+            - 25
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 255
+            - 75
+            - 25
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 255
+            - 75
+            - 25
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 255
+            - 75
+            - 25
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_ice_blue:
+    alias: 'Scene - Color: Ice Blue'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 120
+            - 210
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 120
+            - 210
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 120
+            - 210
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 120
+            - 210
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_violet:
+    alias: 'Scene - Color: Violet'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 145
+            - 0
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 145
+            - 0
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 145
+            - 0
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 145
+            - 0
+            - 255
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_color_warm_amber:
+    alias: 'Scene - Color: Warm Amber'
+    sequence:
+    - action: script.scene_apply
+      data:
+        settings:
+          light.living_room_lights:
+            rgb_color:
+            - 255
+            - 140
+            - 35
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.entrance_light_2:
+            rgb_color:
+            - 255
+            - 140
+            - 35
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.porch_light_2:
+            rgb_color:
+            - 255
+            - 140
+            - 35
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.backdoor_light_2:
+            rgb_color:
+            - 255
+            - 140
+            - 35
+            brightness_pct: '{{ states(''input_number.scene_color_brightness'') |
+              int(50) }}'
+          light.tp_link_smart_dimmer_d16a: 'off'
+  scene_cyberpunk:
+    alias: 'Scene - Effect: Cyberpunk Neon'
+    mode: restart
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Neon Lagoon
+        world: Neon City
+        mood: Futuristic
+      continue_on_error: true
+    - action: script.scene_color_loop
+      data:
+        palette:
+        - - 255
+          - 0
+          - 140
+        - - 0
+          - 235
+          - 255
+        - - 150
+          - 0
+          - 255
+        - - 255
+          - 40
+          - 90
+        - - 0
+          - 180
+          - 255
+        step_seconds: 10
+        transition: 5
+        spread: true
+  scene_bioluminescence:
+    alias: 'Scene - Effect: Bioluminescence'
+    mode: restart
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Ultraviolet Garden
+        world: Bioluminescent Bay
+        mood: Mysterious
+      continue_on_error: true
+    - action: script.scene_color_loop
+      data:
+        palette:
+        - - 0
+          - 210
+          - 180
+        - - 0
+          - 110
+          - 255
+        - - 25
+          - 235
+          - 130
+        - - 110
+          - 40
+          - 230
+        - - 0
+          - 165
+          - 215
+        step_seconds: 12
+        transition: 6
+        spread: true
+  scene_stardust:
+    alias: 'Scene - Effect: Stardust Nebula'
+    mode: restart
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Nebula Drift
+        world: Andromeda Galaxy
+        mood: Dream
+      continue_on_error: true
+    - action: script.scene_color_loop
+      data:
+        palette:
+        - - 65
+          - 35
+          - 200
+        - - 160
+          - 50
+          - 240
+        - - 230
+          - 80
+          - 165
+        - - 90
+          - 150
+          - 255
+        - - 45
+          - 25
+          - 145
+        step_seconds: 18
+        transition: 10
+        spread: true
+  scene_campfire:
+    alias: 'Scene - Effect: Campfire Hearth'
+    mode: restart
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Dragon Lair
+        world: Volcanic Lava Tube
+        mood: Warm
+      continue_on_error: true
+    - action: script.scene_flicker
+      data:
+        kelvin_min: 1800
+        kelvin_max: 2200
+        bri_min: 15
+        bri_max: 45
+  scene_disco:
+    alias: 'Scene - Effect: Disco Pulse'
+    mode: restart
+    sequence:
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Rainbow Ocean
+        world: Cosmic Rainbow
+        mood: Vibrant
+      continue_on_error: true
+    - action: script.scene_color_loop
+      data:
+        palette:
+        - - 255
+          - 0
+          - 90
+        - - 0
+          - 255
+          - 170
+        - - 255
+          - 210
+          - 0
+        - - 80
+          - 90
+          - 255
+        - - 255
+          - 90
+          - 0
+        - - 0
+          - 200
+          - 255
+        step_seconds: 3
+        transition: 1
+        order: random
+        spread: true

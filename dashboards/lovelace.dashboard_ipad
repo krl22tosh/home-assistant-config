@@ -1,0 +1,442 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_ipad",
+  "data": {
+    "config": {
+      "views": [
+        {
+          "title": "Wall Control",
+          "path": "home",
+          "icon": "mdi:tablet-dashboard",
+          "type": "sections",
+          "max_columns": 2,
+          "theme": "black_hole_horizon",
+          "badges": [
+            {
+              "type": "entity",
+              "entity": "binary_sensor.anyone_home_ble",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true
+            },
+            {
+              "type": "entity",
+              "entity": "alarm_control_panel.home_base",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.my_ecobee_temperature",
+              "name": "Indoor",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.my_ecobee_humidity",
+              "name": "Humidity",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true
+            },
+            {
+              "type": "entity",
+              "entity": "input_boolean.home_auto_sleep_mode",
+              "name": "Sleep",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true
+            },
+            {
+              "type": "entity",
+              "entity": "input_boolean.home_power_saving",
+              "name": "Eco",
+              "show_name": true,
+              "show_state": true,
+              "show_icon": true
+            }
+          ],
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Quick Modes & Actions",
+                  "heading_style": "title",
+                  "icon": "mdi:lightning-bolt"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "tile",
+                      "entity": "script.home_goodnight",
+                      "name": "Goodnight",
+                      "icon": "mdi:weather-night",
+                      "color": "indigo",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.scene_im_leaving",
+                      "name": "I'm Leaving",
+                      "icon": "mdi:exit-run",
+                      "color": "amber",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.scene_relax",
+                      "name": "Relax",
+                      "icon": "mdi:sofa",
+                      "color": "teal",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.scene_all_lights_on",
+                      "name": "All Lights On",
+                      "icon": "mdi:lightbulb-group",
+                      "color": "yellow",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "name": "Sleep Mode",
+                      "icon": "mdi:sleep",
+                      "color": "deep-purple"
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "input_boolean.home_power_saving",
+                      "name": "Power Saving",
+                      "icon": "mdi:leaf",
+                      "color": "green"
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "input_boolean.home_guest_mode",
+                      "name": "Guest Mode",
+                      "icon": "mdi:account-multiple",
+                      "color": "cyan"
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "input_boolean.home_auto_enabled",
+                      "name": "Automations",
+                      "icon": "mdi:robot",
+                      "color": "blue"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Climate & Weather",
+                  "heading_style": "title",
+                  "icon": "mdi:thermometer"
+                },
+                {
+                  "type": "thermostat",
+                  "entity": "climate.my_ecobee",
+                  "name": "Home Thermostat"
+                },
+                {
+                  "type": "weather-forecast",
+                  "entity": "weather.forecast_home",
+                  "name": "Concord Weather",
+                  "show_current": true,
+                  "show_forecast": true,
+                  "forecast_type": "daily"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Security & Presence",
+                  "heading_style": "title",
+                  "icon": "mdi:shield-home"
+                },
+                {
+                  "type": "entities",
+                  "title": "Doors, Motion & Household",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "binary_sensor.karl_phone_home",
+                      "name": "Karl"
+                    },
+                    {
+                      "entity": "binary_sensor.tascha_phone_home",
+                      "name": "Tascha"
+                    },
+                    {
+                      "entity": "binary_sensor.front_door_contact",
+                      "name": "Front Door"
+                    },
+                    {
+                      "entity": "binary_sensor.hallway_motion",
+                      "name": "Hallway Motion"
+                    },
+                    {
+                      "entity": "binary_sensor.door_bell_person",
+                      "name": "Doorbell Person"
+                    },
+                    {
+                      "entity": "binary_sensor.door_bell_package_delivered_2",
+                      "name": "Package Delivered"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Lights, Clock & Bedroom",
+                  "heading_style": "title",
+                  "icon": "mdi:lightbulb"
+                },
+                {
+                  "type": "entities",
+                  "title": "Room Controls",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "light.living_room_lights",
+                      "name": "Living Room Lamps"
+                    },
+                    {
+                      "entity": "light.tp_link_smart_dimmer_d16a",
+                      "name": "Living Room Ceiling"
+                    },
+                    {
+                      "entity": "light.kitchen_lights",
+                      "name": "Kitchen Main"
+                    },
+                    {
+                      "entity": "light.kitchen_led",
+                      "name": "Kitchen LED"
+                    },
+                    {
+                      "entity": "light.dinning_light_2",
+                      "name": "Dining Light"
+                    },
+                    {
+                      "entity": "light.entrance_light_2",
+                      "name": "Entrance Light"
+                    },
+                    {
+                      "entity": "light.porch_light_2",
+                      "name": "Hallway Light"
+                    },
+                    {
+                      "entity": "light.backdoor_light_2",
+                      "name": "Pendulum Clock"
+                    },
+                    {
+                      "entity": "light.outdoor_lights",
+                      "name": "Hallway & Clock Group"
+                    },
+                    {
+                      "entity": "switch.heartlight",
+                      "name": "Bedroom Heart Light"
+                    },
+                    {
+                      "entity": "fan.bedroom_light_main_fan",
+                      "name": "Bedroom Fan"
+                    },
+                    {
+                      "entity": "fan.bedroom_diffuser_oil_diffuser_mist",
+                      "name": "Bedroom Diffuser"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Pets & Home Care",
+                  "heading_style": "title",
+                  "icon": "mdi:paw"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "tile",
+                      "entity": "script.pets_log_feed_raven",
+                      "name": "Feed Raven",
+                      "icon": "mdi:dog",
+                      "color": "amber",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.pets_log_feed_stormi",
+                      "name": "Feed Stormi",
+                      "icon": "mdi:cat",
+                      "color": "purple",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.pets_log_raven_walk",
+                      "name": "Log Walk",
+                      "icon": "mdi:walk",
+                      "color": "green",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "vacuum.roborock_q5_pro",
+                      "name": "Roborock",
+                      "icon": "mdi:robot-vacuum",
+                      "color": "cyan"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Latest Pet Logs",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "sensor.raven_most_recent_food",
+                      "name": "Raven Last Fed"
+                    },
+                    {
+                      "entity": "sensor.raven_daily_food_count",
+                      "name": "Raven Meals Today"
+                    },
+                    {
+                      "entity": "sensor.raven_most_recent_walk",
+                      "name": "Raven Last Walk"
+                    },
+                    {
+                      "entity": "sensor.stormy_most_recent_food",
+                      "name": "Stormi Last Fed"
+                    },
+                    {
+                      "entity": "sensor.stormy_daily_food_count",
+                      "name": "Stormi Meals Today"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Cameras (Tap for Live)",
+                  "heading_style": "title",
+                  "icon": "mdi:cctv"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "picture-entity",
+                      "entity": "camera.front_door_2",
+                      "name": "Front Door",
+                      "camera_view": "auto",
+                      "show_state": false
+                    },
+                    {
+                      "type": "picture-entity",
+                      "entity": "camera.door_bell_2",
+                      "name": "Doorbell",
+                      "camera_view": "auto",
+                      "show_state": false
+                    },
+                    {
+                      "type": "picture-entity",
+                      "entity": "camera.living_room_2",
+                      "name": "Living Room",
+                      "camera_view": "auto",
+                      "show_state": false
+                    },
+                    {
+                      "type": "picture-entity",
+                      "entity": "camera.backdoor_2",
+                      "name": "Backdoor",
+                      "camera_view": "auto",
+                      "show_state": false
+                    },
+                    {
+                      "type": "picture-entity",
+                      "entity": "camera.bonus_room_2",
+                      "name": "Bonus Room",
+                      "camera_view": "auto",
+                      "show_state": false
+                    },
+                    {
+                      "type": "picture-entity",
+                      "entity": "camera.fishcam",
+                      "name": "Aquarium",
+                      "camera_view": "auto",
+                      "show_state": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "markdown",
+                  "title": "Home Status Summary",
+                  "content": "**Climate:** {{ states('sensor.my_ecobee_temperature') }}\u00b0F ({{ states('sensor.my_ecobee_humidity') }}% RH) \u00b7 HVAC {{ states('climate.my_ecobee') | upper }}\n**Media:** Shield {{ states('media_player.shield') | upper }} \u00b7 TV {{ states('media_player.55_crystal_uhd_4') | upper }}\n**Aquarium:** Glowrium {{ states('switch.glowrium') | upper }} \u00b7 Fluval {{ states('switch.tank_schedule') | upper }}\n**Updated:** {{ now().strftime('%-I:%M %p') }}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,880 @@
+# =====================================================================
+# WEATHER ALERTS PACKAGE (v1)
+# Sends everything through script.central_notify (category: weather).
+#
+# Put this at: /config/packages/weather_alerts.yaml
+# Dashboard: weather_alerts_dashboard.yaml (separate dashboard)
+# Full alert text: sensor.nws_alert_1..4 (REST sensors below)
+# Needs: central_notification_system.yaml, home_automations_package.yaml
+#        (the weather TV takeover there reacts to critical weather alerts)
+#
+# Official alert sources (no API keys, no HACS):
+#   - NWS warnings, watches and advisories (api.weather.gov), every 5 min
+#   - USGS earthquakes within 150 km, M3.0+, every 5 min
+# Other:
+#   - Spoken + phone morning brief, rain/storm heads-up, pollen,
+#     aurora, stargazing, ISS, GDACS, heat and open-the-windows nudges.
+#
+# Severity mapping (NWS):
+#   critical: Tornado/Flash Flood/Tsunami/Extreme Wind/Civil Emergency etc.
+#             or anything NWS marks Extreme  -> TV takeover + escalation
+#   warning:  Severe, or Moderate "Warning"  (Red Flag, Wind Warning...)
+#   normal:   Moderate advisories/watches
+#   info:     Minor/unknown
+# Earthquakes: M5+ critical, M4+ warning, else normal.
+#
+# NOTE: the Echo speaks weather "normal" and "warning" alerts and the
+# morning brief. This package turns those two Echo toggles on after each
+# restart (the central package resets them to off at startup).
+# Quiet hours (default 23:00-09:00) still silence the Echo, so the brief
+# defaults to 09:00. Move the quiet-hours end and the brief time together.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# HELPERS
+# ---------------------------------------------------------------------
+input_boolean:
+  weather_alerts_master:
+    name: Weather Alerts (Master)
+    icon: mdi:weather-cloudy-alert
+    initial: true
+  weather_nws:
+    name: NWS Warnings
+    icon: mdi:alert-octagon
+    initial: true
+  weather_quakes:
+    name: Earthquake Alerts
+    icon: mdi:waveform
+    initial: true
+  weather_brief:
+    name: Morning Weather Brief
+    icon: mdi:weather-sunny
+    initial: true
+  weather_conditions:
+    name: Rain / Storm Heads-Up
+    icon: mdi:weather-lightning-rainy
+    initial: true
+  weather_pollen:
+    name: Pollen Alerts
+    icon: mdi:flower-pollen
+    initial: true
+  weather_sky:
+    name: Aurora And Stargazing Alerts
+    icon: mdi:telescope
+    initial: true
+  weather_iss:
+    name: ISS Overhead Alerts
+    icon: mdi:satellite-variant
+    initial: false
+  weather_comfort:
+    name: Heat And Open-Windows Nudges
+    icon: mdi:thermometer-alert
+    initial: true
+  weather_uv:
+    name: UV Alerts (OpenUV)
+    icon: mdi:sun-wireless
+    initial: true
+  weather_gdacs:
+    name: GDACS Disaster Alerts
+    icon: mdi:earth-alert
+    initial: true
+
+input_datetime:
+  weather_brief_time:
+    name: Morning Brief Time
+    has_date: false
+    has_time: true
+    initial: "09:00:00"
+  weather_nws_last_ok:
+    name: NWS Last Successful Check
+    has_date: true
+    has_time: true
+  weather_usgs_last_ok:
+    name: USGS Last Successful Check
+    has_date: true
+    has_time: true
+
+input_text:
+  weather_nws_seen:
+    name: NWS Alerts Already Sent
+    max: 255
+    initial: ""
+  weather_usgs_seen:
+    name: Quakes Already Sent
+    max: 255
+    initial: ""
+  weather_active_alerts:
+    name: Active NWS Alerts
+    max: 255
+    initial: "No data yet"
+  weather_last_quake:
+    name: Last Earthquake Alert
+    max: 255
+    initial: "None yet"
+
+# ---------------------------------------------------------------------
+# REST SENSORS: full text of the active NWS alerts, for the dashboard.
+# One request fills the count plus four alert slots, and each slot only
+# keeps the fields listed (so attributes stay small).
+#   sensor.nws_alert_count, sensor.nws_alert_1 ... sensor.nws_alert_4
+# State = event name ("No alert" when the slot is empty).
+# ---------------------------------------------------------------------
+rest:
+  - resource: "https://api.weather.gov/alerts/active?point=YOUR_LATITUDE,YOUR_LONGITUDE&status=actual"
+    scan_interval: 300
+    timeout: 20
+    headers:
+      user-agent: "HomeAssistant-HomeWeatherAlerts"
+      accept: "application/geo+json"
+    sensor:
+      - name: "NWS Alert Count"
+        unique_id: nws_alert_count
+        icon: mdi:alert-octagon
+        value_template: "{{ value_json.features | length }}"
+      - name: "NWS Alert 1"
+        unique_id: nws_alert_1
+        icon: mdi:alert-octagon
+        value_template: >-
+          {{ value_json.features[0].properties.event if value_json.features | length > 0 else 'No alert' }}
+        json_attributes_path: "$.features[0].properties"
+        json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
+      - name: "NWS Alert 2"
+        unique_id: nws_alert_2
+        icon: mdi:alert-octagon
+        value_template: >-
+          {{ value_json.features[1].properties.event if value_json.features | length > 1 else 'No alert' }}
+        json_attributes_path: "$.features[1].properties"
+        json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
+      - name: "NWS Alert 3"
+        unique_id: nws_alert_3
+        icon: mdi:alert-octagon
+        value_template: >-
+          {{ value_json.features[2].properties.event if value_json.features | length > 2 else 'No alert' }}
+        json_attributes_path: "$.features[2].properties"
+        json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
+      - name: "NWS Alert 4"
+        unique_id: nws_alert_4
+        icon: mdi:alert-octagon
+        value_template: >-
+          {{ value_json.features[3].properties.event if value_json.features | length > 3 else 'No alert' }}
+        json_attributes_path: "$.features[3].properties"
+        json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
+
+  # Recent earthquakes for the dashboard: last 7 days, M2.5+, within 150 km.
+  # (Notifications still use the M3.0+ check in script.weather_poll_usgs.)
+  #   sensor.quake_count, sensor.quake_1 ... sensor.quake_3 (newest first)
+  - resource_template: >-
+      https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=YOUR_LATITUDE&longitude=YOUR_LONGITUDE&maxradiuskm=150&minmagnitude=2.5&orderby=time&limit=5&starttime={{ (utcnow() - timedelta(days=7)).strftime('%Y-%m-%dT%H:%M:%S') }}
+    scan_interval: 300
+    timeout: 20
+    headers:
+      user-agent: "HomeAssistant-HomeWeatherAlerts"
+    sensor:
+      - name: "Quake Count"
+        unique_id: quake_count
+        icon: mdi:waveform
+        value_template: "{{ value_json.features | length }}"
+      - name: "Quake 1"
+        unique_id: quake_recent_1
+        icon: mdi:waveform
+        value_template: >-
+          {{ value_json.features[0].properties.title if value_json.features | length > 0 else 'No quake' }}
+        json_attributes_path: "$.features[0].properties"
+        json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
+      - name: "Quake 2"
+        unique_id: quake_recent_2
+        icon: mdi:waveform
+        value_template: >-
+          {{ value_json.features[1].properties.title if value_json.features | length > 1 else 'No quake' }}
+        json_attributes_path: "$.features[1].properties"
+        json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
+      - name: "Quake 3"
+        unique_id: quake_recent_3
+        icon: mdi:waveform
+        value_template: >-
+          {{ value_json.features[2].properties.title if value_json.features | length > 2 else 'No quake' }}
+        json_attributes_path: "$.features[2].properties"
+        json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
+
+# ---------------------------------------------------------------------
+# REST COMMANDS (home coordinates from your KCCR weather entity)
+# ---------------------------------------------------------------------
+rest_command:
+  weather_nws_alerts:
+    url: "https://api.weather.gov/alerts/active?point=YOUR_LATITUDE,YOUR_LONGITUDE&status=actual"
+    method: get
+    headers:
+      user-agent: "HomeAssistant-HomeWeatherAlerts"
+      accept: "application/geo+json"
+    timeout: 20
+
+  weather_usgs_quakes:
+    url: >-
+      https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=YOUR_LATITUDE&longitude=YOUR_LONGITUDE&maxradiuskm=150&minmagnitude=3.0&orderby=time&limit=10&starttime={{ (utcnow() - timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:%S') }}
+    method: get
+    headers:
+      user-agent: "HomeAssistant-HomeWeatherAlerts"
+    timeout: 20
+
+# ---------------------------------------------------------------------
+# SCRIPTS
+# ---------------------------------------------------------------------
+script:
+  weather_poll_nws:
+    alias: Weather - Check NWS Alerts
+    mode: single
+    sequence:
+      - action: rest_command.weather_nws_alerts
+        response_variable: nws
+        continue_on_error: true
+      - if:
+          - condition: template
+            value_template: "{{ nws is defined and nws.status | default(0) == 200 }}"
+        then:
+          - variables:
+              features: >-
+                {% set c = nws.content %}
+                {% set c = c if c is mapping else (c | from_json) %}
+                {{ c.features | default([]) }}
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.weather_nws_last_ok
+            data:
+              datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+          - action: input_text.set_value
+            target:
+              entity_id: input_text.weather_active_alerts
+            data:
+              value: >-
+                {% set ev = features | map(attribute='properties') | map(attribute='event') | unique | list %}
+                {{ (ev | join(' | ') if ev | length > 0 else 'No active alerts') | truncate(250, True, '') }}
+          - repeat:
+              for_each: "{{ features }}"
+              sequence:
+                - variables:
+                    p: "{{ repeat.item.properties }}"
+                    h: "{{ (repeat.item.id | default('')) | sha1 | truncate(10, True, '') }}"
+                    event: "{{ p.event | default('Weather alert') }}"
+                    level: >-
+                      {% set crit = ['Tornado Warning', 'Flash Flood Warning', 'Tsunami Warning',
+                         'Extreme Wind Warning', 'Earthquake Warning', 'Civil Emergency Message',
+                         'Evacuation - Immediate', 'Shelter In Place Warning', 'Dam Break',
+                         'Nuclear Power Plant Warning', 'Radiological Hazard Warning',
+                         'Hazardous Materials Warning', 'Fire Warning', 'Volcano Warning',
+                         'Avalanche Warning'] %}
+                      {% if event in crit or p.severity == 'Extreme' %}critical
+                      {% elif p.severity == 'Severe' %}warning
+                      {% elif p.severity == 'Moderate' and event.endswith('Warning') %}warning
+                      {% elif p.severity == 'Moderate' %}normal
+                      {% else %}info{% endif %}
+                - if:
+                    - condition: template
+                      value_template: >-
+                        {{ p.status | default('Actual') == 'Actual'
+                           and p.messageType | default('Alert') != 'Cancel'
+                           and h not in states('input_text.weather_nws_seen').split(',') }}
+                  then:
+                    - action: script.central_notify
+                      data:
+                        title: "{{ event }}"
+                        message: >-
+                          {{ (p.headline | default(event)) | truncate(400, True, '') }}
+                        category: weather
+                        severity: "{{ level | trim }}"
+                    - action: input_text.set_value
+                      target:
+                        entity_id: input_text.weather_nws_seen
+                      data:
+                        value: >-
+                          {{ ((states('input_text.weather_nws_seen').split(',') | reject('eq', '') | list) + [h])[-20:] | join(',') }}
+
+  weather_poll_usgs:
+    alias: Weather - Check Earthquakes
+    mode: single
+    sequence:
+      - action: rest_command.weather_usgs_quakes
+        response_variable: quakes
+        continue_on_error: true
+      - if:
+          - condition: template
+            value_template: "{{ quakes is defined and quakes.status | default(0) == 200 }}"
+        then:
+          - variables:
+              features: >-
+                {% set c = quakes.content %}
+                {% set c = c if c is mapping else (c | from_json) %}
+                {{ c.features | default([]) }}
+          - action: input_datetime.set_datetime
+            target:
+              entity_id: input_datetime.weather_usgs_last_ok
+            data:
+              datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+          - repeat:
+              for_each: "{{ features }}"
+              sequence:
+                - variables:
+                    p: "{{ repeat.item.properties }}"
+                    h: "{{ (repeat.item.id | default('')) | sha1 | truncate(10, True, '') }}"
+                    mag: "{{ p.mag | default(0) | float(0) }}"
+                    level: >-
+                      {% if mag >= 5 %}critical{% elif mag >= 4 %}warning{% else %}normal{% endif %}
+                - if:
+                    - condition: template
+                      value_template: >-
+                        {{ h not in states('input_text.weather_usgs_seen').split(',') }}
+                  then:
+                    - action: script.central_notify
+                      data:
+                        title: "Earthquake M{{ '%.1f' | format(mag) }}"
+                        message: >-
+                          {{ p.title | default('Earthquake nearby') }} at
+                          {{ ((p.time | default(0)) / 1000) | timestamp_custom('%-I:%M %p') }}.
+                        category: weather
+                        severity: "{{ level | trim }}"
+                    - action: input_text.set_value
+                      target:
+                        entity_id: input_text.weather_last_quake
+                      data:
+                        value: >-
+                          {{ ((p.title | default('Earthquake')) ~ ' at ' ~ (((p.time | default(0)) / 1000) | timestamp_custom('%b %-d, %-I:%M %p'))) | truncate(250, True, '') }}
+                    - action: input_text.set_value
+                      target:
+                        entity_id: input_text.weather_usgs_seen
+                      data:
+                        value: >-
+                          {{ ((states('input_text.weather_usgs_seen').split(',') | reject('eq', '') | list) + [h])[-20:] | join(',') }}
+
+  weather_morning_brief:
+    alias: Weather - Morning Brief
+    description: "Phones plus Echo (Echo obeys quiet hours)."
+    mode: single
+    sequence:
+      - action: weather.get_forecasts
+        target:
+          entity_id: weather.kccr
+        data:
+          type: twice_daily
+        response_variable: fc
+        continue_on_error: true
+      - variables:
+          fcl: >-
+            {{ fc['weather.kccr']['forecast'] if (fc is defined and fc is mapping and 'weather.kccr' in fc) else [] }}
+          hi: >-
+            {{ fcl | selectattr('is_daytime', 'eq', true) | map(attribute='temperature') | list | first | default(none) }}
+          lo: >-
+            {{ fcl | selectattr('is_daytime', 'eq', false) | map(attribute='temperature') | list | first | default(none) }}
+          pop: >-
+            {% set v = fcl[:2] | map(attribute='precipitation_probability') | select('number') | list %}
+            {{ v | max if v | length > 0 else 0 }}
+      - action: calendar.get_events
+        target:
+          entity_id: calendar.tosh_krl_gmail_com
+        data:
+          start_date_time: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+          duration:
+            hours: 14
+        response_variable: cal
+        continue_on_error: true
+      - variables:
+          today_events: >-
+            {{ cal['calendar.tosh_krl_gmail_com'].events if (cal is defined and cal is mapping and 'calendar.tosh_krl_gmail_com' in cal) else [] }}
+      - action: script.central_notify
+        data:
+          title: "Weather briefing"
+          category: weather
+          severity: normal
+          voice_full: true
+          message: >-
+            {% set names = {'clear-night': 'clear', 'cloudy': 'cloudy', 'fog': 'foggy',
+               'hail': 'hailing', 'lightning': 'stormy', 'lightning-rainy': 'stormy with rain',
+               'partlycloudy': 'partly cloudy', 'pouring': 'pouring rain', 'rainy': 'rainy',
+               'snowy': 'snowing', 'snowy-rainy': 'snowing with rain', 'sunny': 'sunny',
+               'windy': 'windy', 'windy-variant': 'cloudy and windy',
+               'exceptional': 'under exceptional conditions'} %}
+            {% set wx = states('weather.kccr') %}
+            {% set t = state_attr('weather.kccr', 'temperature') %}
+            {% set ns = namespace(s=[], pl=[]) %}
+            {% set ns.s = ns.s + [('Good morning.' if now().hour < 12 else 'Hello.')] %}
+            {% if t is number %}
+              {% set ns.s = ns.s + ['Right now it is ' ~ (t | round(0) | int) ~ ' degrees and ' ~ names.get(wx, wx | replace('-', ' ')) ~ '.'] %}
+            {% endif %}
+            {% set feels = states('sensor.weathersense_feels_like_temperature') | float(none) %}
+            {% if feels is not none and t is number and (feels - t) | abs >= 5 %}
+              {% set ns.s = ns.s + ['It feels like ' ~ (feels | round(0) | int) ~ '.'] %}
+            {% endif %}
+            {% if hi is not none and lo is not none %}
+              {% set ns.s = ns.s + ['Today\'s high is ' ~ (hi | round(0) | int) ~ ' and the low is ' ~ (lo | round(0) | int) ~ '.'] %}
+            {% elif hi is not none %}
+              {% set ns.s = ns.s + ['Today\'s high is ' ~ (hi | round(0) | int) ~ '.'] %}
+            {% endif %}
+            {% if pop | int(0) >= 30 %}
+              {% set ns.s = ns.s + ['There is a ' ~ (pop | int) ~ ' percent chance of rain.'] %}
+            {% endif %}
+            {% if today_events | length > 0 %}
+              {% set items = [] %}
+              {% set ev = namespace(l=[]) %}
+              {% for e in today_events[:3] %}
+                {% set when = (as_datetime(e.start).strftime('%-I:%M %p')) if ('T' in (e.start | string)) else 'all day' %}
+                {% set ev.l = ev.l + [e.summary ~ ' (' ~ when ~ ')'] %}
+              {% endfor %}
+              {% set ns.s = ns.s + ['Today on your calendar: ' ~ (ev.l | join(', ')) ~ '.'] %}
+            {% endif %}
+            {% set uvmax = states('sensor.openuv_max_uv_index') | float(0) %}
+            {% if uvmax >= 6 %}
+              {% set ns.s = ns.s + ['UV index peaks at ' ~ (uvmax | round(0) | int) ~ ' today, so wear sunscreen.'] %}
+            {% endif %}
+            {% for e, n in [('sensor.kleenex_pollen_radar_concord_trees_level', 'trees'),
+                            ('sensor.kleenex_pollen_radar_concord_grass_level', 'grass'),
+                            ('sensor.kleenex_pollen_radar_concord_weeds_level', 'weeds')] %}
+              {% if states(e) in ['high', 'very-high'] %}
+                {% set ns.pl = ns.pl + [n ~ ' ' ~ (states(e) | replace('-', ' '))] %}
+              {% endif %}
+            {% endfor %}
+            {% if ns.pl | length > 0 %}
+              {% set ns.s = ns.s + ['Pollen alert: ' ~ (ns.pl | join(', ')) ~ '.'] %}
+            {% endif %}
+            {% if state_attr('weather.astroweather_home', 'condition_percentage') | float(0) >= 90 %}
+              {% set ns.s = ns.s + ['Tonight looks excellent for stargazing.'] %}
+            {% endif %}
+            {% if is_state('binary_sensor.aurora_visibility_visibility_alert', 'on') %}
+              {% set ns.s = ns.s + ['Aurora may be visible tonight.'] %}
+            {% endif %}
+            {{ ns.s | join(' ') }}
+
+  weather_test_alert:
+    alias: Weather - Send Test Alert
+    sequence:
+      - action: script.central_notify
+        data:
+          title: "Test weather alert"
+          message: "This is a test of the weather alert path. No action is needed."
+          category: weather
+          severity: warning
+
+# ---------------------------------------------------------------------
+# AUTOMATIONS
+# ---------------------------------------------------------------------
+automation:
+  # ===== POLLING =====================================================
+  - id: weather_poll_nws_5min
+    alias: Weather - Poll NWS Every 5 Min
+    triggers:
+      - trigger: time_pattern
+        minutes: "/5"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_nws
+        state: "on"
+    actions:
+      - action: script.weather_poll_nws
+
+  - id: weather_poll_usgs_5min
+    alias: Weather - Poll USGS Every 5 Min
+    triggers:
+      - trigger: time_pattern
+        minutes: "/5"
+        seconds: "30"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_quakes
+        state: "on"
+    actions:
+      - action: script.weather_poll_usgs
+
+  - id: weather_feed_down
+    alias: Weather - Alert Feed Down
+    triggers:
+      - trigger: template
+        value_template: >-
+          {% set ts = state_attr('input_datetime.weather_nws_last_ok', 'timestamp') %}
+          {{ ts is number and (now().timestamp() - ts) > 7200 }}
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_nws
+        state: "on"
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Weather alert feed down"
+          message: "No successful NWS alert check in over 2 hours. Weather warnings may be missed."
+          category: system
+          severity: warning
+
+  # ===== ECHO TOGGLES (central package resets them at startup) =======
+  - id: weather_enable_echo_toggles
+    alias: Weather - Enable Echo Weather Speech After Startup
+    triggers:
+      - trigger: homeassistant
+        event: start
+    actions:
+      - delay: "00:00:45"
+      - action: input_boolean.turn_on
+        target:
+          entity_id:
+            - input_boolean.central_notify_alexa_weather_normal
+            - input_boolean.central_notify_alexa_weather_warning
+
+  # ===== MORNING BRIEF ===============================================
+  - id: weather_morning_brief_auto
+    alias: Weather - Morning Brief
+    triggers:
+      - trigger: time
+        at: input_datetime.weather_brief_time
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_brief
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+    actions:
+      - action: script.weather_morning_brief
+
+  # ===== RAIN / STORM HEADS-UP =======================================
+  - id: weather_condition_headsup
+    alias: Weather - Rain Or Storm Heads-Up
+    triggers:
+      - trigger: state
+        entity_id: weather.kccr
+        to:
+          - rainy
+          - pouring
+          - lightning
+          - lightning-rainy
+          - hail
+          - snowy
+          - snowy-rainy
+          - windy
+          - exceptional
+        for: "00:10:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_conditions
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ this.attributes.last_triggered is none
+             or (now() - this.attributes.last_triggered).total_seconds() > 10800 }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Weather change"
+          message: >-
+            {% set t = state_attr('weather.kccr', 'temperature') %}
+            Conditions near home are now {{ states('weather.kccr') | replace('-', ' ') }}{% if t is number %}, {{ t | round(0) | int }} degrees{% endif %}.
+          category: weather
+          severity: info
+
+  # ===== POLLEN ======================================================
+  - id: weather_pollen_very_high
+    alias: Weather - Pollen Very High
+    triggers:
+      - trigger: state
+        entity_id:
+          - sensor.kleenex_pollen_radar_concord_trees_level
+          - sensor.kleenex_pollen_radar_concord_grass_level
+          - sensor.kleenex_pollen_radar_concord_weeds_level
+        to: "very-high"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_pollen
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ this.attributes.last_triggered is none
+             or (now() - this.attributes.last_triggered).total_seconds() > 43200 }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Pollen is very high"
+          message: "{{ trigger.to_state.name }} is very high today."
+          category: weather
+          severity: info
+
+  # ===== SKY: AURORA, STARGAZING, ISS ================================
+  - id: weather_aurora
+    alias: Weather - Aurora Visible
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.aurora_visibility_visibility_alert
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_sky
+        state: "on"
+      - condition: state
+        entity_id: sun.sun
+        state: below_horizon
+      - condition: template
+        value_template: >-
+          {{ this.attributes.last_triggered is none
+             or (now() - this.attributes.last_triggered).total_seconds() > 43200 }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Aurora may be visible"
+          message: "NOAA says the aurora may be visible from your location tonight."
+          category: weather
+          severity: info
+
+  - id: weather_stargazing
+    alias: Weather - Good Night For Stargazing
+    triggers:
+      - trigger: sun
+        event: sunset
+        offset: "+01:00:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_sky
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ state_attr('weather.astroweather_home', 'condition_percentage') | float(0) >= 90
+             and state_attr('weather.astroweather_home', 'moon_phase') | float(100) <= 40 }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Great night for stargazing"
+          message: >-
+            Clear, steady skies and a dim moon tonight
+            ({{ state_attr('weather.astroweather_home', 'condition_percentage') | int(0) }} percent observing conditions).
+          category: weather
+          severity: info
+
+  - id: weather_iss_nearby
+    alias: Weather - ISS Passing Nearby
+    triggers:
+      - trigger: template
+        value_template: >-
+          {% set lat1 = YOUR_LATITUDE %}
+          {% set lon1 = YOUR_LONGITUDE %}
+          {% set lat2 = state_attr('sensor.iss', 'latitude') | float(0) %}
+          {% set lon2 = state_attr('sensor.iss', 'longitude') | float(0) %}
+          {% set r = pi / 180 %}
+          {% set a = sin((lat2 - lat1) * r / 2) ** 2 + cos(lat1 * r) * cos(lat2 * r) * sin((lon2 - lon1) * r / 2) ** 2 %}
+          {{ 2 * 6371 * asin(sqrt(a)) < 600 }}
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_iss
+        state: "on"
+      - condition: state
+        entity_id: sun.sun
+        state: below_horizon
+      - condition: template
+        value_template: >-
+          {{ state_attr('weather.astroweather_home', 'cloudcover_percentage') | float(100) <= 40 }}
+      - condition: template
+        value_template: >-
+          {{ this.attributes.last_triggered is none
+             or (now() - this.attributes.last_triggered).total_seconds() > 10800 }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "ISS passing nearby"
+          message: "The International Space Station is within about 600 km of home and skies are fairly clear. Look up."
+          category: weather
+          severity: info
+
+  # ===== GDACS (UN/EU disaster feed: cyclones, floods, volcanoes, ...) ==
+  # The integration makes one geo_location entity per active event inside
+  # the radius you configured, plus a count sensor. This fires when new
+  # events appear. Earthquakes are skipped unless Red (USGS covers quakes).
+  # Level -> severity: Red critical, Orange warning, Green info.
+  - id: weather_gdacs_alert
+    alias: Weather - GDACS Disaster Alert
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id: sensor.37_980502569564656_122_03475952148439
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_gdacs
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ trigger.to_state is not none
+             and trigger.to_state.attributes.created | default(0) | int(0) > 0 }}
+    actions:
+      - variables:
+          events: >-
+            {% set rank = {'Red': 3, 'Orange': 2, 'Green': 1} %}
+            {% set ns = namespace(l=[]) %}
+            {% for s in states.geo_location if s.attributes.source == 'gdacs' %}
+              {% set lvl = s.attributes.get('alert_level', s.attributes.get('alert level', 'Green')) %}
+              {% set typ = s.attributes.get('event_type', s.attributes.get('event type', 'Disaster')) %}
+              {% if not (typ == 'Earthquake' and lvl != 'Red') %}
+                {% set ns.l = ns.l + [{'rank': rank.get(lvl, 1), 'level': lvl, 'type': typ,
+                   'dist': s.state, 'unit': s.attributes.get('unit_of_measurement', ''),
+                   'title': s.attributes.get('title', s.name)}] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.l | sort(attribute='rank', reverse=true) }}
+      - condition: template
+        value_template: "{{ events | length > 0 }}"
+      - action: script.central_notify
+        data:
+          title: "GDACS {{ events[0].level }} alert: {{ events[0].type }}"
+          message: >-
+            {{ events[0].title }}, about {{ events[0].dist }} {{ events[0].unit }} from home.
+            {% if events | length > 1 %}{{ events | length - 1 }} more active alert(s) nearby.{% endif %}
+          category: weather
+          severity: "{{ 'critical' if events[0].rank == 3 else ('warning' if events[0].rank == 2 else 'info') }}"
+
+  # ===== COMFORT =====================================================
+  - id: weather_heat_alert
+    alias: Weather - Heat Alert
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.weathersense_feels_like_temperature
+        above: 95
+        for: "00:30:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_comfort
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ this.attributes.last_triggered is none
+             or (now() - this.attributes.last_triggered).total_seconds() > 43200 }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Heat alert"
+          message: >-
+            It feels like {{ states('sensor.weathersense_feels_like_temperature') | float(0) | round(0) | int }}
+            degrees outside. Stay hydrated and keep the bedroom fan on.
+          category: weather
+          severity: normal
+
+  - id: weather_open_windows
+    alias: Weather - Open The Windows Nudge
+    triggers:
+      - trigger: time
+        at: "19:00:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_comfort
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+      - condition: template
+        value_template: >-
+          {% set inside = states('sensor.my_ecobee_temperature') | float(0) %}
+          {% set outside = state_attr('weather.kccr', 'temperature') | float(999) %}
+          {{ inside >= states('input_number.home_auto_fan_on_temp') | float(76) - 2
+             and outside <= inside - 5
+             and states('weather.kccr') not in ['rainy', 'pouring', 'lightning-rainy', 'hail', 'snowy', 'snowy-rainy'] }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Open some windows?"
+          message: >-
+            It is {{ state_attr('weather.kccr', 'temperature') | round(0) | int }} degrees outside and
+            {{ states('sensor.my_ecobee_temperature') | float(0) | round(0) | int }} inside.
+            Opening windows would cool the house.
+          category: weather
+          severity: info
+
+  # ===== UV (OpenUV) ==================================================
+  # Entities assumed from the OpenUV integration; check the names in
+  # Developer Tools > States (search "openuv"):
+  #   sensor.openuv_current_uv_index   sensor.openuv_max_uv_index
+  #   binary_sensor.openuv_protection_window
+  - id: weather_uv_protection_window
+    alias: Weather - UV Protection Window Started
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.openuv_protection_window
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_uv
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ this.attributes.last_triggered is none
+             or (now() - this.attributes.last_triggered).total_seconds() > 72000 }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "UV protection window"
+          message: >-
+            UV is high enough to need sun protection.
+            Today's peak index is {{ states('sensor.openuv_max_uv_index') | float(0) | round(0) | int }}.
+          category: weather
+          severity: info
+
+  - id: weather_uv_very_high
+    alias: Weather - UV Very High
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.openuv_current_uv_index
+        above: 8
+        for: "00:10:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.weather_alerts_master
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.weather_uv
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ this.attributes.last_triggered is none
+             or (now() - this.attributes.last_triggered).total_seconds() > 43200 }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "UV index is very high"
+          message: "The UV index is {{ states('sensor.openuv_current_uv_index') | float(0) | round(0) | int }}. Sunscreen and shade, please."
+          category: weather
+          severity: normal

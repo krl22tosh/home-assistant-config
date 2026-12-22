@@ -1,0 +1,155 @@
+# /config/packages/doorbell_package.yaml
+# Doorbell Helpers, Package Alerts, Media Pause (ADB via input_text.tv_adb_entity),
+# and Central Notification System routing (no AV1 images sent to Shield TV).
+
+input_boolean:
+  doorbell_announce_alexa:
+    name: Doorbell Announce on Alexa
+    icon: mdi:account-voice
+  doorbell_mirror_chime:
+    name: Doorbell Mirror Chime
+    icon: mdi:bell-ring
+  doorbell_package_alerts:
+    name: Doorbell Package Alerts
+    icon: mdi:package-variant-closed
+  doorbell_pause_media:
+    name: Doorbell Pauses Media
+    icon: mdi:pause-circle-outline
+
+automation:
+  - id: doorbell_someone_rang
+    alias: "Doorbell - Someone Rang"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.door_bell_doorbell
+        to: "on"
+    actions:
+      - action: counter.increment
+        target:
+          entity_id: counter.journal_doorbell
+        continue_on_error: true
+      - if:
+          - condition: state
+            entity_id: input_boolean.doorbell_pause_media
+            state: "on"
+          - condition: template
+            value_template: "{{ states('input_text.tv_adb_entity') not in ['', 'unknown', 'unavailable', 'none'] }}"
+        then:
+          - action: androidtv.adb_command
+            target:
+              entity_id: "{{ states('input_text.tv_adb_entity') }}"
+            data:
+              command: "MEDIA_PAUSE"
+            continue_on_error: true
+      - if:
+          - condition: state
+            entity_id: input_boolean.doorbell_announce_alexa
+            state: "on"
+        then:
+          - action: script.central_notify
+            data:
+              category: security
+              severity: normal
+              title: "Front Doorbell"
+              message: >
+                {% set who = states('sensor.door_bell_last_recognized_person') %}
+                {% if who not in ['unknown', 'unavailable', 'none', ''] %}
+                  Someone rang the doorbell ({{ who }}).
+                {% else %}
+                  Someone rang the front doorbell.
+                {% endif %}
+            continue_on_error: true
+
+  - id: doorbell_package_delivered
+    alias: "Doorbell - Package Delivered"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.door_bell_package_delivered_2
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.doorbell_package_alerts
+        state: "on"
+    actions:
+      - action: counter.increment
+        target:
+          entity_id: counter.journal_doorbell
+        continue_on_error: true
+      - action: script.central_notify
+        data:
+          category: security
+          severity: normal
+          title: "Package Delivered"
+          message: "A package was detected at the front door."
+        continue_on_error: true
+
+  - id: doorbell_package_waiting_when_you_get_home
+    alias: "Doorbell - Package Waiting When You Get Home"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.anyone_home_ble
+        from: "off"
+        to: "on"
+        for:
+          minutes: 1
+    conditions:
+      - condition: state
+        entity_id: input_boolean.doorbell_package_alerts
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.door_bell_package_stranded_2
+        state: "on"
+    actions:
+      - action: script.central_notify
+        data:
+          category: security
+          severity: info
+          title: "Package Waiting"
+          message: "Reminder: there is still a package waiting at the front door."
+        continue_on_error: true
+
+  - id: doorbell_chime_follows_home_base
+    alias: "Doorbell - Chime Follows Home Base"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: alarm_control_panel.home_base
+    conditions:
+      - condition: state
+        entity_id: input_boolean.doorbell_mirror_chime
+        state: "on"
+    actions:
+      - choose:
+          - conditions:
+              - condition: state
+                entity_id: alarm_control_panel.home_base
+                state: "triggered"
+            sequence:
+              - action: siren.turn_on
+                target:
+                  entity_id: siren.door_bell_siren
+                continue_on_error: true
+        default:
+          - action: siren.turn_off
+            target:
+              entity_id: siren.door_bell_siren
+            continue_on_error: true
+
+  - id: doorbell_enable_alexa_security_alerts_after_startup
+    alias: "Doorbell - Enable Alexa Security Alerts After Startup"
+    mode: single
+    triggers:
+      - trigger: homeassistant
+        event: start
+    actions:
+      - delay:
+          seconds: 45
+      - action: input_boolean.turn_on
+        target:
+          entity_id:
+            - input_boolean.doorbell_announce_alexa
+            - input_boolean.central_notify_alexa_security_normal
+        continue_on_error: true

@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.tank_care",
+  "data": {
+    "config": {
+      "title": "Aquarium Care & Water Quality",
+      "views": [
+        {
+          "title": "Overview",
+          "path": "overview",
+          "icon": "mdi:fishbowl",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "name": "Aquarium Care & Water Quality",
+                  "label": "PACKAGE CONTROL CENTER  \u2022  LIVE STATUS  \u2022  ROUTINES",
+                  "icon": "mdi:fishbowl",
+                  "show_name": true,
+                  "show_label": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "styles": {
+                    "card": [
+                      "background: linear-gradient(135deg, #101827 0%, #164e63 58%, #0f766e 100%)",
+                      "border-radius: 24px",
+                      "padding: 24px",
+                      "height: 142px",
+                      "box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35)",
+                      "border: 1px solid rgba(148, 163, 184, 0.28)"
+                    ],
+                    "grid": [
+                      "grid-template-areas: \"i n\" \"i l\"",
+                      "grid-template-columns: 76px 1fr",
+                      "grid-template-rows: 1fr min-content",
+                      "column-gap: 16px"
+                    ],
+                    "icon": [
+                      "color: #67e8f9",
+                      "width: 54px"
+                    ],
+                    "name": [
+                      "color: #f8fafc",
+                      "font-size: 25px",
+                      "font-weight: 750",
+                      "justify-self: start",
+                      "align-self: end"
+                    ],
+                    "label": [
+                      "color: #bae6fd",
+                      "font-size: 11px",
+                      "letter-spacing: 1.3px",
+                      "justify-self: start",
+                      "align-self: start",
+                      "padding-top: 8px"
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "justify",
+                  "chips": [
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.aquarium_care_reminders_enabled",
+                      "name": "Aquarium Care Reminders Enabled",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.aquarium_feeding_active",
+                      "name": "Aquarium Feeding Active",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.aquarium_maintenance_active",
+                      "name": "Aquarium Maintenance Active",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.aquarium_vacation_mode",
+                      "name": "Aquarium Vacation Mode",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.aquarium_maintenance_restore_schedule",
+                      "name": "Aquarium Maintenance Restore Schedule",
+                      "content_info": "state"
+                    }
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.aquarium_care_reminders_enabled",
+                      "name": "Aquarium Care Reminders Enabled",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.aquarium_feeding_active",
+                      "name": "Aquarium Feeding Active",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.aquarium_maintenance_active",
+                      "name": "Aquarium Maintenance Active",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.aquarium_vacation_mode",
+                      "name": "Aquarium Vacation Mode",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.aquarium_maintenance_restore_schedule",
+                      "name": "Aquarium Maintenance Restore Schedule",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_select.aquarium_feeding_food",
+                      "name": "Aquarium Feeding Food",
+                      "tap_action": {
+                        "action": "more-info"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Quick Actions",
+                  "subtitle": "Tap a script to run it"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Care Mark Water Change",
+                      "secondary": "Run package action",
+                      "icon": "mdi:fishbowl",
+                      "icon_color": "primary",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.aquarium_care_mark_water_change"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Care Mark Filter Check",
+                      "secondary": "Run package action",
+                      "icon": "mdi:fishbowl",
+                      "icon_color": "primary",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.aquarium_care_mark_filter_check"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Feeding Start",
+                      "secondary": "Run package action",
+                      "icon": "mdi:fishbowl",
+                      "icon_color": "primary",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.aquarium_feeding_start"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Feeding Restore",
+                      "secondary": "Run package action",
+                      "icon": "mdi:fishbowl",
+                      "icon_color": "primary",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.aquarium_feeding_restore"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Maintenance Start",
+                      "secondary": "Run package action",
+                      "icon": "mdi:fishbowl",
+                      "icon_color": "primary",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.aquarium_maintenance_start"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Log Water Test",
+                      "secondary": "Run package action",
+                      "icon": "mdi:fishbowl",
+                      "icon_color": "primary",
+                      "tap_action": {
+                        "action": "call-service",
+                        "service": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.aquarium_log_water_test"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Live Status",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.aquarium_water_test_ph",
+                    "sensor.aquarium_water_test_ammonia",
+                    "sensor.aquarium_water_test_nitrite",
+                    "sensor.aquarium_water_test_nitrate",
+                    "sensor.aquarium_water_test_gh",
+                    "sensor.aquarium_water_test_kh",
+                    "sensor.aquarium_water_test_phosphate"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Trends & Analytics",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Aquarium Water Temperature (24h)",
+                  "entities": [
+                    {
+                      "entity": "sensor.aquarium_glowrium_water_temperature",
+                      "name": "Water Temp"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": false,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  },
+                  "color_thresholds": [
+                    {
+                      "value": 72,
+                      "color": "#4fc3f7"
+                    },
+                    {
+                      "value": 76,
+                      "color": "#66bb6a"
+                    },
+                    {
+                      "value": 82,
+                      "color": "#ef5350"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Controls",
+          "path": "controls",
+          "icon": "mdi:tune-variant",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Controls",
+                  "subtitle": "Tune every helper exposed by this package"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.aquarium_care_reminders_enabled",
+                      "name": "Aquarium Care Reminders Enabled",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.aquarium_feeding_active",
+                      "name": "Aquarium Feeding Active",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.aquarium_maintenance_active",
+                      "name": "Aquarium Maintenance Active",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.aquarium_vacation_mode",
+                      "name": "Aquarium Vacation Mode",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.aquarium_maintenance_restore_schedule",
+                      "name": "Aquarium Maintenance Restore Schedule",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Modes & Profiles"
+                },
+                {
+                  "type": "custom:mushroom-select-card",
+                  "entity": "input_select.aquarium_feeding_food",
+                  "name": "Aquarium Feeding Food"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Adjustable Values"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.aquarium_water_change_interval_days",
+                  "name": "Aquarium Water Change Interval Days"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.aquarium_filter_check_interval_days",
+                  "name": "Aquarium Filter Check Interval Days"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.aquarium_water_test_interval_days",
+                  "name": "Aquarium Water Test Interval Days"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.aquarium_feeding_pause_minutes",
+                  "name": "Aquarium Feeding Pause Minutes"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.aquarium_water_temp_low_warning",
+                  "name": "Aquarium Water Temp Low Warning"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.aquarium_water_temp_high_warning",
+                  "name": "Aquarium Water Temp High Warning"
+                },
+                {
+                  "type": "entities",
+                  "title": "Date & Time",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_datetime.aquarium_water_change_last_done",
+                    "input_datetime.aquarium_filter_check_last_done",
+                    "input_datetime.aquarium_water_test_last_done",
+                    "input_datetime.aquarium_feeding_restore_at",
+                    "input_datetime.aquarium_maintenance_started_at"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Text Settings",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_text.aquarium_water_test_ph",
+                    "input_text.aquarium_water_test_ammonia",
+                    "input_text.aquarium_water_test_nitrite",
+                    "input_text.aquarium_water_test_nitrate",
+                    "input_text.aquarium_water_test_gh",
+                    "input_text.aquarium_water_test_kh",
+                    "input_text.aquarium_water_test_phosphate",
+                    "input_text.aquarium_journal_last_entry",
+                    "input_text.aquarium_plant_amazon_sword_notes",
+                    "input_text.aquarium_plant_bucephalandra_notes",
+                    "input_text.aquarium_plant_java_fern_notes",
+                    "input_text.aquarium_plant_tiger_lily_notes",
+                    "input_text.aquarium_water_test_ph",
+                    "input_text.aquarium_water_test_ammonia",
+                    "input_text.aquarium_water_test_nitrite",
+                    "input_text.aquarium_water_test_nitrate",
+                    "input_text.aquarium_water_test_gh",
+                    "input_text.aquarium_water_test_kh",
+                    "input_text.aquarium_water_test_phosphate"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Routines",
+          "path": "routines",
+          "icon": "mdi:motion-play",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Routines & Actions",
+                  "subtitle": "Enable, pause or run this package\u2019s automations"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": []
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Scripts",
+                  "subtitle": "Tap to run \u00b7 open more info for fields"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Care Mark Water Change",
+                      "secondary": "Open script controls",
+                      "icon": "mdi:play-circle",
+                      "icon_color": "teal",
+                      "tap_action": {
+                        "action": "more-info",
+                        "entity": "script.aquarium_care_mark_water_change"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Care Mark Filter Check",
+                      "secondary": "Open script controls",
+                      "icon": "mdi:play-circle",
+                      "icon_color": "teal",
+                      "tap_action": {
+                        "action": "more-info",
+                        "entity": "script.aquarium_care_mark_filter_check"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Feeding Start",
+                      "secondary": "Open script controls",
+                      "icon": "mdi:play-circle",
+                      "icon_color": "teal",
+                      "tap_action": {
+                        "action": "more-info",
+                        "entity": "script.aquarium_feeding_start"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Feeding Restore",
+                      "secondary": "Open script controls",
+                      "icon": "mdi:play-circle",
+                      "icon_color": "teal",
+                      "tap_action": {
+                        "action": "more-info",
+                        "entity": "script.aquarium_feeding_restore"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Maintenance Start",
+                      "secondary": "Open script controls",
+                      "icon": "mdi:play-circle",
+                      "icon_color": "teal",
+                      "tap_action": {
+                        "action": "more-info",
+                        "entity": "script.aquarium_maintenance_start"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Log Water Test",
+                      "secondary": "Open script controls",
+                      "icon": "mdi:play-circle",
+                      "icon_color": "teal",
+                      "tap_action": {
+                        "action": "more-info",
+                        "entity": "script.aquarium_log_water_test"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Aquarium Maintenance Finish",
+                      "secondary": "Open script controls",
+                      "icon": "mdi:play-circle",
+                      "icon_color": "teal",
+                      "tap_action": {
+                        "action": "more-info",
+                        "entity": "script.aquarium_maintenance_finish"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Package Status",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.aquarium_water_test_ph",
+                    "sensor.aquarium_water_test_ammonia",
+                    "sensor.aquarium_water_test_nitrite",
+                    "sensor.aquarium_water_test_nitrate",
+                    "sensor.aquarium_water_test_gh",
+                    "sensor.aquarium_water_test_kh",
+                    "sensor.aquarium_water_test_phosphate"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Active Automations (from your entity list)",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "automation.aquarium_care_restore_filter_when_feeding_timer_finishes",
+                    "automation.aquarium_care_recurring_maintenance_reminders",
+                    "automation.aquarium_care_restore_filter_after_ha_restart",
+                    "automation.aquarium_care_vacation_daily_check",
+                    "automation.aquarium_care_vacation_mode_safety",
+                    "automation.aquarium_care_water_temperature_warning"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

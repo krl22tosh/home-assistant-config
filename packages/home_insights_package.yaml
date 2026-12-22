@@ -1,0 +1,119 @@
+# =====================================================================
+# HOME INSIGHTS PACKAGE (v1): time in each room
+# Put this at: /config/packages/home_insights.yaml
+# Needs: room_presence_ha_package.yaml (sensor.karl_phone_room and
+#        sensor.tascha_phone_room)
+#
+# Hours per phone in each room, for today and for the last 7 days, plus
+# time each room was occupied. Phones are a stand-in for people, and the
+# room comes from the nearest Bluetooth proxy (or the last room seen while
+# the phone stays on home Wi-Fi), so treat the numbers as estimates.
+# =====================================================================
+
+sensor:
+  # ----- Today -----
+  - platform: history_stats
+    name: "Karl In Living Room Today"
+    entity_id: sensor.karl_phone_room
+    state: "Living Room"
+    type: time
+    start: "{{ now().replace(hour=0, minute=0, second=0, microsecond=0) }}"
+    end: "{{ now() }}"
+  - platform: history_stats
+    name: "Karl In Bedroom Today"
+    entity_id: sensor.karl_phone_room
+    state: "Bedroom"
+    type: time
+    start: "{{ now().replace(hour=0, minute=0, second=0, microsecond=0) }}"
+    end: "{{ now() }}"
+  - platform: history_stats
+    name: "Karl At Home Today"
+    entity_id: sensor.karl_phone_room
+    state:
+      - "Living Room"
+      - "Bedroom"
+      - "Home"
+    type: time
+    start: "{{ now().replace(hour=0, minute=0, second=0, microsecond=0) }}"
+    end: "{{ now() }}"
+  - platform: history_stats
+    name: "Tascha In Living Room Today"
+    entity_id: sensor.tascha_phone_room
+    state: "Living Room"
+    type: time
+    start: "{{ now().replace(hour=0, minute=0, second=0, microsecond=0) }}"
+    end: "{{ now() }}"
+  - platform: history_stats
+    name: "Tascha In Bedroom Today"
+    entity_id: sensor.tascha_phone_room
+    state: "Bedroom"
+    type: time
+    start: "{{ now().replace(hour=0, minute=0, second=0, microsecond=0) }}"
+    end: "{{ now() }}"
+  - platform: history_stats
+    name: "Tascha At Home Today"
+    entity_id: sensor.tascha_phone_room
+    state:
+      - "Living Room"
+      - "Bedroom"
+      - "Home"
+    type: time
+    start: "{{ now().replace(hour=0, minute=0, second=0, microsecond=0) }}"
+    end: "{{ now() }}"
+
+  # ----- Last 7 days -----
+  - platform: history_stats
+    name: "Karl In Living Room 7 Days"
+    entity_id: sensor.karl_phone_room
+    state: "Living Room"
+    type: time
+    end: "{{ now() }}"
+    duration:
+      days: 7
+  - platform: history_stats
+    name: "Karl In Bedroom 7 Days"
+    entity_id: sensor.karl_phone_room
+    state: "Bedroom"
+    type: time
+    end: "{{ now() }}"
+    duration:
+      days: 7
+  - platform: history_stats
+    name: "Tascha In Living Room 7 Days"
+    entity_id: sensor.tascha_phone_room
+    state: "Living Room"
+    type: time
+    end: "{{ now() }}"
+    duration:
+      days: 7
+  - platform: history_stats
+    name: "Tascha In Bedroom 7 Days"
+    entity_id: sensor.tascha_phone_room
+    state: "Bedroom"
+    type: time
+    end: "{{ now() }}"
+    duration:
+      days: 7
+
+  # ----- Rooms (any person) -----
+  - platform: history_stats
+    name: "Living Room Occupied Today"
+    entity_id: binary_sensor.living_room_occupied
+    state: "on"
+    type: time
+    start: "{{ now().replace(hour=0, minute=0, second=0, microsecond=0) }}"
+    end: "{{ now() }}"
+  - platform: history_stats
+    name: "Bedroom Occupied Today"
+    entity_id: binary_sensor.bedroom_occupied
+    state: "on"
+    type: time
+    start: "{{ now().replace(hour=0, minute=0, second=0, microsecond=0) }}"
+    end: "{{ now() }}"
+  - platform: history_stats
+    name: "TV Playing Today"
+    entity_id: media_player.shield
+    state: "playing"
+    type: time
+    start: "{{ now().replace(hour=0, minute=0, second=0, microsecond=0) }}"
+    end: "{{ now() }}"

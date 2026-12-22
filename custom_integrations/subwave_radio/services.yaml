@@ -1,0 +1,36 @@
+request_song:
+  name: Request a song
+  description: >-
+    Submit a song, artist, or vibe request in plain language to the SUB/WAVE AI DJ.
+  fields:
+    text:
+      name: Request
+      description: Song title, artist, or mood/vibe (max 280 characters).
+      required: true
+      example: "Midnight City by M83"
+      selector:
+        text:
+    name:
+      name: Listener name
+      description: Optional name to credit on air (defaults to the logged-in user's first name).
+      required: false
+      example: "Alex"
+      selector:
+        text:
+    entry_id:
+      name: Station config entry ID
+      description: Optional config entry ID if you have multiple SUB/WAVE stations configured.
+      required: false
+      selector:
+        text:
+
+like_track:
+  name: Like current track
+  description: Send a like for the track currently playing on the SUB/WAVE station.
+  fields:
+    entry_id:
+      name: Station config entry ID
+      description: Optional config entry ID if you have multiple SUB/WAVE stations configured.
+      required: false
+      selector:
+        text:

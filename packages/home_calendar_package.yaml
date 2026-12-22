@@ -1,0 +1,204 @@
+# =====================================================================
+# HOME CALENDAR PACKAGE (v1)
+# Put this at: /config/packages/home_calendar.yaml
+# Calendar: calendar.tosh_krl_gmail_com
+#
+# What it does
+#   - An event whose title contains "vacation", "out of town" or "trip"
+#     turns Vacation Mode on while it runs; "guest", "guests" or "visitors"
+#     turns Guest Mode on. They turn off when the event ends (only if the
+#     calendar turned them on, so a mode you set by hand is left alone).
+#   - A reminder 15 minutes before timed events.
+#   - The morning weather brief lists today's events (see
+#     weather_alerts_package.yaml).
+# =====================================================================
+
+input_boolean:
+  calendar_modes:
+    name: Calendar Sets Vacation And Guest Mode
+    icon: mdi:calendar-sync
+    initial: true
+  calendar_reminders:
+    name: Calendar Reminders (15 min before)
+    icon: mdi:calendar-clock
+    initial: true
+  # internal: remember that the calendar (not you) turned the mode on
+  calendar_vacation_active:
+    name: Vacation Mode Set By Calendar (internal)
+    icon: mdi:calendar-sync
+  calendar_guest_active:
+    name: Guest Mode Set By Calendar (internal)
+    icon: mdi:calendar-sync
+
+automation:
+  - id: calendar_mode_start
+    alias: Calendar - Event Starts Sets Vacation Or Guest Mode
+    triggers:
+      - trigger: calendar
+        event: start
+        entity_id: calendar.tosh_krl_gmail_com
+        offset: "0:0:0"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.calendar_modes
+        state: "on"
+    actions:
+      - variables:
+          s: "{{ trigger.calendar_event.summary | default('') | lower }}"
+          is_vac: "{{ s | regex_search('(^|[^a-z])(vacation|out of town|trip)([^a-z]|$)') }}"
+          is_guest: "{{ s | regex_search('(^|[^a-z])(guests?|visitors)([^a-z]|$)') }}"
+      - if:
+          - condition: template
+            value_template: "{{ is_vac }}"
+        then:
+          - action: input_boolean.turn_on
+            target:
+              entity_id:
+                - input_boolean.home_vacation_mode
+                - input_boolean.calendar_vacation_active
+          - action: script.central_notify
+            data:
+              title: "Vacation Mode on"
+              message: "Turned on by the calendar event: {{ trigger.calendar_event.summary }}"
+              category: general
+              severity: info
+      - if:
+          - condition: template
+            value_template: "{{ is_guest }}"
+        then:
+          - action: input_boolean.turn_on
+            target:
+              entity_id:
+                - input_boolean.home_guest_mode
+                - input_boolean.calendar_guest_active
+          - action: script.central_notify
+            data:
+              title: "Guest Mode on"
+              message: "Turned on by the calendar event: {{ trigger.calendar_event.summary }}"
+              category: general
+              severity: info
+
+  - id: calendar_mode_end
+    alias: Calendar - Event Ends Clears Vacation Or Guest Mode
+    triggers:
+      - trigger: calendar
+        event: end
+        entity_id: calendar.tosh_krl_gmail_com
+        offset: "0:0:0"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.calendar_modes
+        state: "on"
+    actions:
+      - variables:
+          s: "{{ trigger.calendar_event.summary | default('') | lower }}"
+          is_vac: "{{ s | regex_search('(^|[^a-z])(vacation|out of town|trip)([^a-z]|$)') }}"
+          is_guest: "{{ s | regex_search('(^|[^a-z])(guests?|visitors)([^a-z]|$)') }}"
+      - if:
+          - condition: template
+            value_template: "{{ is_vac }}"
+          - condition: state
+            entity_id: input_boolean.calendar_vacation_active
+            state: "on"
+        then:
+          - action: input_boolean.turn_off
+            target:
+              entity_id:
+                - input_boolean.home_vacation_mode
+                - input_boolean.calendar_vacation_active
+      - if:
+          - condition: template
+            value_template: "{{ is_guest }}"
+          - condition: state
+            entity_id: input_boolean.calendar_guest_active
+            state: "on"
+        then:
+          - action: input_boolean.turn_off
+            target:
+              entity_id:
+                - input_boolean.home_guest_mode
+                - input_boolean.calendar_guest_active
+
+  # After a restart, catch up with whatever the calendar says right now.
+  - id: calendar_mode_startup_sync
+    alias: Calendar - Sync Modes After Startup
+    triggers:
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - condition: state
+        entity_id: input_boolean.calendar_modes
+        state: "on"
+    actions:
+      - delay: "00:01:00"
+      - variables:
+          now_on: "{{ is_state('calendar.tosh_krl_gmail_com', 'on') }}"
+          s: "{{ state_attr('calendar.tosh_krl_gmail_com', 'message') | default('', true) | lower }}"
+          is_vac: "{{ now_on and (s | regex_search('(^|[^a-z])(vacation|out of town|trip)([^a-z]|$)')) }}"
+          is_guest: "{{ now_on and (s | regex_search('(^|[^a-z])(guests?|visitors)([^a-z]|$)')) }}"
+      - choose:
+          - conditions: "{{ is_vac }}"
+            sequence:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id:
+                    - input_boolean.home_vacation_mode
+                    - input_boolean.calendar_vacation_active
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.calendar_vacation_active
+                state: "on"
+            sequence:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id:
+                    - input_boolean.home_vacation_mode
+                    - input_boolean.calendar_vacation_active
+      - choose:
+          - conditions: "{{ is_guest }}"
+            sequence:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id:
+                    - input_boolean.home_guest_mode
+                    - input_boolean.calendar_guest_active
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.calendar_guest_active
+                state: "on"
+            sequence:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id:
+                    - input_boolean.home_guest_mode
+                    - input_boolean.calendar_guest_active
+
+  - id: calendar_reminder
+    alias: Calendar - Reminder 15 Minutes Before
+    triggers:
+      - trigger: calendar
+        event: start
+        entity_id: calendar.tosh_krl_gmail_com
+        offset: "-0:15:0"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.calendar_reminders
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+      - condition: template
+        value_template: >-
+          {% set s = trigger.calendar_event.summary | default('') | lower %}
+          {{ not trigger.calendar_event.all_day
+             and not (s | regex_search('(^|[^a-z])(vacation|out of town|trip)([^a-z]|$)|(^|[^a-z])(guests?|visitors)([^a-z]|$)')) }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Coming up in 15 minutes"
+          message: >-
+            {{ trigger.calendar_event.summary }} at
+            {{ as_datetime(trigger.calendar_event.start).strftime('%-I:%M %p') }}.
+            {% if trigger.calendar_event.location %}Location: {{ trigger.calendar_event.location }}.{% endif %}
+          category: general
+          severity: info

@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_insights",
+  "data": {
+    "config": {
+      "title": "Home Insights",
+      "views": [
+        {
+          "title": "Overview",
+          "path": "overview",
+          "icon": "mdi:home-automation",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "name": "Home Insights",
+                  "label": "PACKAGE CONTROL CENTER  \u2022  LIVE STATUS  \u2022  ROUTINES",
+                  "icon": "mdi:home-automation",
+                  "show_name": true,
+                  "show_label": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "styles": {
+                    "card": [
+                      "background: linear-gradient(135deg, #101827 0%, #164e63 58%, #0f766e 100%)",
+                      "border-radius: 24px",
+                      "padding: 24px",
+                      "height: 142px",
+                      "box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35)",
+                      "border: 1px solid rgba(148, 163, 184, 0.28)"
+                    ],
+                    "grid": [
+                      "grid-template-areas: \"i n\" \"i l\"",
+                      "grid-template-columns: 76px 1fr",
+                      "grid-template-rows: 1fr min-content",
+                      "column-gap: 16px"
+                    ],
+                    "icon": [
+                      "color: #67e8f9",
+                      "width: 54px"
+                    ],
+                    "name": [
+                      "color: #f8fafc",
+                      "font-size: 25px",
+                      "font-weight: 750",
+                      "justify-self: start",
+                      "align-self: end"
+                    ],
+                    "label": [
+                      "color: #bae6fd",
+                      "font-size: 11px",
+                      "letter-spacing: 1.3px",
+                      "justify-self: start",
+                      "align-self: start",
+                      "padding-top: 8px"
+                    ]
+                  }
+                },
+                {
+                  "type": "entities",
+                  "title": "Live Status",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.karl_in_living_room_today",
+                    "sensor.karl_in_bedroom_today",
+                    "sensor.karl_at_home_today",
+                    "sensor.tascha_in_living_room_today",
+                    "sensor.tascha_in_bedroom_today",
+                    "sensor.tascha_at_home_today",
+                    "sensor.karl_in_living_room_7_days",
+                    "sensor.karl_in_bedroom_7_days",
+                    "sensor.tascha_in_living_room_7_days",
+                    "sensor.tascha_in_bedroom_7_days"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "content": "This package exposes no dashboard helpers, scripts, or automations. Its configuration is managed by Home Assistant integrations."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Trends & Analytics",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "custom:apexcharts-card",
+                  "header": {
+                    "show": true,
+                    "title": "Room & TV Hours Today"
+                  },
+                  "chart_type": "donut",
+                  "series": [
+                    {
+                      "entity": "sensor.karl_in_living_room_today",
+                      "name": "Karl Living Room",
+                      "color": "#42a5f5"
+                    },
+                    {
+                      "entity": "sensor.karl_in_bedroom_today",
+                      "name": "Karl Bedroom",
+                      "color": "#5c6bc0"
+                    },
+                    {
+                      "entity": "sensor.tascha_in_living_room_today",
+                      "name": "Tascha Living Room",
+                      "color": "#ec407a"
+                    },
+                    {
+                      "entity": "sensor.tascha_in_bedroom_today",
+                      "name": "Tascha Bedroom",
+                      "color": "#ab47bc"
+                    },
+                    {
+                      "entity": "sensor.tv_playing_today",
+                      "name": "TV Playing",
+                      "color": "#ffa726"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Controls",
+          "path": "controls",
+          "icon": "mdi:tune-variant",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Controls",
+                  "subtitle": "Tune every helper exposed by this package"
+                },
+                {
+                  "type": "markdown",
+                  "content": "No helper entities are declared in this package. Use the routines view to manage its automations and scripts."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Routines",
+          "path": "routines",
+          "icon": "mdi:motion-play",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Routines & Actions",
+                  "subtitle": "Enable, pause or run this package\u2019s automations"
+                },
+                {
+                  "type": "entities",
+                  "title": "Package Status",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.karl_in_living_room_today",
+                    "sensor.karl_in_bedroom_today",
+                    "sensor.karl_at_home_today",
+                    "sensor.tascha_in_living_room_today",
+                    "sensor.tascha_in_bedroom_today",
+                    "sensor.tascha_at_home_today",
+                    "sensor.karl_in_living_room_7_days",
+                    "sensor.karl_in_bedroom_7_days",
+                    "sensor.tascha_in_living_room_7_days",
+                    "sensor.tascha_in_bedroom_7_days",
+                    "sensor.living_room_occupied_today",
+                    "sensor.bedroom_occupied_today",
+                    "sensor.tv_playing_today"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "content": "This package does not declare Home Assistant automations or scripts."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

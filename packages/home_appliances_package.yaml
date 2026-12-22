@@ -1,0 +1,293 @@
+# =====================================================================
+# HOME APPLIANCES PACKAGE (v1)
+# Put this at: /config/packages/home_appliances.yaml
+# Needs: central_notification_system.yaml
+#
+# Washer (SmartThings): sensor.washer_machine_state, sensor.washer_job_state
+# Robot vacuum (Roborock Q5 Pro): sensor.roborock_q5_pro_status,
+#   sensor.roborock_q5_pro_battery, button.roborock_q5_pro_full_cleaning_3
+#
+# What it does
+#   - Washer finished: an alert (spoken in the room where someone is, if the
+#     Alexa "general / normal" setting is on), plus ONE reminder 45 minutes
+#     later if someone is home and the washer has not been used again.
+#   - Robot vacuum: an alert when a cleaning finishes, when it reports an
+#     error or gets stuck, and when its battery is low while it is not
+#     charging.
+#   - Optional (off by default): start a full clean when everyone has been
+#     out for 30 minutes during the day, at most once every 20 hours.
+#
+# I could not see the exact status words the Roborock and washer report, so
+# the checks are loose: "cleaning" means any status containing "clean",
+# "error" means a status containing "error" or "stuck", and the washer's
+# machine state "run" followed by "stop" (or a job state "finish") means done.
+# Look at the real values in Developer Tools > States and tell me if any
+# differ.
+#
+# To pause or send the vacuum home when someone arrives I would need its
+# vacuum entity (vacuum.roborock_q5_pro?); only the button is known so far.
+# =====================================================================
+
+input_boolean:
+  appliance_alerts:
+    name: Appliance Alerts (washer and robot vacuum)
+    icon: mdi:washing-machine
+    initial: true
+  appliance_washer_reminder:
+    name: Washer Reminder After 45 Minutes
+    icon: mdi:bell-clock
+    initial: true
+  # internal: a cleaning has started and has not been reported finished yet
+  appliance_robot_cleaning_flag:
+    name: Robot Cleaning In Progress (internal)
+    icon: mdi:robot-vacuum
+  appliance_robot_auto_clean:
+    name: Robot Cleans When Everyone Is Out
+    icon: mdi:robot-vacuum
+    initial: false
+
+input_number:
+  appliance_robot_low_battery:
+    name: Robot Low Battery Below (%)
+    min: 5
+    max: 50
+    step: 5
+    mode: slider
+    unit_of_measurement: "%"
+    initial: 20
+
+input_datetime:
+  appliance_washer_last_done:
+    name: Washer Last Finished
+    has_date: true
+    has_time: true
+    initial: "2000-01-01 00:00:00"
+  appliance_robot_last_clean:
+    name: Robot Last Cleaning Started
+    has_date: true
+    has_time: true
+    initial: "2000-01-01 00:00:00"
+
+timer:
+  appliance_washer_reminder:
+    name: Washer Reminder Timer
+    restore: true
+
+automation:
+  # ===== WASHER =======================================================
+  - id: appliance_washer_finished
+    alias: Appliances - Washer Finished
+    triggers:
+      - trigger: state
+        id: job
+        entity_id: sensor.washer_job_state
+        to: "finish"
+      - trigger: state
+        id: machine
+        entity_id: sensor.washer_machine_state
+        from: "run"
+        to: "stop"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.appliance_alerts
+        state: "on"
+      # The two triggers often fire together: only one alert per 30 minutes
+      - condition: template
+        value_template: >-
+          {{ now().timestamp() - (state_attr('input_datetime.appliance_washer_last_done', 'timestamp') | float(0)) > 1800 }}
+    actions:
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.appliance_washer_last_done
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - action: script.central_notify
+        data:
+          title: "Washer finished"
+          message: "The washer has finished. The laundry is ready to move."
+          category: general
+          severity: normal
+      # One gentle reminder if it has not been used again
+      - if:
+          - condition: state
+            entity_id: input_boolean.appliance_washer_reminder
+            state: "on"
+        then:
+          - action: timer.start
+            target:
+              entity_id: timer.appliance_washer_reminder
+            data:
+              duration: "00:45:00"
+
+  - id: appliance_washer_reminder_fire
+    alias: Appliances - Washer Reminder
+    triggers:
+      - trigger: event
+        event_type: timer.finished
+        event_data:
+          entity_id: timer.appliance_washer_reminder
+    conditions:
+      - condition: state
+        entity_id: input_boolean.appliance_alerts
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.appliance_washer_reminder
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: sensor.washer_machine_state
+            state: "run"
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Laundry reminder"
+          message: "The washer finished 45 minutes ago. Is the laundry still inside?"
+          category: general
+          severity: info
+
+  - id: appliance_washer_reminder_cancel
+    alias: Appliances - Cancel Washer Reminder When Reused
+    triggers:
+      - trigger: state
+        entity_id: sensor.washer_machine_state
+        to: "run"
+    actions:
+      - action: timer.cancel
+        target:
+          entity_id: timer.appliance_washer_reminder
+
+  # ===== ROBOT VACUUM =================================================
+  - id: appliance_robot_cleaning_started
+    alias: Appliances - Robot Cleaning Started
+    triggers:
+      - trigger: template
+        value_template: "{{ 'clean' in states('sensor.roborock_q5_pro_status') | lower }}"
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.appliance_robot_cleaning_flag
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.appliance_robot_last_clean
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+
+  # A normal run is cleaning -> returning home -> charging, so "finished" means
+  # the vacuum is docked or charging after a cleaning was flagged.
+  - id: appliance_robot_cleaning_finished
+    alias: Appliances - Robot Cleaning Finished
+    triggers:
+      - trigger: state
+        entity_id: sensor.roborock_q5_pro_status
+    conditions:
+      - condition: state
+        entity_id: input_boolean.appliance_robot_cleaning_flag
+        state: "on"
+      - condition: template
+        value_template: >-
+          {% set t = trigger.to_state.state | lower %}
+          {{ 'dock' in t or 'charg' in t }}
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.appliance_robot_cleaning_flag
+      - if:
+          - condition: state
+            entity_id: input_boolean.appliance_alerts
+            state: "on"
+        then:
+          - action: script.central_notify
+            data:
+              title: "Vacuum finished"
+              message: "The robot vacuum has finished cleaning and is back on its dock. Battery is {{ states('sensor.roborock_q5_pro_battery') }}%."
+              category: general
+              severity: info
+
+  - id: appliance_robot_problem
+    alias: Appliances - Robot Error Or Stuck
+    triggers:
+      - trigger: template
+        value_template: >-
+          {% set s = states('sensor.roborock_q5_pro_status') | lower %}
+          {{ 'error' in s or 'stuck' in s }}
+        for: "00:02:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.appliance_alerts
+        state: "on"
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Vacuum needs help"
+          message: "The robot vacuum reports: {{ states('sensor.roborock_q5_pro_status') | replace('_', ' ') }}."
+          category: general
+          severity: warning
+
+  - id: appliance_robot_low_battery
+    alias: Appliances - Robot Battery Low
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.roborock_q5_pro_battery
+        below: input_number.appliance_robot_low_battery
+    conditions:
+      - condition: state
+        entity_id: input_boolean.appliance_alerts
+        state: "on"
+      - condition: template
+        value_template: >-
+          {% set s = states('sensor.roborock_q5_pro_status') | lower %}
+          {{ 'charg' not in s and 'dock' not in s }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Vacuum battery low"
+          message: "The robot vacuum battery is at {{ states('sensor.roborock_q5_pro_battery') }}% and it is not charging."
+          category: general
+          severity: info
+
+  # Optional: clean while the house is empty (off by default)
+  - id: appliance_robot_auto_clean
+    alias: Appliances - Robot Cleans While Everyone Is Out
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.anyone_home_ble
+        to: "off"
+        for: "00:30:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.appliance_robot_auto_clean
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_guest_mode
+        state: "off"
+      - condition: time
+        after: "09:00:00"
+        before: "17:00:00"
+      - condition: template
+        value_template: >-
+          {{ now().timestamp() - (state_attr('input_datetime.appliance_robot_last_clean', 'timestamp') | float(0)) > 72000 }}
+      - condition: template
+        value_template: >-
+          {% set s = states('sensor.roborock_q5_pro_status') | lower %}
+          {{ 'clean' not in s and 'error' not in s and 'stuck' not in s }}
+    actions:
+      - action: button.press
+        target:
+          entity_id: button.roborock_q5_pro_full_cleaning_3
+        continue_on_error: true
+
+  - id: appliance_robot_flag_timeout
+    alias: Appliances - Clear Stale Cleaning Flag
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.appliance_robot_cleaning_flag
+        to: "on"
+        for: "04:00:00"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.appliance_robot_cleaning_flag

@@ -1,0 +1,317 @@
+input_boolean:
+  scene_hold:
+    name: Scene Hold (automatic lights-off paused)
+    icon: mdi:pause-octagon
+  scene_cleaning_starts_robot:
+    name: Cleaning Scene Starts The Robot Vacuum
+    icon: mdi:robot-vacuum
+    initial: false
+  scene_leaving_check_enabled:
+    name: Leaving Checklist When Everyone Leaves
+    icon: mdi:clipboard-check
+    initial: true
+input_number:
+  scene_hold_minutes:
+    name: Scene Hold Lasts (min)
+    min: 10
+    max: 480
+    step: 10
+    mode: slider
+    initial: 120
+timer:
+  scene_hold:
+    name: Scene Hold Timer
+    restore: true
+script:
+  scene_movie_night:
+    alias: Scene - Movie Night
+    mode: single
+    sequence:
+    - action: input_boolean.turn_on
+      target:
+        entity_id:
+        - input_boolean.scene_hold
+        - input_boolean.home_auto_override_living
+    - action: light.turn_off
+      target:
+        entity_id:
+        - light.tp_link_smart_dimmer_d16a
+        - light.kitchen_lights
+        - light.dinning_light_2
+        - light.entrance_light_2
+        - light.porch_light_2
+        - light.backdoor_light_2
+    - action: light.turn_on
+      target:
+        entity_id: light.living_room_lights
+      data:
+        brightness_pct: 8
+        color_temp_kelvin: 2200
+    - action: light.turn_on
+      target:
+        entity_id: light.kitchen_led
+      data:
+        brightness_pct: 5
+    - action: switch.turn_off
+      target:
+        entity_id: switch.heartlight
+    - action: script.tv_power_on
+    - action: script.turn_on
+      target:
+        entity_id: script.tv_open_jellyfin
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Abyssal Dream
+        world: Deep Ocean
+        mood: Deep Ocean
+      continue_on_error: true
+  scene_dinner:
+    alias: Scene - Dinner
+    mode: single
+    sequence:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.scene_hold
+    - action: light.turn_on
+      target:
+        entity_id: light.dinning_light_2
+      data:
+        brightness_pct: 70
+    - action: light.turn_on
+      target:
+        entity_id: light.kitchen_lights
+      data:
+        brightness_pct: 70
+    - action: light.turn_on
+      target:
+        entity_id: light.kitchen_led
+      data:
+        brightness_pct: 40
+    - action: light.turn_on
+      target:
+        entity_id: light.living_room_lights
+      data:
+        brightness_pct: 35
+        color_temp_kelvin: 2400
+    - action: light.turn_off
+      target:
+        entity_id: light.tp_link_smart_dimmer_d16a
+    - action: light.turn_on
+      target:
+        entity_id: light.porch_light_2
+      data:
+        brightness_pct: 25
+        color_temp_kelvin: 2500
+    - action: light.turn_on
+      target:
+        entity_id: light.backdoor_light_2
+      data:
+        brightness_pct: 30
+        rgb_color:
+        - 255
+        - 180
+        - 90
+    - action: switch.turn_off
+      target:
+        entity_id: switch.heartlight
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Golden Water
+        world: Okavango Delta
+        mood: Warm
+      continue_on_error: true
+  scene_cleaning:
+    alias: Scene - Cleaning
+    mode: single
+    sequence:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.scene_hold
+    - action: light.turn_on
+      target:
+        entity_id:
+        - light.tp_link_smart_dimmer_d16a
+        - light.kitchen_lights
+        - light.kitchen_led
+        - light.dinning_light_2
+        - light.bedroom_light_main_light
+      data:
+        brightness_pct: 100
+    - action: light.turn_on
+      target:
+        entity_id:
+        - light.living_room_lights
+        - light.entrance_light_2
+        - light.porch_light_2
+        - light.backdoor_light_2
+      data:
+        brightness_pct: 100
+        color_temp_kelvin: 4000
+    - action: script.turn_on
+      target:
+        entity_id: script.tv_power_off
+    - action: fan.turn_off
+      target:
+        entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+      continue_on_error: true
+    - if:
+      - condition: state
+        entity_id: input_boolean.scene_cleaning_starts_robot
+        state: 'on'
+      then:
+      - action: button.press
+        target:
+          entity_id: button.roborock_q5_pro_full_cleaning_3
+        continue_on_error: true
+    - action: script.aquarium_sync_to_scene
+      data:
+        scene: Tropical Paradise
+        world: Great Barrier Reef
+        mood: Vibrant
+      continue_on_error: true
+  scene_release:
+    alias: Scene - Release (back to automatic lights)
+    description: Stops any color effect or party, returns the lamps to a soft warm
+      white, and lets the automatic lighting take over again.
+    mode: single
+    sequence:
+    - if:
+      - condition: or
+        conditions:
+        - condition: state
+          entity_id: input_boolean.scene_party_active
+          state: 'on'
+        - condition: state
+          entity_id: input_boolean.scene_effect_active
+          state: 'on'
+      then:
+      - action: light.turn_on
+        target:
+          entity_id:
+          - light.living_room_lights
+          - light.entrance_light_2
+          - light.porch_light_2
+          - light.backdoor_light_2
+        data:
+          brightness_pct: 40
+          color_temp_kelvin: 2700
+          transition: 2
+        continue_on_error: true
+    - action: input_boolean.turn_off
+      target:
+        entity_id:
+        - input_boolean.scene_hold
+        - input_boolean.home_auto_override_living
+        - input_boolean.scene_party_active
+        - input_boolean.scene_effect_active
+      continue_on_error: true
+    - action: script.aquarium_sync_to_scene
+      data:
+        world: Amazon Blackwater
+        weather: Clear
+      continue_on_error: true
+  scene_leaving_checklist:
+    alias: Scene - Leaving Checklist
+    mode: single
+    fields:
+      manual:
+        description: true when run by hand, so an all-clear message is sent too
+        default: false
+    sequence:
+    - variables:
+        items: "{% set ns = namespace(l=[]) %} {% if is_state('binary_sensor.front_door_contact',\
+          \ 'on') %}{% set ns.l = ns.l + ['the front door is open'] %}{% endif %}\
+          \ {% if not is_state('media_player.55_crystal_uhd_4', 'off') or is_state('media_player.shield',\
+          \ 'playing') %}{% set ns.l = ns.l + ['the TV is on'] %}{% endif %} {% if\
+          \ is_state('media_player.hy300pro_3', 'playing') %}{% set ns.l = ns.l +\
+          \ ['the projector is playing'] %}{% endif %} {% set lights = [('light.living_room_lights',\
+          \ 'the floor lamps are on'), ('light.tp_link_smart_dimmer_d16a', 'the ceiling\
+          \ light is on'),\n   ('light.kitchen_lights', 'the kitchen lights are on'),\
+          \ ('light.kitchen_led', 'the kitchen LED strip is on'),\n   ('light.dinning_light_2',\
+          \ 'the dining light is on'), ('light.bedroom_light_main_light', 'the bedroom\
+          \ light is on'),\n   ('light.entrance_light_2', 'the entrance light is on')]\
+          \ %}\n{% for e, n in lights %}{% if is_state(e, 'on') %}{% set ns.l = ns.l\
+          \ + [n] %}{% endif %}{% endfor %} {% if is_state('fan.bedroom_light_main_fan',\
+          \ 'on') %}{% set ns.l = ns.l + ['the bedroom fan is on'] %}{% endif %} {%\
+          \ if is_state('fan.bedroom_diffuser_oil_diffuser_mist', 'on') %}{% set ns.l\
+          \ = ns.l + ['the diffuser is on'] %}{% endif %} {% if is_state('switch.kitchen_fan_2',\
+          \ 'on') %}{% set ns.l = ns.l + ['the kitchen fan is on'] %}{% endif %} {%\
+          \ if is_state('sensor.washer_machine_state', 'run') %}{% set ns.l = ns.l\
+          \ + ['the washer is still running'] %}{% endif %} {{ ns.l }}"
+        door_open: '{{ is_state(''binary_sensor.front_door_contact'', ''on'') }}'
+    - choose:
+      - conditions:
+        - condition: template
+          value_template: '{{ items | length > 0 }}'
+        sequence:
+        - action: script.central_notify
+          data:
+            title: '{{ ''Door open!'' if door_open else ''Before you go'' }}'
+            message: '{{ items | join('', '') | capitalize }}.'
+            category: general
+            severity: '{{ ''warning'' if door_open else ''normal'' }}'
+            ai_rewrite: false
+      - conditions:
+        - condition: template
+          value_template: '{{ manual | default(false) | bool }}'
+        sequence:
+        - action: script.central_notify
+          data:
+            title: All clear
+            message: Nothing was left on and the front door is closed.
+            category: general
+            severity: info
+            ai_rewrite: false
+automation:
+- id: scene_hold_start_timer
+  alias: Scene - Start Hold Timer
+  triggers:
+  - trigger: state
+    entity_id: input_boolean.scene_hold
+    to: 'on'
+  actions:
+  - action: timer.start
+    target:
+      entity_id: timer.scene_hold
+    data:
+      duration: '{{ (states(''input_number.scene_hold_minutes'') | int(120)) * 60
+        }}'
+- id: scene_hold_cancel_timer
+  alias: Scene - Cancel Hold Timer
+  triggers:
+  - trigger: state
+    entity_id: input_boolean.scene_hold
+    to: 'off'
+  actions:
+  - action: timer.cancel
+    target:
+      entity_id: timer.scene_hold
+- id: scene_hold_timeout
+  alias: Scene - Hold Expires
+  triggers:
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.scene_hold
+  conditions:
+  - condition: state
+    entity_id: input_boolean.scene_hold
+    state: 'on'
+  actions:
+  - action: script.scene_release
+- id: scene_leaving_check
+  alias: Scene - Leaving Checklist After Everyone Leaves
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.anyone_home_ble
+    to: 'off'
+    for: 00:03:00
+  conditions:
+  - condition: state
+    entity_id: input_boolean.scene_leaving_check_enabled
+    state: 'on'
+  - condition: state
+    entity_id: input_boolean.home_guest_mode
+    state: 'off'
+  actions:
+  - action: script.scene_leaving_checklist

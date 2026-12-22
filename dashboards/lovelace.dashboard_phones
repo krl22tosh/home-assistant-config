@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_phones",
+  "data": {
+    "config": {
+      "title": "Phone Sensors",
+      "views": [
+        {
+          "title": "Phones",
+          "path": "phones",
+          "icon": "mdi:cellphone",
+          "cards": [
+            {
+              "type": "entities",
+              "title": "Phone automation",
+              "entities": [
+                "input_boolean.phone_alarm_wake",
+                "input_boolean.phone_sleep_detection",
+                "input_boolean.phone_sleep_goodnight",
+                "input_number.phone_sleep_confidence_min",
+                "input_number.phone_sleep_minutes"
+              ]
+            },
+            {
+              "type": "entities",
+              "title": "Karl",
+              "entities": [
+                "sensor.phone_1_next_alarm",
+                "sensor.phone_1_sleep_confidence",
+                "binary_sensor.phone_1_is_charging",
+                "binary_sensor.phone_1_interactive"
+              ]
+            },
+            {
+              "type": "entities",
+              "title": "Tascha",
+              "entities": [
+                "sensor.phone_2_next_alarm",
+                "sensor.phone_2_sleep_confidence",
+                "binary_sensor.phone_2_is_charging",
+                "binary_sensor.phone_2_interactive"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

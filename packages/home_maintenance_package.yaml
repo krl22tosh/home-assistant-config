@@ -1,0 +1,203 @@
+# =====================================================================
+# HOME MAINTENANCE PACKAGE (v1)
+# Watches updates, batteries, backups and disk space and reports through
+# script.central_notify (category: system).
+#
+# Put this at: /config/packages/home_maintenance.yaml
+# Needs: central_notification_system.yaml
+#
+# Entities it reads (check these exist in Developer Tools > States; a
+# missing one just means that check never fires):
+#   update.*                                   (all update entities)
+#   every sensor/binary_sensor with device_class battery (phones too)
+#   sensor.backup_last_successful_automatic_backup   (HA Backup integration)
+#   the disk sensor named in the "Disk Use Sensor" helper (default
+#   sensor.disk_use_percent; set it to your real one)
+# =====================================================================
+
+input_boolean:
+  maintenance_alerts:
+    name: Maintenance Alerts
+    icon: mdi:wrench-clock
+    initial: true
+
+input_number:
+  maintenance_battery_threshold:
+    name: Low Battery Below (%)
+    min: 5
+    max: 50
+    step: 5
+    mode: slider
+    unit_of_measurement: "%"
+    initial: 20
+  maintenance_disk_threshold:
+    name: Disk Use Alert Above (%)
+    min: 50
+    max: 99
+    step: 1
+    mode: slider
+    unit_of_measurement: "%"
+    initial: 85
+  maintenance_backup_days:
+    name: Backup Is Stale After (days)
+    min: 1
+    max: 30
+    step: 1
+    mode: slider
+    initial: 3
+
+input_text:
+  maintenance_disk_entity:
+    name: Disk Use Sensor (entity ID, percent)
+    icon: mdi:harddisk
+    max: 100
+    initial: "sensor.disk_use_percent"
+
+input_datetime:
+  maintenance_digest_time:
+    name: Daily Maintenance Digest Time
+    has_date: false
+    has_time: true
+    initial: "09:30:00"
+
+template:
+  - sensor:
+      - name: "Maintenance Pending Updates"
+        unique_id: maintenance_pending_updates
+        icon: mdi:update
+        state: "{{ states.update | selectattr('state', 'eq', 'on') | list | length }}"
+        attributes:
+          names: >-
+            {{ states.update | selectattr('state', 'eq', 'on') | map(attribute='name') | list | join(', ') | truncate(250, True, '') }}
+
+      - name: "Maintenance Low Batteries"
+        unique_id: maintenance_low_batteries
+        icon: mdi:battery-alert
+        state: >-
+          {% set th = states('input_number.maintenance_battery_threshold') | float(20) %}
+          {% set ns = namespace(n=0) %}
+          {% for s in states.sensor if s.attributes.device_class == 'battery' and s.state | is_number and (s.state | float(100)) <= th %}
+            {% set ns.n = ns.n + 1 %}
+          {% endfor %}
+          {% for s in states.binary_sensor if s.attributes.device_class == 'battery' and s.state == 'on' %}
+            {% set ns.n = ns.n + 1 %}
+          {% endfor %}
+          {{ ns.n }}
+        attributes:
+          names: >-
+            {% set th = states('input_number.maintenance_battery_threshold') | float(20) %}
+            {% set ns = namespace(l=[]) %}
+            {% for s in states.sensor if s.attributes.device_class == 'battery' and s.state | is_number and (s.state | float(100)) <= th %}
+              {% set ns.l = ns.l + [s.name ~ ' ' ~ (s.state | float(0) | round(0) | int) ~ '%'] %}
+            {% endfor %}
+            {% for s in states.binary_sensor if s.attributes.device_class == 'battery' and s.state == 'on' %}
+              {% set ns.l = ns.l + [s.name ~ ' (low)'] %}
+            {% endfor %}
+            {{ ns.l | join(', ') | truncate(250, True, '') }}
+
+  - binary_sensor:
+      - name: "Maintenance Backup Stale"
+        unique_id: maintenance_backup_stale
+        device_class: problem
+        state: >-
+          {% set t = states('sensor.backup_last_successful_automatic_backup') %}
+          {% if t in ['unknown', 'unavailable', 'none', ''] %}
+            false
+          {% else %}
+            {{ (now() - as_datetime(t)).total_seconds() > states('input_number.maintenance_backup_days') | float(3) * 86400 }}
+          {% endif %}
+
+automation:
+  # ===== DAILY DIGEST =================================================
+  - id: maintenance_daily_digest
+    alias: Maintenance - Daily Digest
+    triggers:
+      - trigger: time
+        at: input_datetime.maintenance_digest_time
+    conditions:
+      - condition: state
+        entity_id: input_boolean.maintenance_alerts
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ states('sensor.maintenance_pending_updates') | int(0) > 0
+             or states('sensor.maintenance_low_batteries') | int(0) > 0
+             or is_state('binary_sensor.maintenance_backup_stale', 'on') }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Home maintenance"
+          message: >-
+            {% set ns = namespace(p=[]) %}
+            {% if states('sensor.maintenance_pending_updates') | int(0) > 0 %}
+              {% set ns.p = ns.p + ['Updates available: ' ~ state_attr('sensor.maintenance_pending_updates', 'names')] %}
+            {% endif %}
+            {% if states('sensor.maintenance_low_batteries') | int(0) > 0 %}
+              {% set ns.p = ns.p + ['Low batteries: ' ~ state_attr('sensor.maintenance_low_batteries', 'names')] %}
+            {% endif %}
+            {% if is_state('binary_sensor.maintenance_backup_stale', 'on') %}
+              {% set ns.p = ns.p + ['No successful backup in ' ~ states('input_number.maintenance_backup_days') | int(3) ~ ' days'] %}
+            {% endif %}
+            {{ ns.p | join('. ') }}.
+          category: system
+          severity: info
+
+  # ===== IMMEDIATE ALERTS =============================================
+  - id: maintenance_battery_new_low
+    alias: Maintenance - New Low Battery
+    triggers:
+      - trigger: state
+        entity_id: sensor.maintenance_low_batteries
+    conditions:
+      - condition: state
+        entity_id: input_boolean.maintenance_alerts
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ trigger.from_state is not none and trigger.to_state.state | int(0) > trigger.from_state.state | int(0) }}
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Low battery"
+          message: "{{ state_attr('sensor.maintenance_low_batteries', 'names') }}"
+          category: system
+          severity: normal
+
+  - id: maintenance_disk_high
+    alias: Maintenance - Disk Space High
+    triggers:
+      # A template trigger (not numeric_state) so a missing or renamed sensor
+      # is simply ignored instead of logging a warning at startup.
+      - trigger: template
+        value_template: >-
+          {{ states(states('input_text.maintenance_disk_entity')) | float(0)
+             > states('input_number.maintenance_disk_threshold') | float(85) }}
+    conditions:
+      - condition: state
+        entity_id: input_boolean.maintenance_alerts
+        state: "on"
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Disk space is running low"
+          message: "Home Assistant's disk is {{ states(states('input_text.maintenance_disk_entity')) }}% full."
+          category: system
+          severity: warning
+
+  - id: maintenance_backup_stale
+    alias: Maintenance - Backup Stale
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.maintenance_backup_stale
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.maintenance_alerts
+        state: "on"
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Backups are stale"
+          message: "There has been no successful automatic backup in {{ states('input_number.maintenance_backup_days') | int(3) }} days."
+          category: system
+          severity: warning

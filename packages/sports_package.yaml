@@ -1,0 +1,206 @@
+# =====================================================================
+#  SPORTS PACKAGE  -  /config/packages/sports.yaml
+#  TeamTracker (vasqued2/ha-teamtracker) -> central notify + floor lamps
+#  Events: game start, halftime, final.  NO score alerts, NO score flashes.
+#  Lights: light.living_room_lights only (3 Hue floor lamps), ignores TV.
+# =====================================================================
+#  Needs in configuration.yaml:
+#    homeassistant:
+#      packages: !include_dir_named packages
+# =====================================================================
+
+template:
+  - sensor:
+      - name: "Sports Live Count"
+        unique_id: sports_live_count
+        icon: mdi:scoreboard
+        state: >
+          {% set teams = ['sensor.49ers','sensor.celtic','sensor.germany',
+                          'sensor.knicks','sensor.nets','sensor.sf_giants',
+                          'sensor.warriors'] %}
+          {{ teams | select('is_state','IN') | list | count }}
+        attributes:
+          live: >
+            {% set teams = ['sensor.49ers','sensor.celtic','sensor.germany',
+                            'sensor.knicks','sensor.nets','sensor.sf_giants',
+                            'sensor.warriors'] %}
+            {{ teams | select('is_state','IN') | list }}
+
+script:
+  # -------------------------------------------------------------------
+  # ONE place to adapt to script.central_notify's real fields.
+  # ASSUMED fields: title, message, speak.  Edit the data block only.
+  # -------------------------------------------------------------------
+  sports_notify:
+    alias: "Sports: notify via central"
+    mode: queued
+    max: 10
+    fields:
+      title: {}
+      message: {}
+    sequence:
+      - action: script.central_notify
+        data:
+          title: "{{ title }}"
+          message: "{{ message }}"
+          category: general
+          severity: normal
+
+  # -------------------------------------------------------------------
+  # Floor lamps -> team color for 4 seconds, then restore.
+  # celebrate: true alternates primary/secondary colors (win).
+  # -------------------------------------------------------------------
+  sports_lamp_color:
+    alias: "Sports: floor lamp team color"
+    mode: queued
+    max: 5
+    fields:
+      team: {}
+      celebrate:
+        default: false
+    sequence:
+      - variables:
+          cols: "{{ state_attr(team, 'team_colors') or ['FFFFFF', 'FFFFFF'] }}"
+          h1: "{{ cols[0] | string | replace('#', '') }}"
+          h2: "{{ (cols[1] if cols | length > 1 else cols[0]) | string | replace('#', '') }}"
+          rgb1: "{{ [h1[0:2] | int(0, 16), h1[2:4] | int(0, 16), h1[4:6] | int(0, 16)] }}"
+          rgb2: "{{ [h2[0:2] | int(0, 16), h2[2:4] | int(0, 16), h2[4:6] | int(0, 16)] }}"
+      - action: scene.create
+        data:
+          scene_id: sports_lamp_restore
+          snapshot_entities:
+            - light.living_room_lights
+      - choose:
+          - conditions: "{{ celebrate }}"
+            sequence:
+              - repeat:
+                  count: 4
+                  sequence:
+                    - action: light.turn_on
+                      target:
+                        entity_id: light.living_room_lights
+                      data:
+                        rgb_color: "{{ rgb1 }}"
+                        brightness: 255
+                        transition: 0
+                    - delay: "00:00:01"
+                    - action: light.turn_on
+                      target:
+                        entity_id: light.living_room_lights
+                      data:
+                        rgb_color: "{{ rgb2 }}"
+                        brightness: 255
+                        transition: 0
+                    - delay: "00:00:01"
+        default:
+          - action: light.turn_on
+            target:
+              entity_id: light.living_room_lights
+            data:
+              rgb_color: "{{ rgb1 }}"
+              brightness: 255
+              transition: 0
+          - delay: "00:00:04"
+      - action: scene.turn_on
+        target:
+          entity_id: scene.sports_lamp_restore
+
+automation:
+  # ---------------------------- GAME START ----------------------------
+  - id: sports_game_start
+    alias: "Sports: game start"
+    mode: queued
+    trigger:
+      - trigger: state
+        entity_id: &teams
+          - sensor.49ers
+          - sensor.celtic
+          - sensor.germany
+          - sensor.knicks
+          - sensor.nets
+          - sensor.sf_giants
+          - sensor.warriors
+        from: "PRE"
+        to: "IN"
+    action:
+      - action: script.sports_lamp_color
+        data:
+          team: "{{ trigger.entity_id }}"
+      - action: script.sports_notify
+        data:
+          title: "Game time"
+          message: >
+            {% set a = trigger.to_state.attributes %}
+            {{ a.team_long_name }} vs {{ a.opponent_long_name }} is starting
+            {% if a.tv_network %} on {{ a.tv_network }}{% endif %}.
+
+  # ----------------------------- HALFTIME -----------------------------
+  # Best-effort detection - VERIFY in Developer Tools > States while a
+  # game is at halftime (check the quarter / clock attributes) and adjust.
+  - id: sports_halftime
+    alias: "Sports: halftime"
+    mode: queued
+    trigger:
+      - trigger: state
+        entity_id: *teams
+    condition:
+      - condition: template
+        value_template: >
+          {{ trigger.to_state is not none and trigger.to_state.state == 'IN'
+             and trigger.from_state is not none }}
+      - condition: template
+        value_template: >
+          {% set ok = ['HT', 'Halftime', 'HALFTIME', 'Half'] %}
+          {% set dead = ['0:00', '00:00', '0.0', '0', ''] %}
+          {% set sport = trigger.to_state.attributes.sport %}
+          {% if sport == 'baseball' %}false
+          {% else %}
+          {% set q = trigger.to_state.attributes.quarter | string %}
+          {% set c = trigger.to_state.attributes.clock | string %}
+          {% set qf = trigger.from_state.attributes.quarter | string %}
+          {% set cf = trigger.from_state.attributes.clock | string %}
+          {% set now_ht = (q in ok) or (q == '2' and c in dead) %}
+          {% set was_ht = (qf in ok) or (qf == '2' and cf in dead) %}
+          {{ now_ht and not was_ht }}
+          {% endif %}
+    action:
+      - action: script.sports_lamp_color
+        data:
+          team: "{{ trigger.entity_id }}"
+      - action: script.sports_notify
+        data:
+          title: "Halftime"
+          message: >
+            {% set a = trigger.to_state.attributes %}
+            Halftime: {{ a.team_name }} {{ a.team_score }},
+            {{ a.opponent_name }} {{ a.opponent_score }}.
+
+  # ------------------------------- FINAL ------------------------------
+  - id: sports_final
+    alias: "Sports: final"
+    mode: queued
+    trigger:
+      - trigger: state
+        entity_id: *teams
+        from: "IN"
+        to: "POST"
+    action:
+      - variables:
+          a: "{{ trigger.to_state.attributes }}"
+          won: "{{ a.team_winner is true or a.team_winner == 'true' }}"
+          tied: "{{ a.team_score == a.opponent_score }}"
+      - action: script.sports_notify
+        data:
+          title: >
+            {{ 'Final - win' if won else ('Final - draw' if tied else 'Final') }}
+          message: >
+            {{ a.team_name }} {{ a.team_score }}, {{ a.opponent_name }}
+            {{ a.opponent_score }}.
+      - if:
+          - condition: template
+            value_template: "{{ won }}"
+        then:
+          - action: script.sports_lamp_color
+            data:
+              team: "{{ trigger.entity_id }}"
+              celebrate: true

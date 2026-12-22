@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_pets",
+  "data": {
+    "config": {
+      "views": [
+        {
+          "title": "Pets",
+          "path": "pets",
+          "icon": "mdi:paw",
+          "type": "sections",
+          "max_columns": 3,
+          "cards": [],
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "sensor.raven_daily_food_count",
+                      "icon": "mdi:dog",
+                      "icon_color": "{{ 'green' if (states('sensor.raven_daily_food_count') | int(0)) >= 2 else 'amber' }}",
+                      "content": "Raven: {{ states('sensor.raven_daily_food_count') | int(0) }} meals"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.stormy_daily_food_count",
+                      "icon": "mdi:cat",
+                      "icon_color": "{{ 'green' if (states('sensor.stormy_daily_food_count') | int(0)) >= 2 else 'cyan' }}",
+                      "content": "Stormi: {{ states('sensor.stormy_daily_food_count') | int(0) }} meals"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.raven_most_recent_walk",
+                      "icon": "mdi:walk",
+                      "icon_color": "teal",
+                      "content": "Walk: {{ states('sensor.raven_most_recent_walk') }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.pets_notifications_enabled",
+                      "icon": "mdi:bell-ring",
+                      "icon_color": "{{ 'purple' if is_state('input_boolean.pets_notifications_enabled', 'on') else 'disabled' }}",
+                      "content": "{{ 'Alerts On' if is_state('input_boolean.pets_notifications_enabled', 'on') else 'Alerts Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Quick Log Actions",
+                  "heading_style": "title",
+                  "icon": "mdi:lightning-bolt"
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "entity": "script.pets_log_feed_both",
+                  "primary": "Feed Both Pets",
+                  "secondary": "Log Raven & Stormi meal",
+                  "icon": "mdi:food-drumstick",
+                  "icon_color": "amber",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.pets_log_feed_both"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "entity": "script.pets_log_feed_raven",
+                  "primary": "Feed Raven",
+                  "secondary": "Today: {{ states('sensor.raven_daily_food_count') | int(0) }}x",
+                  "icon": "mdi:bone",
+                  "icon_color": "deep-orange",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.pets_log_feed_raven"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "entity": "script.pets_log_feed_stormi",
+                  "primary": "Feed Stormi",
+                  "secondary": "Today: {{ states('sensor.stormy_daily_food_count') | int(0) }}x",
+                  "icon": "mdi:fish",
+                  "icon_color": "cyan",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.pets_log_feed_stormi"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "entity": "script.pets_log_raven_walk",
+                  "primary": "Log Raven Walk",
+                  "secondary": "Last: {{ states('sensor.raven_most_recent_walk') }}",
+                  "icon": "mdi:dog-service",
+                  "icon_color": "teal",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.pets_log_raven_walk"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "entity": "script.pets_log_raven_potty",
+                  "primary": "Log Raven Potty",
+                  "secondary": "Logs pee & poop",
+                  "icon": "mdi:pine-tree",
+                  "icon_color": "green",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.pets_log_raven_potty"
+                  }
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Daily Meals (7 Days)",
+                  "hours_to_show": 168,
+                  "points_per_hour": 0.25,
+                  "group_by": "date",
+                  "aggregate_func": "max",
+                  "show": {
+                    "graph": "bar",
+                    "legend": true,
+                    "labels": true
+                  },
+                  "entities": [
+                    {
+                      "entity": "sensor.raven_daily_food_count",
+                      "name": "Raven",
+                      "color": "#FF7043"
+                    },
+                    {
+                      "entity": "sensor.stormy_daily_food_count",
+                      "name": "Stormi",
+                      "color": "#26C6DA"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Raven (Belgian Malinois)",
+                  "heading_style": "title",
+                  "icon": "mdi:dog"
+                },
+                {
+                  "type": "custom:pawsistant-card",
+                  "dog": "raven",
+                  "weight_unit": "lbs"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.raven_most_recent_food",
+                  "name": "Last Fed",
+                  "icon_color": "deep-orange"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.raven_most_recent_walk",
+                  "name": "Last Walk",
+                  "icon_color": "teal"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.raven_most_recent_pee",
+                  "name": "Last Pee",
+                  "icon_color": "amber"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.raven_most_recent_poop",
+                  "name": "Last Poop",
+                  "icon_color": "brown"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Stormi (Indoor Kitten)",
+                  "heading_style": "title",
+                  "icon": "mdi:cat"
+                },
+                {
+                  "type": "custom:pawsistant-card",
+                  "dog": "Stormy",
+                  "weight_unit": "lbs"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.stormy_most_recent_food",
+                  "name": "Last Fed",
+                  "icon_color": "cyan"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.stormy_daily_food_count",
+                  "name": "Meals Today",
+                  "icon_color": "blue"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "input_datetime.pets_litter_last_cleaned",
+                  "name": "Litter Box Last Cleaned",
+                  "icon_color": "purple"
+                },
+                {
+                  "type": "heading",
+                  "heading": "Reminders & Schedule",
+                  "heading_style": "subtitle",
+                  "icon": "mdi:bell-cog"
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.pets_notifications_enabled",
+                      "name": "Pet Notifications"
+                    },
+                    {
+                      "entity": "input_boolean.pets_walk_reminders_enabled",
+                      "name": "Walk & Potty Reminders"
+                    },
+                    {
+                      "entity": "input_boolean.pets_litter_reminders_enabled",
+                      "name": "Litter Box Reminders"
+                    },
+                    {
+                      "entity": "input_datetime.pets_breakfast_time",
+                      "name": "Breakfast Time"
+                    },
+                    {
+                      "entity": "input_datetime.pets_dinner_time",
+                      "name": "Dinner Time"
+                    },
+                    {
+                      "entity": "input_number.pets_raven_walk_overdue_hours",
+                      "name": "Walk Overdue (hrs)"
+                    },
+                    {
+                      "entity": "input_number.pets_raven_potty_overdue_hours",
+                      "name": "Potty Overdue (hrs)"
+                    },
+                    {
+                      "entity": "input_number.pets_litter_interval_hours",
+                      "name": "Litter Interval (hrs)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.power_saving",
+  "data": {
+    "config": {
+      "title": "Power Saving",
+      "views": [
+        {
+          "title": "Overview",
+          "path": "overview",
+          "icon": "mdi:flash",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "name": "Power Saving",
+                  "label": "PACKAGE CONTROL CENTER  \u2022  LIVE STATUS  \u2022  ROUTINES",
+                  "icon": "mdi:flash",
+                  "show_name": true,
+                  "show_label": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "styles": {
+                    "card": [
+                      "background: linear-gradient(135deg, #101827 0%, #164e63 58%, #0f766e 100%)",
+                      "border-radius: 24px",
+                      "padding: 24px",
+                      "height: 142px",
+                      "box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35)",
+                      "border: 1px solid rgba(148, 163, 184, 0.28)"
+                    ],
+                    "grid": [
+                      "grid-template-areas: \"i n\" \"i l\"",
+                      "grid-template-columns: 76px 1fr",
+                      "grid-template-rows: 1fr min-content",
+                      "column-gap: 16px"
+                    ],
+                    "icon": [
+                      "color: #67e8f9",
+                      "width: 54px"
+                    ],
+                    "name": [
+                      "color: #f8fafc",
+                      "font-size: 25px",
+                      "font-weight: 750",
+                      "justify-self: start",
+                      "align-self: end"
+                    ],
+                    "label": [
+                      "color: #bae6fd",
+                      "font-size: 11px",
+                      "letter-spacing: 1.3px",
+                      "justify-self: start",
+                      "align-self: start",
+                      "padding-top: 8px"
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "justify",
+                  "chips": [
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.home_power_saving",
+                      "name": "Home Power Saving",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.power_save_limit_lights",
+                      "name": "Power Save Limit Lights",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.power_save_block_hvac",
+                      "name": "Power Save Block Hvac",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.power_save_block_diffuser",
+                      "name": "Power Save Block Diffuser",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.power_save_schedule",
+                      "name": "Power Save Schedule",
+                      "content_info": "state"
+                    }
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_power_saving",
+                      "name": "Home Power Saving",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_limit_lights",
+                      "name": "Power Save Limit Lights",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_block_hvac",
+                      "name": "Power Save Block Hvac",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_block_diffuser",
+                      "name": "Power Save Block Diffuser",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_schedule",
+                      "name": "Power Save Schedule",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_skip_today",
+                      "name": "Power Save Skip Today",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_by_schedule",
+                      "name": "Power Save By Schedule",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Trends & Analytics",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Indoor Temperature (24h)",
+                  "entities": [
+                    {
+                      "entity": "sensor.my_ecobee_temperature",
+                      "name": "Bedroom (Ecobee)"
+                    },
+                    {
+                      "entity": "sensor.living_room_lv_ble_proxy_living_room_temperature",
+                      "name": "Living Room"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": true,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  },
+                  "color_thresholds": [
+                    {
+                      "value": 64,
+                      "color": "#4fc3f7"
+                    },
+                    {
+                      "value": 72,
+                      "color": "#66bb6a"
+                    },
+                    {
+                      "value": 78,
+                      "color": "#ffa726"
+                    },
+                    {
+                      "value": 84,
+                      "color": "#ef5350"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Indoor Humidity (24h)",
+                  "entities": [
+                    {
+                      "entity": "sensor.my_ecobee_humidity",
+                      "name": "Humidity %",
+                      "color": "#26c6da"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": false,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Controls",
+          "path": "controls",
+          "icon": "mdi:tune-variant",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Controls",
+                  "subtitle": "Tune every helper exposed by this package"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_power_saving",
+                      "name": "Home Power Saving",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_limit_lights",
+                      "name": "Power Save Limit Lights",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_block_hvac",
+                      "name": "Power Save Block Hvac",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_block_diffuser",
+                      "name": "Power Save Block Diffuser",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_schedule",
+                      "name": "Power Save Schedule",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_skip_today",
+                      "name": "Power Save Skip Today",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.power_save_by_schedule",
+                      "name": "Power Save By Schedule",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Adjustable Values"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.power_save_light_minutes",
+                  "name": "Power Save Light Minutes"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.power_save_min_temp",
+                  "name": "Power Save Min Temp"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.power_save_max_temp",
+                  "name": "Power Save Max Temp"
+                },
+                {
+                  "type": "entities",
+                  "title": "Date & Time",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_datetime.power_save_peak_start",
+                    "input_datetime.power_save_peak_end"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Text Settings",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_text.power_save_prev_hvac"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Routines",
+          "path": "routines",
+          "icon": "mdi:motion-play",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Routines & Actions",
+                  "subtitle": "Enable, pause or run this package\u2019s automations"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": []
+                },
+                {
+                  "type": "entities",
+                  "title": "Active Automations (from your entity list)",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "automation.power_saving_daytime_lights_limit",
+                    "automation.power_saving_keep_the_diffuser_off",
+                    "automation.power_saving_keep_the_thermostat_off",
+                    "automation.power_saving_mode_turned_off",
+                    "automation.power_saving_mode_turned_on",
+                    "automation.power_saving_peak_hours_cancelled",
+                    "automation.power_saving_peak_hours_check_after_startup",
+                    "automation.power_saving_peak_hours_end",
+                    "automation.power_saving_peak_hours_start",
+                    "automation.power_saving_schedule_flag_cleared",
+                    "automation.power_saving_skip_today_resets",
+                    "automation.power_saving_temperature_warning"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

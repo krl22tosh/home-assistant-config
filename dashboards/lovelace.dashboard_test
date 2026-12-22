@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_test",
+  "data": {
+    "config": {
+      "title": "Post-Restart Recovery",
+      "views": [
+        {
+          "title": "Recovery",
+          "path": "post-restart-recovery",
+          "icon": "mdi:restart",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "title": "\ud83e\ude7a Home Assistant Post-Restart Recovery",
+                  "content": "Startup health reporting routed through **Central Notify**.\nThis package is report-only: it never repairs devices or restarts integrations.\n"
+                },
+                {
+                  "type": "entities",
+                  "title": "\ud83d\udcca Current Recovery Status",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "sensor.post_restart_recovery_status",
+                      "name": "Overall status"
+                    },
+                    {
+                      "entity": "input_datetime.post_restart_recovery_last_audit",
+                      "name": "Last audit"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_last_result",
+                      "name": "Last result"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_recent_history",
+                      "name": "Recent history"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "\u2699\ufe0f Recovery Controls",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.post_restart_recovery_enabled",
+                    "input_boolean.post_restart_recovery_startup_reports",
+                    "input_number.post_restart_recovery_stabilization_seconds",
+                    "input_number.post_restart_recovery_timeout_seconds",
+                    {
+                      "entity": "script.post_restart_recovery_run_audit",
+                      "name": "Run health audit now"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "\ud83c\udfaf Critical Check Allowlist",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_text.post_restart_recovery_critical_entities",
+                      "name": "Critical entities (1)"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_critical_entities_2",
+                      "name": "Critical entities (2) - presence, speakers, feeds"
+                    },
+                    {
+                      "entity": "input_text.post_restart_recovery_critical_automations",
+                      "name": "Critical automations"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "\ud83d\udda5\ufe0f Host Reboot Detection",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_text.post_restart_recovery_host_boot_entity",
+                    "input_text.post_restart_recovery_last_host_boot"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "\u2139\ufe0f How checks work",
+                  "content": "- Critical entities are comma-separated entity IDs. Both entity lists are checked together; each helper holds at most 255 characters.\n- Critical automations are comma-separated automation entity IDs.\n- An entity is flagged when it is `unknown` or `unavailable`.\n- An automation is flagged when it is not `on`.\n- `sensor.last_boot` is an optional host last-boot sensor. If it is absent, host/Core distinction is reported as unverifiable.\n- The first observed host boot value establishes a baseline; a later changed value indicates a host reboot.\n- If Central Notify is unavailable, the result is retained locally. There is no direct phone/Alexa fallback.\n- The event log is a compact rolling helper, not a searchable database.\n- The allowlists reset to their defaults in the package file each time Home Assistant restarts. To make a change permanent, edit the `initial` value in the package.\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

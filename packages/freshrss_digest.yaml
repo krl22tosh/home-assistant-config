@@ -1,0 +1,28 @@
+# Home Assistant Package: FreshRSS Morning & Evening Digest
+#
+# Installation:
+# 1. Copy this file to /config/packages/freshrss_digest.yaml
+# 2. Ensure packages are enabled in /config/configuration.yaml:
+#      homeassistant:
+#        packages: !include_dir_named packages
+# 3. Reload Automations (or restart Home Assistant).
+
+automation:
+  - id: freshrss_morning_evening_digest
+    alias: FreshRSS Morning & Evening Digest
+    description: Send a bundled FreshRSS digest at 8:00 AM and 7:00 PM
+    triggers:
+      - trigger: time
+        at: "08:00:00"
+        id: morning
+      - trigger: time
+        at: "19:00:00"
+        id: evening
+    actions:
+      - action: freshrss.send_digest
+        data:
+          limit: 10
+          unread_only: true
+          title: >
+            {{ 'Morning FreshRSS Digest' if trigger.id == 'morning' else 'Evening FreshRSS Digest' }}
+    mode: single

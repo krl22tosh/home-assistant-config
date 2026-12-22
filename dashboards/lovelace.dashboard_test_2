@@ -1,0 +1,1071 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_test_2",
+  "data": {
+    "config": {
+      "title": "Daily Home",
+      "views": [
+        {
+          "title": "Home",
+          "path": "home",
+          "icon": "mdi:home-heart",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "show_icon": false,
+                  "show_label": true,
+                  "name": "[[[ return new Date().getHours() < 12 ? \"Good morning\" : (new Date().getHours() < 18 ? \"Good afternoon\" : \"Good evening\"); ]]]",
+                  "label": "[[[ return \"MU-TH-UR 6000 \u00b7 \" + new Date().toLocaleDateString(undefined, {weekday:\"short\", month:\"short\", day:\"numeric\"}); ]]]",
+                  "styles": {
+                    "card": [
+                      {
+                        "border-radius": "24px"
+                      },
+                      {
+                        "padding": "20px"
+                      },
+                      {
+                        "min-height": "112px"
+                      },
+                      {
+                        "background": "linear-gradient(120deg, rgba(10,19,38,.96), rgba(18,92,115,.88), rgba(97,55,128,.84)), url('/local/daily-home/aurora.jpg') center/cover"
+                      },
+                      {
+                        "box-shadow": "0 12px 28px rgba(0,0,0,.3)"
+                      },
+                      {
+                        "animation": "glow 8s ease-in-out infinite alternate"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "color": "white"
+                      },
+                      {
+                        "font-size": "26px"
+                      },
+                      {
+                        "font-weight": 800
+                      },
+                      {
+                        "justify-self": "start"
+                      }
+                    ],
+                    "label": [
+                      {
+                        "color": "#d8f3ff"
+                      },
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "letter-spacing": "0.8px"
+                      },
+                      {
+                        "justify-self": "start"
+                      },
+                      {
+                        "padding-top": "6px"
+                      }
+                    ]
+                  },
+                  "extra_styles": "@keyframes glow { from { filter: saturate(.9); } to { filter: saturate(1.25); } }\n"
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "icon": "mdi:lightbulb-group",
+                      "content": "Lights",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/lights"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:thermostat",
+                      "content": "Climate",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/climate"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:television",
+                      "content": "Media",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/media"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:countertop",
+                      "content": "Kitchen",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/kitchen"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:fishbowl",
+                      "content": "Tank",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-aquarium-os"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "content": "{{ 'Occupied' if is_state('binary_sensor.anyone_home_ble','on') else 'Empty' }}",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble','on') else 'disabled' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.front_door_contact",
+                      "icon": "mdi:door",
+                      "content": "{{ 'Door Open' if is_state('binary_sensor.front_door_contact','on') else 'Door Shut' }}",
+                      "icon_color": "{{ 'red' if is_state('binary_sensor.front_door_contact','on') else 'green' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.karl_phone_home",
+                      "icon": "mdi:account",
+                      "content": "Karl",
+                      "icon_color": "{{ 'light-blue' if is_state('binary_sensor.karl_phone_home','on') else 'disabled' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.tascha_phone_home",
+                      "icon": "mdi:account-heart",
+                      "content": "Tascha",
+                      "icon_color": "{{ 'pink' if is_state('binary_sensor.tascha_phone_home','on') else 'disabled' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_enabled",
+                      "icon": "mdi:home-automation",
+                      "content": "{{ 'Auto' if is_state('input_boolean.home_auto_enabled','on') else 'Paused' }}",
+                      "icon_color": "{{ 'green' if is_state('input_boolean.home_auto_enabled','on') else 'orange' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_guest_mode",
+                      "icon": "mdi:account-multiple-plus",
+                      "content": "Guests",
+                      "icon_color": "{{ 'purple' if is_state('input_boolean.home_guest_mode','on') else 'disabled' }}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Routines"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Movie",
+                      "secondary": "Dim room",
+                      "icon": "mdi:movie-open",
+                      "icon_color": "deep-purple",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_movie_night"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Dinner",
+                      "secondary": "Warm table",
+                      "icon": "mdi:silverware-fork-knife",
+                      "icon_color": "amber",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_dinner"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Clean",
+                      "secondary": "Prep house",
+                      "icon": "mdi:robot-vacuum",
+                      "icon_color": "cyan",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_cleaning"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Leave",
+                      "secondary": "Exit checklist",
+                      "icon": "mdi:door-open",
+                      "icon_color": "orange",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_leaving_checklist"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Lights Off",
+                      "secondary": "Indoor only",
+                      "icon": "mdi:lightbulb-off",
+                      "icon_color": "orange",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_lights_off"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Auto Lights",
+                      "secondary": "Release scene",
+                      "icon": "mdi:brightness-auto",
+                      "icon_color": "light-blue",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_release"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:button-card",
+                  "name": "House Off",
+                  "label": "Leaves tank, thermostat & security on",
+                  "icon": "mdi:power",
+                  "show_label": true,
+                  "entity": "script.home_all_off",
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.home_all_off"
+                    },
+                    "confirmation": {
+                      "text": "Turn off lights, fans, diffuser, TV, Shield, and projector? Aquarium, thermostat, and security stay on."
+                    }
+                  },
+                  "styles": {
+                    "card": [
+                      {
+                        "border-radius": "20px"
+                      },
+                      {
+                        "padding": "16px 20px"
+                      },
+                      {
+                        "min-height": "88px"
+                      },
+                      {
+                        "background": "linear-gradient(120deg, #7f1d1d, #b93838, #d97745)"
+                      },
+                      {
+                        "box-shadow": "0 8px 20px rgba(127,29,29,.25)"
+                      }
+                    ],
+                    "grid": [
+                      {
+                        "grid-template-areas": "\"i n\" \"i l\""
+                      },
+                      {
+                        "grid-template-columns": "52px 1fr"
+                      },
+                      {
+                        "grid-template-rows": "1fr min-content"
+                      },
+                      {
+                        "column-gap": "12px"
+                      }
+                    ],
+                    "icon": [
+                      {
+                        "color": "white"
+                      },
+                      {
+                        "width": "34px"
+                      }
+                    ],
+                    "name": [
+                      {
+                        "color": "white"
+                      },
+                      {
+                        "font-size": "20px"
+                      },
+                      {
+                        "font-weight": 800
+                      },
+                      {
+                        "justify-self": "start"
+                      }
+                    ],
+                    "label": [
+                      {
+                        "color": "#fff1e6"
+                      },
+                      {
+                        "font-size": "13px"
+                      },
+                      {
+                        "justify-self": "start"
+                      },
+                      {
+                        "padding-top": "4px"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Indoor Temp",
+                  "entities": [
+                    {
+                      "entity": "climate.my_ecobee",
+                      "attribute": "current_temperature",
+                      "name": "Ecobee"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 4,
+                  "animate": true,
+                  "show": {
+                    "fill": "fade",
+                    "extrema": true,
+                    "labels": true
+                  },
+                  "color_thresholds": [
+                    {
+                      "value": 64,
+                      "color": "#38bdf8"
+                    },
+                    {
+                      "value": 70,
+                      "color": "#34d399"
+                    },
+                    {
+                      "value": 77,
+                      "color": "#fb923c"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Lights",
+          "path": "lights",
+          "icon": "mdi:lightbulb-group",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "icon": "mdi:home-heart",
+                      "content": "Home",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/home"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:thermostat",
+                      "content": "Climate",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/climate"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:television",
+                      "content": "Media",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/media"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:countertop",
+                      "content": "Kitchen",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/kitchen"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Room Lights"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.living_room_lights",
+                      "name": "Living Rm",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.kitchen_lights",
+                      "name": "Kitchen",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.kitchen_led",
+                      "name": "Kitchen LED",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.dinning_light_2",
+                      "name": "Dining",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.bedroom_light_main_light",
+                      "name": "Bedroom",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.entrance_light_2",
+                      "name": "Entry",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.outdoor_lights",
+                      "name": "Hallway & Clock",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.tp_link_smart_dimmer_d16a",
+                      "name": "Dimmer",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Lighting Scenes"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Movie",
+                      "secondary": "Low & cozy",
+                      "icon": "mdi:movie-open",
+                      "icon_color": "deep-purple",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_movie_night"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Dinner",
+                      "secondary": "Warm table",
+                      "icon": "mdi:silverware-fork-knife",
+                      "icon_color": "amber",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_dinner"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Auto Lights",
+                      "secondary": "Release scene",
+                      "icon": "mdi:brightness-auto",
+                      "icon_color": "light-blue",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_release"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Lights Off",
+                      "secondary": "Indoor only",
+                      "icon": "mdi:lightbulb-off",
+                      "icon_color": "orange",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_lights_off"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Aquarium Lights",
+                  "secondary": "Open Tank dashboard",
+                  "icon": "mdi:fishbowl",
+                  "icon_color": "teal",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/codex-aquarium-os"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Climate",
+          "path": "climate",
+          "icon": "mdi:thermostat",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "icon": "mdi:home-heart",
+                      "content": "Home",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/home"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:lightbulb-group",
+                      "content": "Lights",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/lights"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:television",
+                      "content": "Media",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/media"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:countertop",
+                      "content": "Kitchen",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/kitchen"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-climate-card",
+                  "entity": "climate.my_ecobee",
+                  "name": "Thermostat",
+                  "show_temperature_control": true,
+                  "hvac_modes": [
+                    "heat",
+                    "cool",
+                    "heat_cool",
+                    "off"
+                  ],
+                  "collapsible_controls": false
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "24h Temp",
+                  "entities": [
+                    {
+                      "entity": "climate.my_ecobee",
+                      "attribute": "current_temperature",
+                      "name": "Inside"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 4,
+                  "animate": true,
+                  "show": {
+                    "fill": "fade",
+                    "extrema": true,
+                    "labels": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Fans & Mist"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "fan.bedroom_light_main_fan",
+                      "name": "Bed Fan",
+                      "icon": "mdi:fan",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "switch.kitchen_fan_2",
+                      "name": "Kitchen Fan",
+                      "icon": "mdi:fan",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "fan.bedroom_diffuser_oil_diffuser_mist",
+                      "name": "Diffuser",
+                      "icon": "mdi:air-humidifier",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Smart Rules"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.climate_presence_presets",
+                      "name": "Presence",
+                      "icon_color": "green",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.climate_fan_with_cooling",
+                      "name": "Cool + Fan",
+                      "icon_color": "cyan",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.climate_circulate",
+                      "name": "Circulate",
+                      "icon_color": "blue",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.climate_kitchen_fan_auto",
+                      "name": "Kitchen Auto",
+                      "icon_color": "teal",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Media",
+          "path": "media",
+          "icon": "mdi:television",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "icon": "mdi:home-heart",
+                      "content": "Home",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/home"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:lightbulb-group",
+                      "content": "Lights",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/lights"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:thermostat",
+                      "content": "Climate",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/climate"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:countertop",
+                      "content": "Kitchen",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/kitchen"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "TVs & Players"
+                },
+                {
+                  "type": "custom:mushroom-media-player-card",
+                  "entity": "media_player.55_crystal_uhd_4",
+                  "name": "Living TV",
+                  "use_media_info": true,
+                  "show_volume_level": true,
+                  "media_controls": [
+                    "on_off",
+                    "play_pause_stop",
+                    "previous",
+                    "next"
+                  ],
+                  "volume_controls": [
+                    "volume_mute",
+                    "volume_set"
+                  ],
+                  "collapsible_controls": true
+                },
+                {
+                  "type": "custom:mushroom-media-player-card",
+                  "entity": "media_player.shield_2",
+                  "name": "Shield",
+                  "use_media_info": true,
+                  "media_controls": [
+                    "on_off",
+                    "play_pause_stop"
+                  ],
+                  "collapsible_controls": true
+                },
+                {
+                  "type": "custom:mushroom-media-player-card",
+                  "entity": "media_player.living_room_android_tv_sheild",
+                  "name": "Android TV",
+                  "use_media_info": true,
+                  "show_volume_level": true,
+                  "volume_controls": [
+                    "volume_mute",
+                    "volume_set"
+                  ],
+                  "media_controls": [
+                    "on_off",
+                    "play_pause_stop",
+                    "previous",
+                    "next"
+                  ],
+                  "collapsible_controls": true
+                },
+                {
+                  "type": "custom:mushroom-media-player-card",
+                  "entity": "media_player.hy300pro_3",
+                  "name": "Projector",
+                  "use_media_info": true,
+                  "media_controls": [
+                    "on_off",
+                    "play_pause_stop"
+                  ],
+                  "collapsible_controls": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Kitchen",
+          "path": "kitchen",
+          "icon": "mdi:countertop",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "icon": "mdi:home-heart",
+                      "content": "Home",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/home"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:lightbulb-group",
+                      "content": "Lights",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/lights"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:thermostat",
+                      "content": "Climate",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/climate"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:television",
+                      "content": "Media",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/media"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Kitchen Auto"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_auto_kitchen_lights",
+                      "name": "Auto Lights",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_auto_kitchen_dining",
+                      "name": "Link Dining",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.home_auto_override_kitchen",
+                      "name": "Override",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Timers & Levels"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.home_auto_kitchen_off_minutes",
+                  "name": "Off Delay (min)"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.home_auto_kitchen_night_pct",
+                  "name": "Night Level (%)"
+                },
+                {
+                  "type": "entities",
+                  "title": "Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.home_auto_kitchen_lights_on_with_kitchen_motion",
+                      "name": "Motion On"
+                    },
+                    {
+                      "entity": "automation.home_auto_kitchen_lights_off_after_no_motion",
+                      "name": "No-Motion Off"
+                    },
+                    {
+                      "entity": "automation.home_auto_kitchen_light_turned_off_by_hand",
+                      "name": "Manual Off"
+                    },
+                    {
+                      "entity": "automation.home_auto_kitchen_manual_override_clears",
+                      "name": "Clear Override"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

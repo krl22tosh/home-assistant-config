@@ -1,0 +1,1529 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.home_view",
+  "data": {
+    "config": {
+      "title": "Home",
+      "views": [
+        {
+          "title": "Home",
+          "path": "home",
+          "icon": "mdi:home",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Who's home",
+                  "icon": "mdi:account-multiple"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.karl_phone_room",
+                  "name": "Karl",
+                  "icon": "mdi:account",
+                  "vertical": true,
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.tascha_phone_room",
+                  "name": "Tascha",
+                  "icon": "mdi:account",
+                  "vertical": true,
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.home_auto_sleep_mode",
+                  "name": "Sleep mode",
+                  "vertical": true,
+                  "color": "green"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.home_guest_mode",
+                  "name": "Guest mode",
+                  "vertical": true,
+                  "color": "green"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.home_vacation_mode",
+                  "name": "Vacation mode",
+                  "vertical": true,
+                  "color": "green"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.anyone_home_ble",
+                  "name": "Anyone home",
+                  "vertical": true,
+                  "color": "blue"
+                },
+                {
+                  "type": "heading",
+                  "heading": "Quick actions",
+                  "icon": "mdi:flash"
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Goodnight",
+                  "icon": "mdi:weather-night",
+                  "icon_color": "green",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.home_goodnight"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Everything off",
+                  "icon": "mdi:power",
+                  "icon_color": "deep-orange",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.home_all_off"
+                    },
+                    "confirmation": {
+                      "text": "Turn off lights, fan, Shield and TV?"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "TV on",
+                  "icon": "mdi:television",
+                  "icon_color": "purple",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.tv_power_on"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "TV off",
+                  "icon": "mdi:television-off",
+                  "icon_color": "purple",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.tv_power_off"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Open Jellyfin",
+                  "icon": "mdi:play-box-multiple",
+                  "icon_color": "purple",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.tv_open_jellyfin"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Refresh TV guide",
+                  "icon": "mdi:television-guide",
+                  "icon_color": "purple",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.jellyfin_refresh_guide"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Security",
+                  "icon": "mdi:shield-home"
+                },
+                {
+                  "type": "alarm-panel",
+                  "entity": "alarm_control_panel.home_base",
+                  "name": "Home Base",
+                  "states": [
+                    "arm_home",
+                    "arm_away",
+                    "arm_night"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set d = states('sensor.security_alert_diagnosis') %} {% if d == 'All checks passed' %}\u2705 Security alerts look healthy{% else %}\u274c {{ d }}{% endif %}"
+                },
+                {
+                  "type": "glance",
+                  "columns": 3,
+                  "show_state": true,
+                  "entities": [
+                    {
+                      "entity": "binary_sensor.front_door_contact",
+                      "name": "Front door"
+                    },
+                    {
+                      "entity": "binary_sensor.front_door_motion",
+                      "name": "Front motion"
+                    },
+                    {
+                      "entity": "binary_sensor.backdoor_motion",
+                      "name": "Back motion"
+                    },
+                    {
+                      "entity": "binary_sensor.living_room_motion",
+                      "name": "Living room"
+                    },
+                    {
+                      "entity": "binary_sensor.bonus_room_motion",
+                      "name": "Kitchen motion"
+                    },
+                    {
+                      "entity": "binary_sensor.hallway_motion",
+                      "name": "Hallway"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.security_auto_arm_away",
+                    "input_boolean.security_auto_disarm_arrival",
+                    "input_boolean.security_arm_night_goodnight",
+                    "input_boolean.security_escalate_away",
+                    "input_boolean.security_outdoor_motion_lights"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Lights and climate",
+                  "icon": "mdi:lightbulb-group"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.living_room_lights",
+                  "name": "Floor lamps",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.tp_link_smart_dimmer_d16a",
+                  "name": "Ceiling light",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.bedroom_light_main_light",
+                  "name": "Bedroom light",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "fan.bedroom_light_main_fan",
+                  "name": "Bedroom fan",
+                  "features": [
+                    {
+                      "type": "fan-speed"
+                    }
+                  ],
+                  "color": "cyan"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.kitchen_lights",
+                  "name": "Kitchen",
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.entrance_light_2",
+                  "name": "Entrance / hallway",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    },
+                    {
+                      "type": "light-color-temp"
+                    }
+                  ],
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.kitchen_led",
+                  "name": "Kitchen LED strip",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.dinning_light_2",
+                  "name": "Dining light",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "fan.bedroom_diffuser_oil_diffuser_mist",
+                  "name": "Diffuser (living room)",
+                  "icon": "mdi:air-humidifier",
+                  "color": "cyan"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.outdoor_lights",
+                  "name": "Hallway & Clock",
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.my_ecobee_temperature",
+                  "name": "Bedroom temp",
+                  "icon": "mdi:bed",
+                  "color": "cyan"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.living_room_lv_ble_proxy_living_room_temperature",
+                  "name": "Living room temp",
+                  "icon": "mdi:sofa",
+                  "color": "cyan"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Weather",
+                  "icon": "mdi:weather-partly-cloudy"
+                },
+                {
+                  "type": "weather-forecast",
+                  "entity": "weather.kccr",
+                  "forecast_type": "twice_daily",
+                  "show_current": true,
+                  "show_forecast": true
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = states('input_text.weather_active_alerts') %} {% if a in ['No active alerts', 'No data yet'] %}\ud83d\udfe2 {{ a }}{% else %}\ud83d\udd34 {{ a }}{% endif %}"
+                },
+                {
+                  "type": "glance",
+                  "columns": 3,
+                  "show_state": true,
+                  "entities": [
+                    {
+                      "entity": "sensor.nws_alert_count",
+                      "name": "NWS alerts"
+                    },
+                    {
+                      "entity": "sensor.quake_count",
+                      "name": "Quakes (7d)"
+                    },
+                    {
+                      "entity": "sensor.weathersense_feels_like_temperature",
+                      "name": "Feels like"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Today",
+                  "icon": "mdi:chart-timeline-variant"
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "sensor.karl_at_home_today",
+                      "name": "Karl at home"
+                    },
+                    {
+                      "entity": "sensor.karl_in_living_room_today",
+                      "name": "Karl, living room"
+                    },
+                    {
+                      "entity": "sensor.karl_in_bedroom_today",
+                      "name": "Karl, bedroom"
+                    },
+                    {
+                      "entity": "sensor.tascha_at_home_today",
+                      "name": "Tascha at home"
+                    },
+                    {
+                      "entity": "sensor.tascha_in_living_room_today",
+                      "name": "Tascha, living room"
+                    },
+                    {
+                      "entity": "sensor.tascha_in_bedroom_today",
+                      "name": "Tascha, bedroom"
+                    },
+                    {
+                      "entity": "sensor.living_room_occupied_today",
+                      "name": "Living room occupied"
+                    },
+                    {
+                      "entity": "sensor.bedroom_occupied_today",
+                      "name": "Bedroom occupied"
+                    },
+                    {
+                      "entity": "sensor.tv_playing_today",
+                      "name": "TV playing"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Maintenance",
+                  "icon": "mdi:wrench-clock"
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "sensor.maintenance_pending_updates",
+                      "name": "Updates available"
+                    },
+                    {
+                      "entity": "sensor.maintenance_low_batteries",
+                      "name": "Low batteries"
+                    },
+                    {
+                      "entity": "binary_sensor.maintenance_backup_stale",
+                      "name": "Backup stale"
+                    },
+                    {
+                      "entity": "sensor.post_restart_recovery_status",
+                      "name": "Last restart check"
+                    },
+                    {
+                      "entity": "binary_sensor.presence_proxies_healthy",
+                      "name": "Bluetooth proxies"
+                    }
+                  ]
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "numeric_state",
+                      "entity": "sensor.maintenance_low_batteries",
+                      "above": 0
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "title": "Low batteries",
+                    "content": "{{ state_attr('sensor.maintenance_low_batteries', 'names') }}"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "numeric_state",
+                      "entity": "sensor.maintenance_pending_updates",
+                      "above": 0
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "title": "Updates",
+                    "content": "{{ state_attr('sensor.maintenance_pending_updates', 'names') }}"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Doorbell",
+                  "icon": "mdi:doorbell-video"
+                },
+                {
+                  "type": "picture-glance",
+                  "title": "Back door",
+                  "camera_image": "camera.door_bell_2",
+                  "camera_view": "auto",
+                  "entities": [
+                    "binary_sensor.door_bell_doorbell",
+                    "binary_sensor.door_bell_package_delivered_2"
+                  ]
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "image.door_bell_last_event_image",
+                  "name": "Last doorbell event",
+                  "show_state": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "alarm_control_panel.home_base",
+                  "name": "Chime base",
+                  "icon": "mdi:bell-ring",
+                  "color": "red"
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.doorbell_pause_media",
+                    "input_boolean.doorbell_announce_alexa",
+                    "input_boolean.doorbell_package_alerts",
+                    "input_boolean.doorbell_mirror_chime"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Climate",
+                  "icon": "mdi:thermostat"
+                },
+                {
+                  "type": "custom:mushroom-climate-card",
+                  "entity": "climate.my_ecobee",
+                  "show_temperature_control": true,
+                  "hvac_modes": [
+                    "heat",
+                    "cool",
+                    "heat_cool",
+                    "off"
+                  ],
+                  "collapsible_controls": false
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.my_ecobee_humidity",
+                  "name": "Humidity",
+                  "icon": "mdi:water-percent",
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "switch.kitchen_fan_2",
+                  "name": "Kitchen fan",
+                  "icon": "mdi:fan",
+                  "color": "cyan"
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.climate_presence_presets",
+                    "input_boolean.climate_fan_with_cooling",
+                    "input_boolean.climate_circulate",
+                    "input_boolean.climate_kitchen_fan_humidity",
+                    "input_number.climate_away_delay_minutes",
+                    "input_number.climate_humidity_on",
+                    "input_number.climate_humidity_off"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Calendar",
+                  "icon": "mdi:calendar"
+                },
+                {
+                  "type": "calendar",
+                  "initial_view": "listWeek",
+                  "entities": [
+                    "calendar.tosh_krl_gmail_com"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.calendar_modes",
+                    "input_boolean.calendar_reminders",
+                    "input_boolean.home_vacation_mode",
+                    "input_boolean.home_guest_mode"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Scenes",
+                  "icon": "mdi:palette"
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Movie night",
+                  "icon": "mdi:movie-open",
+                  "icon_color": "purple",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.scene_movie_night"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Dinner",
+                  "icon": "mdi:silverware-fork-knife",
+                  "icon_color": "green",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.scene_dinner"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Cleaning",
+                  "icon": "mdi:broom",
+                  "icon_color": "green",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.scene_cleaning"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Release scene",
+                  "icon": "mdi:lock-open-variant",
+                  "icon_color": "green",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.scene_release"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Leaving checklist",
+                  "icon": "mdi:clipboard-check",
+                  "icon_color": "blue",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.scene_leaving_checklist",
+                    "data": {
+                      "manual": true
+                    }
+                  }
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.scene_hold",
+                    "input_number.scene_hold_minutes",
+                    "input_boolean.scene_cleaning_starts_robot",
+                    "input_boolean.scene_leaving_check_enabled",
+                    "input_boolean.circadian_enabled",
+                    {
+                      "entity": "sensor.circadian_color_temperature",
+                      "name": "Lamp color temperature now"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Appliances",
+                  "icon": "mdi:washing-machine"
+                },
+                {
+                  "type": "glance",
+                  "columns": 2,
+                  "show_state": true,
+                  "entities": [
+                    {
+                      "entity": "sensor.washer_machine_state",
+                      "name": "Washer"
+                    },
+                    {
+                      "entity": "sensor.washer_job_state",
+                      "name": "Washer cycle"
+                    },
+                    {
+                      "entity": "sensor.roborock_q5_pro_status",
+                      "name": "Vacuum"
+                    },
+                    {
+                      "entity": "sensor.roborock_q5_pro_battery",
+                      "name": "Vacuum battery"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Start vacuum",
+                  "icon": "mdi:robot-vacuum",
+                  "icon_color": "blue",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "button.press",
+                    "target": {
+                      "entity_id": "button.roborock_q5_pro_full_cleaning_3"
+                    },
+                    "confirmation": {
+                      "text": "Start a full vacuum clean?"
+                    }
+                  }
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.appliance_alerts",
+                    "input_boolean.appliance_washer_reminder",
+                    "input_boolean.appliance_robot_auto_clean"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Daily journal",
+                  "icon": "mdi:notebook-edit"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{{ states('input_text.journal_last_entry') }}\n\nToday so far: {{ states('counter.journal_arrivals') }} arrivals, {{ states('counter.journal_doorbell') }} doorbell, {{ states('counter.journal_packages') }} packages, {{ states('counter.journal_warnings') }} warnings, {{ states('counter.journal_critical') }} critical."
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Write journal now",
+                  "icon": "mdi:pencil",
+                  "icon_color": "green",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.journal_write_now"
+                    }
+                  }
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.journal_enabled",
+                    "input_boolean.journal_use_ai",
+                    "input_datetime.journal_time",
+                    "input_number.journal_ai_timeout",
+                    {
+                      "entity": "input_text.journal_highlights",
+                      "name": "Highlights so far"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Power saving",
+                  "icon": "mdi:leaf"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.home_power_saving",
+                  "name": "Power Saving Mode",
+                  "icon": "mdi:leaf",
+                  "color": "green",
+                  "vertical": true,
+                  "tap_action": {
+                    "action": "toggle"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% if is_state('input_boolean.home_power_saving', 'on') %}\n\ud83c\udf43 **Power saving is ON**{% if is_state('input_boolean.power_save_by_schedule', 'on') %} (peak-hours schedule){% endif %}\n\n- **Lights:** {% if is_state('input_boolean.power_save_limit_lights', 'off') %}not limited{% elif is_state('sun.sun', 'above_horizon') %}the sun is up, so each indoor light turns off after {{ states('input_number.power_save_light_minutes') | int(5) }} minutes{% else %}normal right now (the sun is down); the limit returns at sunrise{% endif %}\n- **Thermostat:** {% if is_state('input_boolean.power_save_block_hvac', 'off') %}not blocked{% else %}held off (it reads **{{ states('climate.my_ecobee') | replace('_', ' ') }}**){% endif %}\n- **Diffuser:** {% if is_state('input_boolean.power_save_block_diffuser', 'on') %}held off{% else %}not blocked{% endif %}\n- **Bedroom temperature:** {{ states('sensor.my_ecobee_temperature') }} degrees\n{% if states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off'] %}\nWhen it ends the thermostat returns to **{{ states('input_text.power_save_prev_hvac') | replace('_', ' ') }}**.\n{% endif %}\n{% else %}\n\u26aa **Power saving is off.** Turn it on to limit indoor lights to {{ states('input_number.power_save_light_minutes') | int(5) }} minutes while the sun is up and to keep the thermostat and diffuser off.\n{% endif %}\n\n**Peak-hours schedule:** {% if is_state('input_boolean.power_save_schedule', 'on') %}on, Monday to Friday {{ states('input_datetime.power_save_peak_start')[:5] }} to {{ states('input_datetime.power_save_peak_end')[:5] }}{% if is_state('input_boolean.power_save_skip_today', 'on') %} (skipped today){% endif %}{% else %}off{% endif %}"
+                },
+                {
+                  "type": "horizontal-stack",
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Turn on",
+                      "icon": "mdi:leaf",
+                      "icon_color": "green",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "input_boolean.turn_on",
+                        "target": {
+                          "entity_id": "input_boolean.home_power_saving"
+                        },
+                        "confirmation": {
+                          "text": "Turn on Power Saving? Indoor lights switch off after a few minutes in daylight, and the thermostat and diffuser are turned off."
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Turn off",
+                      "icon": "mdi:leaf-off",
+                      "icon_color": "green",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "input_boolean.turn_off",
+                        "target": {
+                          "entity_id": "input_boolean.home_power_saving"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Skip today's peak",
+                      "icon": "mdi:calendar-remove",
+                      "icon_color": "green",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "input_boolean.turn_on",
+                        "target": {
+                          "entity_id": "input_boolean.power_save_skip_today"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "glance",
+                  "columns": 4,
+                  "show_state": true,
+                  "entities": [
+                    {
+                      "entity": "sun.sun",
+                      "name": "Sun"
+                    },
+                    {
+                      "entity": "climate.my_ecobee",
+                      "name": "Thermostat"
+                    },
+                    {
+                      "entity": "sensor.my_ecobee_temperature",
+                      "name": "Bedroom"
+                    },
+                    {
+                      "entity": "fan.bedroom_diffuser_oil_diffuser_mist",
+                      "name": "Diffuser"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Power saving settings",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.power_save_schedule",
+                      "name": "Peak-hours schedule (Mon-Fri)"
+                    },
+                    {
+                      "entity": "input_datetime.power_save_peak_start",
+                      "name": "Peak starts"
+                    },
+                    {
+                      "entity": "input_datetime.power_save_peak_end",
+                      "name": "Peak ends"
+                    },
+                    {
+                      "entity": "input_boolean.power_save_skip_today",
+                      "name": "Skip today's peak hours"
+                    },
+                    {
+                      "entity": "input_boolean.power_save_limit_lights",
+                      "name": "Limit indoor lights in daylight"
+                    },
+                    {
+                      "entity": "input_number.power_save_light_minutes",
+                      "name": "Lights allowed for (min)"
+                    },
+                    {
+                      "entity": "input_boolean.power_save_block_hvac",
+                      "name": "Keep the thermostat off"
+                    },
+                    {
+                      "entity": "input_boolean.power_save_block_diffuser",
+                      "name": "Keep the diffuser off"
+                    },
+                    {
+                      "entity": "input_number.power_save_min_temp",
+                      "name": "Warn if colder than"
+                    },
+                    {
+                      "entity": "input_number.power_save_max_temp",
+                      "name": "Warn if hotter than"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Arrival welcome",
+                  "icon": "mdi:home-heart"
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_boolean.arrival_greeting_enabled",
+                    "input_boolean.arrival_greeting_ai",
+                    "input_boolean.arrival_greeting_tv",
+                    "input_boolean.arrival_greeting_wifi_fallback",
+                    "input_number.arrival_greeting_delay_minutes",
+                    "input_number.arrival_tv_start_hour",
+                    "input_number.arrival_tv_end_hour",
+                    "input_datetime.arrival_last_karl",
+                    "input_datetime.arrival_last_tascha"
+                  ]
+                },
+                {
+                  "type": "vertical-stack",
+                  "cards": [
+                    {
+                      "type": "tile",
+                      "entity": "input_boolean.home_power_saving",
+                      "name": "Power Saving Mode",
+                      "icon": "mdi:leaf",
+                      "color": "green",
+                      "vertical": true,
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "markdown",
+                      "content": "{% if is_state('input_boolean.home_power_saving', 'on') %}\n\ud83c\udf43 **Power saving is ON**{% if is_state('input_boolean.power_save_by_schedule', 'on') %} (peak-hours schedule){% endif %}\n\n- **Lights:** {% if is_state('input_boolean.power_save_limit_lights', 'off') %}not limited{% elif is_state('sun.sun', 'above_horizon') %}the sun is up, so each indoor light turns off after {{ states('input_number.power_save_light_minutes') | int(5) }} minutes{% else %}normal right now (the sun is down); the limit returns at sunrise{% endif %}\n- **Thermostat:** {% if is_state('input_boolean.power_save_block_hvac', 'off') %}not blocked{% else %}held off (it reads **{{ states('climate.my_ecobee') | replace('_', ' ') }}**){% endif %}\n- **Diffuser:** {% if is_state('input_boolean.power_save_block_diffuser', 'on') %}held off{% else %}not blocked{% endif %}\n- **Bedroom temperature:** {{ states('sensor.my_ecobee_temperature') }} degrees\n{% if states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off'] %}\nWhen it ends the thermostat returns to **{{ states('input_text.power_save_prev_hvac') | replace('_', ' ') }}**.\n{% endif %}\n{% else %}\n\u26aa **Power saving is off.** Turn it on to limit indoor lights to {{ states('input_number.power_save_light_minutes') | int(5) }} minutes while the sun is up and to keep the thermostat and diffuser off.\n{% endif %}\n\n**Peak-hours schedule:** {% if is_state('input_boolean.power_save_schedule', 'on') %}on, Monday to Friday {{ states('input_datetime.power_save_peak_start')[:5] }} to {{ states('input_datetime.power_save_peak_end')[:5] }}{% if is_state('input_boolean.power_save_skip_today', 'on') %} (skipped today){% endif %}{% else %}off{% endif %}"
+                    },
+                    {
+                      "type": "horizontal-stack",
+                      "cards": [
+                        {
+                          "type": "custom:mushroom-template-card",
+                          "primary": "Turn on",
+                          "icon": "mdi:leaf",
+                          "icon_color": "green",
+                          "tap_action": {
+                            "action": "perform-action",
+                            "perform_action": "input_boolean.turn_on",
+                            "target": {
+                              "entity_id": "input_boolean.home_power_saving"
+                            },
+                            "confirmation": {
+                              "text": "Turn on Power Saving? Indoor lights switch off after a few minutes in daylight, and the thermostat and diffuser are turned off."
+                            }
+                          }
+                        },
+                        {
+                          "type": "custom:mushroom-template-card",
+                          "primary": "Turn off",
+                          "icon": "mdi:leaf-off",
+                          "icon_color": "green",
+                          "tap_action": {
+                            "action": "perform-action",
+                            "perform_action": "input_boolean.turn_off",
+                            "target": {
+                              "entity_id": "input_boolean.home_power_saving"
+                            }
+                          }
+                        },
+                        {
+                          "type": "custom:mushroom-template-card",
+                          "primary": "Skip today's peak",
+                          "icon": "mdi:calendar-remove",
+                          "icon_color": "green",
+                          "tap_action": {
+                            "action": "perform-action",
+                            "perform_action": "input_boolean.turn_on",
+                            "target": {
+                              "entity_id": "input_boolean.power_save_skip_today"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "glance",
+                      "columns": 4,
+                      "show_state": true,
+                      "entities": [
+                        {
+                          "entity": "sun.sun",
+                          "name": "Sun"
+                        },
+                        {
+                          "entity": "climate.my_ecobee",
+                          "name": "Thermostat"
+                        },
+                        {
+                          "entity": "sensor.my_ecobee_temperature",
+                          "name": "Bedroom"
+                        },
+                        {
+                          "entity": "fan.bedroom_diffuser_oil_diffuser_mist",
+                          "name": "Diffuser"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "entities",
+                      "title": "Power saving settings",
+                      "show_header_toggle": false,
+                      "entities": [
+                        {
+                          "entity": "input_boolean.power_save_schedule",
+                          "name": "Peak-hours schedule (Mon-Fri)"
+                        },
+                        {
+                          "entity": "input_datetime.power_save_peak_start",
+                          "name": "Peak starts"
+                        },
+                        {
+                          "entity": "input_datetime.power_save_peak_end",
+                          "name": "Peak ends"
+                        },
+                        {
+                          "entity": "input_boolean.power_save_skip_today",
+                          "name": "Skip today's peak hours"
+                        },
+                        {
+                          "entity": "input_boolean.power_save_limit_lights",
+                          "name": "Limit indoor lights in daylight"
+                        },
+                        {
+                          "entity": "input_number.power_save_light_minutes",
+                          "name": "Lights allowed for (min)"
+                        },
+                        {
+                          "entity": "input_boolean.power_save_block_hvac",
+                          "name": "Keep the thermostat off"
+                        },
+                        {
+                          "entity": "input_boolean.power_save_block_diffuser",
+                          "name": "Keep the diffuser off"
+                        },
+                        {
+                          "entity": "input_number.power_save_min_temp",
+                          "name": "Warn if colder than"
+                        },
+                        {
+                          "entity": "input_number.power_save_max_temp",
+                          "name": "Warn if hotter than"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Live TV servers",
+                  "icon": "mdi:server-network"
+                },
+                {
+                  "type": "glance",
+                  "columns": 2,
+                  "show_state": true,
+                  "entities": [
+                    {
+                      "entity": "binary_sensor.ersatztv_online",
+                      "name": "ErsatzTV"
+                    },
+                    {
+                      "entity": "binary_sensor.dispatcharr_online",
+                      "name": "Dispatcharr"
+                    },
+                    {
+                      "entity": "sensor.ersatztv_active_sessions",
+                      "name": "Sessions"
+                    },
+                    {
+                      "entity": "sensor.ersatztv_channel_count",
+                      "name": "Channels"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Trends & Analytics",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Home Climate & TV Activity (24h)",
+                  "entities": [
+                    {
+                      "entity": "sensor.my_ecobee_temperature",
+                      "name": "Indoor \u00b0F",
+                      "color": "#26c6da"
+                    },
+                    {
+                      "entity": "sensor.tv_playing_today",
+                      "name": "TV Hours Today",
+                      "color": "#ab47bc",
+                      "y_axis": "secondary"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": true,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Wall panel",
+          "path": "wall",
+          "icon": "mdi:tablet-dashboard",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "# {{ now().strftime('%-I:%M %p') }}\n## {{ now().strftime('%A, %B %-d') }}"
+                },
+                {
+                  "type": "weather-forecast",
+                  "entity": "weather.kccr",
+                  "forecast_type": "twice_daily",
+                  "show_current": true,
+                  "show_forecast": true
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "numeric_state",
+                      "entity": "sensor.nws_alert_count",
+                      "above": 0
+                    }
+                  ],
+                  "card": {
+                    "type": "markdown",
+                    "title": "\u26a0\ufe0f Weather alert",
+                    "content": "{{ states('input_text.weather_active_alerts') }}"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "tile",
+                  "entity": "sensor.karl_phone_room",
+                  "name": "Karl",
+                  "icon": "mdi:account",
+                  "vertical": true,
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.tascha_phone_room",
+                  "name": "Tascha",
+                  "icon": "mdi:account",
+                  "vertical": true,
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.phone_1_next_alarm",
+                  "name": "Karl's alarm",
+                  "icon": "mdi:alarm",
+                  "vertical": true,
+                  "color": "teal"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.phone_2_next_alarm",
+                  "name": "Tascha's alarm",
+                  "icon": "mdi:alarm",
+                  "vertical": true,
+                  "color": "teal"
+                },
+                {
+                  "type": "alarm-panel",
+                  "entity": "alarm_control_panel.home_base",
+                  "name": "Home Base",
+                  "states": [
+                    "arm_home",
+                    "arm_away",
+                    "arm_night"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Goodnight",
+                  "icon": "mdi:weather-night",
+                  "icon_color": "green",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.home_goodnight"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Everything off",
+                  "icon": "mdi:power",
+                  "icon_color": "deep-orange",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.home_all_off"
+                    },
+                    "confirmation": {
+                      "text": "Turn off lights, fan, Shield and TV?"
+                    }
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.living_room_lights",
+                  "name": "Floor lamps",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.tp_link_smart_dimmer_d16a",
+                  "name": "Ceiling light",
+                  "features": [
+                    {
+                      "type": "light-brightness"
+                    }
+                  ],
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.outdoor_lights",
+                  "name": "Hallway & Clock",
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.home_guest_mode",
+                  "name": "Guest mode",
+                  "color": "green"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.home_auto_sleep_mode",
+                  "name": "Sleep mode",
+                  "color": "green"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "calendar",
+                  "initial_view": "listWeek",
+                  "entities": [
+                    "calendar.tosh_krl_gmail_com"
+                  ]
+                },
+                {
+                  "type": "tile",
+                  "entity": "climate.my_ecobee",
+                  "name": "Thermostat",
+                  "features": [
+                    {
+                      "type": "climate-hvac-modes"
+                    },
+                    {
+                      "type": "target-temperature"
+                    }
+                  ],
+                  "color": "cyan"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.door_bell_package_delivered_2",
+                  "name": "Package at door",
+                  "icon": "mdi:package-variant-closed",
+                  "color": "blue"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Scenes",
+                  "icon": "mdi:palette"
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Movie night",
+                  "icon": "mdi:movie-open",
+                  "icon_color": "purple",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.scene_movie_night"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Dinner",
+                  "icon": "mdi:silverware-fork-knife",
+                  "icon_color": "green",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.scene_dinner"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Cleaning",
+                  "icon": "mdi:broom",
+                  "icon_color": "green",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.scene_cleaning"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Release",
+                  "icon": "mdi:lock-open-variant",
+                  "icon_color": "green",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.scene_release"
+                    }
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Leaving checklist",
+                  "icon": "mdi:clipboard-check",
+                  "icon_color": "blue",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.scene_leaving_checklist",
+                    "data": {
+                      "manual": true
+                    }
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.home_power_saving",
+                  "name": "Power saving",
+                  "icon": "mdi:leaf",
+                  "color": "green"
+                },
+                {
+                  "type": "tile",
+                  "entity": "fan.bedroom_diffuser_oil_diffuser_mist",
+                  "name": "Diffuser",
+                  "icon": "mdi:air-humidifier",
+                  "color": "cyan"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

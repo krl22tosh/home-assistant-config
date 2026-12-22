@@ -1,0 +1,665 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_notifications",
+  "data": {
+    "config": {
+      "title": "Central Notifications",
+      "views": [
+        {
+          "title": "Notifications",
+          "path": "notifications",
+          "icon": "mdi:bell-badge",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "column_span": 3,
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "entity": "binary_sensor.anyone_home_ble",
+                      "icon": "mdi:home-account",
+                      "icon_color": "{{ 'green' if is_state('binary_sensor.anyone_home_ble', 'on') else 'grey' }}",
+                      "content": "{{ 'Home' if is_state('binary_sensor.anyone_home_ble', 'on') else 'Away' }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "alarm_control_panel.home_base",
+                      "icon": "mdi:shield-home",
+                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
+                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_auto_sleep_mode",
+                      "icon": "mdi:sleep",
+                      "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
+                      "content": "{{ 'Sleep' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'Awake' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "input_boolean.home_power_saving",
+                      "icon": "mdi:leaf",
+                      "icon_color": "{{ 'teal' if is_state('input_boolean.home_power_saving', 'on') else 'disabled' }}",
+                      "content": "{{ 'Eco On' if is_state('input_boolean.home_power_saving', 'on') else 'Eco Off' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "icon": "mdi:thermometer",
+                      "icon_color": "cyan",
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "title": "\ud83d\udd14 Central Notifications",
+                  "content": "Routes alerts to phones, Shield, and Alexa speakers. **Master off stops delivery**; events still log."
+                },
+                {
+                  "type": "entities",
+                  "title": "\u2699\ufe0f Main Controls",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.central_notify_enabled",
+                      "name": "Master Delivery"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_phones_enabled",
+                      "name": "Phones"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_phone_phone_1_enabled",
+                      "name": "K Flip7"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_phone_phone_2_enabled",
+                      "name": "T Flip7"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_shield_enabled",
+                      "name": "Shield"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_escalation_enabled",
+                      "name": "Escalation"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_quiet_hours_enabled",
+                      "name": "Quiet Hours"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "\ud83d\udd0a Alexa Speakers",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_select.central_notify_alexa_target",
+                      "name": "Speak Where"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_enabled",
+                      "name": "Living Rm (Plus)"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_kitchen_enabled",
+                      "name": "Kitchen (Show)"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_bedroom_enabled",
+                      "name": "Bedroom (Show)"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_voice_full_messages",
+                      "name": "Full Messages"
+                    },
+                    {
+                      "entity": "input_number.central_notify_voice_max_chars",
+                      "name": "Max Length"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "\ud83c\udf19 Quiet Hours & Snooze",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_datetime.central_notify_quiet_start",
+                      "name": "Quiet Start"
+                    },
+                    {
+                      "entity": "input_datetime.central_notify_quiet_end",
+                      "name": "Quiet End"
+                    },
+                    {
+                      "entity": "input_number.central_notify_snooze_minutes",
+                      "name": "Snooze (min)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "markdown",
+                  "title": "\ud83d\udce3 Last Alert",
+                  "content": "**Title:** {{ states('input_text.central_notify_last_title') }}\n\n**Message:** {{ states('input_text.central_notify_last_message') }}\n\n**Category:** `{{ states('input_text.central_notify_last_category') }}` \u00b7 **Severity:** `{{ states('input_text.central_notify_last_severity') }}`\n\n**Status:** `{{ states('input_text.central_notify_last_status') }}` \u00b7 **ID:** `{{ states('input_text.central_notify_last_alert_id') }}`\n"
+                },
+                {
+                  "type": "markdown",
+                  "title": "\ud83d\udd58 Recent Log",
+                  "content": "```text\n{{ states('input_text.central_notify_recent_history') }}\n```\n"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Trends & Analytics",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "Notification Activity (24h)",
+                  "entities": [
+                    {
+                      "entity": "counter.central_notify_events",
+                      "name": "Alerts Sent",
+                      "color": "#ab47bc"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": false,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Tests & Log",
+          "path": "tests",
+          "icon": "mdi:test-tube",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Destination Tests",
+                  "icon": "mdi:send-check"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Test All",
+                      "icon": "mdi:bell-check",
+                      "icon_color": "indigo",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.central_notify_test_all"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Test AI",
+                      "icon": "mdi:robot",
+                      "icon_color": "indigo",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.central_notify_test_ai"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "K Flip7",
+                      "icon": "mdi:cellphone",
+                      "icon_color": "indigo",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.central_notify_test_phone_phone_1"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "T Flip7",
+                      "icon": "mdi:cellphone",
+                      "icon_color": "indigo",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.central_notify_test_phone_phone_2"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Shield",
+                      "icon": "mdi:television-box",
+                      "icon_color": "purple",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.central_notify_test_shield"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Echo Plus",
+                      "icon": "mdi:speaker",
+                      "icon_color": "indigo",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.central_notify_test_echo_plus"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Kitchen Show",
+                      "icon": "mdi:tablet",
+                      "icon_color": "indigo",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.central_notify_test_kitchen_show"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Bed Show",
+                      "icon": "mdi:tablet",
+                      "icon_color": "indigo",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.central_notify_test_bedroom_show"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "State & Counters",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "counter.central_notify_events",
+                      "name": "Events Sent"
+                    },
+                    {
+                      "entity": "input_text.central_notify_acknowledged_ids",
+                      "name": "Acked IDs"
+                    },
+                    {
+                      "entity": "input_text.central_notify_snoozed_id",
+                      "name": "Snoozed ID"
+                    },
+                    {
+                      "entity": "input_text.central_notify_snooze_until",
+                      "name": "Snooze Until"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "column_span": 2,
+              "cards": [
+                {
+                  "type": "history-graph",
+                  "title": "\ud83d\udcc8 Helper History (7d)",
+                  "hours_to_show": 168,
+                  "refresh_interval": 60,
+                  "entities": [
+                    {
+                      "entity": "input_text.central_notify_last_status",
+                      "name": "Status"
+                    },
+                    {
+                      "entity": "input_text.central_notify_last_severity",
+                      "name": "Severity"
+                    },
+                    {
+                      "entity": "input_text.central_notify_last_category",
+                      "name": "Category"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Routing",
+          "path": "routing",
+          "icon": "mdi:tune-variant",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "title": "\ud83e\uddf0 Advanced Routing",
+                  "content": "Routine Alexa speech applies to enabled speakers (set by **Speak Where**). Critical escalation speaks on all enabled speakers. Bedroom stays quiet during Sleep Mode, and routine speech obeys quiet hours."
+                },
+                {
+                  "type": "entities",
+                  "title": "\ud83d\udcf1 Phones & Shield",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.central_notify_info_to_phones",
+                      "name": "Info \u2192 Phones"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_info_to_shield",
+                      "name": "Info \u2192 Shield"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_normal_to_shield",
+                      "name": "Normal \u2192 Shield"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "\ud83d\udde3\ufe0f Alexa \u2014 Security",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.central_notify_alexa_security_info",
+                      "name": "Info"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_security_normal",
+                      "name": "Normal"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_security_warning",
+                      "name": "Warning"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_security_critical",
+                      "name": "Critical"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "\ud83d\udde3\ufe0f Alexa \u2014 System",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.central_notify_alexa_system_info",
+                      "name": "Info"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_system_normal",
+                      "name": "Normal"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_system_warning",
+                      "name": "Warning"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_system_critical",
+                      "name": "Critical"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "\ud83d\udde3\ufe0f Alexa \u2014 Aquarium",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.central_notify_alexa_aquarium_info",
+                      "name": "Info"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_aquarium_normal",
+                      "name": "Normal"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_aquarium_warning",
+                      "name": "Warning"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_aquarium_critical",
+                      "name": "Critical"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "\ud83d\udde3\ufe0f Alexa \u2014 General",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.central_notify_alexa_general_info",
+                      "name": "Info"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_general_normal",
+                      "name": "Normal"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_general_warning",
+                      "name": "Warning"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_general_critical",
+                      "name": "Critical"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "\ud83d\udde3\ufe0f Alexa \u2014 Weather",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.central_notify_alexa_weather_info",
+                      "name": "Info"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_weather_normal",
+                      "name": "Normal"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_weather_warning",
+                      "name": "Warning"
+                    },
+                    {
+                      "entity": "input_boolean.central_notify_alexa_weather_critical",
+                      "name": "Critical"
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "\ud83d\uddc2\ufe0f Retention",
+                  "content": "- Rolling event log is a compact summary.\n- Helper history targets 7-day retention; global Recorder settings are unchanged.\n- Images send to supported phones without archiving files."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "AI & System",
+          "path": "system",
+          "icon": "mdi:robot",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "\ud83e\udd16 Local AI Rewrite (Ollama)",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.central_notify_ai_rewrite",
+                      "name": "AI Rewrite"
+                    },
+                    {
+                      "entity": "input_select.central_notify_ai_style",
+                      "name": "Style"
+                    },
+                    {
+                      "entity": "input_text.central_notify_ai_categories",
+                      "name": "Categories"
+                    },
+                    {
+                      "entity": "input_number.central_notify_ai_timeout",
+                      "name": "Timeout (s)"
+                    },
+                    {
+                      "entity": "input_text.central_notify_ai_agent",
+                      "name": "Agent"
+                    },
+                    {
+                      "entity": "script.central_notify_test_ai",
+                      "name": "Test AI"
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "content": "Only info and normal messages in listed categories are rewritten. Warnings, critical, and security alerts are never modified; replies that alter any number are discarded."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "\u2699\ufe0f Automations",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "automation.central_notify_handle_phone_actions",
+                      "name": "Phone Actions"
+                    },
+                    {
+                      "entity": "automation.central_notify_keep_recorder_history_seven_days",
+                      "name": "7-Day History"
+                    },
+                    {
+                      "entity": "automation.central_notify_quiet_hours_status",
+                      "name": "Quiet Hours"
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "\ud83d\udcdc Core Scripts",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "script.central_notify",
+                      "name": "Central Notify"
+                    },
+                    {
+                      "entity": "script.central_notify_ai_rewrite",
+                      "name": "AI Rewrite"
+                    },
+                    {
+                      "entity": "script.central_notify_send",
+                      "name": "Send"
+                    },
+                    {
+                      "entity": "script.central_notify_log_event",
+                      "name": "Log Event"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

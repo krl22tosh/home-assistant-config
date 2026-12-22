@@ -1,0 +1,45 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aquarium fixture mapping",
+        "description": "Choose the Home Assistant light entity for each fixture role. Leave optional roles empty if you do not use that fixture.",
+        "data": {
+          "fluval_master": "Fluval light (required)",
+          "colorcast": "ColorCast light (optional)",
+          "glowrium_white": "Glowrium white channel",
+          "glowrium_blue": "Glowrium blue channel",
+          "glowrium_cyan": "Glowrium cyan channel",
+          "glowrium_red": "Glowrium red channel",
+          "glowrium_violet": "Glowrium violet channel",
+          "glowrium_uva": "Glowrium UVA channel"
+        }
+      }
+    },
+    "error": {
+      "fluval_required": "Select a Fluval light.",
+      "fixture_entities_must_be_unique": "Each fixture role must use a different light entity."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aquarium fixture mapping",
+        "description": "Choose the Home Assistant light entity for each fixture role. Leave optional roles empty if you do not use that fixture.",
+        "data": {
+          "fluval_master": "Fluval light (required)",
+          "colorcast": "ColorCast light (optional)",
+          "glowrium_white": "Glowrium white channel",
+          "glowrium_blue": "Glowrium blue channel",
+          "glowrium_cyan": "Glowrium cyan channel",
+          "glowrium_red": "Glowrium red channel",
+          "glowrium_violet": "Glowrium violet channel",
+          "glowrium_uva": "Glowrium UVA channel"
+        }
+      }
+    },
+    "error": {
+      "fixture_entities_must_be_unique": "Each fixture role must use a different light entity."
+    }
+  }
+}

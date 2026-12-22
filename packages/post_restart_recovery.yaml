@@ -1,0 +1,236 @@
+# Post-Restart Recovery v1.1 (second allowlist added; fixed: history/result writes are cut to the 255-character helper limit)
+# Home Assistant package. Requires the Central Notification System package.
+# Reporting only: no automatic repairs or device/service restarts.
+
+input_boolean:
+  post_restart_recovery_enabled:
+    name: Post-Restart Recovery Enabled
+    icon: mdi:restart
+    initial: true
+  post_restart_recovery_startup_reports:
+    name: Send Startup Reports
+    icon: mdi:message-check
+    initial: true
+
+input_number:
+  post_restart_recovery_stabilization_seconds:
+    name: Startup Stabilization
+    min: 0
+    max: 900
+    step: 15
+    unit_of_measurement: s
+    mode: slider
+    initial: 120
+  post_restart_recovery_timeout_seconds:
+    name: Entity Recovery Timeout
+    min: 0
+    max: 1800
+    step: 30
+    unit_of_measurement: s
+    mode: slider
+    initial: 300
+
+input_text:
+  post_restart_recovery_critical_entities:
+    name: Critical Entity Allowlist
+    icon: mdi:format-list-bulleted
+    max: 255
+    initial: "sensor.aquarium_lighting_v2_status, climate.my_ecobee, weather.kccr, light.aquarium_fluval_light, sensor.aquarium_glowrium_water_temperature"
+  post_restart_recovery_critical_entities_2:
+    name: Critical Entity Allowlist (2) - presence, speakers, feeds
+    icon: mdi:format-list-bulleted
+    max: 255
+    initial: "binary_sensor.bedroom_bluetooth_proxy_2_room_node_online,binary_sensor.living_room_lv_ble_proxy_room_node_online,sensor.nws_alert_count,sensor.quake_count,media_player.echo_plus,media_player.kitchen_show,media_player.living_show,light.living_room_lights"
+  post_restart_recovery_critical_automations:
+    name: Critical Automation Allowlist
+    icon: mdi:robot
+    max: 255
+    initial: "automation.central_notify_handle_phone_actions,automation.ai_event_summary,automation.weather_poll_nws_every_5_min,automation.weather_poll_usgs_every_5_min,automation.home_auto_weather_alert_takes_over_tv"
+  post_restart_recovery_host_boot_entity:
+    name: Host Last Boot Entity
+    icon: mdi:server
+    max: 100
+    initial: "sensor.last_boot"
+  post_restart_recovery_last_host_boot:
+    name: Last Observed Host Boot
+    max: 100
+    initial: "unknown"
+  post_restart_recovery_last_result:
+    name: Last Audit Result
+    icon: mdi:clipboard-check
+    max: 255
+    initial: "No startup audit has run yet."
+  post_restart_recovery_recent_history:
+    name: Recent Recovery History
+    icon: mdi:history
+    max: 255
+    initial: "No recovery events recorded."
+  post_restart_recovery_last_start:
+    name: Last Startup Report Guard
+    max: 32
+    initial: "unknown"
+
+input_datetime:
+  post_restart_recovery_last_audit:
+    name: Last Recovery Audit
+    has_date: true
+    has_time: true
+
+template:
+  - sensor:
+      - name: Post-Restart Recovery Status
+        unique_id: post_restart_recovery_status
+        icon: mdi:heart-pulse
+        state: >
+          {% set r = states('input_text.post_restart_recovery_last_result') %}
+          {% if r.startswith('HEALTHY') %}healthy
+          {% elif r.startswith('WARNING') %}warning
+          {% elif r == 'No startup audit has run yet.' %}pending
+          {% else %}unknown{% endif %}
+        attributes:
+          last_audit: "{{ states('input_datetime.post_restart_recovery_last_audit') }}"
+          result: "{{ states('input_text.post_restart_recovery_last_result') }}"
+
+script:
+  post_restart_recovery_run_audit:
+    alias: Post-Restart Recovery - Run Health Audit
+    description: Audits configured critical entities and automations, records results, and routes a report through Central Notify.
+    mode: single
+    sequence:
+      - variables:
+          entity_ids: "{{ (states('input_text.post_restart_recovery_critical_entities').split(',') + states('input_text.post_restart_recovery_critical_entities_2').split(',')) | map('trim') | reject('equalto', '') | list }}"
+          automation_ids: "{{ states('input_text.post_restart_recovery_critical_automations').split(',') | map('trim') | reject('equalto', '') | list }}"
+          host_boot_entity: "{{ states('input_text.post_restart_recovery_host_boot_entity') | trim }}"
+          host_boot_value: "{{ states(host_boot_entity) if host_boot_entity != '' else 'unknown' }}"
+          previous_host_boot: "{{ states('input_text.post_restart_recovery_last_host_boot') }}"
+      - variables:
+          unavailable_entities: >
+            {% set ns = namespace(items=[]) %}
+            {% for eid in entity_ids %}
+              {% if states(eid) in ['unknown', 'unavailable'] %}
+                {% set ns.items = ns.items + [eid] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.items }}
+          not_enabled_automations: >
+            {% set ns = namespace(items=[]) %}
+            {% for eid in automation_ids %}
+              {% if states(eid) != 'on' %}
+                {% set ns.items = ns.items + [eid] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.items }}
+          host_boot_classification: >
+            {% if host_boot_value in ['unknown', 'unavailable', 'none', ''] %}
+              not verifiable
+            {% elif previous_host_boot in ['unknown', 'unavailable', 'none', ''] %}
+              baseline recorded; reboot not yet distinguishable
+            {% elif host_boot_value != previous_host_boot %}
+              host reboot detected
+            {% else %}
+              host boot unchanged (Core restart or HA startup)
+            {% endif %}
+      - variables:
+          issue_count: "{{ (unavailable_entities | count) + (not_enabled_automations | count) }}"
+          audit_result: >
+            {% if (unavailable_entities | count) + (not_enabled_automations | count) == 0 %}
+              HEALTHY — {{ entity_ids | count }} critical entities and {{ automation_ids | count }} critical automations passed.
+            {% else %}
+              WARNING — {{ unavailable_entities | count }} critical entities unavailable/unknown; {{ not_enabled_automations | count }} critical automations disabled/missing.
+            {% endif %}
+          report_message: >
+            Startup classification: {{ host_boot_classification }}.
+            Critical entities: {{ entity_ids | count }} checked; {{ unavailable_entities | count }} unavailable/unknown.
+            Critical automations: {{ automation_ids | count }} checked; {{ not_enabled_automations | count }} disabled/missing.
+            {% if unavailable_entities | count > 0 %}Entity issues: {{ unavailable_entities | join(', ') }}.{% endif %}
+            {% if not_enabled_automations | count > 0 %}Automation issues: {{ not_enabled_automations | join(', ') }}.{% endif %}
+            No automatic repairs were performed.
+          central_notify_available: "{{ states('script.central_notify') not in ['unknown', 'unavailable'] }}"
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.post_restart_recovery_last_result
+        data:
+          value: "{{ (audit_result | trim)[:255] }}"
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.post_restart_recovery_last_audit
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.post_restart_recovery_recent_history
+        data:
+          value: "{{ (now().strftime('%m-%d %H:%M') ~ ' ' ~ ('HEALTHY' if issue_count | int(0) == 0 else 'WARNING') ~ ' — ' ~ issue_count ~ ' issue(s); ' ~ (host_boot_classification | trim) ~ ' | ' ~ states('input_text.post_restart_recovery_recent_history'))[:255] }}"
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ host_boot_value not in ['unknown', 'unavailable', 'none', ''] }}"
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.post_restart_recovery_last_host_boot
+                data:
+                  value: "{{ host_boot_value }}"
+      - choose:
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.post_restart_recovery_startup_reports
+                state: "on"
+              - condition: template
+                value_template: "{{ central_notify_available | bool }}"
+            sequence:
+              - action: script.central_notify
+                data:
+                  title: "Home Assistant Startup — {{ 'Healthy' if issue_count | int(0) == 0 else 'Warnings' }}"
+                  message: "{{ report_message | trim }}"
+                  category: system
+                  severity: "{{ 'normal' if issue_count | int(0) == 0 else 'warning' }}"
+                  require_ack: false
+        default:
+          - action: input_text.set_value
+            target:
+              entity_id: input_text.post_restart_recovery_last_result
+            data:
+              value: "{{ ((audit_result | trim) ~ ' Central Notify unavailable or reports disabled; result retained locally.')[:255] }}"
+
+automation:
+  - id: post_restart_recovery_startup_audit
+    alias: Post-Restart Recovery - Startup Audit
+    description: Waits for startup stabilization and critical-entity recovery before sending one aggregated report.
+    mode: single
+    max_exceeded: silent
+    triggers:
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - condition: state
+        entity_id: input_boolean.post_restart_recovery_enabled
+        state: "on"
+    actions:
+      # Suppress duplicate startup reports if HA enters a rapid restart loop.
+      - variables:
+          last_report_epoch: >
+            {% set v = states('input_text.post_restart_recovery_last_start') %}
+            {{ as_timestamp(v, 0) }}
+      - condition: template
+        value_template: "{{ last_report_epoch | float(0) == 0 or as_timestamp(now()) - (last_report_epoch | float(0)) > 600 }}"
+      - delay:
+          seconds: "{{ states('input_number.post_restart_recovery_stabilization_seconds') | int(120) }}"
+      - wait_template: >
+          {% set ids = (states('input_text.post_restart_recovery_critical_entities').split(',') + states('input_text.post_restart_recovery_critical_entities_2').split(',')) | map('trim') | reject('equalto', '') | list %}
+          {% set ns = namespace(ready=true) %}
+          {% for eid in ids %}
+            {% if states(eid) in ['unknown', 'unavailable'] %}
+              {% set ns.ready = false %}
+            {% endif %}
+          {% endfor %}
+          {{ ns.ready }}
+        timeout:
+          seconds: "{{ states('input_number.post_restart_recovery_timeout_seconds') | int(300) }}"
+        continue_on_timeout: true
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.post_restart_recovery_last_start
+        data:
+          value: "{{ now().isoformat() }}"
+      - action: script.post_restart_recovery_run_audit

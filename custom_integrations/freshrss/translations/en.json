@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to FreshRSS",
+        "description": "Enter your FreshRSS server URL, username, and API password (enable API access in FreshRSS Settings > Authentication and set an API password in Settings > Profile).",
+        "data": {
+          "url": "FreshRSS URL",
+          "username": "Username",
+          "api_password": "API Password",
+          "notify_service": "Notification target (optional)",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "notify_service": "Examples: notify.mobile_app_pixel_8, persistent_notification, or comma-separated targets"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the FreshRSS server. Check the URL and SSL setting.",
+      "invalid_auth": "Invalid username or API password. Make sure you are using your FreshRSS API password, not your web login password.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This FreshRSS account is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "FreshRSS Notification & Sync Options",
+        "data": {
+          "notify_service": "Notification target(s)",
+          "auto_notify": "Send automatic per-story notifications",
+          "scan_interval": "Poll interval (seconds)",
+          "stream_id": "FreshRSS stream ID",
+          "story_fetch_count": "Recent stories to pull",
+          "max_stories_per_poll": "Max notifications per poll",
+          "summary_length": "Summary max length (characters)",
+          "include_image": "Include story image in notifications",
+          "mark_read_on_notify": "Mark story as read after notifying"
+        },
+        "data_description": {
+          "notify_service": "Comma-separated services, e.g. notify.mobile_app_phone, persistent_notification",
+          "auto_notify": "Disable if you only want scheduled digests or dashboard updates",
+          "stream_id": "Default: user/-/state/com.google/reading-list (or e.g. user/-/label/Tech for a category)",
+          "story_fetch_count": "Number of recent stories to pull on each refresh (default: 50)"
+        }
+      }
+    }
+  }
+}

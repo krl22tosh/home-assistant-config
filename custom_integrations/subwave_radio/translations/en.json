@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to SUB/WAVE Radio",
+        "description": "Enter your SUB/WAVE station URL (e.g., http://192.168.1.50:7700 or https://radio.example.com).",
+        "data": {
+          "url": "Station URL",
+          "name": "Station Name (optional)",
+          "password": "Station Password (private stations only)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the SUB/WAVE station. Check the URL and ensure the server is running.",
+      "invalid_auth": "Invalid station password.",
+      "unknown": "Unexpected error occurred while connecting."
+    },
+    "abort": {
+      "already_configured": "This SUB/WAVE station is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SUB/WAVE Radio Options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "on_air": {
+        "name": "On Air"
+      }
+    },
+    "button": {
+      "like_track": {
+        "name": "Like Current Track"
+      }
+    },
+    "media_player": {
+      "station": {
+        "name": "Station"
+      }
+    },
+    "sensor": {
+      "now_playing": {
+        "name": "Now Playing"
+      },
+      "current_artist": {
+        "name": "Current Artist"
+      },
+      "current_dj": {
+        "name": "Current DJ"
+      },
+      "current_show": {
+        "name": "Current Show"
+      },
+      "listeners": {
+        "name": "Listeners"
+      },
+      "dominant_mood": {
+        "name": "Dominant Mood"
+      },
+      "latest_booth_log": {
+        "name": "Latest Booth Log"
+      },
+      "queue_length": {
+        "name": "Queue Length"
+      }
+    },
+    "text": {
+      "song_request": {
+        "name": "Song Request"
+      }
+    }
+  }
+}

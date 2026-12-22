@@ -1,0 +1,1663 @@
+# =====================================================================
+# HOME AUTOMATIONS PACKAGE (v1)
+# Presence-driven lights, fan, TV/Shield, goodnight, weather alert TV
+# takeover and health alerts. Everything that notifies goes through
+# script.central_notify (your central notification package).
+#
+# Put this at: /config/packages/home_automations.yaml
+# Needs (already built): room_presence_ha_package.yaml, which gives
+#   binary_sensor.bedroom_occupied, .living_room_occupied,
+#   .anyone_home_ble and sensor.karl_phone_room
+# Needs: central_notification_system.yaml
+#
+# ASSUMPTIONS TO VERIFY (search them in Developer Tools > States):
+#   - media_player.shield      = Jellyfin session (playing state + what is playing)
+#     media_player.shield_2    = Android TV Remote (power, play_media)
+#     remote.shield_3          = Android TV Remote (launch apps)
+#     media_player.55_crystal_uhd_4 = Samsung via SmartThings (power, input)
+#   - The Shield is on the TV's hdmi1 input (change in script.tv_power_on)
+#   - sensor.my_ecobee_temperature is in your HA unit (F)
+#
+# Helpers use "initial" so toggles reset to their defaults on restart.
+# Change the defaults here if you want different ones.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# HELPERS
+# ---------------------------------------------------------------------
+input_boolean:
+  home_auto_enabled:
+    name: Home Automations (Master)
+    icon: mdi:home-automation
+  home_auto_living_lights:
+    name: Living Room Lights Follow Presence
+    icon: mdi:sofa
+  home_auto_movie_dim:
+    name: Set Living Room Lights By What Is Playing
+    icon: mdi:movie-open
+  home_auto_projector_auto:
+    name: Bedroom Projector Sets Movie Mode Automatically
+    icon: mdi:projector
+  home_auto_theme_colors:
+    name: Franchise Colors On Floor Lamps
+    icon: mdi:palette
+  home_auto_ambient_on:
+    name: Floor Lamps Glow While Watching (even if lights were off)
+    icon: mdi:lamps
+  home_auto_bedroom_lights:
+    name: Bedroom Light Follows Presence
+    icon: mdi:bed
+  home_auto_bedroom_fan:
+    name: Bedroom Fan By Temperature
+    icon: mdi:fan
+  home_auto_tv_off:
+    name: Turn TV Off When Room Empty
+    icon: mdi:television-off
+  home_auto_outdoor_lights:
+    name: Outdoor Lights Schedule
+    icon: mdi:outdoor-lamp
+  home_auto_everyone_left:
+    name: Everything Off When Everyone Leaves
+    icon: mdi:home-export-outline
+    # Off by default. Both phones now have a Wi-Fi fallback, so it is safe
+    # to turn on from the dashboard when you want it.
+  home_auto_overcast_lights:
+    name: Living Room Lights On During Dark Weather
+    icon: mdi:weather-cloudy
+  home_auto_left_lights:
+    name: Left-On Prompt When Nobody Home
+    icon: mdi:lightbulb-alert
+  home_auto_weather_tv:
+    name: Critical Weather And Quake Alerts Take Over TV
+    icon: mdi:weather-lightning
+  home_auto_wake_ramp:
+    name: Bedroom Wake-Up Ramp
+    icon: mdi:weather-sunset-up
+  # Runtime state (restored on restart, no initial value)
+  # Set when a light is switched off by hand while the room is occupied, so the
+  # presence automations don't turn it straight back on.
+  home_auto_override_living:
+    name: Living Room Manual Override
+    icon: mdi:hand-back-left
+  home_auto_override_bedroom:
+    name: Bedroom Manual Override
+    icon: mdi:hand-back-left
+  home_auto_sleep_mode:
+    name: Sleep Mode
+    icon: mdi:sleep
+  home_auto_bedroom_movie:
+    name: Bedroom Movie / Projector Mode
+    icon: mdi:projector
+  home_auto_living_movie:
+    name: Living Room Movie Active (internal)
+    icon: mdi:movie
+
+input_datetime:
+  home_auto_outdoor_off:
+    name: Outdoor Lights Off At
+    has_date: false
+    has_time: true
+    initial: "23:30:00"
+  home_auto_dim_after:
+    name: Dim Lights After
+    has_date: false
+    has_time: true
+    initial: "21:00:00"
+  home_auto_wake_time:
+    name: Wake Time (ends Sleep Mode)
+    has_date: false
+    has_time: true
+    initial: "07:00:00"
+
+input_number:
+  home_auto_override_minutes:
+    name: Manual Override Lasts (min)
+    min: 5
+    max: 240
+    step: 5
+    mode: slider
+    initial: 45
+  home_auto_tv_off_minutes:
+    name: TV Off After Room Empty (min)
+    min: 5
+    max: 120
+    step: 5
+    mode: slider
+    initial: 20
+  home_auto_light_off_minutes:
+    name: Living Room Lights Off After Empty (min)
+    min: 5
+    max: 60
+    step: 5
+    mode: slider
+    initial: 15
+  home_auto_bedroom_off_minutes:
+    name: Bedroom Off After Empty (min)
+    min: 5
+    max: 60
+    step: 5
+    mode: slider
+    initial: 10
+  home_auto_fan_on_temp:
+    name: Bedroom Fan On Above
+    min: 60
+    max: 90
+    step: 1
+    mode: box
+    initial: 76
+  home_auto_bright_pct:
+    name: Normal Brightness
+    min: 10
+    max: 100
+    step: 5
+    mode: slider
+    unit_of_measurement: "%"
+    initial: 80
+  home_auto_dim_pct:
+    name: Dim Brightness
+    min: 1
+    max: 60
+    step: 1
+    mode: slider
+    unit_of_measurement: "%"
+    initial: 25
+  home_auto_movie_lamp_pct:
+    name: Floor Lamps - Movies
+    min: 0
+    max: 50
+    step: 1
+    mode: slider
+    unit_of_measurement: "%"
+    initial: 5
+  home_auto_tv_lamp_pct:
+    name: Floor Lamps - TV Shows
+    min: 0
+    max: 60
+    step: 1
+    mode: slider
+    unit_of_measurement: "%"
+    initial: 20
+  home_auto_live_lamp_pct:
+    name: Floor Lamps - Live TV
+    min: 0
+    max: 60
+    step: 1
+    mode: slider
+    unit_of_measurement: "%"
+    initial: 25
+
+input_text:
+  tv_jellyfin_app_package:
+    name: Jellyfin app package on the Shield
+    max: 100
+    initial: "org.jellyfin.androidtv"
+  tv_adb_entity:
+    name: Shield ADB media_player (opens Jellyfin)
+    max: 100
+    initial: "media_player.living_room_android_tv_sheild"
+  tv_jellyfin_launch_worked:
+    name: Jellyfin launch method that worked
+    max: 40
+    initial: ""
+
+# ---------------------------------------------------------------------
+# TEMPLATE SENSORS
+# ---------------------------------------------------------------------
+template:
+  - binary_sensor:
+      - name: "Home Auto Night Dim"
+        unique_id: home_auto_night_dim
+        icon: mdi:weather-night
+        state: >-
+          {% set t = now().strftime('%H:%M:%S') %}
+          {% set d = states('input_datetime.home_auto_dim_after') %}
+          {% set w = states('input_datetime.home_auto_wake_time') %}
+          {{ t >= d or t < w }}
+
+  - sensor:
+      - name: "Home Auto Target Brightness"
+        unique_id: home_auto_target_brightness
+        unit_of_measurement: "%"
+        icon: mdi:brightness-6
+        state: >-
+          {% if is_state('binary_sensor.home_auto_night_dim', 'on') %}
+            {{ states('input_number.home_auto_dim_pct') | int(25) }}
+          {% else %}
+            {{ states('input_number.home_auto_bright_pct') | int(80) }}
+          {% endif %}
+
+      # What is the Shield playing? Drives the living room lighting.
+      #   movie / tv / live (Live TV) / music / idle
+      - name: "Home Auto Watch Mode"
+        unique_id: home_auto_watch_mode
+        icon: mdi:movie-open
+        state: >-
+          {% if not is_state('media_player.shield', 'playing') %}
+            idle
+          {% else %}
+            {% set t = state_attr('media_player.shield', 'media_content_type') | default('', true) | string | lower %}
+            {% if t == 'movie' %}movie
+            {% elif t in ['channel', 'tvchannel', 'livetv', 'program', 'tvprogram'] %}live
+            {% elif t in ['music', 'audio', 'musicalbum', 'musicvideo', 'track'] %}music
+            {% else %}tv{% endif %}
+          {% endif %}
+        attributes:
+          now_playing: >-
+            {% set series = state_attr('media_player.shield', 'media_series_title') %}
+            {% set title = state_attr('media_player.shield', 'media_title') %}
+            {{ (series ~ ' - ' ~ title) if series and title else (title or '') }}
+          content_type: "{{ state_attr('media_player.shield', 'media_content_type') }}"
+
+      # Which show/franchise is playing? Matched on series + title text.
+      # Colors are mapped in automation home_auto_movie_start.
+      - name: "Home Auto Watch Theme"
+        unique_id: home_auto_watch_theme
+        icon: mdi:palette
+        state: >-
+          {% if not is_state('media_player.shield', 'playing') %}
+            none
+          {% else %}
+            {% set series = (state_attr('media_player.shield', 'media_series_title') or '') | lower %}
+            {% set title = (state_attr('media_player.shield', 'media_title') or '') | lower %}
+            {% set hay = series ~ '|' ~ title %}
+            {% set skip = hay | regex_search('aliens? (in the attic|nation)|alienated') %}
+            {% set themes = [
+              ('Alien', '(^|\\|)\\s*aliens?(\\W|$)|\\bprometheus\\b|\\balien vs'),
+              ('Predator', '\\bpredators?\\b|(^|\\|)\\s*prey\\s*(\\W|$)'),
+              ('Star Wars', '\\bstar wars\\b|\\bthe mandalorian\\b|\\bandor\\b|\\bahsoka\\b|\\bobi-wan kenobi\\b|\\bboba fett\\b|\\bclone wars\\b|\\bbad batch\\b|\\bskeleton crew\\b|\\bthe acolyte\\b|\\brogue one\\b|\\bempire strikes back\\b|\\breturn of the jedi\\b|\\ba new hope\\b|\\bforce awakens\\b|\\blast jedi\\b|\\brise of skywalker\\b|\\brevenge of the sith\\b|\\battack of the clones\\b|\\bphantom menace\\b|\\btales of the (jedi|empire)\\b|\\bsolo: a star\\b'),
+              ('Simpsons', '\\bsimpsons\\b'),
+              ('Family Guy', '\\bfamily guy\\b'),
+              ('Futurama', '\\bfuturama\\b'),
+              ('Cleveland Show', '\\bcleveland show\\b'),
+              ('Universal Basic Guys', '\\buniversal basic guys\\b'),
+              ('South Park', '\\bsouth park\\b'),
+              ('The Office', '\\bthe office\\b')] %}
+            {% set ns = namespace(hit='none') %}
+            {% for name, pat in themes %}
+              {% if ns.hit == 'none' and hay | regex_search(pat) %}
+                {% if not (name == 'Alien' and skip) %}{% set ns.hit = name %}{% endif %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.hit }}
+          {% endif %}
+
+# ---------------------------------------------------------------------
+# SCRIPTS
+# ---------------------------------------------------------------------
+script:
+  home_all_off:
+    alias: Home - Everything Off
+    description: "Lights (not outdoor), bedroom fan, Shield and TV off."
+    mode: single
+    sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.home_auto_living_movie
+      - action: light.turn_off
+        target:
+          entity_id:
+            - light.living_room_lights
+            - light.tp_link_smart_dimmer_d16a
+            - light.bedroom_light_main_light
+            - switch.heartlight
+            - light.kitchen_lights
+            - light.kitchen_led
+            - light.dinning_light_2
+            - light.entrance_light_2
+      - action: fan.turn_off
+        target:
+          entity_id:
+            - fan.bedroom_light_main_fan
+            - fan.bedroom_diffuser_oil_diffuser_mist
+      - if:
+          - condition: template
+            value_template: "{{ states('input_text.tv_adb_entity') not in ['', 'unknown', 'unavailable', 'none'] }}"
+        then:
+          - action: androidtv.adb_command
+            target:
+              entity_id: "{{ states('input_text.tv_adb_entity') }}"
+            data:
+              command: "SLEEP"
+            continue_on_error: true
+      - action: media_player.turn_off
+        target:
+          entity_id:
+            - media_player.shield_2
+            - media_player.55_crystal_uhd_4
+
+  home_goodnight:
+    alias: Home - Goodnight
+    description: "Everything off and Sleep Mode on until the wake time."
+    mode: single
+    sequence:
+      - action: script.home_all_off
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.home_auto_bedroom_movie
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.home_auto_sleep_mode
+      # Arm the alarm in night mode (switch is in home_security_package.yaml)
+      - if:
+          - condition: state
+            entity_id: input_boolean.security_arm_night_goodnight
+            state: "on"
+          - condition: state
+            entity_id: alarm_control_panel.home_base
+            state: disarmed
+        then:
+          - action: alarm_control_panel.alarm_arm_night
+            target:
+              entity_id: alarm_control_panel.home_base
+            continue_on_error: true
+
+  tv_power_on:
+    alias: TV - Power On
+    description: "Turns on the Shield and the Samsung TV, then selects the Shield input."
+    mode: single
+    sequence:
+      - action: media_player.turn_on
+        target:
+          entity_id:
+            - media_player.55_crystal_uhd_4
+            - media_player.shield_2
+      - wait_template: "{{ not is_state('media_player.55_crystal_uhd_4', 'off') }}"
+        timeout: "00:00:15"
+        continue_on_timeout: true
+      - delay: "00:00:03"
+      # Change hdmi1 if the Shield is on another input.
+      - action: media_player.select_source
+        target:
+          entity_id: media_player.55_crystal_uhd_4
+        data:
+          source: hdmi1
+        continue_on_error: true
+
+  tv_power_off:
+    alias: TV - Power Off
+    mode: single
+    sequence:
+      - if:
+          - condition: template
+            value_template: "{{ states('input_text.tv_adb_entity') not in ['', 'unknown', 'unavailable', 'none'] }}"
+        then:
+          - action: androidtv.adb_command
+            target:
+              entity_id: "{{ states('input_text.tv_adb_entity') }}"
+            data:
+              command: "SLEEP"
+            continue_on_error: true
+      - action: media_player.turn_off
+        target:
+          entity_id:
+            - media_player.shield_2
+            - media_player.55_crystal_uhd_4
+
+  # ----- Opening the Jellyfin app on the Shield -----------------------
+  # (ADB via media_player.living_room_android_tv_sheild is confirmed working)
+  # Android TV Remote can launch apps in several ways and which one works
+  # depends on the device, so each way is its own script (test them one at
+  # a time from the Media dashboard) and tv_open_jellyfin tries them in
+  # order, stopping as soon as the Jellyfin session shows up in HA.
+  # The method that worked is saved in "Jellyfin launch method that worked".
+  # Failures of individual methods are written to the Home Assistant log
+  # (Settings > System > Logs), not shown as notifications.
+  #
+  # To use a different client such as Moonfin: open it on the Shield by hand,
+  # read the app_id attribute of media_player.shield_2 in Developer Tools >
+  # States, and paste it into "Jellyfin app package on the Shield". Note that
+  # a different client may show up as a NEW Jellyfin session entity instead
+  # of media_player.shield.
+  tv_launch_play_media:
+    alias: TV Launch Test - Play Media (app)
+    sequence:
+      - action: media_player.play_media
+        target:
+          entity_id: media_player.shield_2
+        data:
+          media_content_type: app
+          media_content_id: "{{ states('input_text.tv_jellyfin_app_package') }}"
+
+  tv_launch_select_source:
+    alias: TV Launch Test - Select Source "Jellyfin"
+    sequence:
+      - action: media_player.select_source
+        target:
+          entity_id: media_player.shield_2
+        data:
+          source: Jellyfin
+
+  tv_launch_market_link:
+    alias: TV Launch Test - market:// Link
+    sequence:
+      - action: remote.turn_on
+        target:
+          entity_id: remote.shield_3
+        data:
+          activity: "market://launch?id={{ states('input_text.tv_jellyfin_app_package') }}"
+
+  tv_launch_intent_uri:
+    alias: TV Launch Test - Android Intent Link
+    sequence:
+      - action: remote.turn_on
+        target:
+          entity_id: remote.shield_3
+        data:
+          activity: "intent:#Intent;package={{ states('input_text.tv_jellyfin_app_package') }};action=android.intent.action.MAIN;category=android.intent.category.LEANBACK_LAUNCHER;end"
+
+  tv_launch_adb:
+    alias: TV Launch Test - ADB (needs the ADB integration)
+    sequence:
+      - action: androidtv.adb_command
+        target:
+          entity_id: "{{ states('input_text.tv_adb_entity') }}"
+        data:
+          command: "monkey -p {{ states('input_text.tv_jellyfin_app_package') }} -c android.intent.category.LAUNCHER 1"
+
+  tv_open_jellyfin:
+    alias: TV - Open Jellyfin On The Shield
+    mode: single
+    sequence:
+      - if:
+          - condition: template
+            value_template: "{{ states('media_player.shield') not in ['unavailable', 'unknown'] }}"
+        then:
+          - stop: "Jellyfin is already open"
+      - repeat:
+          # ADB is the method that works on this Shield, so it goes first; the
+          # others stay as fallbacks.
+          for_each:
+            - tv_launch_adb
+            - tv_launch_play_media
+            - tv_launch_select_source
+            - tv_launch_market_link
+            - tv_launch_intent_uri
+          sequence:
+            - if:
+                - condition: template
+                  value_template: "{{ repeat.item != 'tv_launch_adb' or states('input_text.tv_adb_entity') not in ['', 'unknown', 'unavailable'] }}"
+              then:
+                - action: "script.{{ repeat.item }}"
+                  continue_on_error: true
+            - wait_template: "{{ states('media_player.shield') not in ['unavailable', 'unknown'] }}"
+              timeout: "00:00:12"
+              continue_on_timeout: true
+            - if:
+                - condition: template
+                  value_template: "{{ states('media_player.shield') not in ['unavailable', 'unknown'] }}"
+              then:
+                - action: input_text.set_value
+                  target:
+                    entity_id: input_text.tv_jellyfin_launch_worked
+                  data:
+                    value: "{{ repeat.item }}"
+                - stop: "Jellyfin opened"
+      - action: script.central_notify
+        data:
+          title: "Could not open Jellyfin"
+          message: "None of the launch methods opened the app on the Shield. Try each Launch Test button on the Media dashboard TV tab and check the log."
+          category: system
+          severity: info
+
+  # Live TV channel tuning through the Jellyfin session on the Shield.
+  # Steps: power on, open the Jellyfin app, wait for its session to appear,
+  # then tell Jellyfin to play the channel by its item ID.
+  # To add a channel: add a line to "channels" below (number, name, ID from
+  # the Jellyfin web URL: .../details?id=<ID>&serverId=...) and a small
+  # script like tv_channel_news that calls this one.
+  # Any failure is reported through central notify so you can see which step.
+  tv_tune_channel:
+    alias: TV - Tune Live TV Channel
+    mode: single
+    fields:
+      channel:
+        name: Channel number
+        required: true
+        selector:
+          text:
+    sequence:
+      - variables:
+          channels:
+            "9": {name: "South Park", id: "164b262a90c0ee4190465a9e1695d47a"}
+            "13": {name: "Star Wars", id: "41fb5d2964bc8bdb1ad90b239923cdcd"}
+            "15": {name: "Funny Movies", id: "b934e9698bc98ef38ca288ea3f70dbcd"}
+            "21": {name: "Prime Time Cartoons", id: "dac290bf9586f152d819fcc8ad4e4f11"}
+            "101": {name: "Weather", id: "92689bc7fea16714661f0399146a9183"}
+            "129": {name: "Dinos", id: "46af6e7f4293ddcaee83ee67c9ed0412"}
+            "138": {name: "News", id: "ee0ecd1788b17a8a3048ea8f85b3dd20"}
+            "141": {name: "Pawn Stars", id: "4475861bb4aff76f4e26a80c0e7d9e94"}
+          item_id: "{{ channels.get(channel | string, {}).get('id', '') }}"
+          ch_name: "{{ channels.get(channel | string, {}).get('name', 'channel ' ~ channel) }}"
+      # Heads-up (does not stop the tune) if a live-TV server looks down
+      - if:
+          - condition: template
+            value_template: >-
+              {{ is_state('binary_sensor.directcast_online', 'off') }}
+        then:
+          - action: script.central_notify
+            data:
+              title: "Live TV server problem"
+              message: >-
+                {{ ch_name }} may not play:
+                {% if is_state('binary_sensor.directcast_online', 'off') %}DirectCastTV is not responding.{% endif %}
+              category: system
+              severity: info
+      - if:
+          - condition: template
+            value_template: "{{ item_id == '' }}"
+        then:
+          - action: script.central_notify
+            data:
+              title: "Channel {{ channel }} not set up"
+              message: "No Jellyfin item ID is saved for channel {{ channel }}."
+              category: system
+              severity: info
+          - stop: "Unknown channel"
+      - action: script.tv_power_on
+      - wait_template: "{{ not is_state('media_player.shield_2', 'off') }}"
+        timeout: "00:00:20"
+        continue_on_timeout: true
+      - delay: "00:00:04"
+      - action: script.tv_open_jellyfin
+      # Wait for the Jellyfin session on the Shield to show up in HA.
+      - wait_template: >-
+          {{ states('media_player.shield') not in ['unavailable', 'unknown'] }}
+        timeout: "00:00:40"
+        continue_on_timeout: true
+      - if:
+          - condition: template
+            value_template: "{{ states('media_player.shield') in ['unavailable', 'unknown'] }}"
+        then:
+          - action: script.central_notify
+            data:
+              title: "{{ ch_name }} failed"
+              message: "The Jellyfin app did not open on the Shield (no Jellyfin session appeared in 40 seconds)."
+              category: system
+              severity: info
+          - stop: "No Jellyfin session"
+      - delay: "00:00:03"
+      - action: media_player.play_media
+        target:
+          entity_id: media_player.shield
+        data:
+          media_content_type: channel
+          media_content_id: "{{ item_id }}"
+        continue_on_error: true
+
+  # Bedroom projector (Jellyfin session): power is not supported, pause is.
+  projector_pause:
+    alias: Projector - Pause
+    mode: single
+    sequence:
+      - action: media_player.media_pause
+        target:
+          entity_id: media_player.hy300pro_3
+
+  tv_channel_cartoons:
+    alias: TV - Prime Time Cartoons (21)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "21"
+
+  tv_channel_weather:
+    alias: TV - Weather (101)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "101"
+
+  tv_channel_news:
+    alias: TV - News (138)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "138"
+
+  tv_channel_south_park:
+    alias: TV - South Park (9)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "9"
+
+  tv_channel_star_wars:
+    alias: TV - Star Wars (13)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "13"
+
+  tv_channel_funny_movies:
+    alias: TV - Funny Movies (15)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "15"
+
+  tv_channel_dinos:
+    alias: TV - Dinos (129)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "129"
+
+  tv_channel_pawn_stars:
+    alias: TV - Pawn Stars (141)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "141"
+
+# ---------------------------------------------------------------------
+# AUTOMATIONS
+# ---------------------------------------------------------------------
+automation:
+  # ===== OUTDOOR =====================================================
+  - id: home_auto_outdoor_on
+    alias: Home Auto - Hallway & Clock Lights On At Sunset
+    triggers:
+      - trigger: sun
+        event: sunset
+        offset: "-00:15:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_outdoor_lights
+        state: "on"
+    actions:
+      - action: light.turn_on
+        target:
+          entity_id: light.outdoor_lights
+
+  - id: home_auto_outdoor_off
+    alias: Home Auto - Hallway & Clock Lights Off At Set Time
+    triggers:
+      - trigger: time
+        at: input_datetime.home_auto_outdoor_off
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_outdoor_lights
+        state: "on"
+    actions:
+      - action: light.turn_off
+        target:
+          entity_id: light.outdoor_lights
+
+  # ===== LIVING ROOM LIGHTS ==========================================
+  - id: home_auto_arrival_lights
+    alias: Home Auto - Arrival Lights
+    description: "First person home after dark: living room lights on."
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.anyone_home_ble
+        from: "off"
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_override_living
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_auto_living_lights
+        state: "on"
+      - condition: or
+        conditions:
+          - condition: state
+            entity_id: sun.sun
+            state: below_horizon
+          - condition: template
+            value_template: >-
+              {{ is_state('input_boolean.home_auto_overcast_lights', 'on')
+                 and states('weather.kccr') in ['cloudy', 'fog', 'rainy', 'pouring', 'lightning',
+                                                'lightning-rainy', 'snowy', 'snowy-rainy', 'hail'] }}
+      - condition: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        state: "off"
+    actions:
+      - choose:
+          # Evening: soft, warm floor lamps only (no harsh ceiling light).
+          - conditions:
+              - condition: state
+                entity_id: binary_sensor.home_auto_night_dim
+                state: "on"
+            sequence:
+              - action: light.turn_on
+                target:
+                  entity_id: light.living_room_lights
+                data:
+                  brightness_pct: "{{ states('sensor.home_auto_target_brightness') | int(25) }}"
+                  color_temp_kelvin: 2400
+        default:
+          - action: light.turn_on
+            target:
+              entity_id:
+                - light.living_room_lights
+                - light.tp_link_smart_dimmer_d16a
+            data:
+              brightness_pct: "{{ states('sensor.home_auto_target_brightness') | int(60) }}"
+
+  - id: home_auto_living_lights_on
+    alias: Home Auto - Living Room Lights On When Occupied
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.living_room_occupied
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_override_living
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_auto_living_lights
+        state: "on"
+      - condition: or
+        conditions:
+          - condition: state
+            entity_id: sun.sun
+            state: below_horizon
+          - condition: template
+            value_template: >-
+              {{ is_state('input_boolean.home_auto_overcast_lights', 'on')
+                 and states('weather.kccr') in ['cloudy', 'fog', 'rainy', 'pouring', 'lightning',
+                                                'lightning-rainy', 'snowy', 'snowy-rainy', 'hail'] }}
+      - condition: state
+        entity_id: input_boolean.home_auto_living_movie
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        state: "off"
+    actions:
+      - choose:
+          # Evening: soft, warm floor lamps only (no harsh ceiling light).
+          - conditions:
+              - condition: state
+                entity_id: binary_sensor.home_auto_night_dim
+                state: "on"
+            sequence:
+              - action: light.turn_on
+                target:
+                  entity_id: light.living_room_lights
+                data:
+                  brightness_pct: "{{ states('sensor.home_auto_target_brightness') | int(25) }}"
+                  color_temp_kelvin: 2400
+        default:
+          - action: light.turn_on
+            target:
+              entity_id:
+                - light.living_room_lights
+                - light.tp_link_smart_dimmer_d16a
+            data:
+              brightness_pct: "{{ states('sensor.home_auto_target_brightness') | int(60) }}"
+
+  - id: home_auto_living_lights_off
+    alias: Home Auto - Living Room Lights Off When Empty
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.living_room_occupied
+        to: "off"
+        for:
+          minutes: "{{ states('input_number.home_auto_light_off_minutes') | int(15) }}"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.scene_hold
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_auto_living_lights
+        state: "on"
+      # Someone may be watching with a phone that isn't being seen.
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: media_player.shield
+            state: playing
+    actions:
+      - action: light.turn_off
+        target:
+          entity_id:
+            - light.living_room_lights
+            - light.tp_link_smart_dimmer_d16a
+
+  # ===== LIVING ROOM LIGHTING BY WHAT IS PLAYING =====================
+  # Jellyfin tells us if it is a movie, a TV show or Live TV.
+  #   - ceiling light (TP-Link dimmer) goes off
+  #   - Hue floor lamps go to a low, warm level for the content type
+  #       movie 5% / 2200K   tv show 20% / 2700K   live TV 25% / 3000K
+  #     (levels are the "Floor Lamps - ..." sliders)
+  #   - Franchise colors replace the warm white for: Alien (green),
+  #     Predator (red), Star Wars (indigo), Simpsons (yellow), Family Guy
+  #     (sky blue), Futurama (teal), Cleveland Show (amber), Universal
+  #     Basic Guys (purple), South Park (icy blue), The Office (peach).
+  # Floor lamps are only touched if they were on, unless the
+  # "Floor Lamps Glow While Watching" switch is on.
+  - id: home_auto_movie_start
+    alias: Home Auto - Living Room Lighting For What Is Playing
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: sensor.home_auto_watch_mode
+        to:
+          - movie
+          - tv
+          - live
+        for: "00:00:30"
+      # A different series/franchise started while already watching.
+      - trigger: state
+        entity_id: sensor.home_auto_watch_theme
+        not_to:
+          - unknown
+          - unavailable
+          - none
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_movie_dim
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ states('sensor.home_auto_watch_mode') in ['movie', 'tv', 'live'] }}
+    actions:
+      - variables:
+          floor_pct: >-
+            {% set m = states('sensor.home_auto_watch_mode') %}
+            {% if m == 'movie' %}{{ states('input_number.home_auto_movie_lamp_pct') | int(5) }}
+            {% elif m == 'live' %}{{ states('input_number.home_auto_live_lamp_pct') | int(25) }}
+            {% else %}{{ states('input_number.home_auto_tv_lamp_pct') | int(20) }}{% endif %}
+          floor_kelvin: >-
+            {% set m = states('sensor.home_auto_watch_mode') %}
+            {{ 2200 if m == 'movie' else (3000 if m == 'live' else 2700) }}
+          ambient: "{{ is_state('input_boolean.home_auto_ambient_on', 'on') }}"
+          theme_rgb: >-
+            {% set colors = {
+              'Alien': [50, 255, 80],
+              'Predator': [230, 20, 10],
+              'Star Wars': [70, 90, 255],
+              'Simpsons': [255, 217, 15],
+              'Family Guy': [0, 160, 255],
+              'Futurama': [0, 230, 190],
+              'Cleveland Show': [255, 150, 30],
+              'Universal Basic Guys': [170, 70, 255],
+              'South Park': [160, 210, 255],
+              'The Office': [255, 185, 120]} %}
+            {% if is_state('input_boolean.home_auto_theme_colors', 'on') %}
+              {{ colors.get(states('sensor.home_auto_watch_theme'), none) }}
+            {% else %}
+              {{ none }}
+            {% endif %}
+      # First entry: remember how the room was.
+      - if:
+          - condition: state
+            entity_id: input_boolean.home_auto_living_movie
+            state: "off"
+          - condition: template
+            value_template: >-
+              {{ is_state('light.living_room_lights', 'on')
+                 or is_state('light.tp_link_smart_dimmer_d16a', 'on')
+                 or ambient }}
+        then:
+          - action: scene.create
+            data:
+              scene_id: pre_movie_living
+              snapshot_entities:
+                - light.living_room_lights
+                - light.tp_link_smart_dimmer_d16a
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.home_auto_living_movie
+      # Apply (also when the type changes mid-session, e.g. show to movie).
+      - if:
+          - condition: state
+            entity_id: input_boolean.home_auto_living_movie
+            state: "on"
+        then:
+          - if:
+              - condition: state
+                entity_id: light.tp_link_smart_dimmer_d16a
+                state: "on"
+            then:
+              - action: light.turn_off
+                target:
+                  entity_id: light.tp_link_smart_dimmer_d16a
+          - if:
+              - condition: template
+                value_template: >-
+                  {{ is_state('light.living_room_lights', 'on') or ambient }}
+            then:
+              - choose:
+                  - conditions:
+                      - condition: template
+                        value_template: "{{ floor_pct | int(5) > 0 }}"
+                    sequence:
+                      - choose:
+                          # Franchise color (Simpsons, Alien, Star Wars, ...)
+                          - conditions:
+                              - condition: template
+                                value_template: "{{ theme_rgb is not none and theme_rgb | length == 3 }}"
+                            sequence:
+                              - action: light.turn_on
+                                target:
+                                  entity_id: light.living_room_lights
+                                data:
+                                  brightness_pct: "{{ floor_pct | int(5) }}"
+                                  rgb_color: "{{ theme_rgb }}"
+                        default:
+                          - action: light.turn_on
+                            target:
+                              entity_id: light.living_room_lights
+                            data:
+                              brightness_pct: "{{ floor_pct | int(5) }}"
+                              color_temp_kelvin: "{{ floor_kelvin | int(2700) }}"
+                default:
+                  - action: light.turn_off
+                    target:
+                      entity_id: light.living_room_lights
+
+  - id: home_auto_movie_end
+    alias: Home Auto - Restore Living Room After Playback Stops
+    triggers:
+      - trigger: state
+        entity_id: sensor.home_auto_watch_mode
+        to:
+          - idle
+          - music
+        for: "00:00:10"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_living_movie
+        state: "on"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.home_auto_living_movie
+      # Only bring lights back if someone is actually home.
+      - if:
+          - condition: state
+            entity_id: binary_sensor.anyone_home_ble
+            state: "on"
+        then:
+          - action: scene.turn_on
+            target:
+              entity_id: scene.pre_movie_living
+
+  # ===== BEDROOM =====================================================
+  - id: home_auto_bedroom_light_on
+    alias: Home Auto - Bedroom Light On When Occupied
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.bedroom_occupied
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_override_bedroom
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_auto_bedroom_lights
+        state: "on"
+      - condition: state
+        entity_id: sun.sun
+        state: below_horizon
+      - condition: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_auto_bedroom_movie
+        state: "off"
+    actions:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.heartlight
+
+  - id: home_auto_bedroom_light_off
+    alias: Home Auto - Bedroom Light Off When Empty
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.bedroom_occupied
+        to: "off"
+        for:
+          minutes: "{{ states('input_number.home_auto_bedroom_off_minutes') | int(10) }}"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.scene_hold
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_auto_bedroom_lights
+        state: "on"
+    actions:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.heartlight
+
+  - id: home_auto_bedroom_fan_on
+    alias: Home Auto - Bedroom Fan On When Warm And Occupied
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.my_ecobee_temperature
+        above: input_number.home_auto_fan_on_temp
+      - trigger: state
+        entity_id: binary_sensor.bedroom_occupied
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_bedroom_fan
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.bedroom_occupied
+        state: "on"
+      - condition: numeric_state
+        entity_id: sensor.my_ecobee_temperature
+        above: input_number.home_auto_fan_on_temp
+    actions:
+      - action: fan.turn_on
+        target:
+          entity_id: fan.bedroom_light_main_fan
+
+  - id: home_auto_bedroom_fan_off
+    alias: Home Auto - Bedroom Fan Off When Cool Or Empty
+    triggers:
+      - trigger: template
+        id: cool
+        value_template: >-
+          {{ states('sensor.my_ecobee_temperature') | float(999)
+             < states('input_number.home_auto_fan_on_temp') | float(76) - 2 }}
+      - trigger: state
+        id: empty
+        entity_id: binary_sensor.bedroom_occupied
+        to: "off"
+        for:
+          minutes: "{{ states('input_number.home_auto_bedroom_off_minutes') | int(10) }}"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_bedroom_fan
+        state: "on"
+      - condition: state
+        entity_id: fan.bedroom_light_main_fan
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.climate_fan_by_ac
+        state: "off"
+      # While Sleep Mode is on, a quiet phone must not turn the fan off.
+      - condition: not
+        conditions:
+          - condition: trigger
+            id: empty
+          - condition: state
+            entity_id: input_boolean.home_auto_sleep_mode
+            state: "on"
+    actions:
+      - action: fan.turn_off
+        target:
+          entity_id: fan.bedroom_light_main_fan
+
+  # Projector can't be detected, so this is a manual switch on the dashboard.
+  - id: home_auto_bedroom_movie_on
+    alias: Home Auto - Bedroom Movie Mode On
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.home_auto_bedroom_movie
+        to: "on"
+    actions:
+      - action: light.turn_off
+        target:
+          entity_id: light.bedroom_light_main_light
+
+  - id: home_auto_bedroom_movie_off
+    alias: Home Auto - Bedroom Movie Mode Off
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.home_auto_bedroom_movie
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_override_bedroom
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_auto_bedroom_lights
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.bedroom_occupied
+        state: "on"
+      - condition: state
+        entity_id: sun.sun
+        state: below_horizon
+      - condition: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        state: "off"
+    actions:
+      - action: light.turn_on
+        target:
+          entity_id: light.bedroom_light_main_light
+        data:
+          brightness_pct: "{{ states('sensor.home_auto_target_brightness') | int(60) }}"
+
+  - id: home_auto_bedroom_movie_reset
+    alias: Home Auto - Bedroom Movie Mode Resets When Empty
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.bedroom_occupied
+        to: "off"
+        for: "00:30:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_bedroom_movie
+        state: "on"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.home_auto_bedroom_movie
+
+  # ===== WAKE UP =====================================================
+  - id: home_auto_wake
+    alias: Home Auto - Wake Time
+    triggers:
+      - trigger: time
+        at: input_datetime.home_auto_wake_time
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.home_auto_sleep_mode
+      - if:
+          - condition: state
+            entity_id: input_boolean.home_auto_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.home_auto_wake_ramp
+            state: "on"
+          - condition: state
+            entity_id: binary_sensor.bedroom_occupied
+            state: "on"
+        then:
+          - action: light.turn_on
+            target:
+              entity_id: light.bedroom_light_main_light
+            data:
+              brightness_pct: 60
+              transition: 600
+
+  # ===== TV =========================================================
+  - id: home_auto_tv_off_empty
+    alias: Home Auto - TV Off When Living Room Empty
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.living_room_occupied
+        to: "off"
+        for:
+          minutes: "{{ states('input_number.home_auto_tv_off_minutes') | int(20) }}"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_tv_off
+        state: "on"
+      # Never cut off something that is actively playing.
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: media_player.shield
+            state: playing
+      - condition: template
+        value_template: >-
+          {{ not is_state('media_player.shield_2', 'off')
+             or not is_state('media_player.55_crystal_uhd_4', 'off') }}
+    actions:
+      - action: script.tv_power_off
+
+  # ===== EVERYONE LEFT ==============================================
+  - id: home_auto_everyone_left
+    alias: Home Auto - Everything Off When Everyone Leaves
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.anyone_home_ble
+        to: "off"
+        for: "00:10:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_guest_mode
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_auto_everyone_left
+        state: "on"
+    actions:
+      - action: script.home_all_off
+      - action: script.central_notify
+        data:
+          title: "Everyone left"
+          message: "Lights, bedroom fan, Shield and TV were turned off."
+          category: general
+          severity: info
+
+  # ===== WEATHER ALERT TV TAKEOVER ===================================
+  # Reacts to any weather alert sent through script.central_notify.
+  - id: home_auto_weather_takeover
+    alias: Home Auto - Weather Alert Takes Over TV
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: central_notify_dispatched
+        event_data:
+          category: weather
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_weather_tv
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+      - condition: template
+        value_template: >-
+          {% set sev = trigger.event.data.severity | default('') %}
+          {{ sev == 'critical'
+             or (sev == 'warning' and is_state('input_boolean.home_auto_sleep_mode', 'off')) }}
+    actions:
+      # Floor lamps go red as a visual alert; ceiling light to full.
+      - action: light.turn_on
+        target:
+          entity_id: light.living_room_lights
+        data:
+          brightness_pct: 100
+          rgb_color: [255, 0, 0]
+      - action: light.turn_on
+        target:
+          entity_id: light.tp_link_smart_dimmer_d16a
+        data:
+          brightness_pct: 100
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {% set t = trigger.event.data.title | default('') | lower %}
+                  {{ 'earthquake' in t or 'tsunami' in t }}
+            sequence:
+              - action: script.tv_channel_news
+        default:
+          - action: script.tv_channel_weather
+      # Back to bright warm white once the TV is tuned.
+      - action: light.turn_on
+        target:
+          entity_id: light.living_room_lights
+        data:
+          brightness_pct: 100
+          color_temp_kelvin: 3000
+
+  # ===== HEALTH ALERTS (via central notify) ==========================
+  - id: home_auto_proxy_offline
+    alias: Home Auto - BLE Proxy Offline Alert
+    triggers:
+      - trigger: state
+        entity_id:
+          - binary_sensor.bedroom_bluetooth_proxy_2_room_node_online
+          - binary_sensor.living_room_lv_ble_proxy_room_node_online
+        to: "off"
+        for: "00:10:00"
+    actions:
+      - action: script.central_notify
+        data:
+          title: "BLE proxy offline"
+          message: "{{ trigger.to_state.name }} has been offline for 10 minutes. Room tracking is degraded."
+          category: system
+          severity: warning
+
+  - id: home_auto_karl_beacon_stopped
+    alias: Home Auto - Karl Phone Beacon Stopped Alert
+    description: "Phone is on home Wi-Fi but no proxy has seen its Bluetooth beacon for 4 hours (daytime only)."
+    triggers:
+      - trigger: template
+        value_template: >-
+          {{ is_state('sensor.phone_1_wi_fi_connection', 'K&T')
+             and is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_karl_phone_presence', 'off')
+             and is_state('binary_sensor.living_room_lv_ble_proxy_room_karl_phone_presence', 'off') }}
+        for: "04:00:00"
+    conditions:
+      - condition: time
+        after: "09:00:00"
+        before: "22:00:00"
+      - condition: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        state: "off"
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Bluetooth beacon not seen"
+          message: "Karl's phone is on Wi-Fi but no proxy has seen its beacon for 4 hours. Check the BLE Transmitter and battery settings."
+          category: system
+          severity: info
+
+  # ===== LEFT-ON PROMPT (ESCALATING) =================================
+  # Stage 1: after nobody has been home for 5 min and things are still on,
+  #          send a warning through central notify.
+  # Stage 2: if nobody acknowledges it (Acknowledge = "leave them on") and
+  #          nobody comes home within 15 min, everything is turned off.
+  # Skipped when "Everything Off When Everyone Leaves" is on, because that
+  # already handles it silently.
+  - id: home_auto_left_on_prompt
+    alias: Home Auto - Left On Prompt And Auto Off
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.anyone_home_ble
+        to: "off"
+        for: "00:05:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_guest_mode
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.home_auto_left_lights
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_everyone_left
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.central_notify_enabled
+        state: "on"
+    actions:
+      - variables:
+          items: >-
+            {% set ns = namespace(l=[]) %}
+            {% for e, n in [
+              ('light.living_room_lights', 'floor lamps'),
+              ('light.tp_link_smart_dimmer_d16a', 'ceiling light'),
+              ('light.kitchen_lights', 'kitchen lights'),
+              ('light.kitchen_led', 'kitchen LED strip'),
+              ('light.dinning_light_2', 'dining light'),
+              ('light.entrance_light_2', 'entrance light'),
+              ('light.bedroom_light_main_light', 'bedroom light'),
+              ('fan.bedroom_light_main_fan', 'bedroom fan'),
+              ('fan.bedroom_diffuser_oil_diffuser_mist', 'diffuser'),
+              ('media_player.55_crystal_uhd_4', 'TV'),
+              ('media_player.shield_2', 'Shield')] %}
+              {% if states(e) not in ['off', 'unavailable', 'unknown', 'standby'] %}
+                {% set ns.l = ns.l + [n] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.l | join(', ') }}
+      - condition: template
+        value_template: "{{ items | length > 0 }}"
+      - variables:
+          alert_id: "left_on_{{ now().strftime('%y%m%d%H%M%S') }}"
+      - action: script.central_notify
+        data:
+          alert_id: "{{ alert_id }}"
+          replace_tag: "left_on_prompt"
+          title: "Left on while nobody's home?"
+          message: >-
+            Nobody has been home for 5 minutes and these are still on: {{ items }}.
+            Tap Acknowledge to leave them on, otherwise they will turn off in 15 minutes.
+          category: general
+          severity: warning
+      - wait_template: >-
+          {{ is_state('binary_sensor.anyone_home_ble', 'on')
+             or alert_id in states('input_text.central_notify_acknowledged_ids').split(',') }}
+        timeout: "00:15:00"
+        continue_on_timeout: true
+      - if:
+          - condition: template
+            value_template: >-
+              {{ is_state('binary_sensor.anyone_home_ble', 'off')
+                 and alert_id not in states('input_text.central_notify_acknowledged_ids').split(',') }}
+        then:
+          - action: script.home_all_off
+          - action: script.central_notify
+            data:
+              title: "Turned things off"
+              message: "Nobody acknowledged the alert, so these were turned off: {{ items }}."
+              category: general
+              severity: info
+
+  # ===== BEDROOM PROJECTOR (Jellyfin session) ========================
+  # The projector can't be powered from HA, but its Jellyfin session shows
+  # when something is playing. That switches Bedroom Movie Mode on and off.
+  - id: home_auto_projector_start
+    alias: Home Auto - Projector Playing Starts Bedroom Movie Mode
+    triggers:
+      - trigger: state
+        entity_id: media_player.hy300pro_3
+        to: playing
+        for: "00:00:30"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_projector_auto
+        state: "on"
+      - condition: template
+        value_template: >-
+          {{ state_attr('media_player.hy300pro_3', 'media_content_type') | default('', true) | string | lower
+             not in ['music', 'audio', 'musicalbum', 'musicvideo', 'track'] }}
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.home_auto_bedroom_movie
+
+  # Paused does NOT end it (bathroom break). Idle, off or a closed app for
+  # 5 minutes does.
+  - id: home_auto_projector_stop
+    alias: Home Auto - Projector Stopped Ends Bedroom Movie Mode
+    triggers:
+      - trigger: state
+        entity_id: media_player.hy300pro_3
+        to:
+          - idle
+          - "off"
+          - unavailable
+        for: "00:05:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_projector_auto
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_bedroom_movie
+        state: "on"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.home_auto_bedroom_movie
+
+  # Notify only (no auto-pause): a phone that is not being seen could make
+  # the room look empty while someone is still watching.
+  - id: home_auto_projector_left_playing
+    alias: Home Auto - Projector Still Playing In Empty Bedroom
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.bedroom_occupied
+        to: "off"
+        for: "00:30:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: media_player.hy300pro_3
+        state: playing
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Projector still playing"
+          message: "Nobody has been seen in the bedroom for 30 minutes and the projector is still playing. Use the Pause projector button on the dashboard."
+          category: general
+          severity: info
+
+  - id: home_auto_tascha_beacon_stopped
+    alias: Home Auto - Tascha Phone Beacon Stopped Alert
+    description: "Phone is on home Wi-Fi but no proxy has seen its Bluetooth beacon for 4 hours (daytime only)."
+    triggers:
+      - trigger: template
+        value_template: >-
+          {{ is_state('sensor.phone_2_wi_fi_connection', 'K&T')
+             and is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_presence', 'off')
+             and is_state('binary_sensor.living_room_lv_ble_proxy_room_tascha_phone_presence', 'off') }}
+        for: "04:00:00"
+    conditions:
+      - condition: time
+        after: "09:00:00"
+        before: "22:00:00"
+      - condition: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        state: "off"
+    actions:
+      - action: script.central_notify
+        data:
+          title: "Bluetooth beacon not seen"
+          message: "Tascha's phone is on Wi-Fi but no proxy has seen its beacon for 4 hours. Check the BLE Transmitter and battery settings."
+          category: system
+          severity: info
+
+  # ===== MANUAL OVERRIDE ==============================================
+  # A change with no parent context was not made by an automation, so it was
+  # a person (dashboard, wall switch, Hue app, Alexa).
+  - id: home_auto_manual_off_living
+    alias: Home Auto - Living Room Lights Turned Off By Hand
+    triggers:
+      - trigger: state
+        entity_id:
+          - light.living_room_lights
+          - light.tp_link_smart_dimmer_d16a
+        from: "on"
+        to: "off"
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.to_state.context.parent_id is none }}"
+      - condition: state
+        entity_id: binary_sensor.living_room_occupied
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_living_movie
+        state: "off"
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.home_auto_override_living
+
+  - id: home_auto_manual_off_bedroom
+    alias: Home Auto - Bedroom Light Turned Off By Hand
+    triggers:
+      - trigger: state
+        entity_id: switch.heartlight
+        from: "on"
+        to: "off"
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.to_state.context.parent_id is none }}"
+      - condition: state
+        entity_id: binary_sensor.bedroom_occupied
+        state: "on"
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.home_auto_override_bedroom
+
+  - id: home_auto_override_clear
+    alias: Home Auto - Manual Override Clears
+    triggers:
+      - trigger: state
+        id: living_timeout
+        entity_id: input_boolean.home_auto_override_living
+        to: "on"
+        for:
+          minutes: "{{ states('input_number.home_auto_override_minutes') | int(45) }}"
+      - trigger: state
+        id: living_left
+        entity_id: binary_sensor.living_room_occupied
+        to: "off"
+        for: "00:05:00"
+      - trigger: state
+        id: bedroom_timeout
+        entity_id: input_boolean.home_auto_override_bedroom
+        to: "on"
+        for:
+          minutes: "{{ states('input_number.home_auto_override_minutes') | int(45) }}"
+      - trigger: state
+        id: bedroom_left
+        entity_id: binary_sensor.bedroom_occupied
+        to: "off"
+        for: "00:05:00"
+    actions:
+      - choose:
+          - conditions:
+              - condition: trigger
+                id:
+                  - living_timeout
+                  - living_left
+            sequence:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.home_auto_override_living
+        default:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.home_auto_override_bedroom
+
+  - id: home_auto_ai_morning_briefing
+    alias: Home Auto - AI Morning Briefing
+    mode: single
+    triggers:
+      - trigger: time
+        at: input_datetime.home_auto_wake_time
+    conditions:
+      - condition: state
+        entity_id: input_boolean.home_auto_enabled
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+    actions:
+      - action: conversation.process
+        data:
+          agent_id: conversation.llama3_2_3b
+          text: >-
+            Write a crisp 2-sentence morning home briefing for Karl and Tascha.
+            Weather: {{ states('weather.forecast_home') }}, Indoor: {{ states('sensor.my_ecobee_temperature') }}F.
+            Raven fed: {{ states('sensor.raven_most_recent_food') }}, walked: {{ states('sensor.raven_most_recent_walk') }}.
+            Stormi fed: {{ states('sensor.stormy_most_recent_food') }}.
+            Low batteries: {{ states('sensor.maintenance_low_batteries') }}.
+            Live sports: {{ states('sensor.sports_live_count') }}.
+        response_variable: ai_brief
+        continue_on_error: true
+      - action: script.central_notify
+        data:
+          title: "Good Morning Home Briefing"
+          message: >-
+            {{ ai_brief.response.speech.plain.speech
+               if ai_brief is defined and ai_brief.response is defined
+               else 'Good morning! Indoor ' ~ states('sensor.my_ecobee_temperature') ~ 'F, weather ' ~ states('weather.forecast_home') ~ '.' }}
+          category: general
+          severity: normal

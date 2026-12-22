@@ -1,0 +1,442 @@
+# =====================================================================
+# HOME JOURNAL PACKAGE (v1)
+# Put this at: /config/packages/home_journal.yaml
+# Needs: central_notification_system.yaml (including its Ollama agent
+#        setting), home_insights_package.yaml, room_presence_ha_package.yaml
+#
+# Through the day it quietly keeps score:
+#   - counters: arrivals, doorbell presses, packages, security alerts while
+#     away, warnings, critical alerts, washer loads, robot cleans
+#   - a rolling list of highlights with 24-hour times (every notification that
+#     is normal or more serious, arrivals and departures, alarm changes), newest last,
+#     kept to the helper's 255-character limit
+# At the journal time (default 21:30) your local AI (the Central Notify
+# conversation agent) writes a short entry from ONLY those facts, in the
+# style chosen under Central Notify AI Style. If the AI is off or too slow
+# the plain facts are sent instead. The entry goes out as a Central Notify
+# message (info: phones only unless you enable Alexa for general / info) and
+# is kept in "Journal Last Entry". Counters and highlights reset at 00:05.
+# =====================================================================
+
+input_boolean:
+  journal_enabled:
+    name: Daily Home Journal
+    icon: mdi:notebook-edit
+    initial: true
+  journal_use_ai:
+    name: Journal Written By The Local AI
+    icon: mdi:robot-happy
+    initial: true
+
+input_datetime:
+  journal_time:
+    name: Journal Time
+    has_date: false
+    has_time: true
+    initial: "21:30:00"
+
+input_number:
+  journal_ai_timeout:
+    name: Journal AI Wait Limit (seconds)
+    min: 20
+    max: 300
+    step: 10
+    unit_of_measurement: s
+    mode: slider
+    initial: 90
+
+input_text:
+  journal_highlights:
+    name: Journal Highlights Today
+    max: 255
+    initial: ""
+  journal_last_entry:
+    name: Journal Last Entry
+    max: 255
+    initial: "No entry yet"
+
+counter:
+  journal_arrivals:
+    name: Journal Arrivals
+    initial: 0
+    restore: true
+  journal_doorbell:
+    name: Journal Doorbell Presses
+    initial: 0
+    restore: true
+  journal_packages:
+    name: Journal Packages
+    initial: 0
+    restore: true
+  journal_motion_away:
+    name: Journal Security Alerts While Away
+    initial: 0
+    restore: true
+  journal_warnings:
+    name: Journal Warnings
+    initial: 0
+    restore: true
+  journal_critical:
+    name: Journal Critical Alerts
+    initial: 0
+    restore: true
+  journal_washer:
+    name: Journal Washer Loads
+    initial: 0
+    restore: true
+  journal_robot:
+    name: Journal Robot Cleans
+    initial: 0
+    restore: true
+
+script:
+  # Adds "H:MM text" to the highlights, dropping the oldest when full
+  journal_add:
+    alias: Journal - Add Highlight
+    mode: queued
+    max: 10
+    fields:
+      text:
+        description: "Short text to add"
+        example: "Doorbell"
+    sequence:
+      - variables:
+          cur: "{{ states('input_text.journal_highlights') if states('input_text.journal_highlights') not in ['unknown', 'unavailable'] else '' }}"
+          entry: "{{ now().strftime('%H:%M') }} {{ (text | default('') | string)[:40] }}"
+          joined: "{{ (cur ~ '; ' ~ entry) if cur != '' else entry }}"
+          fitted: >-
+            {% set c = joined %}
+            {% if c | length > 255 %}
+              {% set c = c[-255:] %}
+              {% if '; ' in c %}{% set c = c.split('; ', 1)[1] %}{% endif %}
+            {% endif %}
+            {{ c }}
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.journal_highlights
+        data:
+          value: "{{ fitted | trim }}"
+
+  # Asks the local conversation agent for the entry and reports back with an event
+  journal_ai_write:
+    alias: Journal - Ask The Local AI (internal)
+    mode: parallel
+    max: 3
+    sequence:
+      - variables:
+          styles:
+            Funny: "funny and playful, with one light joke"
+            Friendly: "warm and friendly"
+            Brief: "extremely brief and direct"
+            News anchor: "like an enthusiastic TV news anchor"
+            Pirate: "like a cheerful pirate"
+            Sarcastic butler: "like a dry, sarcastic English butler"
+      - action: conversation.process
+        data:
+          agent_id: "{{ states('input_text.central_notify_ai_agent') if states('input_text.central_notify_ai_agent') not in ['', 'unknown', 'unavailable', 'none'] else 'conversation.llama3_2_3b' }}"
+          text: >-
+            You write a short end-of-day journal entry for a family's smart home,
+            {{ styles.get(style, 'warm and friendly') }}. Use ONLY the facts below.
+            Never invent anything. Mention only the most interesting few. At most
+            3 sentences and 240 characters. Reply with ONLY the entry. Facts: {{ facts }}
+        response_variable: ai
+        continue_on_error: true
+      - variables:
+          out: >-
+            {% if ai is defined and ai.response is defined and ai.response.speech is defined and ai.response.speech.plain is defined %}
+              {{ (ai.response.speech.plain.speech | default('')) | trim | replace('"', '') }}
+            {% endif %}
+          ok: "{{ (out | length) > 20 and (out | length) <= 300 }}"
+      - delay: "00:00:01"
+      - event: journal_ai_done
+        event_data:
+          request_id: "{{ request_id }}"
+          ok: "{{ ok }}"
+          text: "{{ out | trim }}"
+
+  journal_publish:
+    alias: Journal - Publish Entry (internal)
+    mode: queued
+    fields:
+      text:
+        description: "The finished entry"
+    sequence:
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.journal_last_entry
+        data:
+          value: "{{ (text | string)[:255] }}"
+      - action: script.central_notify
+        data:
+          title: "Daily home journal"
+          message: "{{ text }}"
+          category: general
+          severity: info
+          ai_rewrite: false
+
+  journal_write_now:
+    alias: Journal - Write Today's Entry Now
+    mode: single
+    sequence:
+      - variables:
+          rid: "{{ now().strftime('%H%M%S%f') }}"
+          h: "{{ states('input_text.journal_highlights') if states('input_text.journal_highlights') not in ['unknown', 'unavailable'] else '' }}"
+          plain: >-
+            Karl was home {{ states('sensor.karl_at_home_today') | float(0) | round(1) }} h,
+            Tascha {{ states('sensor.tascha_at_home_today') | float(0) | round(1) }} h.
+            TV {{ states('sensor.tv_playing_today') | float(0) | round(1) }} h.
+            {{ states('counter.journal_arrivals') }} arrivals,
+            {{ states('counter.journal_doorbell') }} doorbell presses,
+            {{ states('counter.journal_packages') }} packages,
+            {{ states('counter.journal_warnings') }} warnings,
+            {{ states('counter.journal_critical') }} critical.
+            {{ ('Highlights: ' ~ h) if h != '' else '' }}
+          facts: >-
+            Karl was home {{ states('sensor.karl_at_home_today') | float(0) | round(1) }} hours and Tascha
+            {{ states('sensor.tascha_at_home_today') | float(0) | round(1) }} hours. The TV played for
+            {{ states('sensor.tv_playing_today') | float(0) | round(1) }} hours.
+            Arrivals {{ states('counter.journal_arrivals') }}. Doorbell presses {{ states('counter.journal_doorbell') }}.
+            Packages {{ states('counter.journal_packages') }}. Security alerts while away {{ states('counter.journal_motion_away') }}.
+            Warnings {{ states('counter.journal_warnings') }}. Critical alerts {{ states('counter.journal_critical') }}.
+            Washer loads {{ states('counter.journal_washer') }}. Robot cleans {{ states('counter.journal_robot') }}.
+            {{ ('Highlights: ' ~ h) if h != '' else 'No notable events.' }}
+      - choose:
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.journal_use_ai
+                state: "on"
+            sequence:
+              - action: script.turn_on
+                target:
+                  entity_id: script.journal_ai_write
+                data:
+                  variables:
+                    facts: "{{ facts | trim }}"
+                    style: "{{ states('input_select.central_notify_ai_style') }}"
+                    request_id: "{{ rid }}"
+              - wait_for_trigger:
+                  - trigger: event
+                    event_type: journal_ai_done
+                    event_data:
+                      request_id: "{{ rid }}"
+                timeout:
+                  seconds: "{{ states('input_number.journal_ai_timeout') | int(90) }}"
+                continue_on_timeout: true
+              - choose:
+                  - conditions:
+                      - condition: template
+                        value_template: "{{ wait.trigger is not none and wait.trigger.event.data.ok }}"
+                    sequence:
+                      - action: script.journal_publish
+                        data:
+                          text: "{{ wait.trigger.event.data.text }}"
+                default:
+                  - action: script.journal_publish
+                    data:
+                      text: "{{ plain | trim }}"
+        default:
+          - action: script.journal_publish
+            data:
+              text: "{{ plain | trim }}"
+
+automation:
+  # ===== COLLECTING ===================================================
+  - id: journal_collect_notifications
+    alias: Journal - Log Notifications
+    triggers:
+      - trigger: state
+        entity_id: input_text.central_notify_last_alert_id
+    conditions:
+      - condition: state
+        entity_id: input_boolean.journal_enabled
+        state: "on"
+      - condition: template
+        value_template: >-
+          {% set t = states('input_text.central_notify_last_title') | lower %}
+          {{ 'test' not in t and not t.startswith('daily home journal') }}
+    actions:
+      - variables:
+          sev: "{{ states('input_text.central_notify_last_severity') }}"
+          title: "{{ states('input_text.central_notify_last_title') }}"
+      - if:
+          - condition: template
+            value_template: "{{ sev == 'warning' }}"
+        then:
+          - action: counter.increment
+            target:
+              entity_id: counter.journal_warnings
+      - if:
+          - condition: template
+            value_template: "{{ sev == 'critical' }}"
+        then:
+          - action: counter.increment
+            target:
+              entity_id: counter.journal_critical
+      - if:
+          - condition: template
+            value_template: "{{ sev in ['normal', 'warning', 'critical'] }}"
+        then:
+          - action: script.journal_add
+            data:
+              text: "{{ title }}"
+
+  - id: journal_collect_arrivals
+    alias: Journal - Log Arrivals And Departures
+    triggers:
+      - trigger: state
+        id: arrive_karl
+        entity_id: binary_sensor.karl_phone_home
+        from: "off"
+        to: "on"
+      - trigger: state
+        id: arrive_tascha
+        entity_id: binary_sensor.tascha_phone_home
+        from: "off"
+        to: "on"
+      - trigger: state
+        id: leave_karl
+        entity_id: binary_sensor.karl_phone_home
+        from: "on"
+        to: "off"
+        for: "00:10:00"
+      - trigger: state
+        id: leave_tascha
+        entity_id: binary_sensor.tascha_phone_home
+        from: "on"
+        to: "off"
+        for: "00:10:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.journal_enabled
+        state: "on"
+    actions:
+      - variables:
+          who: "{{ 'Karl' if trigger.id.endswith('karl') else 'Tascha' }}"
+          arriving: "{{ trigger.id.startswith('arrive') }}"
+      - if:
+          - condition: template
+            value_template: "{{ arriving }}"
+        then:
+          - action: counter.increment
+            target:
+              entity_id: counter.journal_arrivals
+      - action: script.journal_add
+        data:
+          text: "{{ who }} {{ 'home' if arriving else 'left' }}"
+
+  - id: journal_collect_events
+    alias: Journal - Count Doorbell, Packages, Appliances
+    triggers:
+      - trigger: state
+        id: doorbell
+        entity_id: binary_sensor.door_bell_doorbell
+        to: "on"
+      - trigger: state
+        id: package
+        entity_id: binary_sensor.door_bell_package_delivered_2
+        to: "on"
+      - trigger: state
+        id: away_alert
+        entity_id: input_datetime.security_escalation_last
+        not_from:
+          - unknown
+          - unavailable
+      - trigger: state
+        id: washer
+        entity_id: input_datetime.appliance_washer_last_done
+        not_from:
+          - unknown
+          - unavailable
+      - trigger: state
+        id: robot
+        entity_id: input_datetime.appliance_robot_last_clean
+        not_from:
+          - unknown
+          - unavailable
+    conditions:
+      - condition: state
+        entity_id: input_boolean.journal_enabled
+        state: "on"
+    actions:
+      - choose:
+          - conditions: "{{ trigger.id == 'doorbell' }}"
+            sequence:
+              - action: counter.increment
+                target:
+                  entity_id: counter.journal_doorbell
+          - conditions: "{{ trigger.id == 'package' }}"
+            sequence:
+              - action: counter.increment
+                target:
+                  entity_id: counter.journal_packages
+          - conditions: "{{ trigger.id == 'away_alert' }}"
+            sequence:
+              - action: counter.increment
+                target:
+                  entity_id: counter.journal_motion_away
+          - conditions: "{{ trigger.id == 'washer' }}"
+            sequence:
+              - action: counter.increment
+                target:
+                  entity_id: counter.journal_washer
+          - conditions: "{{ trigger.id == 'robot' }}"
+            sequence:
+              - action: counter.increment
+                target:
+                  entity_id: counter.journal_robot
+
+  - id: journal_collect_alarm
+    alias: Journal - Log Alarm Changes
+    triggers:
+      - trigger: state
+        entity_id: alarm_control_panel.home_base
+        to:
+          - armed_away
+          - armed_night
+          - armed_home
+          - disarmed
+    conditions:
+      - condition: state
+        entity_id: input_boolean.journal_enabled
+        state: "on"
+    actions:
+      - action: script.journal_add
+        data:
+          text: "Alarm {{ trigger.to_state.state | replace('_', ' ') }}"
+
+  # ===== DAILY RESET ==================================================
+  - id: journal_daily_reset
+    alias: Journal - Reset For A New Day
+    triggers:
+      - trigger: time
+        at: "00:05:00"
+    actions:
+      - action: counter.reset
+        target:
+          entity_id:
+            - counter.journal_arrivals
+            - counter.journal_doorbell
+            - counter.journal_packages
+            - counter.journal_motion_away
+            - counter.journal_warnings
+            - counter.journal_critical
+            - counter.journal_washer
+            - counter.journal_robot
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.journal_highlights
+        data:
+          value: ""
+
+  # ===== WRITING ======================================================
+  - id: journal_write
+    alias: Journal - Write Today's Entry
+    triggers:
+      - trigger: time
+        at: input_datetime.journal_time
+    conditions:
+      - condition: state
+        entity_id: input_boolean.journal_enabled
+        state: "on"
+    actions:
+      - action: script.journal_write_now

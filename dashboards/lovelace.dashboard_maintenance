@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_maintenance",
+  "data": {
+    "config": {
+      "title": "Home Maintenance",
+      "views": [
+        {
+          "title": "Overview",
+          "path": "overview",
+          "icon": "mdi:tools",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:button-card",
+                  "name": "Home Maintenance",
+                  "label": "PACKAGE CONTROL CENTER  \u2022  LIVE STATUS  \u2022  ROUTINES",
+                  "icon": "mdi:tools",
+                  "show_name": true,
+                  "show_label": true,
+                  "show_icon": true,
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "styles": {
+                    "card": [
+                      "background: linear-gradient(135deg, #101827 0%, #164e63 58%, #0f766e 100%)",
+                      "border-radius: 24px",
+                      "padding: 24px",
+                      "height: 142px",
+                      "box-shadow: 0 12px 30px rgba(2, 6, 23, 0.35)",
+                      "border: 1px solid rgba(148, 163, 184, 0.28)"
+                    ],
+                    "grid": [
+                      "grid-template-areas: \"i n\" \"i l\"",
+                      "grid-template-columns: 76px 1fr",
+                      "grid-template-rows: 1fr min-content",
+                      "column-gap: 16px"
+                    ],
+                    "icon": [
+                      "color: #67e8f9",
+                      "width: 54px"
+                    ],
+                    "name": [
+                      "color: #f8fafc",
+                      "font-size: 25px",
+                      "font-weight: 750",
+                      "justify-self: start",
+                      "align-self: end"
+                    ],
+                    "label": [
+                      "color: #bae6fd",
+                      "font-size: 11px",
+                      "letter-spacing: 1.3px",
+                      "justify-self: start",
+                      "align-self: start",
+                      "padding-top: 8px"
+                    ]
+                  }
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "justify",
+                  "chips": [
+                    {
+                      "type": "entity",
+                      "entity": "input_boolean.maintenance_alerts",
+                      "name": "Maintenance Alerts",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "automation.maintenance_daily_digest",
+                      "name": "Maintenance Daily Digest",
+                      "content_info": "state"
+                    }
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.maintenance_alerts",
+                      "name": "Maintenance Alerts",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Live Status",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.maintenance_pending_updates",
+                    "sensor.maintenance_low_batteries",
+                    "binary_sensor.maintenance_backup_stale"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Trends & Analytics",
+                  "icon": "mdi:chart-line"
+                },
+                {
+                  "type": "custom:mini-graph-card",
+                  "name": "System Health (24h)",
+                  "entities": [
+                    {
+                      "entity": "sensor.192_168_1_182_cpu_usage",
+                      "name": "Server CPU %",
+                      "color": "#42a5f5"
+                    },
+                    {
+                      "entity": "sensor.maintenance_low_batteries",
+                      "name": "Low Batteries",
+                      "color": "#ffa726",
+                      "y_axis": "secondary"
+                    }
+                  ],
+                  "hours_to_show": 24,
+                  "points_per_hour": 2,
+                  "line_width": 2.5,
+                  "animate": true,
+                  "show": {
+                    "labels": true,
+                    "legend": true,
+                    "points": false,
+                    "fill": "fade",
+                    "state": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Controls",
+          "path": "controls",
+          "icon": "mdi:tune-variant",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Controls",
+                  "subtitle": "Tune every helper exposed by this package"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "input_boolean.maintenance_alerts",
+                      "name": "Maintenance Alerts",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Adjustable Values"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.maintenance_battery_threshold",
+                  "name": "Maintenance Battery Threshold"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.maintenance_disk_threshold",
+                  "name": "Maintenance Disk Threshold"
+                },
+                {
+                  "type": "custom:mushroom-number-card",
+                  "entity": "input_number.maintenance_backup_days",
+                  "name": "Maintenance Backup Days"
+                },
+                {
+                  "type": "entities",
+                  "title": "Date & Time",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_datetime.maintenance_digest_time"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Text Settings",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "input_text.maintenance_disk_entity"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Routines",
+          "path": "routines",
+          "icon": "mdi:motion-play",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Routines & Actions",
+                  "subtitle": "Enable, pause or run this package\u2019s automations"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "automation.maintenance_daily_digest",
+                      "name": "Maintenance Daily Digest",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-entity-card",
+                      "entity": "automation.maintenance_backup_stale",
+                      "name": "Maintenance Backup Stale",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Package Status",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.maintenance_pending_updates",
+                    "sensor.maintenance_low_batteries",
+                    "binary_sensor.maintenance_backup_stale"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Active Automations (from your entity list)",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "automation.maintenance_backup_stale",
+                    "automation.maintenance_daily_digest",
+                    "automation.maintenance_disk_space_high",
+                    "automation.maintenance_new_low_battery"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
