@@ -20,3 +20,11 @@ Review and scrub personal data before pushing to a public repo:
 - Replace the hardcoded webhook token URL in `dashboards/lovelace.dashboard_entertainment`
 - Remove or parameterize GPS coordinates in `packages/weather_alerts_package.yaml`
 - Generalize private LAN IPs (`192.168.1.x`), person entities (`person.member_1`, `person.member_2`), device notify targets, and any device MAC address
+
+## Human–AI Collaboration & Credits
+
+This repository is maintained through a human-directed collaboration between its creator and AI development tools.
+
+The project creator sets the goals and requirements for Home Assistant integrations, automations, packages, and dashboards; supplies system-specific context and feedback; evaluates behavior; and decides which changes are accepted. AI tools assist with configuration and integration development, dashboard and automation design, troubleshooting, documentation, and test improvements.
+
+The result is a collaboratively developed configuration: the creator provides the direction, operational requirements, and final judgment, while AI tools support implementation and iteration. Changes intended for a live Home Assistant installation should be reviewed and tested before deployment.
