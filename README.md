@@ -21,10 +21,16 @@ Review and scrub personal data before pushing to a public repo:
 - Remove or parameterize GPS coordinates in `packages/weather_alerts_package.yaml`
 - Generalize private LAN IPs (`192.168.1.x`), person entities (`person.member_1`, `person.member_2`), device notify targets, and any device MAC address
 
+## Documentation
+
+- [Installation and safe deployment guide](INSTALLATION.md)
+- [Project story / article draft](docs/WORDPRESS-POST-DRAFT.md)
+
 ## Human–AI Collaboration & Credits
 
-This repository is maintained through a human-directed collaboration between its creator and AI development tools.
+This is a human-directed project developed with AI assistance. I set the goals, priorities, design direction and acceptance decisions, and I review and test the work.
 
-The project creator sets the goals and requirements for Home Assistant integrations, automations, packages, and dashboards; supplies system-specific context and feedback; evaluates behavior; and decides which changes are accepted. AI tools assist with configuration and integration development, dashboard and automation design, troubleshooting, documentation, and test improvements.
+I used Claude, ChatGPT, and Google AI tools, all on their free tiers. I regularly bounced ideas, proposed implementations, and answers between the assistants: I would ask one system for an approach, take it to another for critique or alternatives, compare disagreements, and iterate. This informal cross-review process helped me explore options and catch issues, but it does not guarantee correctness.
 
-The result is a collaboratively developed configuration: the creator provides the direction, operational requirements, and final judgment, while AI tools support implementation and iteration. Changes intended for a live Home Assistant installation should be reviewed and tested before deployment.
+The AI tools assisted with research, architecture, implementation, troubleshooting, test ideas, and documentation. The project direction and final decisions remained mine. This is not a claim of solo hand-written development, nor a claim that AI autonomously designed, validated, or shipped the project.
+
