@@ -38,9 +38,13 @@ def _economy_players(data):
 class StarfallSensor(CoordinatorEntity, SensorEntity):
     _attr_has_entity_name = True
 
-    def __init__(self, coordinator, unique_suffix, name, value_fn, attrs_fn):
+    def __init__(self, coordinator, unique_suffix, name, value_fn, attrs_fn, suggested_object_id=None, unit=None):
         super().__init__(coordinator)
         self._attr_unique_id = f"{DOMAIN}_{unique_suffix}"
+        if suggested_object_id:
+            self._attr_suggested_object_id = suggested_object_id
+        if unit:
+            self._attr_native_unit_of_measurement = unit
         self._attr_name = name
         self._value_fn = value_fn
         self._attrs_fn = attrs_fn
@@ -136,6 +140,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
             coordinator, "game", "Game",
             lambda d: d.get("turn", 0),
             game_attributes,
+            suggested_object_id="starfall_game",
         ),
         StarfallSensor(
             coordinator, "frontier_discoveries", "Frontier Discoveries",
@@ -154,5 +159,6 @@ async def async_setup_entry(hass, entry, async_add_entities):
                 for player in _players(d)
             ), 3),
             economy_attributes,
+            unit="credits/min",
         ),
     ])
