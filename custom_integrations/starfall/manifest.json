@@ -1,8 +1,8 @@
 {
   "domain": "starfall",
   "name": "STARFALL Command Bridge",
-  "version": "1.8.0",
-  "documentation": "https://www.home-assistant.io/docs/configuration/",
+  "version": "1.9.0",
+  "documentation": "https://github.com/krl22tosh/home-assistant-config/tree/main/custom_integrations/starfall",
   "requirements": [],
   "codeowners": [],
   "config_flow": true,
