@@ -40,7 +40,7 @@ class StarfallCoordinator(DataUpdateCoordinator):
         if previous_turn is None or turn <= previous_turn:
             return
 
-        players = state.get("players") or []
+        players = (state.get("admin") or {}).get("players") or state.get("players") or []
         for player in players:
             if not isinstance(player, dict):
                 continue
