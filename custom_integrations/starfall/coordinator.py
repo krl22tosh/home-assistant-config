@@ -45,6 +45,18 @@ class StarfallCoordinator(DataUpdateCoordinator):
                 _LOGGER.warning("STARFALL scenario catalog is temporarily unavailable: %s", err)
                 state["scenario_catalog"] = []
             state["scenario_count"] = len(state["scenario_catalog"])
+            try:
+                async with self.session.get(
+                    f"{self.base_url}/healthz",
+                    timeout=ClientTimeout(total=5),
+                ) as response:
+                    response.raise_for_status()
+                    health = await response.json()
+                state["version"] = health.get("version")
+                state["health"] = health
+            except (ClientError, TimeoutError, ValueError):
+                # Health metadata is optional; a working state API remains usable.
+                state.setdefault("version", None)
             return state
         except (ClientError, TimeoutError, KeyError, ValueError) as err:
             raise UpdateFailed(f"STARFALL server unavailable: {err}") from err
