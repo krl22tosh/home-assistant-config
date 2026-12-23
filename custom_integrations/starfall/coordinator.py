@@ -15,14 +15,48 @@ _LOGGER = logging.getLogger(__name__)
 
 class StarfallCoordinator(DataUpdateCoordinator):
     def __init__(self, hass: HomeAssistant, entry):
+        self.hass = hass
         self.base_url = entry.data[CONF_URL].rstrip("/")
         self.session = async_get_clientsession(hass)
+        self._last_observed_turn: int | None = None
         super().__init__(
             hass,
             _LOGGER,
             name=DOMAIN,
             update_interval=timedelta(seconds=DEFAULT_SCAN_INTERVAL),
         )
+
+    def _emit_turn_events(self, state: dict) -> None:
+        """Emit one Home Assistant event for each player when a new round begins."""
+        try:
+            turn = int(state.get("turn", 0))
+        except (TypeError, ValueError):
+            return
+
+        previous_turn = self._last_observed_turn
+        self._last_observed_turn = turn
+        # The initial coordinator refresh is a baseline, not a new turn.
+        # A strict increase also prevents duplicate events on ordinary polls.
+        if previous_turn is None or turn <= previous_turn:
+            return
+
+        players = state.get("players") or []
+        for player in players:
+            if not isinstance(player, dict):
+                continue
+            player_id = player.get("id")
+            if player_id is None:
+                continue
+            self.hass.bus.async_fire(
+                f"{DOMAIN}_player_turn_started",
+                {
+                    "turn": turn,
+                    "player_id": str(player_id),
+                    "player_name": str(player.get("name") or player_id),
+                    "ready": bool(player.get("ready", False)),
+                    "server_url": self.base_url,
+                },
+            )
 
     async def _async_update_data(self):
         try:
@@ -57,6 +91,7 @@ class StarfallCoordinator(DataUpdateCoordinator):
             except (ClientError, TimeoutError, ValueError):
                 # Health metadata is optional; a working state API remains usable.
                 state.setdefault("version", None)
+            self._emit_turn_events(state)
             return state
         except (ClientError, TimeoutError, KeyError, ValueError) as err:
             raise UpdateFailed(f"STARFALL server unavailable: {err}") from err
