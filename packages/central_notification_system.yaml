@@ -625,7 +625,7 @@ script:
                               - condition: template
                                 value_template: "{{ notify_image | length > 0 }}"
                             sequence:
-                              - action: notify.mobile_app_phone_1
+                              - action: !secret notify_phone_1_service
                                 data:
                                   title: "{{ notify_title }}"
                                   message: "{{ notify_message }}"
@@ -642,7 +642,7 @@ script:
                                         title: "Open Home Assistant"
                                         uri: "/lovelace-central-notifications/notifications"
                         default:
-                          - action: notify.mobile_app_phone_1
+                          - action: !secret notify_phone_1_service
                             data:
                               title: "{{ notify_title }}"
                               message: "{{ notify_message }}"
@@ -668,7 +668,7 @@ script:
                               - condition: template
                                 value_template: "{{ notify_image | length > 0 }}"
                             sequence:
-                              - action: notify.mobile_app_phone_2
+                              - action: !secret notify_phone_2_service
                                 data:
                                   title: "{{ notify_title }}"
                                   message: "{{ notify_message }}"
@@ -685,7 +685,7 @@ script:
                                         title: "Open Home Assistant"
                                         uri: "/lovelace-central-notifications/notifications"
                         default:
-                          - action: notify.mobile_app_phone_2
+                          - action: !secret notify_phone_2_service
                             data:
                               title: "{{ notify_title }}"
                               message: "{{ notify_message }}"
@@ -769,7 +769,7 @@ script:
                                       entity_id: input_boolean.central_notify_phone_phone_1_enabled
                                       state: "on"
                                   sequence:
-                                    - action: notify.mobile_app_phone_1
+                                    - action: !secret notify_phone_1_service
                                       data:
                                         title: "{{ notify_title }} (Reminder {{ repeat.index }}/3)"
                                         message: "{{ notify_message }}"
@@ -781,7 +781,7 @@ script:
                                       entity_id: input_boolean.central_notify_phone_phone_2_enabled
                                       state: "on"
                                   sequence:
-                                    - action: notify.mobile_app_phone_2
+                                    - action: !secret notify_phone_2_service
                                       data:
                                         title: "{{ notify_title }} (Reminder {{ repeat.index }}/3)"
                                         message: "{{ notify_message }}"
@@ -851,7 +851,7 @@ script:
   central_notify_test_phone_phone_1:
     alias: Central Notify Test K Flip7
     sequence:
-      - action: notify.mobile_app_phone_1
+      - action: !secret notify_phone_1_service
         data:
           title: "Notification Test"
           message: "Central notification test to K Flip7."
@@ -859,7 +859,7 @@ script:
   central_notify_test_phone_phone_2:
     alias: Central Notify Test T Flip7
     sequence:
-      - action: notify.mobile_app_phone_2
+      - action: !secret notify_phone_2_service
         data:
           title: "Notification Test"
           message: "Central notification test to T Flip7."

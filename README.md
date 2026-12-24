@@ -15,11 +15,36 @@ Collection of Home Assistant custom integrations, YAML packages, and Lovelace da
 - `packages/` — 31 YAML automation & helper packages (lighting, climate, notifications, security, weather, media, aquarium)
 - `dashboards/` — 43 Lovelace dashboard definitions
 
-## Before Publishing Publicly
-Review and scrub personal data before pushing to a public repo:
-- Replace the hardcoded webhook token URL in `dashboards/lovelace.dashboard_entertainment`
-- Remove or parameterize GPS coordinates in `packages/weather_alerts_package.yaml`
-- Generalize private LAN IPs (`192.168.1.x`), person entities (`person.member_1`, `person.member_2`), device notify targets, and any device MAC address
+## Restore from GitHub
+The packages deploy as-is; site-specific values live in `secrets.yaml`
+(gitignored) or are read from `zone.home` at runtime.
+
+1. Copy `packages/` into your Home Assistant config directory and make sure
+   `configuration.yaml` loads them, e.g.
+   `homeassistant: packages: !include_dir_named packages`.
+2. Copy each folder you want from `custom_integrations/` into
+   `config/custom_components/` (note the rename), then restart and add the
+   integrations under Settings → Devices & services.
+3. Copy `secrets.example.yaml` to `secrets.yaml` in the config directory and
+   fill in the four real values (`directcast_webhook_id`,
+   `notify_phone_1_service`, `notify_phone_2_service`, `jellyfin_server_url`).
+   The example file says where to read each value from a live install.
+   Never commit `secrets.yaml`.
+4. Set your home zone location (Settings → Areas, labels & zones → Zones →
+   Home). The weather package reads latitude/longitude from `zone.home`
+   for NWS alerts, USGS earthquakes, and the ISS pass check — no
+   coordinates are stored in the repo.
+5. Run a config check (Developer Tools → YAML → Check configuration),
+   then reload YAML or restart.
+
+Dashboards are storage-mode JSON and cannot use `!secret`, so these are the
+only manual substitutions on restore:
+- `dashboards/lovelace.test_2` — replace `person.member_1` / `person.member_2`
+  with your person entities.
+- `dashboards/lovelace.dashboard_entertainment` — replace `YOUR_HA_HOST` and
+  `YOUR_DIRECTCAST_WEBHOOK_ID` in the instructional webhook text.
+- `dashboards/lovelace.dashboard_server` — replace `YOUR_NODE_BETA_IP` in the
+  Node Beta heading.
 
 ## Human–AI Collaboration & Credits
 

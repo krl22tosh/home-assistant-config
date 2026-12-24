@@ -114,7 +114,7 @@ script:
         entity_id: input_boolean.central_notify_phone_phone_1_enabled
         state: 'on'
       then:
-      - action: notify.mobile_app_phone_1
+      - action: !secret notify_phone_1_service
         data:
           title: '{{ title }}'
           message: '{{ message }}'
@@ -126,7 +126,7 @@ script:
         entity_id: input_boolean.central_notify_phone_phone_2_enabled
         state: 'on'
       then:
-      - action: notify.mobile_app_phone_2
+      - action: !secret notify_phone_2_service
         data:
           title: '{{ title }}'
           message: '{{ message }}'
@@ -297,12 +297,12 @@ automation:
         value_template: '{{ trigger.event.data.action == ''PET_FEED_RAVEN'' }}'
       sequence:
       - action: script.pets_log_feed_raven
-      - action: notify.mobile_app_phone_1
+      - action: !secret notify_phone_1_service
         data:
           message: clear_notification
           data:
             tag: pets_meal_alert
-      - action: notify.mobile_app_phone_2
+      - action: !secret notify_phone_2_service
         data:
           message: clear_notification
           data:
@@ -312,12 +312,12 @@ automation:
         value_template: '{{ trigger.event.data.action == ''PET_FEED_STORMI'' }}'
       sequence:
       - action: script.pets_log_feed_stormi
-      - action: notify.mobile_app_phone_1
+      - action: !secret notify_phone_1_service
         data:
           message: clear_notification
           data:
             tag: pets_meal_alert
-      - action: notify.mobile_app_phone_2
+      - action: !secret notify_phone_2_service
         data:
           message: clear_notification
           data:
@@ -327,12 +327,12 @@ automation:
         value_template: '{{ trigger.event.data.action == ''PET_FEED_BOTH'' }}'
       sequence:
       - action: script.pets_log_feed_both
-      - action: notify.mobile_app_phone_1
+      - action: !secret notify_phone_1_service
         data:
           message: clear_notification
           data:
             tag: pets_meal_alert
-      - action: notify.mobile_app_phone_2
+      - action: !secret notify_phone_2_service
         data:
           message: clear_notification
           data:
@@ -342,12 +342,12 @@ automation:
         value_template: '{{ trigger.event.data.action == ''PET_WALK_DONE'' }}'
       sequence:
       - action: script.pets_log_raven_walk
-      - action: notify.mobile_app_phone_1
+      - action: !secret notify_phone_1_service
         data:
           message: clear_notification
           data:
             tag: pets_walk_alert
-      - action: notify.mobile_app_phone_2
+      - action: !secret notify_phone_2_service
         data:
           message: clear_notification
           data:
@@ -357,12 +357,12 @@ automation:
         value_template: '{{ trigger.event.data.action == ''PET_POTTY_DONE'' }}'
       sequence:
       - action: script.pets_log_raven_potty
-      - action: notify.mobile_app_phone_1
+      - action: !secret notify_phone_1_service
         data:
           message: clear_notification
           data:
             tag: pets_walk_alert
-      - action: notify.mobile_app_phone_2
+      - action: !secret notify_phone_2_service
         data:
           message: clear_notification
           data:
@@ -376,12 +376,12 @@ automation:
           entity_id: input_datetime.pets_walk_snooze_until
         data:
           datetime: '{{ (now() + timedelta(hours=1)).strftime(''%Y-%m-%d %H:%M:%S'') }}'
-      - action: notify.mobile_app_phone_1
+      - action: !secret notify_phone_1_service
         data:
           message: clear_notification
           data:
             tag: pets_walk_alert
-      - action: notify.mobile_app_phone_2
+      - action: !secret notify_phone_2_service
         data:
           message: clear_notification
           data:
@@ -395,12 +395,12 @@ automation:
           entity_id: input_datetime.pets_litter_last_cleaned
         data:
           datetime: '{{ now().strftime(''%Y-%m-%d %H:%M:%S'') }}'
-      - action: notify.mobile_app_phone_1
+      - action: !secret notify_phone_1_service
         data:
           message: clear_notification
           data:
             tag: pets_litter_alert
-      - action: notify.mobile_app_phone_2
+      - action: !secret notify_phone_2_service
         data:
           message: clear_notification
           data:
