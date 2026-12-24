@@ -97,17 +97,14 @@ input_datetime:
     name: Outdoor Lights Off At
     has_date: false
     has_time: true
-    initial: "23:30:00"
   home_auto_dim_after:
     name: Dim Lights After
     has_date: false
     has_time: true
-    initial: "21:00:00"
   home_auto_wake_time:
     name: Wake Time (ends Sleep Mode)
     has_date: false
     has_time: true
-    initial: "07:00:00"
 
 input_number:
   home_auto_override_minutes:
@@ -116,35 +113,30 @@ input_number:
     max: 240
     step: 5
     mode: slider
-    initial: 45
   home_auto_tv_off_minutes:
     name: TV Off After Room Empty (min)
     min: 5
     max: 120
     step: 5
     mode: slider
-    initial: 20
   home_auto_light_off_minutes:
     name: Living Room Lights Off After Empty (min)
     min: 5
     max: 60
     step: 5
     mode: slider
-    initial: 15
   home_auto_bedroom_off_minutes:
     name: Bedroom Off After Empty (min)
     min: 5
     max: 60
     step: 5
     mode: slider
-    initial: 10
   home_auto_fan_on_temp:
     name: Bedroom Fan On Above
     min: 60
     max: 90
     step: 1
     mode: box
-    initial: 76
   home_auto_bright_pct:
     name: Normal Brightness
     min: 10
@@ -152,7 +144,6 @@ input_number:
     step: 5
     mode: slider
     unit_of_measurement: "%"
-    initial: 80
   home_auto_dim_pct:
     name: Dim Brightness
     min: 1
@@ -160,7 +151,6 @@ input_number:
     step: 1
     mode: slider
     unit_of_measurement: "%"
-    initial: 25
   home_auto_movie_lamp_pct:
     name: Floor Lamps - Movies
     min: 0
@@ -168,7 +158,6 @@ input_number:
     step: 1
     mode: slider
     unit_of_measurement: "%"
-    initial: 5
   home_auto_tv_lamp_pct:
     name: Floor Lamps - TV Shows
     min: 0
@@ -176,7 +165,6 @@ input_number:
     step: 1
     mode: slider
     unit_of_measurement: "%"
-    initial: 20
   home_auto_live_lamp_pct:
     name: Floor Lamps - Live TV
     min: 0
@@ -184,17 +172,14 @@ input_number:
     step: 1
     mode: slider
     unit_of_measurement: "%"
-    initial: 25
 
 input_text:
   tv_jellyfin_app_package:
     name: Jellyfin app package on the Shield
     max: 100
-    initial: "org.jellyfin.androidtv"
   tv_adb_entity:
     name: Shield ADB media_player (opens Jellyfin)
     max: 100
-    initial: "media_player.living_room_android_tv_sheild"
   tv_jellyfin_launch_worked:
     name: Jellyfin launch method that worked
     max: 40

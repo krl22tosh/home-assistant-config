@@ -16,7 +16,6 @@ input_boolean:
     icon: mdi:beach
   aquarium_maintenance_restore_schedule:
     name: Restore Lighting Schedule After Maintenance
-    initial: true
 input_select:
   aquarium_feeding_food:
     name: Feeding Food
@@ -32,42 +31,36 @@ input_number:
     max: 90
     step: 1
     unit_of_measurement: days
-    initial: 7
   aquarium_filter_check_interval_days:
     name: Filter Check Reminder Interval
     min: 1
     max: 90
     step: 1
     unit_of_measurement: days
-    initial: 14
   aquarium_water_test_interval_days:
     name: Water Test Reminder Interval
     min: 1
     max: 90
     step: 1
     unit_of_measurement: days
-    initial: 7
   aquarium_feeding_pause_minutes:
     name: Feeding Filter Pause
     min: 1
     max: 15
     step: 1
     unit_of_measurement: min
-    initial: 5
   aquarium_water_temp_low_warning:
     name: Water Temperature Low Warning
     min: 60
     max: 90
     step: 0.5
     unit_of_measurement: °F
-    initial: 72
   aquarium_water_temp_high_warning:
     name: Water Temperature High Warning
     min: 60
     max: 90
     step: 0.5
     unit_of_measurement: °F
-    initial: 82
 input_datetime:
   aquarium_water_change_last_done:
     name: Water Change Last Completed

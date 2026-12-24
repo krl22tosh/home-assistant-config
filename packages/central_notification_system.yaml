@@ -134,7 +134,6 @@ input_select:
       - News anchor
       - Pirate
       - Sarcastic butler
-    initial: Funny
   central_notify_alexa_target:
     name: Central Notify Speak Where
     icon: mdi:speaker-wireless
@@ -142,19 +141,16 @@ input_select:
       - Follow people
       - All speakers
       - Living room only
-    initial: Follow people
 
 input_datetime:
   central_notify_quiet_start:
     name: Central Notify Quiet Start
     has_date: false
     has_time: true
-    initial: "23:00:00"
   central_notify_quiet_end:
     name: Central Notify Quiet End
     has_date: false
     has_time: true
-    initial: "09:00:00"
 
 input_number:
   central_notify_ai_timeout:
@@ -165,7 +161,6 @@ input_number:
     step: 5
     unit_of_measurement: seconds
     mode: box
-    initial: 45
   central_notify_voice_max_chars:
     name: Central Notify Spoken Message Length (0 = 100)
     icon: mdi:ruler
@@ -180,19 +175,16 @@ input_number:
     max: 120
     step: 1
     mode: slider
-    initial: 15
 
 input_text:
   central_notify_ai_categories:
     name: Central Notify AI Categories (comma separated)
     icon: mdi:format-list-bulleted
     max: 100
-    initial: "weather,general"
   central_notify_ai_agent:
     name: Central Notify AI Conversation Agent
     icon: mdi:robot
     max: 100
-    initial: "conversation.llama3_2_3b"
   central_notify_last_title:
     name: Central Notify Last Title
     max: 255
@@ -237,7 +229,6 @@ input_text:
 counter:
   central_notify_events:
     name: Central Notification Events
-    initial: 0
     step: 1
     restore: true
 
@@ -374,12 +365,15 @@ script:
                   - conditions: "{{ wait.trigger is not none and wait.trigger.event.data.ok | default(false) }}"
                     sequence:
                       - action: script.central_notify_send
+                        continue_on_error: true
                         data: "{{ fwd | combine({'message': wait.trigger.event.data.text}) }}"
                 default:
                   - action: script.central_notify_send
+                    continue_on_error: true
                     data: "{{ fwd }}"
         default:
           - action: script.central_notify_send
+            continue_on_error: true
             data: "{{ fwd }}"
 
   # Asks the local model for the rewrite and reports back with an event.
@@ -603,10 +597,12 @@ script:
                 data:
                   value: "suppressed: master switch off"
               - action: script.central_notify_log_event
+                continue_on_error: true
                 data:
                   entry: "{{ now().strftime('%m-%d %H:%M') }} SUPPRESSED {{ notify_severity|upper }} {{ notify_category }}: {{ notify_title }}"
               - stop: "Master delivery switch is off."
       - action: script.central_notify_log_event
+        continue_on_error: true
         data:
           entry: "{{ now().strftime('%m-%d %H:%M') }} EVENT {{ notify_severity|upper }} {{ notify_category }}: {{ notify_title }}"
       - choose:
@@ -626,6 +622,7 @@ script:
                                 value_template: "{{ notify_image | length > 0 }}"
                             sequence:
                               - action: !secret notify_phone_1_service
+                                continue_on_error: true
                                 data:
                                   title: "{{ notify_title }}"
                                   message: "{{ notify_message }}"
@@ -643,6 +640,7 @@ script:
                                         uri: "/lovelace-central-notifications/notifications"
                         default:
                           - action: !secret notify_phone_1_service
+                            continue_on_error: true
                             data:
                               title: "{{ notify_title }}"
                               message: "{{ notify_message }}"
@@ -669,6 +667,7 @@ script:
                                 value_template: "{{ notify_image | length > 0 }}"
                             sequence:
                               - action: !secret notify_phone_2_service
+                                continue_on_error: true
                                 data:
                                   title: "{{ notify_title }}"
                                   message: "{{ notify_message }}"
@@ -686,6 +685,7 @@ script:
                                         uri: "/lovelace-central-notifications/notifications"
                         default:
                           - action: !secret notify_phone_2_service
+                            continue_on_error: true
                             data:
                               title: "{{ notify_title }}"
                               message: "{{ notify_message }}"
@@ -703,15 +703,15 @@ script:
       - choose:
           - conditions:
               - condition: template
-                value_template: "{{ is_state('input_boolean.central_notify_shield_enabled','on') and ((notify_severity == 'info' and is_state('input_boolean.central_notify_info_to_shield','on')) or (notify_severity == 'normal' and is_state('input_boolean.central_notify_normal_to_shield','on')) or notify_severity in ['warning']) }}"
+                value_template: "{{ is_state('input_boolean.central_notify_shield_enabled','on') and (states.notify | selectattr('entity_id', 'search', 'shield') | list | count > 0) and ((notify_severity == 'info' and is_state('input_boolean.central_notify_info_to_shield','on')) or (notify_severity == 'normal' and is_state('input_boolean.central_notify_normal_to_shield','on')) or notify_severity in ['warning']) }}"
             sequence:
               - action: notify.send_message
+                continue_on_error: true
                 target:
                   entity_id: "{{ (states.notify | map(attribute='entity_id') | select('search', 'shield') | list | first) | default('notify.shieldtv') }}"
                 data:
                   title: "{{ notify_title }}"
                   message: "{{ notify_message }}"
-                continue_on_error: true
       - choose:
           - conditions:
               - condition: template
@@ -721,12 +721,12 @@ script:
                   for_each: "{{ alexa_targets }}"
                   sequence:
                     - action: "notify.alexa_media_{{ repeat.item }}"
+                      continue_on_error: true
                       data:
                         title: "{{ notify_title }}"
                         message: "{{ voice_text | trim }}"
                         data:
                           type: tts
-                      continue_on_error: true
       - choose:
           - conditions:
               - condition: template
@@ -770,6 +770,7 @@ script:
                                       state: "on"
                                   sequence:
                                     - action: !secret notify_phone_1_service
+                                      continue_on_error: true
                                       data:
                                         title: "{{ notify_title }} (Reminder {{ repeat.index }}/3)"
                                         message: "{{ notify_message }}"
@@ -782,6 +783,7 @@ script:
                                       state: "on"
                                   sequence:
                                     - action: !secret notify_phone_2_service
+                                      continue_on_error: true
                                       data:
                                         title: "{{ notify_title }} (Reminder {{ repeat.index }}/3)"
                                         message: "{{ notify_message }}"
@@ -790,15 +792,15 @@ script:
                     - choose:
                         - conditions:
                             - condition: template
-                              value_template: "{{ repeat.index == 2 and is_state('input_boolean.central_notify_shield_enabled','on') }}"
+                              value_template: "{{ repeat.index == 2 and is_state('input_boolean.central_notify_shield_enabled','on') and (states.notify | selectattr('entity_id', 'search', 'shield') | list | count > 0) }}"
                           sequence:
                             - action: notify.send_message
+                              continue_on_error: true
                               target:
                                 entity_id: "{{ (states.notify | map(attribute='entity_id') | select('search', 'shield') | list | first) | default('notify.shieldtv') }}"
                               data:
                                 title: "{{ notify_title }}"
                                 message: "{{ notify_message }}"
-                              continue_on_error: true
                     - choose:
                         - conditions:
                             - condition: template
@@ -808,12 +810,12 @@ script:
                                 for_each: "{{ alexa_all }}"
                                 sequence:
                                   - action: "notify.alexa_media_{{ repeat.item }}"
+                                    continue_on_error: true
                                     data:
                                       title: "{{ notify_title }}"
                                       message: "Critical alert not acknowledged: {{ voice_text | trim }}"
                                       data:
                                         type: tts
-                                    continue_on_error: true
       - action: input_text.set_value
         target:
           entity_id: input_text.central_notify_last_status
@@ -842,6 +844,7 @@ script:
     alias: Central Notify Test All Destinations
     sequence:
       - action: script.central_notify
+        continue_on_error: true
         data:
           title: "Central Notification Test"
           message: "Test message from the Central Notification System."
@@ -852,6 +855,7 @@ script:
     alias: Central Notify Test K Flip7
     sequence:
       - action: !secret notify_phone_1_service
+        continue_on_error: true
         data:
           title: "Notification Test"
           message: "Central notification test to K Flip7."
@@ -860,6 +864,7 @@ script:
     alias: Central Notify Test T Flip7
     sequence:
       - action: !secret notify_phone_2_service
+        continue_on_error: true
         data:
           title: "Notification Test"
           message: "Central notification test to T Flip7."
@@ -868,17 +873,18 @@ script:
     alias: Central Notify Test Shield
     sequence:
       - action: notify.send_message
+        continue_on_error: true
         target:
           entity_id: "{{ (states.notify | map(attribute='entity_id') | select('search', 'shield') | list | first) | default('notify.shieldtv') }}"
         data:
           title: "Notification Test"
           message: "Central notification test to Shield."
-        continue_on_error: true
 
   central_notify_test_ai:
     alias: Central Notify Test AI Rewrite
     sequence:
       - action: script.central_notify
+        continue_on_error: true
         data:
           title: "AI rewrite test"
           message: "The garage door has been open for 12 minutes and it is 61 degrees outside."
@@ -890,6 +896,7 @@ script:
     alias: Central Notify Test Echo Plus (Living Room)
     sequence:
       - action: notify.alexa_media_echo_plus
+        continue_on_error: true
         data:
           title: "Notification Test"
           message: "Central notification test to the living room Echo Plus."
@@ -900,6 +907,7 @@ script:
     alias: Central Notify Test Echo Show (Kitchen)
     sequence:
       - action: notify.alexa_media_kitchen_show
+        continue_on_error: true
         data:
           title: "Notification Test"
           message: "Central notification test to the kitchen Echo Show."
@@ -910,6 +918,7 @@ script:
     alias: Central Notify Test Echo Show (Bedroom)
     sequence:
       - action: notify.alexa_media_living_show
+        continue_on_error: true
         data:
           title: "Notification Test"
           message: "Central notification test to the bedroom Echo Show."
@@ -949,6 +958,7 @@ automation:
                 data:
                   value: "acknowledged: {{ alert_id }}"
               - action: script.central_notify_log_event
+                continue_on_error: true
                 data:
                   entry: "{{ now().strftime('%m-%d %H:%M') }} ACK {{ alert_id }}"
           - conditions:
@@ -971,6 +981,7 @@ automation:
                 data:
                   value: "snoozed: {{ alert_id }}"
               - action: script.central_notify_log_event
+                continue_on_error: true
                 data:
                   entry: "{{ now().strftime('%m-%d %H:%M') }} SNOOZE {{ alert_id }}"
 

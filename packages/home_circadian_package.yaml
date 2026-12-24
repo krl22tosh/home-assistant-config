@@ -21,7 +21,6 @@ input_boolean:
   circadian_enabled:
     name: Circadian Lighting (warmer through the evening)
     icon: mdi:theme-light-dark
-    initial: true
 
 input_number:
   circadian_day_kelvin:
@@ -30,21 +29,18 @@ input_number:
     max: 6000
     step: 100
     mode: slider
-    initial: 4000
   circadian_evening_kelvin:
     name: Evening Color Temperature (K)
     min: 2200
     max: 4000
     step: 100
     mode: slider
-    initial: 2700
   circadian_night_kelvin:
     name: Night Color Temperature (K)
     min: 2000
     max: 3000
     step: 100
     mode: slider
-    initial: 2200
 
 template:
   - sensor:

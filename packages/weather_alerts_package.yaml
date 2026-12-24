@@ -37,54 +37,42 @@ input_boolean:
   weather_alerts_master:
     name: Weather Alerts (Master)
     icon: mdi:weather-cloudy-alert
-    initial: true
   weather_nws:
     name: NWS Warnings
     icon: mdi:alert-octagon
-    initial: true
   weather_quakes:
     name: Earthquake Alerts
     icon: mdi:waveform
-    initial: true
   weather_brief:
     name: Morning Weather Brief
     icon: mdi:weather-sunny
-    initial: true
   weather_conditions:
     name: Rain / Storm Heads-Up
     icon: mdi:weather-lightning-rainy
-    initial: true
   weather_pollen:
     name: Pollen Alerts
     icon: mdi:flower-pollen
-    initial: true
   weather_sky:
     name: Aurora And Stargazing Alerts
     icon: mdi:telescope
-    initial: true
   weather_iss:
     name: ISS Overhead Alerts
     icon: mdi:satellite-variant
-    initial: false
   weather_comfort:
     name: Heat And Open-Windows Nudges
     icon: mdi:thermometer-alert
-    initial: true
   weather_uv:
     name: UV Alerts (OpenUV)
     icon: mdi:sun-wireless
-    initial: true
   weather_gdacs:
     name: GDACS Disaster Alerts
     icon: mdi:earth-alert
-    initial: true
 
 input_datetime:
   weather_brief_time:
     name: Morning Brief Time
     has_date: false
     has_time: true
-    initial: "09:00:00"
   weather_nws_last_ok:
     name: NWS Last Successful Check
     has_date: true
@@ -98,19 +86,15 @@ input_text:
   weather_nws_seen:
     name: NWS Alerts Already Sent
     max: 255
-    initial: ""
   weather_usgs_seen:
     name: Quakes Already Sent
     max: 255
-    initial: ""
   weather_active_alerts:
     name: Active NWS Alerts
     max: 255
-    initial: "No data yet"
   weather_last_quake:
     name: Last Earthquake Alert
     max: 255
-    initial: "None yet"
 
 # ---------------------------------------------------------------------
 # REST SENSORS: full text of the active NWS alerts, for the dashboard.

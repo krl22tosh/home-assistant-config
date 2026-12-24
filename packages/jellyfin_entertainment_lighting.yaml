@@ -10,11 +10,9 @@ input_boolean:
   jellyfin_living_room_sync:
     name: Jellyfin Living Room Lighting Sync
     icon: mdi:lamps
-    initial: true
   jellyfin_aquarium_accent:
     name: Jellyfin Aquarium Accent
     icon: mdi:fishbowl
-    initial: false
   jellyfin_lighting_session_active:
     name: Jellyfin Lighting Session Active
     icon: mdi:movie-check

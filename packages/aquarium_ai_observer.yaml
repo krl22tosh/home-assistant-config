@@ -3,7 +3,6 @@ input_boolean:
   aquarium_ai_observer_enabled:
     name: Aquarium AI Observer Enabled
     icon: mdi:eye-check
-    initial: true
 
 input_text:
   aquarium_ai_observer_last_report:

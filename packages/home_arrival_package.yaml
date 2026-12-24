@@ -25,19 +25,15 @@ input_boolean:
   arrival_greeting_enabled:
     name: Spoken Welcome When Karl Or Tascha Arrives
     icon: mdi:home-heart
-    initial: true
   arrival_greeting_ai:
     name: Welcome Uses The Local AI (if Central Notify AI is on)
     icon: mdi:robot-happy
-    initial: true
   arrival_greeting_tv:
     name: Arrival Turns On TV And Tunes Channel 21
     icon: mdi:television-play
-    initial: true
   arrival_greeting_wifi_fallback:
     name: Accept Wi-Fi Alone If Bluetooth Is Never Seen
     icon: mdi:wifi-check
-    initial: true
 
 input_number:
   arrival_greeting_delay_minutes:
@@ -46,33 +42,28 @@ input_number:
     max: 30
     step: 1
     mode: slider
-    initial: 7
   arrival_tv_start_hour:
     name: Arrival TV Allowed From (hour, 0-23)
     min: 0
     max: 23
     step: 1
     mode: slider
-    initial: 15
   arrival_tv_end_hour:
     name: Arrival TV Allowed Until (hour, 0-23)
     min: 0
     max: 23
     step: 1
     mode: slider
-    initial: 22
 
 input_datetime:
   arrival_last_karl:
     name: Last Welcome For Karl
     has_date: true
     has_time: true
-    initial: "2000-01-01 00:00:00"
   arrival_last_tascha:
     name: Last Welcome For Tascha
     has_date: true
     has_time: true
-    initial: "2000-01-01 00:00:00"
 
 automation:
   - id: arrival_greeting

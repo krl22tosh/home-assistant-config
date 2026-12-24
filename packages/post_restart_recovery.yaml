@@ -6,11 +6,9 @@ input_boolean:
   post_restart_recovery_enabled:
     name: Post-Restart Recovery Enabled
     icon: mdi:restart
-    initial: true
   post_restart_recovery_startup_reports:
     name: Send Startup Reports
     icon: mdi:message-check
-    initial: true
 
 input_number:
   post_restart_recovery_stabilization_seconds:
@@ -20,7 +18,6 @@ input_number:
     step: 15
     unit_of_measurement: s
     mode: slider
-    initial: 120
   post_restart_recovery_timeout_seconds:
     name: Entity Recovery Timeout
     min: 0
@@ -28,47 +25,38 @@ input_number:
     step: 30
     unit_of_measurement: s
     mode: slider
-    initial: 300
 
 input_text:
   post_restart_recovery_critical_entities:
     name: Critical Entity Allowlist
     icon: mdi:format-list-bulleted
     max: 255
-    initial: "sensor.aquarium_lighting_v2_status, climate.my_ecobee, weather.kccr, light.aquarium_fluval_light, sensor.aquarium_glowrium_water_temperature"
   post_restart_recovery_critical_entities_2:
     name: Critical Entity Allowlist (2) - presence, speakers, feeds
     icon: mdi:format-list-bulleted
     max: 255
-    initial: "binary_sensor.bedroom_bluetooth_proxy_2_room_node_online,binary_sensor.living_room_lv_ble_proxy_room_node_online,sensor.nws_alert_count,sensor.quake_count,media_player.echo_plus,media_player.kitchen_show,media_player.living_show,light.living_room_lights"
   post_restart_recovery_critical_automations:
     name: Critical Automation Allowlist
     icon: mdi:robot
     max: 255
-    initial: "automation.central_notify_handle_phone_actions,automation.ai_event_summary,automation.weather_poll_nws_every_5_min,automation.weather_poll_usgs_every_5_min,automation.home_auto_weather_alert_takes_over_tv"
   post_restart_recovery_host_boot_entity:
     name: Host Last Boot Entity
     icon: mdi:server
     max: 100
-    initial: "sensor.last_boot"
   post_restart_recovery_last_host_boot:
     name: Last Observed Host Boot
     max: 100
-    initial: "unknown"
   post_restart_recovery_last_result:
     name: Last Audit Result
     icon: mdi:clipboard-check
     max: 255
-    initial: "No startup audit has run yet."
   post_restart_recovery_recent_history:
     name: Recent Recovery History
     icon: mdi:history
     max: 255
-    initial: "No recovery events recorded."
   post_restart_recovery_last_start:
     name: Last Startup Report Guard
     max: 32
-    initial: "unknown"
 
 input_datetime:
   post_restart_recovery_last_audit:

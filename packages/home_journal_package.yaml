@@ -22,18 +22,15 @@ input_boolean:
   journal_enabled:
     name: Daily Home Journal
     icon: mdi:notebook-edit
-    initial: true
   journal_use_ai:
     name: Journal Written By The Local AI
     icon: mdi:robot-happy
-    initial: true
 
 input_datetime:
   journal_time:
     name: Journal Time
     has_date: false
     has_time: true
-    initial: "21:30:00"
 
 input_number:
   journal_ai_timeout:
@@ -43,50 +40,39 @@ input_number:
     step: 10
     unit_of_measurement: s
     mode: slider
-    initial: 90
 
 input_text:
   journal_highlights:
     name: Journal Highlights Today
     max: 255
-    initial: ""
   journal_last_entry:
     name: Journal Last Entry
     max: 255
-    initial: "No entry yet"
 
 counter:
   journal_arrivals:
     name: Journal Arrivals
-    initial: 0
     restore: true
   journal_doorbell:
     name: Journal Doorbell Presses
-    initial: 0
     restore: true
   journal_packages:
     name: Journal Packages
-    initial: 0
     restore: true
   journal_motion_away:
     name: Journal Security Alerts While Away
-    initial: 0
     restore: true
   journal_warnings:
     name: Journal Warnings
-    initial: 0
     restore: true
   journal_critical:
     name: Journal Critical Alerts
-    initial: 0
     restore: true
   journal_washer:
     name: Journal Washer Loads
-    initial: 0
     restore: true
   journal_robot:
     name: Journal Robot Cleans
-    initial: 0
     restore: true
 
 script:

@@ -28,11 +28,9 @@ input_boolean:
   ai_event_summary_use_clip:
     name: AI Event Summary Use Video Clip (several frames)
     icon: mdi:movie-open
-    initial: false
   ai_event_summary_interior_when_away_only:
     name: AI Event Summary Kitchen And Living Room Only When Away
     icon: mdi:home-account
-    initial: false
   ai_event_summary_importance_filter:
     name: AI Event Summary Importance Filter (Experimental)
     icon: mdi:brain
@@ -41,7 +39,6 @@ input_boolean:
   ai_event_summary_basic_fallback:
     name: AI Event Summary Basic Alert Fallback
     icon: mdi:shield-alert
-    initial: true
 
 # One "last run" timestamp per camera so the cooldown is per camera instead of
 # blocking every camera like the blueprint's single-mode delay did.
@@ -54,29 +51,24 @@ input_number:
     step: 1
     unit_of_measurement: s
     mode: slider
-    initial: 5
 
 input_datetime:
   ai_event_summary_last_backdoor:
     name: AI Event Summary Last Backdoor
     has_date: true
     has_time: true
-    initial: "2000-01-01 00:00:00"
   ai_event_summary_last_bonus_room:
     name: AI Event Summary Last Kitchen
     has_date: true
     has_time: true
-    initial: "2000-01-01 00:00:00"
   ai_event_summary_last_front_door:
     name: AI Event Summary Last Front Door
     has_date: true
     has_time: true
-    initial: "2000-01-01 00:00:00"
   ai_event_summary_last_living_room:
     name: AI Event Summary Last Living Room
     has_date: true
     has_time: true
-    initial: "2000-01-01 00:00:00"
 
 automation:
   - id: ai_event_summary

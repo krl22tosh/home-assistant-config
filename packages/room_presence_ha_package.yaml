@@ -22,7 +22,6 @@ input_number:
     max: 360
     step: 15
     mode: slider
-    initial: 60
 
 template:
   - sensor:

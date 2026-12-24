@@ -4,7 +4,6 @@ input_boolean:
   muthur_diffuser_master_control:
     name: Diffuser Master Control (living room)
     icon: mdi:air-humidifier
-    initial: true
   muthur_diffuser_depletion_fault:
     name: Diffuser Depletion Fault
     icon: mdi:alert-circle-outline
@@ -20,7 +19,6 @@ input_number:
     step: 1
     unit_of_measurement: min
     icon: mdi:timer-outline
-    initial: 15
   muthur_diffuser_frequency_per_hour:
     name: Diffuser Frequency Per Hour (living room)
     min: 0
@@ -28,7 +26,6 @@ input_number:
     step: 1
     unit_of_measurement: times
     icon: mdi:counter
-    initial: 1
   bedroom_diffuser_run_duration:
     name: Diffuser Run Duration
     min: 1
@@ -61,7 +58,6 @@ input_text:
     name: Diffuser Last Event (living room)
     icon: mdi:air-humidifier
     max: 255
-    initial: "No diffuser event recorded yet"
 
 timer:
   bedroom_diffuser:
@@ -71,7 +67,6 @@ timer:
 counter:
   bedroom_diffuser_runs_today:
     name: Living Room Diffuser Runs Today
-    initial: 0
     step: 1
     restore: true
 

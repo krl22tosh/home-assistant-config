@@ -11,39 +11,31 @@ input_text:
   directcast_last_event:
     name: DirectCastTV Last Event
     max: 255
-    initial: None yet
   streaming_channel_number:
     name: Streaming Channel Number
     max: 12
-    initial: '879'
   streaming_channel_name:
     name: Streaming Channel Name
     max: 100
-    initial: STARFALL — Galactic Network
 input_boolean:
   streaming_monitor:
     name: DirectCastTV Alerts
     icon: mdi:television-play
-    initial: true
   streaming_free_cpu:
     name: Stop DirectCastTV Relays When TV Is Off
     icon: mdi:cpu-64-bit
-    initial: true
   streaming_nightly_rebuild:
     name: Refresh DirectCastTV Guide & Chronolists Nightly
     icon: mdi:calendar-refresh
-    initial: true
 input_datetime:
   streaming_rebuild_time:
     name: Nightly Guide Refresh Time
     has_date: false
     has_time: true
-    initial: 04:00:00
   streaming_directcast_alert_last:
     name: Last DirectCastTV Alert
     has_date: true
     has_time: true
-    initial: '2000-01-01 00:00:00'
 rest:
 - resource_template: '{{ states(''input_text.jellyfin_server_url'') }}/DirectCastTV/status'
   scan_interval: 30
@@ -67,14 +59,18 @@ rest:
     - activeProgramSeries
     - activeProgramGenre
     - activeClientCount
-    - activeRelays
     - lastGuideRefreshUtc
     - lastChronolistsSyncUtc
     - lastError
     - lastErrorUtc
-    - iptvSources
-    - virtualChannels
-    - activeSessions
+    # iptvSources / virtualChannels / activeSessions / activeRelays lists are
+    # intentionally NOT stored as attributes (recorder/state bloat every 30s;
+    # nothing in packages/dashboards reads them). Counts only:
+    json_attributes_template: >-
+      {{ {'iptv_source_count': value_json.iptvSources | default([]) | count,
+          'virtual_channel_count': value_json.virtualChannels | default([]) | count,
+          'active_session_count': value_json.activeSessions | default([]) | count,
+          'active_relay_count': value_json.activeRelays | default([]) | count} }}
 - resource_template: "{{ states('input_text.jellyfin_server_url') }}/LiveTv/Channels?Limit=1000&EnableUserData=false"
   scan_interval: 120
   timeout: 20
@@ -86,9 +82,18 @@ rest:
     unique_id: jellyfin_live_tv_channels_v1
     icon: mdi:television-classic
     value_template: "{{ value_json.TotalRecordCount | default(value_json.Items | default([]) | count) }}"
-    json_attributes:
-    - Items
-    - TotalRecordCount
+    # Slim channel list only (number/name/type). The full Items objects were
+    # stored wholesale in state+recorder; the entertainment dashboard table
+    # is the only consumer and needs just these three fields.
+    json_attributes_template: >-
+      {% set ns = namespace(channels=[]) %}
+      {% for ch in value_json.Items | default([]) %}
+        {% set ns.channels = ns.channels + [{'number': ch.Number | default('—'),
+          'name': ch.Name | default('Unnamed channel'),
+          'type': ch.ChannelType | default(ch.Type | default('Live TV'))}] %}
+      {% endfor %}
+      {{ {'channels': ns.channels,
+          'TotalRecordCount': value_json.TotalRecordCount | default(ns.channels | count)} }}
 
 template:
 - binary_sensor:
