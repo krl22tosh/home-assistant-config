@@ -20,28 +20,8 @@
         "type": "module"
       },
       {
-        "id": "43f42931fa914209be6361a4f9a8d34e",
-        "url": "/local/community/mini-media-player/mini-media-player-bundle.js?v=148520838-v1.17.0",
-        "type": "module"
-      },
-      {
-        "id": "dbef772d21f6413b8433be80dd40c982",
-        "url": "/local/community/stack-in-card/stack-in-card.js?v=248954055020",
-        "type": "module"
-      },
-      {
         "id": "32c6c256c8fd46c784b5f43c10c41889",
         "url": "/local/community/mini-graph-card/mini-graph-card-bundle.js?v=1512800620130",
-        "type": "module"
-      },
-      {
-        "id": "505ecd57189d4712b43b3fc67e2d3602",
-        "url": "/local/community/simple-thermostat/simple-thermostat.js?v=158654878250",
-        "type": "module"
-      },
-      {
-        "id": "9f16907926534048a38d823a18275cd1",
-        "url": "/local/community/battery-state-card/battery-state-card.js?v=256292682-v4.4.0",
         "type": "module"
       },
       {
@@ -50,63 +30,8 @@
         "type": "module"
       },
       {
-        "id": "e57492b5b3c7409892202f328119ecda",
-        "url": "/local/community/vertical-stack-in-card/vertical-stack-in-card.js?v=142051833114",
-        "type": "module"
-      },
-      {
-        "id": "086f3aa295a841c09fb249eb31970dc9",
-        "url": "/local/community/lovelace-horizon-card/lovelace-horizon-card.js?v=614083491153",
-        "type": "module"
-      },
-      {
-        "id": "8b264fd165c4495e88ecf9e3bd4a07fb",
-        "url": "/local/community/vacuum-card/vacuum-card.js?v=2612912952120",
-        "type": "module"
-      },
-      {
-        "id": "e3ac957c7bb64638afde8e9b1bacbed0",
-        "url": "/local/community/comfortable-environment-card/comfortable-environment-card.js?v=6944032061711",
-        "type": "module"
-      },
-      {
-        "id": "0c5b2234f053435b929131ae9da36365",
-        "url": "/local/community/lovelace-hass-aarlo/hass-aarlo.js?v=197245179-v0.3.0",
-        "type": "module"
-      },
-      {
-        "id": "93dffb3efd0841d1a6f22be4ace40fcc",
-        "url": "/local/community/advanced-camera-card/advanced-camera-card.js?v=394082552-v8.3.0",
-        "type": "module"
-      },
-      {
-        "id": "daab8144ffc140ef923e9d4f030630c7",
-        "url": "/local/community/calendar-card-pro/calendar-card-pro.js?v=939311749-v7.0.0",
-        "type": "module"
-      },
-      {
-        "id": "f6c8ff6a567c4759b543faee54a0f751",
-        "url": "/local/community/mushroom-strategy/mushroom-strategy.js?v=619284862320",
-        "type": "module"
-      },
-      {
-        "id": "b3f6ddafa71546feb9a094698d1e7da4",
-        "url": "/local/community/Ultra-Vehicle-Card/ultra-vehicle-card.js?v=833206795300",
-        "type": "module"
-      },
-      {
         "id": "1093d7cbc5fd47ae9e69dbefa8e7e6f9",
         "url": "/local/community/custom-brand-icons/custom-brand-icons.js?v=366862031-2026.12.1",
-        "type": "module"
-      },
-      {
-        "id": "32777dc304a44c96a59027a1fb8f878f",
-        "url": "/local/community/week-planner-card/week-planner-card.js?v=7717287661141",
-        "type": "module"
-      },
-      {
-        "id": "fa3fc09fa5064c94884fb1862ce01076",
-        "url": "/local/community/lovelace-home-feed-card/lovelace-home-feed-card.js?v=174016256065",
         "type": "module"
       },
       {
@@ -115,143 +40,13 @@
         "type": "module"
       },
       {
-        "id": "cc9b286382944c43891473230441842f",
-        "url": "/local/community/lovelace-xiaomi-vacuum-map-card/xiaomi-vacuum-map-card.js?v=193372044241",
-        "type": "module"
-      },
-      {
-        "id": "cbab0746a90547ec91f64cf349b8a417",
-        "url": "/local/community/scheduler-card/scheduler-card.js?v=2862701574020",
-        "type": "module"
-      },
-      {
-        "id": "b3e6357d73e84dd5aed6deb7329c4122",
-        "url": "/local/community/upcoming-media-card/upcoming-media-card.js?v=146783593071",
-        "type": "module"
-      },
-      {
-        "id": "9d5785cbce5844f4a826de4dc728ce68",
-        "url": "/local/community/logbook-card/logbook-card.js?v=216008446256",
-        "type": "module"
-      },
-      {
-        "id": "0f966df5694d46b48dc5053e4a679ee3",
-        "url": "/local/community/Summary-Card/summary-card.js?v=1021999223203",
-        "type": "module"
-      },
-      {
-        "id": "5e5600f780854cf0837be31832e69c71",
-        "url": "/local/community/power-flow-card-plus/power-flow-card-plus.js?v=618081815-v0.6.1",
-        "type": "module"
-      },
-      {
-        "id": "01124c149b0a4e0a9f8bd9eb243cb90f",
-        "url": "/local/community/lovelace-meteogram-card/meteogram-card.js?v=1032497636-v2026.11.2",
-        "type": "module"
-      },
-      {
-        "id": "81983bb874b640be83ebad87bd366b5c",
-        "url": "/local/community/astroweather-card/astroweather-card.js?v=454670742-v0.85.0",
-        "type": "module"
-      },
-      {
-        "id": "20f6fbeae84c4ca89dc577f4e3d5bc56",
-        "url": "/local/community/room-summary-card/room-summary-card.js?v=919209567-3.1.0",
-        "type": "module"
-      },
-      {
-        "id": "ac0d51887a6d4f9b815fe0b5af37eca7",
-        "url": "/local/community/vehicle-info-card/vehicle-info-card.js?v=8105633501123",
-        "type": "module"
-      },
-      {
-        "id": "68e3c540a1644e349eaf1bb7ea17165d",
-        "url": "/local/community/Google-Map-Card/google-maps-card.js?v=1005504308-v6.05",
-        "type": "module"
-      },
-      {
-        "id": "fe4e201ea968468d9e091efdfd82e945",
-        "url": "/local/community/simple-plant-card/simple-plant-card.js?v=968219606-v1.3.1",
-        "type": "module"
-      },
-      {
         "id": "83bb540098b5448da17e3e84c88694db",
         "url": "/local/community/Bubble-Card/bubble-card.js?v=680112919343",
         "type": "module"
       },
       {
-        "id": "87220c97f54546738b41a379a72c2fa8",
-        "url": "/local/community/mass-player-card/mass-player-card.js?v=1043277514-v2.9.1",
-        "type": "module"
-      },
-      {
-        "id": "e79ba0dabec14daa8d406b3b348e4e12",
-        "url": "/local/community/ha-plant-diary-card/ha-plant-diary-card.js?v=1055032834102",
-        "type": "module"
-      },
-      {
         "id": "518a719de03c4897ba98637dc64148ac",
         "url": "/linus_dashboard_files/www/browser_mod.js?v=1.3.0?v=1.3.0",
-        "type": "module"
-      },
-      {
-        "id": "ae0446ee85944da087515e7bb8efcce0",
-        "url": "/linus_dashboard_files/www/lovelace-mushroom/mushroom.js?v=1.3.0?v=1.3.0",
-        "type": "module"
-      },
-      {
-        "id": "b51d2a54aeef491b94efdc04bb96ca8a",
-        "url": "/linus_dashboard_files/www/lovelace-card-mod/card-mod.js?v=1.3.0?v=1.3.0",
-        "type": "module"
-      },
-      {
-        "id": "1d151afe427245f1b0060e9ced335957",
-        "url": "/linus_dashboard_files/www/swipe-card/swipe-card.js?v=1.3.0?v=1.3.0",
-        "type": "module"
-      },
-      {
-        "id": "d102771ec5324a148f4ecaf6982e2266",
-        "url": "/linus_dashboard_files/www/stack-in-card/stack-in-card.js?v=1.3.0?v=1.3.0",
-        "type": "module"
-      },
-      {
-        "id": "da455e2260d64d6ea7a03993fe545596",
-        "url": "/linus_dashboard_files/www/linus-strategy.js?v=1.3.0?v=1.3.0",
-        "type": "module"
-      },
-      {
-        "id": "89e46e2903514b11bc23aab6c9cefa94",
-        "url": "/local/community/maxi-media-player/maxi-media-player.js?v=770072954-v10.17.3",
-        "type": "module"
-      },
-      {
-        "id": "13ea7a7dcd4342e6981de79d052f8e63",
-        "url": "/local/community/yet-another-media-player/yet-another-media-player.js?v=999177298-2026.12.1",
-        "type": "module"
-      },
-      {
-        "id": "f18d42cd3d2643088cbdea166943126c",
-        "url": "/local/community/surveillance-card/surveillance-card.js?v=147764937007",
-        "type": "module"
-      },
-      {
-        "id": "93d62fad2a024ee2974fa8712159ed24",
-        "url": "/local/community/lovelace-xiaomi-vacuum-card/xiaomi-vacuum-card.js?v=180229356450",
-        "type": "module"
-      },
-      {
-        "id": "b7d0441bd6da4ea1809c7c371f0aafaf",
-        "url": "/local/community/slider-button-card/slider-button-card.js?v=498794033-v1.13.1",
-        "type": "module"
-      },
-      {
-        "id": "a3cacf4700f9450981e72c782e583c6b",
-        "url": "/local/community/themable-grid/themable-grid.js?v=321773656211",
-        "type": "module"
-      },
-      {
-        "id": "6264a81849dc4676b52a729743090489",
-        "url": "/local/community/lovelace-advanced-digital-clock/advanced-digital-clock.js?v=1016326705200",
         "type": "module"
       },
       {
@@ -265,83 +60,8 @@
         "type": "module"
       },
       {
-        "id": "bfe61f3e5a8847438715d9b831290b68",
-        "url": "/local/community/atomic-calendar-revive/atomic-calendar-revive.js?v=2465497471031",
-        "type": "module"
-      },
-      {
-        "id": "8e836bf87059475ea503f9d6ab6c0714",
-        "url": "/local/community/clock-weather-card/clock-weather-card.js?v=522634019-v3.2.0",
-        "type": "module"
-      },
-      {
-        "id": "63c111f78ea8424f9594c261269f4daa",
-        "url": "/local/community/lovelace-hourly-weather/hourly-weather.js?v=499270202-7.3.0",
-        "type": "module"
-      },
-      {
-        "id": "e38dccf826b841e59f8148e278e4d68c",
-        "url": "/local/community/timeline-card/timeline-card.js?v=1107919585-v1.14.0",
-        "type": "module"
-      },
-      {
-        "id": "2538b2942adb4cfe812ffa461cf6b7e6",
-        "url": "/local/community/uptime-card/uptime-card.js?v=3505098670160",
-        "type": "module"
-      },
-      {
-        "id": "96d5cf47b0bc4d7893572fdfa809d106",
-        "url": "/local/community/hass-spatial-lights-card/hass-spatial-lights-card.js?v=1082605541-v1.14.0",
-        "type": "module"
-      },
-      {
-        "id": "d08878c27fcd4aa1b384df03fb570277",
-        "url": "/local/community/ha-nws-alert-card/nws-alert-card.js?v=998250260-2026.11.30",
-        "type": "module"
-      },
-      {
-        "id": "3ccf5033b1a442719d08dd3e23bee6ad",
-        "url": "/local/community/ha-media-card/ha-media-card.js?v=1047647929-v5.14.0",
-        "type": "module"
-      },
-      {
         "id": "160db7c4a317466597d2137ecd2b2db9",
         "url": "/local/community/ha-teamtracker-card/ha-teamtracker-card.js?v=5264086820172",
-        "type": "module"
-      },
-      {
-        "id": "9628ce9ca8114841afd62b233e89c75d",
-        "url": "/local/community/ha-weather-forecast-card/weather-forecast-card.js?v=1110718167110",
-        "type": "module"
-      },
-      {
-        "id": "e18faf09e05f423dbefab4307e172592",
-        "url": "/local/community/pi-hole-card/pi-hole-card.js?v=977675079-0.30.0",
-        "type": "module"
-      },
-      {
-        "id": "7e18444bf81b421ca77e40c7b8700dbb",
-        "url": "/local/community/mealplan-card/mealplan-card.js?v=1005187620-v2.1.8",
-        "type": "module"
-      },
-      {
-        "id": "4f686aca1c864170a81bc340ef86232c",
-        "url": "/local/community/mealie-card/mealie-card.js?v=1075670340-v4.5.0",
-        "type": "module"
-      },
-      {
-        "id": "35412332724e40e6995f9e8d87431216",
-        "url": "/local/community/universal-remote-card/universal-remote-card.min.js?v=654393646-4.12.6",
-        "type": "module"
-      },
-      {
-        "id": "ae3b919eefb44a7ea08c49c91cb9594b",
-        "url": "/local/community/simple-timer-card/simple-timer-card.js?v=1044596323-v3.2.0",
-        "type": "module"
-      },
-      {
-        "id": "e6c345c12a11476a8c028fa960d6092f",
-        "url": "/local/community/lovelace-docker-card/docker-card.js?v=1108577056170",
         "type": "module"
       },
       {
@@ -355,98 +75,8 @@
         "type": "module"
       },
       {
-        "id": "738da068ecc24337ad8aa225cc6fa114",
-        "url": "/local/community/flightradar-flight-card/flightradar-flight-card.js?v=1119832836-v1.12.0",
-        "type": "module"
-      },
-      {
-        "id": "6a6f91f2edec4d04b3d2eeb4d4d8e654",
-        "url": "/local/community/lunar-phase-card/lunar-phase-card.js?v=8317394991191",
-        "type": "module"
-      },
-      {
         "id": "042cae997bac440ba754cf0dce4aa29c",
         "url": "/local/community/llmvision-card/llmvision-card.js?v=926994990172",
-        "type": "module"
-      },
-      {
-        "id": "7e4a41ee3b6043b0b127f5a04f7c7e99",
-        "url": "/local/community/area-card-plus/area-card-plus.js?v=911369599150",
-        "type": "module"
-      },
-      {
-        "id": "745c3b3a920d4422b70af16bd4a886ce",
-        "url": "/local/community/dynamic-weather-card/dynamic-weather-card.js?v=1127932859-v2026.11.4",
-        "type": "module"
-      },
-      {
-        "id": "41aaaf73cdf541438721b8cee29e32b3",
-        "url": "/local/community/status-card/status-card.js?v=878557286340",
-        "type": "module"
-      },
-      {
-        "id": "3ee9af5d03474458a89b5fc9ab24580b",
-        "url": "/local/community/todo-swipe-card/todo-swipe-card.js?v=973541248360",
-        "type": "module"
-      },
-      {
-        "id": "c3848473b0254c31b1cc3117954bd1ec",
-        "url": "/local/community/andy-temperature-card/andy-temperature-card.js?v=1126622990207",
-        "type": "module"
-      },
-      {
-        "id": "4b99f0f1ce264245ace0925f4892eb55",
-        "url": "/local/community/domhouse-weather-card/domhouse-weather-card.js?v=1120469722109",
-        "type": "module"
-      },
-      {
-        "id": "025bae3ecb09435ebb6df17258a50564",
-        "url": "/local/community/Sun-Position-Card/sun-position-card.js?v=1112629627-v2.4",
-        "type": "module"
-      },
-      {
-        "id": "68cc92e2188042239fa5e24ad800db87",
-        "url": "/local/community/jaugeLineaire/linear-gauge-card.js?v=1125356216141",
-        "type": "module"
-      },
-      {
-        "id": "499dec93aa49442393149d605dcea97e",
-        "url": "/local/community/uv-risk-card/uv-risk-card.js?v=1130563491117",
-        "type": "module"
-      },
-      {
-        "id": "eff9610d2aa44991a26eb5c0dac0f575",
-        "url": "/local/ookla_speedtest/ookla-speedtest-card.js?v=3.1.6",
-        "type": "module"
-      },
-      {
-        "id": "218d6e4f20434e0494ea2ba169ccbd55",
-        "url": "/local/ookla_speedtest/ookla-speedtest-minimal.js?v=3.1.6",
-        "type": "module"
-      },
-      {
-        "id": "ea49cb27a0f14a97b8f89b5f4886c3ac",
-        "url": "/local/ookla_speedtest/ookla-speedtest-compact.js?v=3.1.6",
-        "type": "module"
-      },
-      {
-        "id": "bca222d82991492a9b30d073d4b09169",
-        "url": "/local/ookla_speedtest/ookla-speedtest-dashboard.js?v=3.1.6",
-        "type": "module"
-      },
-      {
-        "id": "8570c4372ae349dc926f1d6e0a7152b7",
-        "url": "/local/ookla_speedtest/ookla-speedtest-card-simple.js?v=3.1.6",
-        "type": "module"
-      },
-      {
-        "id": "c77adcd377cc48e292d3f3f895db4f0c",
-        "url": "/local/community/barometric-pressure-card/barometric-pressure-card.js?v=1130562506191",
-        "type": "module"
-      },
-      {
-        "id": "9294bacc756f44a6b33ca359f7b952dd",
-        "url": "/local/community/air-quality-card/air-quality-card.js?v=1155510722-v2.14.0",
         "type": "module"
       },
       {
@@ -455,73 +85,8 @@
         "type": "module"
       },
       {
-        "id": "adaab5303d744129845935d1c0403da5",
-        "url": "/local/community/skylight-calendar-card/skylight-calendar-card.js?v=1143954763360",
-        "type": "module"
-      },
-      {
-        "id": "b06f9ee17ea9480c89cc203546718fd3",
-        "url": "/local/community/nws_alerts_card/weather-alerts-card.js?v=1158790951210",
-        "type": "module"
-      },
-      {
-        "id": "0406cfcfbdd543339e279f484ce4f4c7",
-        "url": "/local/community/camera-gallery-card/camera-gallery-card.js?v=1167785487-v3.4.0",
-        "type": "module"
-      },
-      {
-        "id": "1a18941c38704134880ee293d99907f7",
-        "url": "/local/community/dough-calculator-ha-card/dough-calculator-ha-card.js?v=1175563394",
-        "type": "module"
-      },
-      {
-        "id": "858759fd6294426f80abf6cf87f8e2f6",
-        "url": "/local/community/groups-visualizer/groups-visualizer.js?v=1164159170120",
-        "type": "module"
-      },
-      {
-        "id": "66e4212bad8442d3a831bd20625bc0de",
-        "url": "/local/community/toolbar-status-chips/toolbar-status-chips.js?v=9136231690210",
-        "type": "module"
-      },
-      {
-        "id": "06063cc708204d5a9970a053a23feea8",
-        "url": "/local/community/homeassistant-minimalistic-area-card/minimalistic-area-card.js?v=489457357120",
-        "type": "module"
-      },
-      {
-        "id": "0efdbf112b014c97b6e4df89780f9005",
-        "url": "/local/community/go-hass-cards/go-hass-cards.js?v=1070180156120",
-        "type": "module"
-      },
-      {
-        "id": "27c5ba3bf2fd4e1c8f73d3d05d5dc8aa",
-        "url": "/local/community/weather-chart-card-ha/weather-chart-card-ha.js?v=1153019035-v1.10.2",
-        "type": "module"
-      },
-      {
-        "id": "d6470c1bd4e84af7873b78338aae22f2",
-        "url": "/local/community/search-card/search-card.js?v=19775918011688",
-        "type": "module"
-      },
-      {
-        "id": "e5e18583f31a402096356cf6c824610d",
-        "url": "/quick_timer_static/quick-timer-card.js?v=2.1.0&t=1797891266",
-        "type": "module"
-      },
-      {
         "id": "420a7772655e4d688aaaf08f9caf28b3",
         "url": "/pawsistant/pawsistant-card.js?v=2.25.1",
-        "type": "module"
-      },
-      {
-        "id": "8c90fe08fb0a473c939172c2db79a4c6",
-        "url": "/local/community/calendar-card-plus/calendar-card-plus.js?v=1156092876111",
-        "type": "module"
-      },
-      {
-        "id": "3dfcd69114a044c883614cf11ec573ec",
-        "url": "/local/community/sensor-monitor-card/sensor-monitor-card.js?v=6494186511221",
         "type": "module"
       },
       {
@@ -530,78 +95,8 @@
         "type": "module"
       },
       {
-        "id": "627daccf498d43089b50a4f38755e500",
-        "url": "/haca-cards/haca-dashboard-card.js?v=49110bef",
-        "type": "module"
-      },
-      {
-        "id": "f9fb06a21ecf489d9df6370a1e633946",
-        "url": "/haca-cards/haca-score-card.js?v=49110bef",
-        "type": "module"
-      },
-      {
-        "id": "fa4b2bf3803d4afb8f7fbb148975e051",
-        "url": "/local/community/lovelace-windy-card/windy-card.js?v=1161235878-1.17.0",
-        "type": "module"
-      },
-      {
-        "id": "bc11f565969b4845be7473e3099596a7",
-        "url": "/local/community/atmospheric-weather-card/atmospheric-weather-card.js?v=114503784845",
-        "type": "module"
-      },
-      {
         "id": "222224f9fed94969b3e5a1e71452a3e4",
         "url": "/local/community/lovelace-card-mod/card-mod.js?v=190927524421",
-        "type": "module"
-      },
-      {
-        "id": "d0e45806f60345b09f2deef4e6734a4e",
-        "url": "/local/community/lovelace-fold-entity-row/fold-entity-row.js?v=150781994232",
-        "type": "module"
-      },
-      {
-        "id": "01b2de8f2ed043c585f6df4ef19d01a2",
-        "url": "/local/community/daylight-calendar-card/skylight-calendar-card.js?v=1143954763-v5.0.0",
-        "type": "module"
-      },
-      {
-        "id": "ac2630ccab0446b5a19497037f52df39",
-        "url": "/weatheralerts_static/weatheralerts-alert-card.js?v=2026.5.3",
-        "type": "module"
-      },
-      {
-        "id": "5c7fc5b0d4224eb898c076336ac44e5b",
-        "url": "/local/community/lovelace-multiple-entity-row/multiple-entity-row.js?v=1789210374131",
-        "type": "module"
-      },
-      {
-        "id": "7ba5c0f6ccca4368909182dc821cb3e3",
-        "url": "/local/community/lovelace-auto-entities/auto-entities.js?v=1677445841161",
-        "type": "module"
-      },
-      {
-        "id": "c4be83e89f2f4091960c59d235fb7228",
-        "url": "/local/community/lovelace-expander-card/expander-card.js?v=677140532-7.5.0",
-        "type": "module"
-      },
-      {
-        "id": "bab02f22f2ae4291976f80304347bd1e",
-        "url": "/local/community/DomHouse-Weather-Card/domhouse-weather-card.js?v=1120469722110",
-        "type": "module"
-      },
-      {
-        "id": "c3c2487ea1454bbebe0e7de63d782238",
-        "url": "/local/community/lovelace-layout-card/layout-card.js?v=156434866247",
-        "type": "module"
-      },
-      {
-        "id": "7c57a0fd2e574039a159529e6c72298d",
-        "url": "/local/community/ha-device-health/ha-device-health.js?v=1181460314-v5.4.3",
-        "type": "module"
-      },
-      {
-        "id": "420ade54038045249f6c883337bf35d9",
-        "url": "/local/community/ha-automation-analyzer/ha-automation-analyzer.js?v=1181460307-v5.3.4",
         "type": "module"
       },
       {
@@ -610,103 +105,8 @@
         "type": "module"
       },
       {
-        "id": "7633526b701f433781504366bd241b66",
-        "url": "/local/community/minmax-avg-bar-card/minmax-avg-bar-card.js?v=1137055113136",
-        "type": "module"
-      },
-      {
-        "id": "c6cb5328a08445ce96d4097bfc20561a",
-        "url": "/local/community/recently-added-media-card/recently-added-media-card.js?v=1195674251217",
-        "type": "module"
-      },
-      {
-        "id": "53969473f7b14f949a85e299ad0801b1",
-        "url": "/local/community/sunset-predictor-card/sunset-predictor-card.js?v=1177673326-v2.0.1",
-        "type": "module"
-      },
-      {
-        "id": "e5acf00a78a843ff917be7b0308cad8c",
-        "url": "/local/community/historymapcard/history-map-card.js?v=1167808819101",
-        "type": "module"
-      },
-      {
-        "id": "ee5436967a8643a48e3ac4579aa6dbb7",
-        "url": "/local/community/Stacked-Bar-Card/stacked-bar-card.js?v=1174070865281",
-        "type": "module"
-      },
-      {
-        "id": "c6d6caa699b54c5f8e0992cd8ed1612a",
-        "url": "/seatemperatures_frontend/sea-temperatures-card.js?v=3.5.1",
-        "type": "module"
-      },
-      {
-        "id": "c3bfdae71b2646368ae0219182b0a4f6",
-        "url": "/local/community/ha-planetary-solar-system-card/card.js?v=1163021401-v3.3.2",
-        "type": "module"
-      },
-      {
-        "id": "45d1ab86517149558394e8c049da97ab",
-        "url": "/philips_shaver_static/philips_shaver_card.js?v=0.37.0",
-        "type": "module"
-      },
-      {
-        "id": "fa618c95b48f4abe87d6784d5c94b672",
-        "url": "/local/community/ha-appliance-card/ha-appliance-card.js?v=1290713493-v5.38.1",
-        "type": "module"
-      },
-      {
-        "id": "b28d1af595d4435b85d43bbf6d0b764a",
-        "url": "/local/community/pollenprognos-card/pollenprognos-card.js?v=632590573441",
-        "type": "module"
-      },
-      {
-        "id": "cce96abc82af422da1cfee4a13800c4a",
-        "url": "/local/community/ha-teamtracker-scoreboard-card/card.js?v=1261458105-v2.2.0",
-        "type": "module"
-      },
-      {
-        "id": "e086fa83c1e34556a663856da54ee07f",
-        "url": "/local/community/ma-browser-card/ma-browser-card.js?v=1195268856-v3.13.0",
-        "type": "module"
-      },
-      {
-        "id": "3b5b781d053148eaba6a080736e8bd49",
-        "url": "/quizify/static/cards/quizify-host-card.js?v=1.30.0",
-        "type": "module"
-      },
-      {
-        "id": "cb8a6d3cd5c548f9ad441a872bd26896",
-        "url": "/local/community/ha-input-multiselect-card/input-multiselect-card.js?v=1158048502114",
-        "type": "module"
-      },
-      {
-        "id": "bab1ced751b44984bb1e654bbbd23748",
-        "url": "/crowdsec-card/crowdsec-card.js?v=0.2.3",
-        "type": "module"
-      },
-      {
-        "id": "7ab693f0c0d8455486739f6cfd078b6d",
-        "url": "/local/community/searchable-select-row/searchable-select-row.js?v=1385493095103",
-        "type": "module"
-      },
-      {
-        "id": "d1133d203ac44f2ab089d820dd76737f",
-        "url": "/local/community/trend-analysis-card/trend-analysis-card.js?v=1076864942020",
-        "type": "module"
-      },
-      {
-        "id": "12231410e2e94f2a9f9e178729e317f7",
-        "url": "/local/community/AlertTicker-Card/alert-ticker-card.js?v=1194828288-v1.3.37",
-        "type": "module"
-      },
-      {
         "id": "4dd9ed5c925345feb01acf1d64fc0ec2",
         "url": "/nba-center-ha/nba-center-card.js?v=1.2.2",
-        "type": "module"
-      },
-      {
-        "id": "766ab7d34aac4130bffba79b6f375c88",
-        "url": "/local/community/person-tracker-card/person-tracker-card.js?v=1101910977-v1.4.21",
         "type": "module"
       }
     ]
