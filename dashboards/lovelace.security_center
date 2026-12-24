@@ -30,13 +30,6 @@
                     },
                     {
                       "type": "template",
-                      "entity": "alarm_control_panel.home_base",
-                      "icon": "mdi:shield-home",
-                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
-                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
-                    },
-                    {
-                      "type": "template",
                       "entity": "input_boolean.home_auto_sleep_mode",
                       "icon": "mdi:sleep",
                       "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
@@ -74,8 +67,6 @@
                   "title": "Alarm & Presence",
                   "show_header_toggle": false,
                   "entities": [
-                    "alarm_control_panel.home_base",
-                    "alarm_control_panel.home_base",
                     "binary_sensor.anyone_home_ble",
                     "binary_sensor.karl_phone_home",
                     "binary_sensor.tascha_phone_home"

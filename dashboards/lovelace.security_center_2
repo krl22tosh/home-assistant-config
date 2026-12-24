@@ -30,13 +30,6 @@
                     },
                     {
                       "type": "template",
-                      "entity": "alarm_control_panel.home_base",
-                      "icon": "mdi:shield-home",
-                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
-                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
-                    },
-                    {
-                      "type": "template",
                       "entity": "input_boolean.home_auto_sleep_mode",
                       "icon": "mdi:sleep",
                       "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
@@ -114,24 +107,69 @@
                   "show_header_toggle": false,
                   "entities": [
                     {
-                      "entity": "camera.front_door_2",
-                      "name": "Front Door"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.front_door_2",
+                          "state_not": "unavailable"
+                        }
+                      ],
+                      "card": {
+                        "entity": "camera.front_door_2",
+                        "name": "Front Door"
+                      }
                     },
                     {
-                      "entity": "camera.door_bell_2",
-                      "name": "Doorbell"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.door_bell_2",
+                          "state_not": "unavailable"
+                        }
+                      ],
+                      "card": {
+                        "entity": "camera.door_bell_2",
+                        "name": "Doorbell"
+                      }
                     },
                     {
-                      "entity": "camera.backdoor_2",
-                      "name": "Backdoor"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.backdoor_2",
+                          "state_not": "unavailable"
+                        }
+                      ],
+                      "card": {
+                        "entity": "camera.backdoor_2",
+                        "name": "Backdoor"
+                      }
                     },
                     {
-                      "entity": "camera.living_room_2",
-                      "name": "Living Rm"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.living_room_2",
+                          "state_not": "unavailable"
+                        }
+                      ],
+                      "card": {
+                        "entity": "camera.living_room_2",
+                        "name": "Living Rm"
+                      }
                     },
                     {
-                      "entity": "camera.bonus_room_2",
-                      "name": "Bonus Rm"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.bonus_room_2",
+                          "state_not": "unavailable"
+                        }
+                      ],
+                      "card": {
+                        "entity": "camera.bonus_room_2",
+                        "name": "Bonus Rm"
+                      }
                     },
                     {
                       "entity": "binary_sensor.front_door_connection",

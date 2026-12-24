@@ -30,13 +30,6 @@
                     },
                     {
                       "type": "template",
-                      "entity": "alarm_control_panel.home_base",
-                      "icon": "mdi:shield-home",
-                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
-                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
-                    },
-                    {
-                      "type": "template",
                       "entity": "input_boolean.home_auto_sleep_mode",
                       "icon": "mdi:sleep",
                       "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
@@ -213,16 +206,6 @@
                   "type": "heading",
                   "heading": "Security",
                   "icon": "mdi:shield-home"
-                },
-                {
-                  "type": "alarm-panel",
-                  "entity": "alarm_control_panel.home_base",
-                  "name": "Home Base",
-                  "states": [
-                    "arm_home",
-                    "arm_away",
-                    "arm_night"
-                  ]
                 },
                 {
                   "type": "markdown",
@@ -576,13 +559,6 @@
                   "entity": "image.door_bell_last_event_image",
                   "name": "Last doorbell event",
                   "show_state": false
-                },
-                {
-                  "type": "tile",
-                  "entity": "alarm_control_panel.home_base",
-                  "name": "Chime base",
-                  "icon": "mdi:bell-ring",
-                  "color": "red"
                 },
                 {
                   "type": "entities",
@@ -1297,7 +1273,7 @@
                 },
                 {
                   "type": "tile",
-                  "entity": "sensor.phone_1_next_alarm",
+                  "entity": "sensor.kflip7_next_alarm",
                   "name": "Karl's alarm",
                   "icon": "mdi:alarm",
                   "vertical": true,
@@ -1305,21 +1281,11 @@
                 },
                 {
                   "type": "tile",
-                  "entity": "sensor.phone_2_next_alarm",
+                  "entity": "sensor.tflip7_next_alarm",
                   "name": "Tascha's alarm",
                   "icon": "mdi:alarm",
                   "vertical": true,
                   "color": "teal"
-                },
-                {
-                  "type": "alarm-panel",
-                  "entity": "alarm_control_panel.home_base",
-                  "name": "Home Base",
-                  "states": [
-                    "arm_home",
-                    "arm_away",
-                    "arm_night"
-                  ]
                 }
               ]
             },

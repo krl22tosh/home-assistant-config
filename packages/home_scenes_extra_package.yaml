@@ -178,6 +178,7 @@ script:
             - 160
           switch.heartlight: 'on'
     - action: climate.set_preset_mode
+      continue_on_error: true
       target:
         entity_id: climate.my_ecobee
       data:
@@ -251,6 +252,7 @@ script:
           entity_id: alarm_control_panel.home_base
         continue_on_error: true
     - action: climate.set_preset_mode
+      continue_on_error: true
       target:
         entity_id: climate.my_ecobee
       data:
@@ -296,6 +298,7 @@ script:
           entity_id: alarm_control_panel.home_base
         continue_on_error: true
     - action: climate.set_preset_mode
+      continue_on_error: true
       target:
         entity_id: climate.my_ecobee
       data:
@@ -693,6 +696,7 @@ script:
           entity_id: alarm_control_panel.home_base
         continue_on_error: true
     - action: climate.set_preset_mode
+      continue_on_error: true
       target:
         entity_id: climate.my_ecobee
       data:

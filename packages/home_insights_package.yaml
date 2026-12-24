@@ -130,3 +130,49 @@ sensor:
     type: time
     start: "{{ now().replace(hour=0, minute=0, second=0, microsecond=0) }}"
     end: "{{ now() }}"
+
+# ----- Summary sensors (Batch C) -----
+# home_status_summary / security_status / energy_status were referenced by
+# live templates but defined nowhere in GitHub and absent live. Defined here
+# defensively: every source read uses states()/defaults so a missing or
+# unavailable entity degrades the text instead of erroring the template.
+# history_stats note: syntax above is current-HA valid (entity_id/state/type
+# time/start/end). If sensors still don't appear live, check: (1) this file
+# is actually deployed to /config/packages/, (2) recorder is enabled,
+# (3) sensor.karl_phone_room / sensor.tascha_phone_room exist (room_presence
+# package loaded), (4) no duplicate unique_id in entity registry from the
+# pre-unique_id deploy (delete stale registry entries, restart).
+template:
+  - sensor:
+      - name: "Home Status Summary"
+        unique_id: home_status_summary
+        icon: mdi:home-heart
+        state: >
+          {% set lights = states.light | selectattr('state','eq','on') | list | count %}
+          {% set home = is_state('binary_sensor.anyone_home_ble','on') %}
+          {{ 'Someone home' if home else 'Nobody home' }}, {{ lights }} light{{ 's' if lights != 1 }} on,
+          front door {{ 'open' if is_state('binary_sensor.front_door_contact','on') else 'closed' }}
+        availability: "{{ true }}"
+      - name: "Security Status"
+        unique_id: security_status
+        icon: mdi:shield-home
+        state: >
+          {% set alarm = states('alarm_control_panel.home_base') %}
+          {% set motion = states.binary_sensor | selectattr('attributes.device_class','defined')
+             | selectattr('attributes.device_class','eq','motion')
+             | selectattr('state','eq','on') | list | count %}
+          {{ alarm | replace('_',' ') if alarm not in ['unknown','unavailable'] else 'no alarm panel' }},
+          {{ motion }} motion sensor{{ 's' if motion != 1 }} active,
+          front door {{ 'open' if is_state('binary_sensor.front_door_contact','on') else 'closed' }}
+        availability: "{{ true }}"
+      - name: "Energy Status"
+        unique_id: energy_status
+        icon: mdi:flash
+        state: >
+          {% set ns = namespace(w=0.0, n=0) %}
+          {% for s in states.sensor if s.attributes.device_class | default('') == 'power'
+             and s.state not in ['unknown','unavailable'] %}
+            {% set ns.w = ns.w + (s.state | float(0)) %}{% set ns.n = ns.n + 1 %}
+          {% endfor %}
+          {{ ns.w | round(0) | int }} W across {{ ns.n }} power sensor{{ 's' if ns.n != 1 }}
+        availability: "{{ true }}"

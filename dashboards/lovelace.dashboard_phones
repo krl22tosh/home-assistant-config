@@ -26,20 +26,26 @@
               "type": "entities",
               "title": "Karl",
               "entities": [
-                "sensor.phone_1_next_alarm",
-                "sensor.phone_1_sleep_confidence",
-                "binary_sensor.phone_1_is_charging",
-                "binary_sensor.phone_1_interactive"
+                "sensor.kflip7_next_alarm",
+                "sensor.kflip7_sleep_confidence",
+                "binary_sensor.kflip7_is_charging",
+                "binary_sensor.kflip7_interactive",
+                "sensor.kflip7_battery_level",
+                "sensor.kflip7_ssid",
+                "device_tracker.kflip7"
               ]
             },
             {
               "type": "entities",
               "title": "Tascha",
               "entities": [
-                "sensor.phone_2_next_alarm",
-                "sensor.phone_2_sleep_confidence",
-                "binary_sensor.phone_2_is_charging",
-                "binary_sensor.phone_2_interactive"
+                "sensor.tflip7_next_alarm",
+                "sensor.tflip7_sleep_confidence",
+                "binary_sensor.tflip7_is_charging",
+                "binary_sensor.tflip7_interactive",
+                "sensor.tflip7_battery_level",
+                "sensor.tflip7_ssid",
+                "device_tracker.tflip7"
               ]
             }
           ]

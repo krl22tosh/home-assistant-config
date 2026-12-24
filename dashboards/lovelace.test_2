@@ -108,13 +108,6 @@
                     },
                     {
                       "type": "template",
-                      "entity": "alarm_control_panel.home_base",
-                      "icon": "mdi:shield-home",
-                      "icon_color": "{{ 'green' if is_state('alarm_control_panel.home_base', 'disarmed') else 'red' }}",
-                      "content": "{{ states('alarm_control_panel.home_base') | replace('_', ' ') | title }}"
-                    },
-                    {
-                      "type": "template",
                       "entity": "input_boolean.home_auto_sleep_mode",
                       "icon": "mdi:sleep",
                       "icon_color": "{{ 'indigo' if is_state('input_boolean.home_auto_sleep_mode', 'on') else 'disabled' }}",
@@ -152,15 +145,6 @@
                   "card_mod": {
                     "style": "ha-card {\n  border: 1px solid rgba(0,255,170,0.35) !important;\n  background: linear-gradient(180deg, rgba(0,25,15,0.75), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important;\n  position: relative;\n}\n.title { \n  color: #00FFaa !important; \n  font-family: monospace !important;\n  letter-spacing: 2px; \n  font-weight: bold;\n}\n.subtitle {\n  font-family: monospace !important;\n  letter-spacing: 1px;\n}\n"
                   }
-                },
-                {
-                  "states": [
-                    "arm_home",
-                    "arm_away",
-                    "arm_night"
-                  ],
-                  "type": "alarm-panel",
-                  "entity": "alarm_control_panel.home_base"
                 },
                 {
                   "type": "grid",

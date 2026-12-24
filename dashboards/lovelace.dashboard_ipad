@@ -22,13 +22,6 @@
             },
             {
               "type": "entity",
-              "entity": "alarm_control_panel.home_base",
-              "show_name": true,
-              "show_state": true,
-              "show_icon": true
-            },
-            {
-              "type": "entity",
               "entity": "sensor.my_ecobee_temperature",
               "name": "Indoor",
               "show_name": true,
@@ -378,39 +371,84 @@
                   "square": false,
                   "cards": [
                     {
-                      "type": "picture-entity",
-                      "entity": "camera.front_door_2",
-                      "name": "Front Door",
-                      "camera_view": "auto",
-                      "show_state": false
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.front_door_2",
+                          "state_not": "unavailable"
+                        }
+                      ],
+                      "card": {
+                        "type": "picture-entity",
+                        "entity": "camera.front_door_2",
+                        "name": "Front Door",
+                        "camera_view": "auto",
+                        "show_state": false
+                      }
                     },
                     {
-                      "type": "picture-entity",
-                      "entity": "camera.door_bell_2",
-                      "name": "Doorbell",
-                      "camera_view": "auto",
-                      "show_state": false
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.door_bell_2",
+                          "state_not": "unavailable"
+                        }
+                      ],
+                      "card": {
+                        "type": "picture-entity",
+                        "entity": "camera.door_bell_2",
+                        "name": "Doorbell",
+                        "camera_view": "auto",
+                        "show_state": false
+                      }
                     },
                     {
-                      "type": "picture-entity",
-                      "entity": "camera.living_room_2",
-                      "name": "Living Room",
-                      "camera_view": "auto",
-                      "show_state": false
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.living_room_2",
+                          "state_not": "unavailable"
+                        }
+                      ],
+                      "card": {
+                        "type": "picture-entity",
+                        "entity": "camera.living_room_2",
+                        "name": "Living Room",
+                        "camera_view": "auto",
+                        "show_state": false
+                      }
                     },
                     {
-                      "type": "picture-entity",
-                      "entity": "camera.backdoor_2",
-                      "name": "Backdoor",
-                      "camera_view": "auto",
-                      "show_state": false
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.backdoor_2",
+                          "state_not": "unavailable"
+                        }
+                      ],
+                      "card": {
+                        "type": "picture-entity",
+                        "entity": "camera.backdoor_2",
+                        "name": "Backdoor",
+                        "camera_view": "auto",
+                        "show_state": false
+                      }
                     },
                     {
-                      "type": "picture-entity",
-                      "entity": "camera.bonus_room_2",
-                      "name": "Bonus Room",
-                      "camera_view": "auto",
-                      "show_state": false
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.bonus_room_2",
+                          "state_not": "unavailable"
+                        }
+                      ],
+                      "card": {
+                        "type": "picture-entity",
+                        "entity": "camera.bonus_room_2",
+                        "name": "Bonus Room",
+                        "camera_view": "auto",
+                        "show_state": false
+                      }
                     },
                     {
                       "type": "picture-entity",
