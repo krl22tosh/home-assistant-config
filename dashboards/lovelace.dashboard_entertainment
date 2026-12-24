@@ -126,7 +126,7 @@
                   "card": {
                     "type": "markdown",
                     "title": "Jellyfin",
-                    "content": "**Title:** {{ state_attr('media_player.shield_6','media_title') or 'Nothing playing' }}  \n**Series:** {{ state_attr('media_player.shield_6','media_series_title') or '—' }}  \n**Ep:** {{ state_attr('media_player.shield_6','media_season') or '—' }}x{{ state_attr('media_player.shield_6','media_episode') or '—' }} \u00b7 {{ (state_attr('media_player.shield_6','media_position') | int(0) // 60) }}m"
+                    "content": "**Title:** {{ state_attr('media_player.shield_6','media_title') or 'Nothing playing' }}  \n**Series:** {{ state_attr('media_player.shield_6','media_series_title') or '\u2014' }}  \n**Ep:** {{ state_attr('media_player.shield_6','media_season') or '\u2014' }}x{{ state_attr('media_player.shield_6','media_episode') or '\u2014' }} \u00b7 {{ (state_attr('media_player.shield_6','media_position') | int(0) // 60) }}m"
                   }
                 },
                 {
@@ -769,7 +769,7 @@
                 {
                   "type": "markdown",
                   "title": "All Jellyfin & DirectCastTV Channels",
-                  "content": "**{{ states('sensor.jellyfin_live_tv_channels') }} channels available**\n\nThis list is pulled directly from Jellyfin Live TV and refreshes automatically every two minutes. It includes the Chronolists, music-video and music channels, audiobook, curated library channels, STARFALL Galactic Network, and any other configured IPTV sources.\n\n{% set channels = state_attr('sensor.jellyfin_live_tv_channels', 'Items') or [] %}\n{% if channels | count > 0 %}\n| Channel | Name | Type |\n|:--:|---|---|\n{% for ch in channels | sort(attribute='Number') %}\n| {{ ch.Number | default('—') }} | {{ ch.Name | default('Unnamed channel') }} | {{ ch.ChannelType | default(ch.Type | default('Live TV')) }} |\n{% endfor %}\n{% else %}\nChannel inventory is not available yet. Check the Jellyfin URL/API key, then refresh the guide.\n{% endif %}"
+                  "content": "**{{ states('sensor.jellyfin_live_tv_channels') }} channels available**\n\nThis list is pulled directly from Jellyfin Live TV and refreshes automatically every two minutes. It includes the Chronolists, music-video and music channels, audiobook, curated library channels, STARFALL Galactic Network, and any other configured IPTV sources.\n\n{% set channels = state_attr('sensor.jellyfin_live_tv_channels', 'Items') or [] %}\n{% if channels | count > 0 %}\n| Channel | Name | Type |\n|:--:|---|---|\n{% for ch in channels | sort(attribute='Number') %}\n| {{ ch.Number | default('\u2014') }} | {{ ch.Name | default('Unnamed channel') }} | {{ ch.ChannelType | default(ch.Type | default('Live TV')) }} |\n{% endfor %}\n{% else %}\nChannel inventory is not available yet. Check the Jellyfin URL/API key, then refresh the guide.\n{% endif %}"
                 },
                 {
                   "type": "entities",
