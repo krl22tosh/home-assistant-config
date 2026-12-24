@@ -1339,7 +1339,7 @@ automation:
     triggers:
       - trigger: template
         value_template: >-
-          {{ is_state('sensor.phone_1_wi_fi_connection', 'K&T')
+          {{ is_state('sensor.kflip7_wi_fi_connection', 'K&T')
              and is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_karl_phone_presence', 'off')
              and is_state('binary_sensor.living_room_lv_ble_proxy_room_karl_phone_presence', 'off') }}
         for: "04:00:00"
@@ -1523,7 +1523,7 @@ automation:
     triggers:
       - trigger: template
         value_template: >-
-          {{ is_state('sensor.phone_2_wi_fi_connection', 'K&T')
+          {{ is_state('sensor.tflip7_wi_fi_connection', 'K&T')
              and is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_presence', 'off')
              and is_state('binary_sensor.living_room_lv_ble_proxy_room_tascha_phone_presence', 'off') }}
         for: "04:00:00"

@@ -8,10 +8,10 @@
 # Sensors it reads (turn them on in each phone's Companion app:
 # Settings > Companion app > Manage sensors, then check the entity IDs
 # in Developer Tools > States; they are off by default on Android):
-#   sensor.phone_1_next_alarm           sensor.phone_2_next_alarm
-#   sensor.phone_1_sleep_confidence     sensor.phone_2_sleep_confidence
-#   binary_sensor.phone_1_is_charging   binary_sensor.phone_2_is_charging
-#   binary_sensor.phone_1_interactive   binary_sensor.phone_2_interactive
+#   sensor.kflip7_next_alarm           sensor.tflip7_next_alarm
+#   sensor.kflip7_sleep_confidence     sensor.tflip7_sleep_confidence
+#   binary_sensor.kflip7_is_charging   binary_sensor.tflip7_is_charging
+#   binary_sensor.kflip7_interactive   binary_sensor.tflip7_interactive
 # If a sensor is missing, the automation using it simply never fires.
 #
 # What it does
@@ -63,12 +63,12 @@ automation:
       - trigger: time
         id: karl
         at:
-          entity_id: sensor.phone_1_next_alarm
+          entity_id: sensor.kflip7_next_alarm
           offset: "-00:10:00"
       - trigger: time
         id: tascha
         at:
-          entity_id: sensor.phone_2_next_alarm
+          entity_id: sensor.tflip7_next_alarm
           offset: "-00:10:00"
     conditions:
       - condition: state
@@ -102,10 +102,10 @@ automation:
     triggers:
       - trigger: time
         at:
-          entity_id: sensor.phone_1_next_alarm
+          entity_id: sensor.kflip7_next_alarm
       - trigger: time
         at:
-          entity_id: sensor.phone_2_next_alarm
+          entity_id: sensor.tflip7_next_alarm
     conditions:
       - condition: state
         entity_id: input_boolean.phone_alarm_wake
@@ -124,13 +124,13 @@ automation:
     triggers:
       - trigger: numeric_state
         id: karl
-        entity_id: sensor.phone_1_sleep_confidence
+        entity_id: sensor.kflip7_sleep_confidence
         above: input_number.phone_sleep_confidence_min
         for:
           minutes: "{{ states('input_number.phone_sleep_minutes') | int(20) }}"
       - trigger: numeric_state
         id: tascha
-        entity_id: sensor.phone_2_sleep_confidence
+        entity_id: sensor.tflip7_sleep_confidence
         above: input_number.phone_sleep_confidence_min
         for:
           minutes: "{{ states('input_number.phone_sleep_minutes') | int(20) }}"
@@ -168,9 +168,9 @@ automation:
             value_template: >-
               {% set th = states('input_number.phone_sleep_confidence_min') | float(75) %}
               {% set k_ok = is_state('binary_sensor.karl_phone_home', 'off')
-                            or (states('sensor.phone_1_sleep_confidence') | float(0)) >= th %}
+                            or (states('sensor.kflip7_sleep_confidence') | float(0)) >= th %}
               {% set t_ok = is_state('binary_sensor.tascha_phone_home', 'off')
-                            or (states('sensor.phone_2_sleep_confidence') | float(0)) >= th %}
+                            or (states('sensor.tflip7_sleep_confidence') | float(0)) >= th %}
               {{ k_ok and t_ok }}
         then:
           - action: script.home_goodnight
