@@ -5,7 +5,38 @@
   "data": {
     "config": {
       "title": "Home Security",
-      "views": []
+      "views": [
+        {
+          "title": "Security",
+          "path": "security",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "## Home Security\nSecurity automations and helpers from home_security_package. (This dashboard was empty; populated in Batch A debug.)"
+            },
+            {
+              "type": "entities",
+              "title": "Security automations",
+              "entities": [
+                "automation.security_outdoor_lights_on_door_motion_at_night",
+                "automation.security_arm_away_when_everyone_leaves",
+                "automation.security_disarm_on_arrival"
+              ]
+            },
+            {
+              "type": "entities",
+              "title": "Security helpers",
+              "entities": [
+                "input_boolean.security_auto_arm_away",
+                "input_boolean.security_auto_disarm_arrival",
+                "input_boolean.security_outdoor_motion_lights",
+                "input_boolean.home_guest_mode",
+                "input_boolean.home_vacation_mode"
+              ]
+            }
+          ]
+        }
+      ]
     }
   }
 }

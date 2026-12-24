@@ -527,7 +527,7 @@ automation:
         data:
           title: "Power saving: the house is getting extreme"
           message: >-
-            The bedroom sensor reads {{ states('sensor.my_ecobee_temperature') | float(0) | round(0) | int }} degrees
+            The bedroom sensor reads {{ states('sensor.my_ecobee_temperature') | float(0) | round(0) | int(0) }} degrees
             and the thermostat is held off by Power Saving Mode. Turn Power Saving off if you want heating or cooling back.
           category: general
           severity: warning

@@ -59,14 +59,14 @@ template:
           {% set eve = states('input_number.circadian_evening_kelvin') | float(2700) %}
           {% set night = states('input_number.circadian_night_kelvin') | float(2200) %}
           {% if el >= 25 %}
-            {{ day | round(0) | int }}
+            {{ day | round(0) | int(0) }}
           {% elif el > -4 %}
-            {{ (eve + (day - eve) * ((el + 4) / 29)) | round(0) | int }}
+            {{ (eve + (day - eve) * ((el + 4) / 29)) | round(0) | int(0) }}
           {% elif h >= 12 %}
             {% set p = [[(h - 18) / 5, 0] | max, 1] | min %}
-            {{ (eve + (night - eve) * p) | round(0) | int }}
+            {{ (eve + (night - eve) * p) | round(0) | int(0) }}
           {% else %}
-            {{ night | round(0) | int }}
+            {{ night | round(0) | int(0) }}
           {% endif %}
 
 automation:

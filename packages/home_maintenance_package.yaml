@@ -88,7 +88,7 @@ template:
             {% set th = states('input_number.maintenance_battery_threshold') | float(20) %}
             {% set ns = namespace(l=[]) %}
             {% for s in states.sensor if s.attributes.device_class == 'battery' and s.state | is_number and (s.state | float(100)) <= th %}
-              {% set ns.l = ns.l + [s.name ~ ' ' ~ (s.state | float(0) | round(0) | int) ~ '%'] %}
+              {% set ns.l = ns.l + [s.name ~ ' ' ~ (s.state | float(0) | round(0) | int(0)) ~ '%'] %}
             {% endfor %}
             {% for s in states.binary_sensor if s.attributes.device_class == 'battery' and s.state == 'on' %}
               {% set ns.l = ns.l + [s.name ~ ' (low)'] %}

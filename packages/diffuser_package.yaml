@@ -1,11 +1,34 @@
-# /config/packages/bedroom_diffuser.yaml
+# Living-room diffuser (moved from bedroom; entity_ids keep bedroom_ prefix so dashboards/scenes keep working)
 
 input_boolean:
+  muthur_diffuser_master_control:
+    name: Diffuser Master Control (living room)
+    icon: mdi:air-humidifier
+    initial: true
+  muthur_diffuser_depletion_fault:
+    name: Diffuser Depletion Fault
+    icon: mdi:alert-circle-outline
   bedroom_diffuser_schedule_enabled:
-    name: Bedroom Diffuser Schedule
+    name: Living Room Diffuser Schedule
     icon: mdi:air-humidifier
 
 input_number:
+  muthur_diffuser_runtime_minutes:
+    name: Diffuser Runtime (living room)
+    min: 1
+    max: 120
+    step: 1
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+    initial: 15
+  muthur_diffuser_frequency_per_hour:
+    name: Diffuser Frequency Per Hour (living room)
+    min: 0
+    max: 12
+    step: 1
+    unit_of_measurement: times
+    icon: mdi:counter
+    initial: 1
   bedroom_diffuser_run_duration:
     name: Diffuser Run Duration
     min: 1
@@ -33,21 +56,28 @@ input_datetime:
     has_date: false
     has_time: true
 
+input_text:
+  diffuser_last_event:
+    name: Diffuser Last Event (living room)
+    icon: mdi:air-humidifier
+    max: 255
+    initial: "No diffuser event recorded yet"
+
 timer:
   bedroom_diffuser:
-    name: Bedroom Diffuser Timer
+    name: Living Room Diffuser Timer
     restore: true
 
 counter:
   bedroom_diffuser_runs_today:
-    name: Bedroom Diffuser Runs Today
+    name: Living Room Diffuser Runs Today
     initial: 0
     step: 1
     restore: true
 
 script:
   bedroom_diffuser_run:
-    alias: Run Bedroom Diffuser
+    alias: Run Living Room Diffuser
     mode: single
     sequence:
       - condition: state
@@ -67,10 +97,15 @@ script:
       - action: counter.increment
         target:
           entity_id: counter.bedroom_diffuser_runs_today
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.diffuser_last_event
+        data:
+          value: "Started {{ now().strftime('%Y-%m-%d %H:%M') }} (living room)"
 
 automation:
   - id: bedroom_diffuser_scheduled_run
-    alias: "Bedroom Diffuser: Scheduled Run"
+    alias: "MU-TH-UR Atmospheric Diffuser Variable Cycle"
     mode: single
     triggers:
       - trigger: time_pattern
@@ -79,6 +114,12 @@ automation:
       - condition: state
         entity_id: input_boolean.bedroom_diffuser_schedule_enabled
         state: "on"
+      - condition: state
+        entity_id: input_boolean.muthur_diffuser_master_control
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.muthur_diffuser_depletion_fault
+        state: "off"
       - condition: state
         entity_id: input_boolean.home_auto_sleep_mode
         state: "off"
@@ -90,8 +131,8 @@ automation:
         state: "off"
       - condition: template
         value_template: >
-          {% set start_min = (state_attr('input_datetime.bedroom_diffuser_start_time', 'timestamp') | int(28800) // 60) | int %}
-          {% set end_min = (state_attr('input_datetime.bedroom_diffuser_end_time', 'timestamp') | int(79200) // 60) | int %}
+          {% set start_min = (state_attr('input_datetime.bedroom_diffuser_start_time', 'timestamp') | int(28800) // 60) | int(0) %}
+          {% set end_min = (state_attr('input_datetime.bedroom_diffuser_end_time', 'timestamp') | int(79200) // 60) | int(0) %}
           {% set now_min = now().hour * 60 + now().minute %}
           {% set runs = states('input_number.bedroom_diffuser_daily_runs') | int(1) %}
           {% set count = states('counter.bedroom_diffuser_runs_today') | int(0) %}
@@ -103,7 +144,7 @@ automation:
       - action: script.bedroom_diffuser_run
 
   - id: bedroom_diffuser_stop
-    alias: "Bedroom Diffuser: Stop on Timer or Mode Change"
+    alias: "Living Room Diffuser: Stop on Timer or Mode Change"
     mode: single
     triggers:
       - trigger: event
@@ -134,7 +175,7 @@ automation:
           entity_id: timer.bedroom_diffuser
 
   - id: bedroom_diffuser_reset_counter
-    alias: "Bedroom Diffuser: Reset Daily Counter"
+    alias: "Living Room Diffuser: Reset Daily Counter"
     mode: single
     triggers:
       - trigger: time
@@ -143,3 +184,24 @@ automation:
       - action: counter.reset
         target:
           entity_id: counter.bedroom_diffuser_runs_today
+
+  - id: muthur_diffuser_hydro_depletion_detection
+    alias: "MU-TH-UR Diffuser Hydro Depletion Detection"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+        to: "on"
+        for: "02:00:00"
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.muthur_diffuser_depletion_fault
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.diffuser_last_event
+        data:
+          value: "Depletion fault {{ now().strftime('%Y-%m-%d %H:%M') }}: diffuser ran 2h+ continuously; check water level"
+      - action: fan.turn_off
+        target:
+          entity_id: fan.bedroom_diffuser_oil_diffuser_mist

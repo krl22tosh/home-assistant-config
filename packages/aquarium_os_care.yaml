@@ -1,4 +1,10 @@
+# Canonical source: aquarium-os repo packages/ (synced 2026-12-24, Batch A debug).
+# Edit in aquarium-os first, then re-sync here; dashboards expect these entity names.
+# Aquarium OS Care & Maintenance (3.3.13 package)
 input_boolean:
+  aquarium_care_reminders_enabled:
+    name: Aquarium Care Reminders
+    icon: mdi:calendar-check
   aquarium_feeding_active:
     name: Aquarium Feeding Active
     icon: mdi:fish-food
@@ -15,11 +21,32 @@ input_select:
   aquarium_feeding_food:
     name: Feeding Food
     options:
-    - Flake
-    - Bottom sinking food
-    - Both
+      - Flake
+      - Bottom sinking food
+      - Both
     icon: mdi:fish-food
 input_number:
+  aquarium_water_change_interval_days:
+    name: Water Change Reminder Interval
+    min: 1
+    max: 90
+    step: 1
+    unit_of_measurement: days
+    initial: 7
+  aquarium_filter_check_interval_days:
+    name: Filter Check Reminder Interval
+    min: 1
+    max: 90
+    step: 1
+    unit_of_measurement: days
+    initial: 14
+  aquarium_water_test_interval_days:
+    name: Water Test Reminder Interval
+    min: 1
+    max: 90
+    step: 1
+    unit_of_measurement: days
+    initial: 7
   aquarium_feeding_pause_minutes:
     name: Feeding Filter Pause
     min: 1
@@ -42,6 +69,18 @@ input_number:
     unit_of_measurement: °F
     initial: 82
 input_datetime:
+  aquarium_water_change_last_done:
+    name: Water Change Last Completed
+    has_date: true
+    has_time: true
+  aquarium_filter_check_last_done:
+    name: Filter Check Last Completed
+    has_date: true
+    has_time: true
+  aquarium_water_test_last_done:
+    name: Water Test Last Completed
+    has_date: true
+    has_time: true
   aquarium_feeding_restore_at:
     name: Feeding Filter Restore Deadline
     has_date: true
@@ -51,6 +90,27 @@ input_datetime:
     has_date: true
     has_time: true
 input_text:
+  aquarium_water_test_ph_logged:
+    name: Logged Water Test pH
+    max: 16
+  aquarium_water_test_ammonia_logged:
+    name: Logged Water Test Ammonia
+    max: 16
+  aquarium_water_test_nitrite_logged:
+    name: Logged Water Test Nitrite
+    max: 16
+  aquarium_water_test_nitrate_logged:
+    name: Logged Water Test Nitrate
+    max: 16
+  aquarium_water_test_gh_logged:
+    name: Logged Water Test GH
+    max: 16
+  aquarium_water_test_kh_logged:
+    name: Logged Water Test KH
+    max: 16
+  aquarium_water_test_phosphate_logged:
+    name: Logged Water Test Phosphate
+    max: 16
   aquarium_journal_last_entry:
     name: Aquarium Journal Last Entry
     max: 255
@@ -87,457 +147,433 @@ input_text:
   aquarium_water_test_phosphate:
     name: Water Test Phosphate ppm
     max: 16
-timer:
-  aquarium_feeding:
-    name: Aquarium Feeding Filter Pause
-    restore: true
+
+template:
+  - sensor:
+      - name: Aquarium Water Test pH
+        unique_id: aquarium_water_test_ph_history
+        state: "{{ states('input_text.aquarium_water_test_ph_logged') | float(none) }}"
+        availability: "{{ is_number(states('input_text.aquarium_water_test_ph_logged')) }}"
+        state_class: measurement
+      - name: Aquarium Water Test Ammonia
+        unique_id: aquarium_water_test_ammonia_history
+        unit_of_measurement: ppm
+        state: "{{ states('input_text.aquarium_water_test_ammonia_logged') | float(none) }}"
+        availability: "{{ is_number(states('input_text.aquarium_water_test_ammonia_logged')) }}"
+        state_class: measurement
+      - name: Aquarium Water Test Nitrite
+        unique_id: aquarium_water_test_nitrite_history
+        unit_of_measurement: ppm
+        state: "{{ states('input_text.aquarium_water_test_nitrite_logged') | float(none) }}"
+        availability: "{{ is_number(states('input_text.aquarium_water_test_nitrite_logged')) }}"
+        state_class: measurement
+      - name: Aquarium Water Test Nitrate
+        unique_id: aquarium_water_test_nitrate_history
+        unit_of_measurement: ppm
+        state: "{{ states('input_text.aquarium_water_test_nitrate_logged') | float(none) }}"
+        availability: "{{ is_number(states('input_text.aquarium_water_test_nitrate_logged')) }}"
+        state_class: measurement
+      - name: Aquarium Water Test GH
+        unique_id: aquarium_water_test_gh_history
+        unit_of_measurement: dGH
+        state: "{{ states('input_text.aquarium_water_test_gh_logged') | float(none) }}"
+        availability: "{{ is_number(states('input_text.aquarium_water_test_gh_logged')) }}"
+        state_class: measurement
+      - name: Aquarium Water Test KH
+        unique_id: aquarium_water_test_kh_history
+        unit_of_measurement: dKH
+        state: "{{ states('input_text.aquarium_water_test_kh_logged') | float(none) }}"
+        availability: "{{ is_number(states('input_text.aquarium_water_test_kh_logged')) }}"
+        state_class: measurement
+      - name: Aquarium Water Test Phosphate
+        unique_id: aquarium_water_test_phosphate_history
+        unit_of_measurement: ppm
+        state: "{{ states('input_text.aquarium_water_test_phosphate_logged') | float(none) }}"
+        availability: "{{ is_number(states('input_text.aquarium_water_test_phosphate_logged')) }}"
+        state_class: measurement
+
 script:
+  aquarium_care_mark_water_change:
+    alias: Aquarium — Mark Water Change Complete
+    icon: mdi:water-sync
+    sequence:
+      - service: input_datetime.set_datetime
+        target: {entity_id: input_datetime.aquarium_water_change_last_done}
+        data: {timestamp: "{{ now().timestamp() }}"}
+      - service: persistent_notification.dismiss
+        data: {notification_id: aquarium_care_water_change_due}
+  aquarium_care_mark_filter_check:
+    alias: Aquarium — Mark Filter Check Complete
+    icon: mdi:filter-check
+    sequence:
+      - service: input_datetime.set_datetime
+        target: {entity_id: input_datetime.aquarium_filter_check_last_done}
+        data: {timestamp: "{{ now().timestamp() }}"}
+      - service: persistent_notification.dismiss
+        data: {notification_id: aquarium_care_filter_check_due}
+
   aquarium_feeding_start:
     alias: Aquarium — Start Feeding
     icon: mdi:fish-food
-    mode: single
-    max_exceeded: silent
+    mode: restart
     sequence:
-    - condition: state
-      entity_id: switch.aquariumfilter
-      state: 'on'
-    - service: input_boolean.turn_on
-      target:
-        entity_id: input_boolean.aquarium_feeding_active
-    - service: input_datetime.set_datetime
-      target:
-        entity_id: input_datetime.aquarium_feeding_restore_at
-      data:
-        timestamp: '{{ (as_timestamp(now()) + states(''input_number.aquarium_feeding_pause_minutes'')|int(5)*60) | int }}'
-    - service: switch.turn_off
-      target:
+      - condition: state
         entity_id: switch.aquariumfilter
-    - service: input_text.set_value
-      target:
-        entity_id: input_text.aquarium_journal_last_entry
-      data:
-        value: Fed {{ states('input_select.aquarium_feeding_food') }} at {{ now().strftime('%Y-%m-%d %H:%M') }}
-    - service: logbook.log
-      data:
-        name: Aquarium Feeding
-        entity_id: sensor.tank_status
-        message: Fed {{ states('input_select.aquarium_feeding_food') }}; filter pause {{ states('input_number.aquarium_feeding_pause_minutes')
-          }} minutes
-    - service: timer.start
-      target:
-        entity_id: timer.aquarium_feeding
-      data:
-        duration: '{{ (states(''input_number.aquarium_feeding_pause_minutes'')|int(5)) * 60 }}'
+        state: "on"
+      - service: input_boolean.turn_on
+        target: {entity_id: input_boolean.aquarium_feeding_active}
+      - service: input_datetime.set_datetime
+        target: {entity_id: input_datetime.aquarium_feeding_restore_at}
+        data:
+          timestamp: "{{ (as_timestamp(now()) + states('input_number.aquarium_feeding_pause_minutes')|int(5)*60) | int(0) }}"
+      - service: switch.turn_off
+        target: {entity_id: switch.aquariumfilter}
+      - service: input_text.set_value
+        target: {entity_id: input_text.aquarium_journal_last_entry}
+        data:
+          value: "Fed {{ states('input_select.aquarium_feeding_food') }} at {{ now().strftime('%Y-%m-%d %H:%M') }}"
+      - service: logbook.log
+        data:
+          name: Aquarium Feeding
+          entity_id: sensor.tank_status
+          message: "Fed {{ states('input_select.aquarium_feeding_food') }}; filter pause {{ states('input_number.aquarium_feeding_pause_minutes') }} minutes"
+      - delay:
+          minutes: "{{ states('input_number.aquarium_feeding_pause_minutes')|int(5) }}"
+      - service: switch.turn_on
+        target: {entity_id: switch.aquariumfilter}
+      - service: input_boolean.turn_off
+        target: {entity_id: input_boolean.aquarium_feeding_active}
   aquarium_feeding_restore:
     alias: Aquarium — Restore Filter After Feeding
     icon: mdi:air-filter
     mode: single
     sequence:
-    - service: switch.turn_on
-      target:
-        entity_id: switch.aquariumfilter
-    - delay: 00:00:10
-    - if:
-      - condition: not
-        conditions:
-        - condition: state
-          entity_id: switch.aquariumfilter
-          state: 'on'
-      then:
-      - service: persistent_notification.create
-        data:
-          notification_id: aquarium_filter_restore_failed
-          title: Aquarium filter did not confirm ON
-          message: Feeding pause ended, but switch.aquariumfilter did not report ON. Check the canister filter and integrated
-            aeration immediately.
-    - service: input_boolean.turn_off
-      target:
-        entity_id: input_boolean.aquarium_feeding_active
+      - service: switch.turn_on
+        target: {entity_id: switch.aquariumfilter}
+      - delay: "00:00:10"
+      - if:
+          - condition: not
+            conditions:
+              - condition: state
+                entity_id: switch.aquariumfilter
+                state: "on"
+        then:
+          - service: persistent_notification.create
+            data:
+              notification_id: aquarium_filter_restore_failed
+              title: Aquarium filter did not confirm ON
+              message: "Feeding pause ended, but switch.aquariumfilter did not report ON. Check the canister filter and integrated aeration immediately."
+      - service: input_boolean.turn_off
+        target: {entity_id: input_boolean.aquarium_feeding_active}
   aquarium_maintenance_start:
     alias: Aquarium — Start Maintenance Mode
     icon: mdi:wrench-clock
     mode: single
     sequence:
-    - service: input_boolean.turn_on
-      target:
-        entity_id: input_boolean.aquarium_maintenance_restore_schedule
-    - if:
-      - condition: state
-        entity_id: switch.tank_schedule
-        state: 'off'
-      then:
-      - service: input_boolean.turn_off
+      - service: input_boolean.turn_on
+        target: {entity_id: input_boolean.aquarium_maintenance_restore_schedule}
+      - if:
+          - condition: state
+            entity_id: switch.tank_schedule
+            state: "off"
+        then:
+          - service: input_boolean.turn_off
+            target: {entity_id: input_boolean.aquarium_maintenance_restore_schedule}
+      - service: switch.turn_off
+        target: {entity_id: switch.tank_schedule}
+      - service: switch.turn_off
+        target: {entity_id: switch.aquariumfilter}
+      - service: light.turn_off
         target:
-          entity_id: input_boolean.aquarium_maintenance_restore_schedule
-    - service: switch.turn_off
-      target:
-        entity_id: switch.tank_schedule
-    - service: switch.turn_off
-      target:
-        entity_id: switch.aquariumfilter
-    - service: light.turn_off
-      target:
-        entity_id:
-        - light.aquarium_atmosphere
-        - light.aquarium_glowrium_red
-        - light.aquarium_glowrium_blue
-        - light.aquarium_glowrium_cyan
-        - light.aquarium_glowrium_violet
-        - light.aquarium_glowrium_uva
-    - service: light.turn_on
-      target:
-        entity_id: light.aquarium_glowrium_white
-      data:
-        brightness_pct: 45
-        transition: 2
-    - service: input_datetime.set_datetime
-      target:
-        entity_id: input_datetime.aquarium_maintenance_started_at
-      data:
-        timestamp: '{{ as_timestamp(now()) | int }}'
-    - service: input_boolean.turn_on
-      target:
-        entity_id: input_boolean.aquarium_maintenance_active
-    - service: logbook.log
-      data:
-        name: Aquarium Maintenance
-        entity_id: sensor.tank_status
-        message: Maintenance mode started; filter and integrated aeration paused; neutral white viewing light active
-    - service: input_text.set_value
-      target:
-        entity_id: input_text.aquarium_journal_last_entry
-      data:
-        value: Maintenance started {{ now().strftime('%Y-%m-%d %H:%M') }}
+          entity_id:
+            - light.aquarium_atmosphere
+            - light.aquarium_glowrium_red
+            - light.aquarium_glowrium_blue
+            - light.aquarium_glowrium_cyan
+            - light.aquarium_glowrium_violet
+            - light.aquarium_glowrium_uva
+      - service: light.turn_on
+        target: {entity_id: light.aquarium_glowrium_white}
+        data: {brightness_pct: 45, transition: 2}
+      - service: input_datetime.set_datetime
+        target: {entity_id: input_datetime.aquarium_maintenance_started_at}
+        data: {timestamp: "{{ as_timestamp(now()) | int(0) }}"}
+      - service: input_boolean.turn_on
+        target: {entity_id: input_boolean.aquarium_maintenance_active}
+      - service: logbook.log
+        data:
+          name: Aquarium Maintenance
+          entity_id: sensor.tank_status
+          message: "Maintenance mode started; filter and integrated aeration paused; neutral white viewing light active"
+      - service: input_text.set_value
+        target: {entity_id: input_text.aquarium_journal_last_entry}
+        data: {value: "Maintenance started {{ now().strftime('%Y-%m-%d %H:%M') }}"}
   aquarium_log_water_test:
     alias: Aquarium — Log Water Test
     icon: mdi:test-tube
     mode: single
     sequence:
-    - service: input_text.set_value
-      target:
-        entity_id: input_text.aquarium_journal_last_entry
-      data:
-        value: Water test {{ now().strftime('%Y-%m-%d %H:%M') }} | pH {{ states('input_text.aquarium_water_test_ph') }}, NH3
-          {{ states('input_text.aquarium_water_test_ammonia') }} ppm, NO2 {{ states('input_text.aquarium_water_test_nitrite')
-          }} ppm, NO3 {{ states('input_text.aquarium_water_test_nitrate') }} ppm, GH {{ states('input_text.aquarium_water_test_gh')
-          }}, KH {{ states('input_text.aquarium_water_test_kh') }}, PO4 {{ states('input_text.aquarium_water_test_phosphate')
-          }} ppm
-    - service: logbook.log
-      data:
-        name: Aquarium Water Test
-        entity_id: sensor.tank_status
-        message: pH {{ states('input_text.aquarium_water_test_ph') }}, ammonia {{ states('input_text.aquarium_water_test_ammonia')
-          }} ppm, nitrite {{ states('input_text.aquarium_water_test_nitrite') }} ppm, nitrate {{ states('input_text.aquarium_water_test_nitrate')
-          }} ppm, GH {{ states('input_text.aquarium_water_test_gh') }}, KH {{ states('input_text.aquarium_water_test_kh')
-          }}, phosphate {{ states('input_text.aquarium_water_test_phosphate') }} ppm
+      - if:
+          - condition: template
+            value_template: "{{ is_number(states('input_text.aquarium_water_test_ph')) }}"
+        then:
+          - service: input_text.set_value
+            target: {entity_id: input_text.aquarium_water_test_ph_logged}
+            data: {value: "{{ states('input_text.aquarium_water_test_ph') | float(0) }}"}
+      - if:
+          - condition: template
+            value_template: "{{ is_number(states('input_text.aquarium_water_test_ammonia')) }}"
+        then:
+          - service: input_text.set_value
+            target: {entity_id: input_text.aquarium_water_test_ammonia_logged}
+            data: {value: "{{ states('input_text.aquarium_water_test_ammonia') | float(0) }}"}
+      - if:
+          - condition: template
+            value_template: "{{ is_number(states('input_text.aquarium_water_test_nitrite')) }}"
+        then:
+          - service: input_text.set_value
+            target: {entity_id: input_text.aquarium_water_test_nitrite_logged}
+            data: {value: "{{ states('input_text.aquarium_water_test_nitrite') | float(0) }}"}
+      - if:
+          - condition: template
+            value_template: "{{ is_number(states('input_text.aquarium_water_test_nitrate')) }}"
+        then:
+          - service: input_text.set_value
+            target: {entity_id: input_text.aquarium_water_test_nitrate_logged}
+            data: {value: "{{ states('input_text.aquarium_water_test_nitrate') | float(0) }}"}
+      - if:
+          - condition: template
+            value_template: "{{ is_number(states('input_text.aquarium_water_test_gh')) }}"
+        then:
+          - service: input_text.set_value
+            target: {entity_id: input_text.aquarium_water_test_gh_logged}
+            data: {value: "{{ states('input_text.aquarium_water_test_gh') | float(0) }}"}
+      - if:
+          - condition: template
+            value_template: "{{ is_number(states('input_text.aquarium_water_test_kh')) }}"
+        then:
+          - service: input_text.set_value
+            target: {entity_id: input_text.aquarium_water_test_kh_logged}
+            data: {value: "{{ states('input_text.aquarium_water_test_kh') | float(0) }}"}
+      - if:
+          - condition: template
+            value_template: "{{ is_number(states('input_text.aquarium_water_test_phosphate')) }}"
+        then:
+          - service: input_text.set_value
+            target: {entity_id: input_text.aquarium_water_test_phosphate_logged}
+            data: {value: "{{ states('input_text.aquarium_water_test_phosphate') | float(0) }}"}
+      - service: input_datetime.set_datetime
+        target: {entity_id: input_datetime.aquarium_water_test_last_done}
+        data: {timestamp: "{{ now().timestamp() }}"}
+      - service: input_text.set_value
+        target: {entity_id: input_text.aquarium_journal_last_entry}
+        data:
+          value: "Water test {{ now().strftime('%Y-%m-%d %H:%M') }} | pH {{ states('input_text.aquarium_water_test_ph') }}, NH3 {{ states('input_text.aquarium_water_test_ammonia') }} ppm, NO2 {{ states('input_text.aquarium_water_test_nitrite') }} ppm, NO3 {{ states('input_text.aquarium_water_test_nitrate') }} ppm, GH {{ states('input_text.aquarium_water_test_gh') }}, KH {{ states('input_text.aquarium_water_test_kh') }}, PO4 {{ states('input_text.aquarium_water_test_phosphate') }} ppm"
+      - service: logbook.log
+        data:
+          name: Aquarium Water Test
+          entity_id: sensor.tank_status
+          message: "pH {{ states('input_text.aquarium_water_test_ph') }}, ammonia {{ states('input_text.aquarium_water_test_ammonia') }} ppm, nitrite {{ states('input_text.aquarium_water_test_nitrite') }} ppm, nitrate {{ states('input_text.aquarium_water_test_nitrate') }} ppm, GH {{ states('input_text.aquarium_water_test_gh') }}, KH {{ states('input_text.aquarium_water_test_kh') }}, phosphate {{ states('input_text.aquarium_water_test_phosphate') }} ppm"
+      - service: persistent_notification.dismiss
+        data: {notification_id: aquarium_care_water_test_due}
   aquarium_maintenance_finish:
     alias: Aquarium — Finish Maintenance Mode
     icon: mdi:check-circle
     mode: single
     sequence:
-    - service: switch.turn_on
-      target:
-        entity_id: switch.aquariumfilter
-    - service: input_boolean.turn_off
-      target:
-        entity_id: input_boolean.aquarium_maintenance_active
-    - service: light.turn_off
-      target:
-        entity_id: light.aquarium_glowrium_white
-    - if:
-      - condition: state
-        entity_id: input_boolean.aquarium_maintenance_restore_schedule
-        state: 'on'
-      then:
       - service: switch.turn_on
-        target:
-          entity_id: switch.tank_schedule
-    - delay: 00:00:10
-    - if:
-      - condition: not
-        conditions:
-        - condition: state
-          entity_id: switch.aquariumfilter
-          state: 'on'
-      then:
-      - service: persistent_notification.create
+        target: {entity_id: switch.aquariumfilter}
+      - service: input_boolean.turn_off
+        target: {entity_id: input_boolean.aquarium_maintenance_active}
+      - if:
+          - condition: state
+            entity_id: input_boolean.aquarium_maintenance_restore_schedule
+            state: "on"
+        then:
+          - service: switch.turn_on
+            target: {entity_id: switch.tank_schedule}
+      - delay: "00:00:10"
+      - if:
+          - condition: not
+            conditions:
+              - condition: state
+                entity_id: switch.aquariumfilter
+                state: "on"
+        then:
+          - service: persistent_notification.create
+            data:
+              notification_id: aquarium_filter_restore_failed
+              title: Aquarium filter did not confirm ON
+              message: "Maintenance ended, but switch.aquariumfilter did not report ON. Check the canister filter and integrated aeration immediately."
+      - service: input_text.set_value
+        target: {entity_id: input_text.aquarium_journal_last_entry}
+        data: {value: "Maintenance finished {{ now().strftime('%Y-%m-%d %H:%M') }}; filter restoration requested"}
+      - service: logbook.log
         data:
-          notification_id: aquarium_filter_restore_failed
-          title: Aquarium filter did not confirm ON
-          message: Maintenance ended, but switch.aquariumfilter did not report ON. Check the canister filter and integrated
-            aeration immediately.
-    - service: input_text.set_value
-      target:
-        entity_id: input_text.aquarium_journal_last_entry
-      data:
-        value: Maintenance finished {{ now().strftime('%Y-%m-%d %H:%M') }}; filter restoration requested
-    - service: logbook.log
-      data:
-        name: Aquarium Maintenance
-        entity_id: sensor.tank_status
-        message: Maintenance ended; filter restored and previous schedule state resumed
+          name: Aquarium Maintenance
+          entity_id: sensor.tank_status
+          message: "Maintenance ended; filter restored and previous schedule state resumed"
 automation:
-- id: aquarium_care_restart_recovery
-  alias: Aquarium Care — Restore Filter After HA Restart
-  mode: single
-  trigger:
-  - platform: homeassistant
-    event: start
-  action:
-  - delay: 00:00:20
-  - if:
-    - condition: state
-      entity_id: input_boolean.aquarium_feeding_active
-      state: 'on'
-    then:
-    - service: script.aquarium_feeding_restore
-  - if:
-    - condition: state
-      entity_id: input_boolean.aquarium_maintenance_active
-      state: 'on'
-    then:
-    - service: switch.turn_on
-      target:
-        entity_id: switch.aquariumfilter
-    - service: input_boolean.turn_off
-      target:
-        entity_id: input_boolean.aquarium_maintenance_active
-    - if:
+  - id: aquarium_care_due_reminders
+    alias: Aquarium Care — Recurring Maintenance Reminders
+    mode: single
+    trigger:
+      - platform: time
+        at: "09:00:00"
+    condition:
       - condition: state
-        entity_id: input_boolean.aquarium_maintenance_restore_schedule
-        state: 'on'
-      then:
+        entity_id: input_boolean.aquarium_care_reminders_enabled
+        state: "on"
+    action:
+      - if:
+          - condition: template
+            value_template: "{{ states('input_datetime.aquarium_water_change_last_done') in ('unknown', 'unavailable', '') or (as_timestamp(now()) - as_timestamp(states('input_datetime.aquarium_water_change_last_done'))) >= states('input_number.aquarium_water_change_interval_days')|int(7) * 86400 }}"
+        then:
+          - service: persistent_notification.create
+            data:
+              notification_id: aquarium_care_water_change_due
+              title: Aquarium water change reminder
+              message: "Water change is due based on your {{ states('input_number.aquarium_water_change_interval_days') }} day interval. Mark complete on the Care dashboard after you finish."
+      - if:
+          - condition: template
+            value_template: "{{ states('input_datetime.aquarium_filter_check_last_done') in ('unknown', 'unavailable', '') or (as_timestamp(now()) - as_timestamp(states('input_datetime.aquarium_filter_check_last_done'))) >= states('input_number.aquarium_filter_check_interval_days')|int(14) * 86400 }}"
+        then:
+          - service: persistent_notification.create
+            data:
+              notification_id: aquarium_care_filter_check_due
+              title: Aquarium filter check reminder
+              message: "Filter check is due based on your {{ states('input_number.aquarium_filter_check_interval_days') }} day interval. Mark complete on the Care dashboard after inspection."
+      - if:
+          - condition: template
+            value_template: "{{ states('input_datetime.aquarium_water_test_last_done') in ('unknown', 'unavailable', '') or (as_timestamp(now()) - as_timestamp(states('input_datetime.aquarium_water_test_last_done'))) >= states('input_number.aquarium_water_test_interval_days')|int(7) * 86400 }}"
+        then:
+          - service: persistent_notification.create
+            data:
+              notification_id: aquarium_care_water_test_due
+              title: Aquarium water test reminder
+              message: "Water test is due based on your {{ states('input_number.aquarium_water_test_interval_days') }} day interval. Log results from the Care dashboard."
+  - id: aquarium_care_restart_recovery
+    alias: Aquarium Care — Restore Filter After HA Restart
+    mode: single
+    trigger:
+      - platform: homeassistant
+        event: start
+    action:
+      - delay: "00:00:20"
+      - if:
+          - condition: state
+            entity_id: input_boolean.aquarium_feeding_active
+            state: "on"
+        then:
+          - service: script.aquarium_feeding_restore
+      - if:
+          - condition: state
+            entity_id: input_boolean.aquarium_maintenance_active
+            state: "on"
+        then:
+          - service: switch.turn_on
+            target: {entity_id: switch.aquariumfilter}
+          - service: input_boolean.turn_off
+            target: {entity_id: input_boolean.aquarium_maintenance_active}
+          - if:
+              - condition: state
+                entity_id: input_boolean.aquarium_maintenance_restore_schedule
+                state: "on"
+            then:
+              - service: switch.turn_on
+                target: {entity_id: switch.tank_schedule}
+  - id: aquarium_feeding_watchdog
+    alias: Aquarium Care — Feeding Filter Restore Watchdog
+    mode: single
+    trigger:
+      - platform: time_pattern
+        minutes: "/1"
+    condition:
+      - condition: state
+        entity_id: input_boolean.aquarium_feeding_active
+        state: "on"
+      - condition: template
+        value_template: "{{ states('input_datetime.aquarium_feeding_restore_at') not in ('unknown','unavailable','') and as_timestamp(now()) >= as_timestamp(states('input_datetime.aquarium_feeding_restore_at')) }}"
+    action:
+      - service: script.aquarium_feeding_restore
+  - id: aquarium_vacation_safety
+    alias: Aquarium Care — Vacation Mode Safety
+    mode: single
+    trigger:
+      - platform: state
+        entity_id: input_boolean.aquarium_vacation_mode
+        to: "on"
+    action:
       - service: switch.turn_on
+        target: {entity_id: switch.aquariumfilter}
+      - service: switch.turn_on
+        target: {entity_id: switch.tank_schedule}
+      - service: persistent_notification.create
+        data:
+          title: Aquarium Vacation Mode enabled
+          message: "Filtration and the normal lighting schedule have been checked. This mode does not feed fish automatically; arrange a trusted feeder/caretaker and verify equipment before leaving."
+  - id: aquarium_vacation_daily_check
+    alias: Aquarium Care — Vacation Daily Check
+    mode: single
+    trigger:
+      - platform: time
+        at: "09:00:00"
+    condition:
+      - condition: state
+        entity_id: input_boolean.aquarium_vacation_mode
+        state: "on"
+    action:
+      - service: persistent_notification.create
+        data:
+          title: Aquarium vacation check
+          message: "Check fish, feeding, filter operation, water temperature, and equipment. Vacation Mode does not dispense food automatically."
+  - id: aquarium_water_temperature_warning
+    alias: Aquarium Care — Water Temperature Warning
+    mode: single
+    trigger:
+      - platform: state
+        entity_id: sensor.aquarium_glowrium_water_temperature
+    condition:
+      - condition: template
+        value_template: "{{ trigger.to_state is not none and is_number(trigger.to_state.state) }}"
+    action:
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ states('sensor.aquarium_glowrium_water_temperature')| float(0) < states('input_number.aquarium_water_temp_low_warning')| float(0) }}"
+            sequence:
+              - service: persistent_notification.create
+                data:
+                  title: Aquarium water temperature low
+                  notification_id: aquarium_water_temp_low
+                  message: "Water sensor reads {{ states('sensor.aquarium_glowrium_water_temperature') }}. This is an alert only; no heater control is configured."
+          - conditions:
+              - condition: template
+                value_template: "{{ states('sensor.aquarium_glowrium_water_temperature')| float(0) > states('input_number.aquarium_water_temp_high_warning')| float(0) }}"
+            sequence:
+              - service: persistent_notification.create
+                data:
+                  title: Aquarium water temperature high
+                  notification_id: aquarium_water_temp_high
+                  message: "Water sensor reads {{ states('sensor.aquarium_glowrium_water_temperature') }}. This is an alert only; no heater control is configured."
+  - id: fluval_source_recovery_sync
+    alias: Fluval Source Recovery Sync
+    mode: single
+    triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: state
+        entity_id: light.aquarium_fluval_light
+        from: "unavailable"
+    conditions:
+      - condition: state
+        entity_id: switch.tank_schedule
+        state: "on"
+      - condition: state
+        entity_id: light.aquarium_fluval_light
+        state: "off"
+    actions:
+      - delay: "00:00:20"
+      - action: light.turn_on
         target:
-          entity_id: switch.tank_schedule
-- id: aquarium_feeding_timer_done
-  alias: Aquarium Care — Restore Filter When Feeding Timer Finishes
-  mode: single
-  trigger:
-  - platform: event
-    event_type: timer.finished
-    event_data:
-      entity_id: timer.aquarium_feeding
-  action:
-  - service: script.aquarium_feeding_restore
-- id: aquarium_vacation_safety
-  alias: Aquarium Care — Vacation Mode Safety
-  mode: single
-  trigger:
-  - platform: state
-    entity_id: input_boolean.aquarium_vacation_mode
-    to: 'on'
-  action:
-  - service: switch.turn_on
-    target:
-      entity_id: switch.aquariumfilter
-  - service: switch.turn_on
-    target:
-      entity_id: switch.tank_schedule
-  - service: persistent_notification.create
-    data:
-      title: Aquarium Vacation Mode enabled
-      message: Filtration and the normal lighting schedule have been checked. This mode does not feed fish automatically;
-        arrange a trusted feeder/caretaker and verify equipment before leaving.
-- id: aquarium_vacation_daily_check
-  alias: Aquarium Care — Vacation Daily Check
-  mode: single
-  trigger:
-  - platform: time
-    at: 09:00:00
-  condition:
-  - condition: state
-    entity_id: input_boolean.aquarium_vacation_mode
-    state: 'on'
-  action:
-  - service: persistent_notification.create
-    data:
-      title: Aquarium vacation check
-      message: Check fish, feeding, filter operation, water temperature, and equipment. Vacation Mode does not dispense food
-        automatically.
-- id: aquarium_water_temperature_warning
-  alias: Aquarium Care — Water Temperature Warning
-  mode: single
-  trigger:
-  - platform: state
-    entity_id: sensor.aquarium_glowrium_water_temperature
-  condition:
-  - condition: template
-    value_template: '{{ trigger.to_state is not none and is_number(trigger.to_state.state) }}'
-  action:
-  - choose:
-    - conditions:
-      - condition: template
-        value_template: '{{ states(''sensor.aquarium_glowrium_water_temperature'')|float < states(''input_number.aquarium_water_temp_low_warning'')|float
-          }}'
-      sequence:
-      - service: persistent_notification.create
-        data:
-          title: Aquarium water temperature low
-          notification_id: aquarium_water_temp_low
-          message: Water sensor reads {{ states('sensor.aquarium_glowrium_water_temperature') }}. This is an alert only; no
-            heater control is configured.
-    - conditions:
-      - condition: template
-        value_template: '{{ states(''sensor.aquarium_glowrium_water_temperature'')|float > states(''input_number.aquarium_water_temp_high_warning'')|float
-          }}'
-      sequence:
-      - service: persistent_notification.create
-        data:
-          title: Aquarium water temperature high
-          notification_id: aquarium_water_temp_high
-          message: Water sensor reads {{ states('sensor.aquarium_glowrium_water_temperature') }}. This is an alert only; no
-            heater control is configured.
-- id: aquarium_care_algae_guard
-  alias: Aquarium Care — Algae-Guard Photoperiod Check
-  mode: single
-  triggers:
-  - trigger: state
-    entity_id:
-    - input_text.aquarium_water_test_phosphate
-    - input_text.aquarium_water_test_nitrate
-    - input_text.aquarium_ai_observer_last_status
-  conditions:
-  - condition: template
-    value_template: '{{ (states(''input_text.aquarium_water_test_phosphate'') | float(0) > 1.0) or (states(''input_text.aquarium_water_test_nitrate'')
-      | float(0) > 40) or (''algae'' in (states(''input_text.aquarium_ai_observer_last_status'') | lower)) }}'
-  actions:
-  - action: light.turn_on
-    target:
-      entity_id:
-      - light.aquarium_glowrium_red
-      - light.aquarium_glowrium_uva
-    data:
-      brightness_pct: 15
-      transition: 10
-    continue_on_error: true
-  - action: script.central_notify
-    data:
-      title: Aquarium Algae-Guard Active
-      message: Elevated nitrate/phosphate or algae spotted — Glowrium Red/UVA trimmed to protect Amazon Sword, Buce, Java
-        Fern, and Tiger Lily.
-      category: aquarium
-      severity: warning
-- id: aquarium_care_plant_dusk_boost
-  alias: Aquarium Care — Crimson Tiger Lily Dusk Showcase
-  mode: single
-  triggers:
-  - trigger: numeric_state
-    entity_id: sun.sun
-    attribute: elevation
-    below: 3.0
-  conditions:
-  - condition: state
-    entity_id: input_boolean.aquarium_maintenance_active
-    state: 'off'
-  - condition: state
-    entity_id: input_boolean.aquarium_vacation_mode
-    state: 'off'
-  actions:
-  - action: light.turn_on
-    target:
-      entity_id:
-      - light.aquarium_glowrium_red
-      - light.aquarium_glowrium_violet
-    data:
-      brightness_pct: 65
-      transition: 8
-    continue_on_error: true
-- id: aquarium_care_feeding_spotlight_ai
-  alias: Aquarium Care — Feeding Spotlight & AI Surface Check
-  mode: single
-  triggers:
-  - trigger: state
-    entity_id: timer.aquarium_feeding
-    to: active
-  actions:
-  - action: light.turn_on
-    target:
-      entity_id:
-      - light.aquarium_glowrium_white
-      - light.aquarium_glowrium_cyan
-    data:
-      brightness_pct: 75
-      transition: 3
-    continue_on_error: true
-  - delay:
-      minutes: 2
-  - action: llmvision.image_analyzer
-    data:
-      provider: 01M9K5XSGED1V8S2MB67M45JM9
-      model: moondream:v2
-      message: 'Check camera.fishcam during feeding: are the fish active near the surface, and is the water clear?'
-      image_entity:
-      - camera.fishcam
-      include_filename: true
-      store_in_timeline: true
-      expose_images: true
-    response_variable: feed_check
-    continue_on_error: true
-- id: aquarium_care_filter_off_beacon
-  alias: Aquarium Care — Filter Off Safety Beacon
-  mode: single
-  triggers:
-  - trigger: state
-    entity_id: switch.aquariumfilter
-    to: 'off'
-    for:
-      minutes: 20
-  actions:
-  - action: script.pendulum_clock_beacon_pulse
-    data:
-      rgb_color:
-      - 255
-      - 25
-      - 25
-      hold_seconds: 15
-    continue_on_error: true
-  - action: script.central_notify
-    data:
-      title: Aquarium Filter Still Off
-      message: switch.aquariumfilter has been off for 20 minutes. Turn it back on if feeding/maintenance is done.
-      category: aquarium
-      severity: warning
-- id: aquarium_care_storm_room_mirror
-  alias: Aquarium Care — Mirror Tank Storm on Clock Light
-  mode: single
-  triggers:
-  - trigger: state
-    entity_id: sensor.tank_status
-    attribute: storm
-    to: true
-  conditions:
-  - condition: state
-    entity_id: binary_sensor.anyone_home_ble
-    state: 'on'
-  - condition: state
-    entity_id: input_boolean.home_auto_living_movie
-    state: 'off'
-  - condition: state
-    entity_id: input_boolean.home_auto_sleep_mode
-    state: 'off'
-  actions:
-  - action: script.pendulum_clock_beacon_pulse
-    data:
-      rgb_color:
-      - 30
-      - 80
-      - 220
-      hold_seconds: 18
-    continue_on_error: true
-- id: aquarium_care_ble_watchdog
-  alias: Aquarium Care — Fluval BLE Health Watchdog
-  mode: single
-  triggers:
-  - trigger: state
-    entity_id: light.aquarium_fluval_light
-    to: unavailable
-    for:
-      minutes: 10
-  actions:
-  - action: script.central_notify
-    data:
-      title: Fluval Aquasky BLE Offline
-      message: light.aquarium_fluval_light has been unavailable for 10 minutes. Check ESP32 BLE proxy if it does not recover.
-      category: aquarium
-      severity: warning
+          entity_id: light.aquarium_fluval_light

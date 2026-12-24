@@ -306,11 +306,11 @@
                       "name": "Proj Empty Alert"
                     },
                     {
-                      "entity": "automation.home_auto_dim_living_room_when_shield_plays",
+                      "entity": "automation.home_auto_living_room_lighting_for_what_is_playing",
                       "name": "Dim on Shield"
                     },
                     {
-                      "entity": "automation.home_auto_restore_living_room_after_shield_stops",
+                      "entity": "automation.home_auto_restore_living_room_after_playback_stops",
                       "name": "Restore After Shield"
                     },
                     {
@@ -322,11 +322,11 @@
                       "name": "Override Clears"
                     },
                     {
-                      "entity": "automation.home_auto_outdoor_lights_on_at_sunset",
+                      "entity": "automation.home_auto_hallway_clock_lights_on_at_sunset",
                       "name": "Hallway & Clock Sunset"
                     },
                     {
-                      "entity": "automation.home_auto_outdoor_lights_off_at_set_time",
+                      "entity": "automation.home_auto_hallway_clock_lights_off_at_set_time",
                       "name": "Hallway & Clock Off"
                     },
                     {
@@ -393,7 +393,7 @@
                       "name": "Tank Temp Warn"
                     },
                     {
-                      "entity": "automation.aquarium_care_restore_filter_when_feeding_timer_finishes",
+                      "entity": "automation.aquarium_care_feeding_filter_restore_watchdog",
                       "name": "Feed Filter Watchdog"
                     },
                     {

@@ -357,6 +357,7 @@ script:
     mode: single
     sequence:
       - action: media_player.turn_on
+        continue_on_error: true
         target:
           entity_id:
             - media_player.55_crystal_uhd_4
@@ -1227,7 +1228,7 @@ automation:
       - condition: template
         value_template: >-
           {{ not is_state('media_player.shield_2', 'off')
-             or not is_state('media_player.55_crystal_uhd_4', 'off') }}
+             or states('media_player.55_crystal_uhd_4') not in ['off', 'unavailable', 'unknown'] }}
     actions:
       - action: script.tv_power_off
 

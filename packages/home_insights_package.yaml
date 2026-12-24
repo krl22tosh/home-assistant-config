@@ -14,6 +14,7 @@ sensor:
   # ----- Today -----
   - platform: history_stats
     name: "Karl In Living Room Today"
+    unique_id: karl_in_living_room_today
     entity_id: sensor.karl_phone_room
     state: "Living Room"
     type: time
@@ -21,6 +22,7 @@ sensor:
     end: "{{ now() }}"
   - platform: history_stats
     name: "Karl In Bedroom Today"
+    unique_id: karl_in_bedroom_today
     entity_id: sensor.karl_phone_room
     state: "Bedroom"
     type: time
@@ -28,6 +30,7 @@ sensor:
     end: "{{ now() }}"
   - platform: history_stats
     name: "Karl At Home Today"
+    unique_id: karl_at_home_today
     entity_id: sensor.karl_phone_room
     state:
       - "Living Room"
@@ -38,6 +41,7 @@ sensor:
     end: "{{ now() }}"
   - platform: history_stats
     name: "Tascha In Living Room Today"
+    unique_id: tascha_in_living_room_today
     entity_id: sensor.tascha_phone_room
     state: "Living Room"
     type: time
@@ -45,6 +49,7 @@ sensor:
     end: "{{ now() }}"
   - platform: history_stats
     name: "Tascha In Bedroom Today"
+    unique_id: tascha_in_bedroom_today
     entity_id: sensor.tascha_phone_room
     state: "Bedroom"
     type: time
@@ -52,6 +57,7 @@ sensor:
     end: "{{ now() }}"
   - platform: history_stats
     name: "Tascha At Home Today"
+    unique_id: tascha_at_home_today
     entity_id: sensor.tascha_phone_room
     state:
       - "Living Room"
@@ -64,6 +70,7 @@ sensor:
   # ----- Last 7 days -----
   - platform: history_stats
     name: "Karl In Living Room 7 Days"
+    unique_id: karl_in_living_room_7_days
     entity_id: sensor.karl_phone_room
     state: "Living Room"
     type: time
@@ -72,6 +79,7 @@ sensor:
       days: 7
   - platform: history_stats
     name: "Karl In Bedroom 7 Days"
+    unique_id: karl_in_bedroom_7_days
     entity_id: sensor.karl_phone_room
     state: "Bedroom"
     type: time
@@ -80,6 +88,7 @@ sensor:
       days: 7
   - platform: history_stats
     name: "Tascha In Living Room 7 Days"
+    unique_id: tascha_in_living_room_7_days
     entity_id: sensor.tascha_phone_room
     state: "Living Room"
     type: time
@@ -88,6 +97,7 @@ sensor:
       days: 7
   - platform: history_stats
     name: "Tascha In Bedroom 7 Days"
+    unique_id: tascha_in_bedroom_7_days
     entity_id: sensor.tascha_phone_room
     state: "Bedroom"
     type: time
@@ -98,6 +108,7 @@ sensor:
   # ----- Rooms (any person) -----
   - platform: history_stats
     name: "Living Room Occupied Today"
+    unique_id: living_room_occupied_today
     entity_id: binary_sensor.living_room_occupied
     state: "on"
     type: time
@@ -105,6 +116,7 @@ sensor:
     end: "{{ now() }}"
   - platform: history_stats
     name: "Bedroom Occupied Today"
+    unique_id: bedroom_occupied_today
     entity_id: binary_sensor.bedroom_occupied
     state: "on"
     type: time
@@ -112,6 +124,7 @@ sensor:
     end: "{{ now() }}"
   - platform: history_stats
     name: "TV Playing Today"
+    unique_id: tv_playing_today
     entity_id: media_player.shield
     state: "playing"
     type: time

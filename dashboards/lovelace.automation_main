@@ -740,11 +740,11 @@
                       "name": "Manual Off"
                     },
                     {
-                      "entity": "automation.home_auto_dim_living_room_when_shield_plays",
+                      "entity": "automation.home_auto_living_room_lighting_for_what_is_playing",
                       "name": "Dim on Shield Play"
                     },
                     {
-                      "entity": "automation.home_auto_restore_living_room_after_shield_stops",
+                      "entity": "automation.home_auto_restore_living_room_after_playback_stops",
                       "name": "Restore After Shield"
                     },
                     {
@@ -831,11 +831,11 @@
                       "name": "Kitchen Override Clear"
                     },
                     {
-                      "entity": "automation.home_auto_outdoor_lights_on_at_sunset",
+                      "entity": "automation.home_auto_hallway_clock_lights_on_at_sunset",
                       "name": "Hallway & Clock Sunset On"
                     },
                     {
-                      "entity": "automation.home_auto_outdoor_lights_off_at_set_time",
+                      "entity": "automation.home_auto_hallway_clock_lights_off_at_set_time",
                       "name": "Hallway & Clock Time Off"
                     }
                   ]

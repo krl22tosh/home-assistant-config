@@ -428,7 +428,7 @@
                       "name": "Quakes (7d)"
                     },
                     {
-                      "entity": "sensor.weathersense_feels_like_temperature",
+                      "entity": "sensor.feels_like_temperature",
                       "name": "Feels like"
                     }
                   ]

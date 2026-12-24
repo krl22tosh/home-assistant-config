@@ -91,6 +91,9 @@ automation:
       - condition: state
         entity_id: input_boolean.appliance_alerts
         state: "on"
+      # SmartThings API paywall guard: skip while washer entities are unavailable
+      - condition: template
+        value_template: "{{ states('sensor.washer_machine_state') not in ['unavailable', 'unknown'] }}"
       # The two triggers often fire together: only one alert per 30 minutes
       - condition: template
         value_template: >-

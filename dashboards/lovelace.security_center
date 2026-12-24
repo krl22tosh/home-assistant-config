@@ -606,11 +606,11 @@
                     "automation.central_notify_handle_phone_actions",
                     "automation.central_notify_keep_recorder_history_seven_days",
                     "automation.central_notify_quiet_hours_status",
-                    "automation.doorbell_someone_rang_2",
+                    "automation.doorbell_someone_rang",
                     "automation.doorbell_package_delivered",
-                    "automation.doorbell_package_waiting_when_you_get_home_2",
+                    "automation.doorbell_package_waiting_when_you_get_home",
                     "automation.doorbell_chime_follows_home_base",
-                    "automation.doorbell_enable_alexa_security_alerts_after_startup_2"
+                    "automation.doorbell_enable_alexa_security_alerts_after_startup"
                   ]
                 },
                 {

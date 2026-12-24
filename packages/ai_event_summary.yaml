@@ -397,7 +397,7 @@ script:
           category: security
           severity: "{{ severity if (severity is defined and (severity | string) != '') else ('warning' if armed else 'normal') }}"
           replace_tag: "{{ tag | default('') }}"
-          image: "{{ ('/local/security_' ~ cam ~ '.jpg?t=' ~ (now().timestamp() | int)) if has_camera else '' }}"
+          image: "{{ ('/local/security_' ~ cam ~ '.jpg?t=' ~ (now().timestamp() | int(0))) if has_camera else '' }}"
 
   # ---- Testing -----------------------------------------------------------
   # 1. security_test_alert       tests Central Notify routing only
