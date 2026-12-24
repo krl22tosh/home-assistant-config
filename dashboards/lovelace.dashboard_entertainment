@@ -60,7 +60,7 @@
                       "entity": "sensor.my_ecobee_temperature",
                       "icon": "mdi:thermometer",
                       "icon_color": "cyan",
-                      "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
                     }
                   ]
                 }
@@ -76,7 +76,7 @@
                 },
                 {
                   "type": "markdown",
-                  "content": "{% set m = states('sensor.home_auto_watch_mode') %} {% if m == 'idle' %} Nothing playing on the Shield. {% else %} **{{ state_attr('sensor.home_auto_watch_mode', 'now_playing') }}**\nType: {{ m }} {% set th = states('sensor.home_auto_watch_theme') %} {% if th not in ['none', 'unknown', 'unavailable'] %} · Lamp: {{ th }} {% endif %} {% endif %}"
+                  "content": "{% set m = states('sensor.home_auto_watch_mode') %} {% if m == 'idle' %} Nothing playing on the Shield. {% else %} **{{ state_attr('sensor.home_auto_watch_mode', 'now_playing') }}**\nType: {{ m }} {% set th = states('sensor.home_auto_watch_theme') %} {% if th not in ['none', 'unknown', 'unavailable'] %} \u00b7 Lamp: {{ th }} {% endif %} {% endif %}"
                 },
                 {
                   "type": "conditional",
@@ -126,7 +126,7 @@
                   "card": {
                     "type": "markdown",
                     "title": "Jellyfin",
-                    "content": "**Title:** {{ state_attr('media_player.shield_6','media_title') or 'Nothing playing' }}  \n**Series:** {{ state_attr('media_player.shield_6','media_series_title') or '—' }}  \n**Ep:** {{ state_attr('media_player.shield_6','media_season') or '—' }}x{{ state_attr('media_player.shield_6','media_episode') or '—' }} · {{ (state_attr('media_player.shield_6','media_position') | int(0) // 60) }}m"
+                    "content": "**Title:** {{ state_attr('media_player.shield_6','media_title') or 'Nothing playing' }}  \n**Series:** {{ state_attr('media_player.shield_6','media_series_title') or '—' }}  \n**Ep:** {{ state_attr('media_player.shield_6','media_season') or '—' }}x{{ state_attr('media_player.shield_6','media_episode') or '—' }} \u00b7 {{ (state_attr('media_player.shield_6','media_position') | int(0) // 60) }}m"
                   }
                 },
                 {
@@ -290,7 +290,7 @@
                   "entities": [
                     {
                       "entity": "sensor.my_ecobee_temperature",
-                      "name": "Indoor °F",
+                      "name": "Indoor \u00b0F",
                       "color": "#26c6da"
                     },
                     {
