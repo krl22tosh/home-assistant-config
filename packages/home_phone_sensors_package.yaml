@@ -28,15 +28,12 @@ input_boolean:
   phone_alarm_wake:
     name: Next Alarm Ends Sleep Mode
     icon: mdi:alarm
-    initial: true
   phone_sleep_detection:
     name: Sleep Detection Sets Sleep Mode
     icon: mdi:sleep
-    initial: true
   phone_sleep_goodnight:
     name: Run Goodnight When All Home Phones Are Asleep
     icon: mdi:weather-night
-    initial: false
 
 input_number:
   phone_sleep_confidence_min:
@@ -46,14 +43,12 @@ input_number:
     step: 5
     mode: slider
     unit_of_measurement: "%"
-    initial: 75
   phone_sleep_minutes:
     name: Asleep For (min) Before Acting
     min: 5
     max: 90
     step: 5
     mode: slider
-    initial: 20
 
 automation:
   # ===== NEXT ALARM ===================================================

@@ -8,7 +8,6 @@ input_boolean:
   aquarium_follow_scenes:
     name: Aquarium Follows Scenes & Routines
     icon: mdi:fishbowl-outline
-    initial: true
 input_number:
   scene_party_minutes:
     name: Party Scene Runs For (min)
@@ -16,21 +15,18 @@ input_number:
     max: 240
     step: 10
     mode: slider
-    initial: 60
   scene_quiet_minutes:
     name: Quiet House Lasts (min)
     min: 15
     max: 480
     step: 15
     mode: slider
-    initial: 120
   scene_snack_minutes:
     name: Night Snack Lights Stay On (min)
     min: 2
     max: 30
     step: 1
     mode: slider
-    initial: 10
 timer:
   scene_cooking_fan:
     name: Cooking Kitchen Fan Timer

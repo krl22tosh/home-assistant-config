@@ -5,11 +5,9 @@ input_boolean:
   scene_cleaning_starts_robot:
     name: Cleaning Scene Starts The Robot Vacuum
     icon: mdi:robot-vacuum
-    initial: false
   scene_leaving_check_enabled:
     name: Leaving Checklist When Everyone Leaves
     icon: mdi:clipboard-check
-    initial: true
 input_number:
   scene_hold_minutes:
     name: Scene Hold Lasts (min)
@@ -17,7 +15,6 @@ input_number:
     max: 480
     step: 10
     mode: slider
-    initial: 120
 timer:
   scene_hold:
     name: Scene Hold Timer

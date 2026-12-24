@@ -2,19 +2,15 @@ input_boolean:
   climate_presence_presets:
     name: Ecobee Follows Presence And Sleep
     icon: mdi:thermostat-auto
-    initial: true
   climate_fan_with_cooling:
     name: Bedroom Fan Runs While AC Cools
     icon: mdi:fan-auto
-    initial: true
   climate_circulate:
     name: Circulate Air Between Rooms (ecobee fan)
     icon: mdi:fan-clock
-    initial: false
   climate_kitchen_fan_humidity:
     name: Kitchen Fan By Humidity
     icon: mdi:water-percent-alert
-    initial: false
   climate_fan_by_ac:
     name: Bedroom Fan Started By AC (internal)
     icon: mdi:fan
@@ -28,35 +24,30 @@ input_number:
     max: 120
     step: 5
     mode: slider
-    initial: 20
   climate_circulate_diff:
     name: Circulate When Rooms Differ By (degrees)
     min: 1
     max: 10
     step: 0.5
     mode: slider
-    initial: 3
   climate_humidity_on:
     name: Kitchen Fan On Above (% humidity)
     min: 40
     max: 90
     step: 1
     mode: slider
-    initial: 60
   climate_humidity_off:
     name: Kitchen Fan Off Below (% humidity)
     min: 30
     max: 80
     step: 1
     mode: slider
-    initial: 52
   climate_kitchen_fan_max_minutes:
     name: Kitchen Fan Maximum Run (min)
     min: 10
     max: 240
     step: 10
     mode: slider
-    initial: 60
 automation:
 - id: climate_away_preset
   alias: Climate - Ecobee Away When Everyone Leaves

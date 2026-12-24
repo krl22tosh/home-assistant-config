@@ -32,11 +32,9 @@ input_boolean:
   appliance_alerts:
     name: Appliance Alerts (washer and robot vacuum)
     icon: mdi:washing-machine
-    initial: true
   appliance_washer_reminder:
     name: Washer Reminder After 45 Minutes
     icon: mdi:bell-clock
-    initial: true
   # internal: a cleaning has started and has not been reported finished yet
   appliance_robot_cleaning_flag:
     name: Robot Cleaning In Progress (internal)
@@ -44,7 +42,6 @@ input_boolean:
   appliance_robot_auto_clean:
     name: Robot Cleans When Everyone Is Out
     icon: mdi:robot-vacuum
-    initial: false
 
 input_number:
   appliance_robot_low_battery:
@@ -54,19 +51,16 @@ input_number:
     step: 5
     mode: slider
     unit_of_measurement: "%"
-    initial: 20
 
 input_datetime:
   appliance_washer_last_done:
     name: Washer Last Finished
     has_date: true
     has_time: true
-    initial: "2000-01-01 00:00:00"
   appliance_robot_last_clean:
     name: Robot Last Cleaning Started
     has_date: true
     has_time: true
-    initial: "2000-01-01 00:00:00"
 
 timer:
   appliance_washer_reminder:

@@ -19,7 +19,6 @@ input_boolean:
   maintenance_alerts:
     name: Maintenance Alerts
     icon: mdi:wrench-clock
-    initial: true
 
 input_number:
   maintenance_battery_threshold:
@@ -29,7 +28,6 @@ input_number:
     step: 5
     mode: slider
     unit_of_measurement: "%"
-    initial: 20
   maintenance_disk_threshold:
     name: Disk Use Alert Above (%)
     min: 50
@@ -37,28 +35,24 @@ input_number:
     step: 1
     mode: slider
     unit_of_measurement: "%"
-    initial: 85
   maintenance_backup_days:
     name: Backup Is Stale After (days)
     min: 1
     max: 30
     step: 1
     mode: slider
-    initial: 3
 
 input_text:
   maintenance_disk_entity:
     name: Disk Use Sensor (entity ID, percent)
     icon: mdi:harddisk
     max: 100
-    initial: "sensor.disk_use_percent"
 
 input_datetime:
   maintenance_digest_time:
     name: Daily Maintenance Digest Time
     has_date: false
     has_time: true
-    initial: "09:30:00"
 
 template:
   - sensor:

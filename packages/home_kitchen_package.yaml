@@ -19,11 +19,9 @@ input_boolean:
   home_auto_kitchen_lights:
     name: Kitchen Lights Follow Kitchen Motion
     icon: mdi:countertop
-    initial: true
   home_auto_kitchen_dining:
     name: Dining Light Joins Kitchen Motion (evening)
     icon: mdi:table-furniture
-    initial: false
   home_auto_override_kitchen:
     name: Kitchen Manual Override
     icon: mdi:hand-back-left
@@ -35,7 +33,6 @@ input_number:
     max: 30
     step: 1
     mode: slider
-    initial: 5
   home_auto_kitchen_night_pct:
     name: Kitchen Night Brightness (%)
     min: 1
@@ -43,7 +40,6 @@ input_number:
     step: 1
     mode: slider
     unit_of_measurement: "%"
-    initial: 12
 
 automation:
   - id: home_auto_kitchen_on

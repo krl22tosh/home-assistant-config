@@ -42,19 +42,15 @@ input_boolean:
   power_save_limit_lights:
     name: Power Saving Limits Daytime Lights
     icon: mdi:lightbulb-off-outline
-    initial: true
   power_save_block_hvac:
     name: Power Saving Blocks The Thermostat
     icon: mdi:thermostat-off
-    initial: true
   power_save_block_diffuser:
     name: Power Saving Keeps The Diffuser Off
     icon: mdi:air-humidifier-off
-    initial: true
   power_save_schedule:
     name: Peak Hours Schedule (Mon-Fri)
     icon: mdi:calendar-clock
-    initial: true
   power_save_skip_today:
     name: Skip Today's Peak Hours
     icon: mdi:calendar-remove
@@ -71,33 +67,28 @@ input_number:
     max: 60
     step: 1
     mode: slider
-    initial: 5
   power_save_min_temp:
     name: Warn If Colder Than (degrees)
     min: 35
     max: 65
     step: 1
     mode: slider
-    initial: 50
   power_save_max_temp:
     name: Warn If Hotter Than (degrees)
     min: 80
     max: 110
     step: 1
     mode: slider
-    initial: 95
 
 input_datetime:
   power_save_peak_start:
     name: Peak Hours Start
     has_date: false
     has_time: true
-    initial: "17:00:00"
   power_save_peak_end:
     name: Peak Hours End
     has_date: false
     has_time: true
-    initial: "20:00:00"
 
 input_text:
   power_save_prev_hvac:

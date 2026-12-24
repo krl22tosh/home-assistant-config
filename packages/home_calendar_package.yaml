@@ -17,11 +17,9 @@ input_boolean:
   calendar_modes:
     name: Calendar Sets Vacation And Guest Mode
     icon: mdi:calendar-sync
-    initial: true
   calendar_reminders:
     name: Calendar Reminders (15 min before)
     icon: mdi:calendar-clock
-    initial: true
   # internal: remember that the calendar (not you) turned the mode on
   calendar_vacation_active:
     name: Vacation Mode Set By Calendar (internal)
