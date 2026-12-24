@@ -181,7 +181,7 @@ automation:
           message: >-
             Welcome home, {{ who }}.
             {% set t = state_attr('weather.kccr', 'temperature') %}
-            {% if t is number %}It is {{ t | round(0) | int }} degrees outside.{% endif %}
+            {% if t is number %}It is {{ t | round(0) | int(0) }} degrees outside.{% endif %}
             {% if is_state('binary_sensor.door_bell_package_delivered_2', 'on') %}A package is waiting at the back door.{% endif %}
             {% if events | length > 0 %}
               Next on your calendar: {{ events[0].summary }}

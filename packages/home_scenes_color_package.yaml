@@ -49,7 +49,7 @@ script:
         secs: '{{ step_seconds | default(15) | int(15) }}'
         bri: '{{ states(''input_number.scene_color_brightness'') | int(50) }}'
         steps: '{{ ((states(''input_number.scene_effect_minutes'') | int(60)) * 60
-          / secs) | int }}'
+          / secs) | int(0) }}'
     - action: input_boolean.turn_off
       target:
         entity_id: input_boolean.scene_party_active
@@ -83,14 +83,14 @@ script:
             - variables:
                 i: '{{ repeat.index - 1 }}'
                 idx: "{% if (order | default('cycle')) == 'random' %}\n  {{ range(0,\
-                  \ n | int) | random }}\n{% else %}\n  {{ ((step | int - 1) + ((i\
-                  \ * ((n | int) // 2)) if (spread | default(false) | bool) else 0))\
-                  \ % (n | int) }}\n{% endif %}"
+                  \ n | int(0)) | random }}\n{% else %}\n  {{ ((step | int(0) - 1) + ((i\
+                  \ * ((n | int(0)) // 2)) if (spread | default(false) | bool) else 0))\
+                  \ % (n | int(0)) }}\n{% endif %}"
             - action: light.turn_on
               target:
                 entity_id: '{{ repeat.item }}'
               data:
-                rgb_color: '{{ palette[idx | int] }}'
+                rgb_color: '{{ palette[idx | int(0)] }}'
                 brightness_pct: '{{ bri }}'
                 transition: '{{ transition | default(8) | int(8) }}'
               continue_on_error: true
@@ -137,7 +137,7 @@ script:
     sequence:
     - variables:
         steps: '{{ ((states(''input_number.scene_effect_minutes'') | int(60)) * 60
-          / 3) | int }}'
+          / 3) | int(0) }}'
     - action: input_boolean.turn_off
       target:
         entity_id: input_boolean.scene_party_active
@@ -179,10 +179,10 @@ script:
           target:
             entity_id: light.living_room_lights
           data:
-            color_temp_kelvin: '{{ range(kelvin_min | default(2000) | int, (kelvin_max
-              | default(2400) | int) + 1) | random }}'
-            brightness_pct: '{{ range(bri_min | default(25) | int, (bri_max | default(60)
-              | int) + 1) | random }}'
+            color_temp_kelvin: '{{ range(kelvin_min | default(2000) | int(0), (kelvin_max
+              | default(2400) | int(0)) + 1) | random }}'
+            brightness_pct: '{{ range(bri_min | default(25) | int(0), (bri_max | default(60)
+              | int(0)) + 1) | random }}'
             transition: 1
           continue_on_error: true
         - delay:
@@ -428,7 +428,7 @@ script:
       continue_on_error: true
     - variables:
         steps: '{{ ((states(''input_number.scene_effect_minutes'') | int(60)) * 60
-          / 12) | int }}'
+          / 12) | int(0) }}'
     - action: input_boolean.turn_off
       target:
         entity_id: input_boolean.scene_party_active

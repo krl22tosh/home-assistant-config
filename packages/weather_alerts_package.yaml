@@ -398,19 +398,19 @@ script:
             {% set ns = namespace(s=[], pl=[]) %}
             {% set ns.s = ns.s + [('Good morning.' if now().hour < 12 else 'Hello.')] %}
             {% if t is number %}
-              {% set ns.s = ns.s + ['Right now it is ' ~ (t | round(0) | int) ~ ' degrees and ' ~ names.get(wx, wx | replace('-', ' ')) ~ '.'] %}
+              {% set ns.s = ns.s + ['Right now it is ' ~ (t | round(0) | int(0)) ~ ' degrees and ' ~ names.get(wx, wx | replace('-', ' ')) ~ '.'] %}
             {% endif %}
-            {% set feels = states('sensor.weathersense_feels_like_temperature') | float(none) %}
+            {% set feels = state_attr('weather.kccr', 'apparent_temperature') | float(none) %}
             {% if feels is not none and t is number and (feels - t) | abs >= 5 %}
-              {% set ns.s = ns.s + ['It feels like ' ~ (feels | round(0) | int) ~ '.'] %}
+              {% set ns.s = ns.s + ['It feels like ' ~ (feels | round(0) | int(0)) ~ '.'] %}
             {% endif %}
             {% if hi is not none and lo is not none %}
-              {% set ns.s = ns.s + ['Today\'s high is ' ~ (hi | round(0) | int) ~ ' and the low is ' ~ (lo | round(0) | int) ~ '.'] %}
+              {% set ns.s = ns.s + ['Today\'s high is ' ~ (hi | round(0) | int(0)) ~ ' and the low is ' ~ (lo | round(0) | int(0)) ~ '.'] %}
             {% elif hi is not none %}
-              {% set ns.s = ns.s + ['Today\'s high is ' ~ (hi | round(0) | int) ~ '.'] %}
+              {% set ns.s = ns.s + ['Today\'s high is ' ~ (hi | round(0) | int(0)) ~ '.'] %}
             {% endif %}
             {% if pop | int(0) >= 30 %}
-              {% set ns.s = ns.s + ['There is a ' ~ (pop | int) ~ ' percent chance of rain.'] %}
+              {% set ns.s = ns.s + ['There is a ' ~ (pop | int(0)) ~ ' percent chance of rain.'] %}
             {% endif %}
             {% if today_events | length > 0 %}
               {% set items = [] %}
@@ -423,7 +423,7 @@ script:
             {% endif %}
             {% set uvmax = states('sensor.openuv_max_uv_index') | float(0) %}
             {% if uvmax >= 6 %}
-              {% set ns.s = ns.s + ['UV index peaks at ' ~ (uvmax | round(0) | int) ~ ' today, so wear sunscreen.'] %}
+              {% set ns.s = ns.s + ['UV index peaks at ' ~ (uvmax | round(0) | int(0)) ~ ' today, so wear sunscreen.'] %}
             {% endif %}
             {% for e, n in [('sensor.kleenex_pollen_radar_concord_trees_level', 'trees'),
                             ('sensor.kleenex_pollen_radar_concord_grass_level', 'grass'),
@@ -456,6 +456,21 @@ script:
 # ---------------------------------------------------------------------
 # AUTOMATIONS
 # ---------------------------------------------------------------------
+
+template:
+  - sensor:
+      - name: Feels Like Temperature
+        unique_id: feels_like_temperature
+        unit_of_measurement: "°F"
+        device_class: temperature
+        state_class: measurement
+        icon: mdi:thermometer
+        # No physical weather station: derived from weather.kccr (replaces zombie weathersense entity)
+        availability: "{{ state_attr('weather.kccr', 'apparent_temperature') is number or state_attr('weather.kccr', 'temperature') is number }}"
+        state: >-
+          {% set a = state_attr('weather.kccr', 'apparent_temperature') %}
+          {{ a if a is number else state_attr('weather.kccr', 'temperature') }}
+
 automation:
   # ===== POLLING =====================================================
   - id: weather_poll_nws_5min
@@ -578,7 +593,7 @@ automation:
           title: "Weather change"
           message: >-
             {% set t = state_attr('weather.kccr', 'temperature') %}
-            Conditions near home are now {{ states('weather.kccr') | replace('-', ' ') }}{% if t is number %}, {{ t | round(0) | int }} degrees{% endif %}.
+            Conditions near home are now {{ states('weather.kccr') | replace('-', ' ') }}{% if t is number %}, {{ t | round(0) | int(0) }} degrees{% endif %}.
           category: weather
           severity: info
 
@@ -760,7 +775,8 @@ automation:
     alias: Weather - Heat Alert
     triggers:
       - trigger: numeric_state
-        entity_id: sensor.weathersense_feels_like_temperature
+        entity_id: weather.kccr
+        attribute: apparent_temperature
         above: 95
         for: "00:30:00"
     conditions:
@@ -779,7 +795,7 @@ automation:
         data:
           title: "Heat alert"
           message: >-
-            It feels like {{ states('sensor.weathersense_feels_like_temperature') | float(0) | round(0) | int }}
+            It feels like {{ state_attr('weather.kccr', 'apparent_temperature') | float(0) | round(0) | int(0) }}
             degrees outside. Stay hydrated and keep the bedroom fan on.
           category: weather
           severity: normal
@@ -811,8 +827,8 @@ automation:
         data:
           title: "Open some windows?"
           message: >-
-            It is {{ state_attr('weather.kccr', 'temperature') | round(0) | int }} degrees outside and
-            {{ states('sensor.my_ecobee_temperature') | float(0) | round(0) | int }} inside.
+            It is {{ state_attr('weather.kccr', 'temperature') | round(0) | int(0) }} degrees outside and
+            {{ states('sensor.my_ecobee_temperature') | float(0) | round(0) | int(0) }} inside.
             Opening windows would cool the house.
           category: weather
           severity: info
@@ -848,7 +864,7 @@ automation:
           title: "UV protection window"
           message: >-
             UV is high enough to need sun protection.
-            Today's peak index is {{ states('sensor.openuv_max_uv_index') | float(0) | round(0) | int }}.
+            Today's peak index is {{ states('sensor.openuv_max_uv_index') | float(0) | round(0) | int(0) }}.
           category: weather
           severity: info
 
@@ -877,6 +893,6 @@ automation:
       - action: script.central_notify
         data:
           title: "UV index is very high"
-          message: "The UV index is {{ states('sensor.openuv_current_uv_index') | float(0) | round(0) | int }}. Sunscreen and shade, please."
+          message: "The UV index is {{ states('sensor.openuv_current_uv_index') | float(0) | round(0) | int(0) }}. Sunscreen and shade, please."
           category: weather
           severity: normal

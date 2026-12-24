@@ -234,3 +234,25 @@ automation:
         data:
           value: "{{ now().isoformat() }}"
       - action: script.post_restart_recovery_run_audit
+
+  - id: home_assistant_restart_notification
+    alias: "Home Assistant Restart Notification"
+    mode: single
+    triggers:
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - condition: state
+        entity_id: input_boolean.post_restart_recovery_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.post_restart_recovery_startup_reports
+        state: "on"
+    actions:
+      - delay: "00:02:00"
+      - action: script.central_notify
+        data:
+          title: "Home Assistant restarted"
+          message: "Home Assistant finished starting at {{ now().strftime('%I:%M %p') }}."
+          category: system
+          severity: info

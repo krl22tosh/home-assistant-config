@@ -425,7 +425,7 @@ automation:
     value_template: '{% set ts = as_timestamp(states(''sensor.raven_most_recent_walk''), 0) %}{% set hrs = states(''input_number.pets_raven_walk_overdue_hours'')
       | float(8) %}{{ ts > 0 and ((now().timestamp() - ts) / 3600.0) >= hrs }}'
   - condition: template
-    value_template: '{% set last = state_attr(''automation.pets_doorbell_visitor_and_raven_walk_nudge'', ''last_triggered'')
+    value_template: '{% set last = state_attr(''automation.pets_doorbell_visitor_raven_walk_nudge'', ''last_triggered'')
       %}{{ last is none or (now().timestamp() - as_timestamp(last)) > 1800 }}'
   actions:
   - action: script.central_notify

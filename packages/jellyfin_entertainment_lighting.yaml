@@ -1,85 +1,255 @@
-# /config/packages/jellyfin_entertainment_lighting.yaml
-# Unified Entertainment Lighting:
-#   - input_boolean.home_auto_living_movie (in home_automations_package.yaml) owns Living Room Movie Dim.
-#   - input_boolean.jellyfin_cinema_mode owns Aquarium / ColorCast Cinema Sync (no conflicting room-dim switches).
-
+# Canonical source: aquarium-os repo packages/ (synced 2026-12-24, Batch A debug).
+# Edit in aquarium-os first, then re-sync here; dashboards expect these entity names.
+# Jellyfin playback-aware lighting. Aquarium photoperiod and primary plant lighting
+# are never changed. Only the rear ColorCast accent may receive a very dim blue cue.
 input_boolean:
   jellyfin_cinema_mode:
-    name: Jellyfin Cinema Sync (Aquarium)
+    name: Jellyfin Cinema Mode
     icon: mdi:movie-open
+    initial: false
+  jellyfin_living_room_sync:
+    name: Jellyfin Living Room Lighting Sync
+    icon: mdi:lamps
+    initial: true
   jellyfin_aquarium_accent:
     name: Jellyfin Aquarium Accent
-    icon: mdi:fishbowl-outline
+    icon: mdi:fishbowl
+    initial: false
+  jellyfin_lighting_session_active:
+    name: Jellyfin Lighting Session Active
+    icon: mdi:movie-check
+    initial: false
 
 script:
-  jellyfin_apply_cinema_lighting:
-    alias: Jellyfin - Apply Cinema Lighting
-    mode: restart
+  jellyfin_lighting_enter:
+    alias: Jellyfin — Enter Cinema Lighting
+    icon: mdi:movie-open
+    mode: single
     sequence:
+      - condition: state
+        entity_id: input_boolean.jellyfin_cinema_mode
+        state: "on"
+      - if:
+          - condition: state
+            entity_id: input_boolean.jellyfin_lighting_session_active
+            state: "off"
+        then:
+          - action: scene.create
+            data:
+              scene_id: jellyfin_room_before
+              snapshot_entities:
+                - light.living_room_lights
+          - action: scene.create
+            data:
+              scene_id: jellyfin_aquarium_before
+              snapshot_entities:
+                - light.aquarium_atmosphere
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.jellyfin_lighting_session_active
+      - if:
+          - condition: state
+            entity_id: input_boolean.jellyfin_living_room_sync
+            state: "on"
+        then:
+          - action: light.turn_on
+            target:
+              entity_id: light.living_room_lights
+            data:
+              brightness_pct: 22
+              transition: 8
       - if:
           - condition: state
             entity_id: input_boolean.jellyfin_aquarium_accent
+            state: "on"
+          - condition: state
+            entity_id: switch.aquariumfilter
             state: "on"
         then:
           - action: light.turn_on
             target:
               entity_id: light.aquarium_atmosphere
             data:
-              brightness_pct: 20
-              rgb_color: [20, 90, 210]
-            continue_on_error: true
+              rgb_color: [0, 0, 255]
+              brightness_pct: 3
+              transition: 30
 
-  jellyfin_restore_lighting:
-    alias: Jellyfin - Restore Lighting
-    mode: restart
+  jellyfin_lighting_restore:
+    alias: Jellyfin — Restore Previous Lighting
+    icon: mdi:restore
+    mode: single
     sequence:
-      - action: light.turn_on
+      - condition: state
+        entity_id: input_boolean.jellyfin_lighting_session_active
+        state: "on"
+      - action: scene.turn_on
         target:
-          entity_id: light.aquarium_atmosphere
+          entity_id: scene.jellyfin_room_before
         data:
-          brightness_pct: 65
-        continue_on_error: true
+          transition: 8
+      - action: scene.turn_on
+        target:
+          entity_id: scene.jellyfin_aquarium_before
+        data:
+          transition: 30
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.jellyfin_lighting_session_active
 
 automation:
   - id: jellyfin_cinema_playback_started
-    alias: Jellyfin - Cinema Lighting On
-    mode: restart
+    alias: Jellyfin — Cinema Lighting On
+    description: Save previous states once, then apply enabled room and safe rear-accent cues.
+    mode: single
     triggers:
       - trigger: state
-        entity_id: media_player.shield
+        entity_id: media_player.shield_6
         to: "playing"
     conditions:
       - condition: state
         entity_id: input_boolean.jellyfin_cinema_mode
         state: "on"
     actions:
-      - action: script.jellyfin_apply_cinema_lighting
+      - action: script.jellyfin_lighting_enter
 
   - id: jellyfin_cinema_playback_stopped
-    alias: Jellyfin - Restore Lighting When Playback Stops
-    mode: restart
+    alias: Jellyfin — Restore Lighting When Playback Stops
+    description: Restore saved lighting when playback pauses, ends, or turns off.
+    mode: single
     triggers:
       - trigger: state
-        entity_id: media_player.shield
-        to:
-          - "idle"
-          - "off"
-          - "standby"
-          - "unavailable"
-        for: "00:00:10"
+        entity_id: media_player.shield_6
+        to: "paused"
+      - trigger: state
+        entity_id: media_player.shield_6
+        to: "idle"
+      - trigger: state
+        entity_id: media_player.shield_6
+        to: "off"
+      - trigger: state
+        entity_id: media_player.shield_6
+        to: "unavailable"
     conditions:
       - condition: state
-        entity_id: input_boolean.jellyfin_cinema_mode
+        entity_id: input_boolean.jellyfin_lighting_session_active
         state: "on"
     actions:
-      - action: script.jellyfin_restore_lighting
+      - action: script.jellyfin_lighting_restore
 
   - id: jellyfin_cinema_master_disabled
-    alias: Jellyfin - Restore When Cinema Mode Is Disabled
-    mode: restart
+    alias: Jellyfin — Restore When Cinema Mode Is Disabled
+    mode: single
     triggers:
       - trigger: state
         entity_id: input_boolean.jellyfin_cinema_mode
         to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.jellyfin_lighting_session_active
+        state: "on"
     actions:
-      - action: script.jellyfin_restore_lighting
+      - action: script.jellyfin_lighting_restore
+
+  - id: jellyfin_room_sync_disabled
+    alias: Jellyfin — Restore Room When Room Sync Is Disabled
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.jellyfin_living_room_sync
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.jellyfin_lighting_session_active
+        state: "on"
+    actions:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.jellyfin_room_before
+        data:
+          transition: 8
+
+  - id: jellyfin_aquarium_accent_disabled
+    alias: Jellyfin — Restore Aquarium Accent When Disabled
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.jellyfin_aquarium_accent
+        to: "off"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.jellyfin_lighting_session_active
+        state: "on"
+    actions:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.jellyfin_aquarium_before
+        data:
+          transition: 30
+
+  - id: jellyfin_cinema_enabled_during_playback
+    alias: Jellyfin — Apply Cinema Lighting When Enabled During Playback
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.jellyfin_cinema_mode
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: media_player.shield_6
+        state: "playing"
+    actions:
+      - action: script.jellyfin_lighting_enter
+
+  - id: jellyfin_room_sync_enabled_during_playback
+    alias: Jellyfin — Apply Room Dim When Room Sync Is Enabled
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.jellyfin_living_room_sync
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.jellyfin_cinema_mode
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.jellyfin_lighting_session_active
+        state: "on"
+      - condition: state
+        entity_id: media_player.shield_6
+        state: "playing"
+    actions:
+      - action: light.turn_on
+        target:
+          entity_id: light.living_room_lights
+        data:
+          brightness_pct: 22
+          transition: 8
+
+  - id: jellyfin_aquarium_accent_enabled_during_playback
+    alias: Jellyfin — Apply Optional Aquarium Accent When Enabled
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.jellyfin_aquarium_accent
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.jellyfin_cinema_mode
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.jellyfin_lighting_session_active
+        state: "on"
+      - condition: state
+        entity_id: media_player.shield_6
+        state: "playing"
+      - condition: state
+        entity_id: switch.aquariumfilter
+        state: "on"
+    actions:
+      - action: light.turn_on
+        target:
+          entity_id: light.aquarium_atmosphere
+        data:
+          rgb_color: [0, 0, 255]
+          brightness_pct: 3
+          transition: 30

@@ -530,7 +530,7 @@ script:
           state: 'on'
         - condition: template
           value_template: '{{ repeat.index <= (states(''input_number.scene_party_minutes'')
-            | int(60) * 60 / 8) | int }}'
+            | int(60) * 60 / 8) | int(0) }}'
         sequence:
         - action: light.turn_on
           target:

@@ -396,7 +396,7 @@ script:
                 'News anchor': 'like an enthusiastic TV news anchor',
                 'Pirate': 'like a cheerful pirate',
                 'Sarcastic butler': 'like a dry, sarcastic English butler'}.get(style, 'friendly') }}
-          limit: "{{ ((original | length) * 1.5) | int + 60 }}"
+          limit: "{{ ((original | length) * 1.5) | int(0) + 60 }}"
       - action: conversation.process
         data:
           agent_id: "{{ states('input_text.central_notify_ai_agent') if states('input_text.central_notify_ai_agent') not in ['', 'unknown', 'unavailable', 'none'] else 'conversation.llama3_2_3b' }}"

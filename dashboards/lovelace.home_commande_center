@@ -127,13 +127,13 @@
                   "title": "Package Automations",
                   "show_header_toggle": false,
                   "entities": [
-                    "automation.home_auto_outdoor_lights_on_at_sunset",
-                    "automation.home_auto_outdoor_lights_off_at_set_time",
+                    "automation.home_auto_hallway_clock_lights_on_at_sunset",
+                    "automation.home_auto_hallway_clock_lights_off_at_set_time",
                     "automation.home_auto_arrival_lights",
                     "automation.home_auto_living_room_lights_on_when_occupied",
                     "automation.home_auto_living_room_lights_off_when_empty",
-                    "automation.home_auto_dim_living_room_when_shield_plays",
-                    "automation.home_auto_restore_living_room_after_shield_stops",
+                    "automation.home_auto_living_room_lighting_for_what_is_playing",
+                    "automation.home_auto_restore_living_room_after_playback_stops",
                     "automation.home_auto_bedroom_light_on_when_occupied",
                     "automation.home_auto_bedroom_light_off_when_empty",
                     "automation.home_auto_bedroom_fan_on_when_warm_and_occupied",
@@ -821,10 +821,10 @@
                       "entity": "automation.arrival_enable_alexa_general_alerts_after_startup"
                     },
                     {
-                      "entity": "automation.home_auto_outdoor_lights_on_at_sunset"
+                      "entity": "automation.home_auto_hallway_clock_lights_on_at_sunset"
                     },
                     {
-                      "entity": "automation.home_auto_outdoor_lights_on_at_sunset"
+                      "entity": "automation.home_auto_hallway_clock_lights_on_at_sunset"
                     },
                     {
                       "entity": "automation.home_auto_arrival_lights"
@@ -836,10 +836,10 @@
                       "entity": "automation.home_auto_living_room_lights_off_when_empty"
                     },
                     {
-                      "entity": "automation.home_auto_dim_living_room_when_shield_plays"
+                      "entity": "automation.home_auto_living_room_lighting_for_what_is_playing"
                     },
                     {
-                      "entity": "automation.home_auto_restore_living_room_after_shield_stops"
+                      "entity": "automation.home_auto_restore_living_room_after_playback_stops"
                     },
                     {
                       "entity": "automation.home_auto_bedroom_light_on_when_occupied"

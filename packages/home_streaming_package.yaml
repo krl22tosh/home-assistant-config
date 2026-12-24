@@ -52,7 +52,7 @@ rest:
   - name: DirectCast Status
     unique_id: directcast_status_v2
     icon: mdi:television-classic
-    value_template: "{% if value_json.activeIptvRelays | default(0) | int > 0 %}\n\
+    value_template: "{% if value_json.activeIptvRelays | default(0) | int(0) > 0 %}\n\
       \  playing\n{% else %}\n  idle\n{% endif %}"
     json_attributes:
     - version
@@ -295,7 +295,7 @@ script:
     - if:
       - condition: template
         value_template: '{{ dc_tune is not defined or (dc_tune.status | default(0)
-          | int) != 200 }}'
+          | int(0)) != 200 }}'
       then:
       - variables:
           tune_error: '{%- if dc_tune is not defined -%}no response from Jellyfin{%-

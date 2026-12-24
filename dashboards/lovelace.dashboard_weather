@@ -100,7 +100,7 @@
                 },
                 {
                   "type": "tile",
-                  "entity": "sensor.weathersense_feels_like_temperature",
+                  "entity": "sensor.feels_like_temperature",
                   "name": "Feels Like",
                   "color": "cyan"
                 },
@@ -172,7 +172,7 @@
                   "hours_to_show": 24,
                   "entities": [
                     {
-                      "entity": "sensor.weathersense_feels_like_temperature",
+                      "entity": "sensor.feels_like_temperature",
                       "name": "Outside"
                     },
                     {

@@ -621,7 +621,7 @@
                   "title": "Active Automations (from your entity list)",
                   "show_header_toggle": false,
                   "entities": [
-                    "automation.aquarium_care_restore_filter_when_feeding_timer_finishes",
+                    "automation.aquarium_care_feeding_filter_restore_watchdog",
                     "automation.aquarium_care_recurring_maintenance_reminders",
                     "automation.aquarium_care_restore_filter_after_ha_restart",
                     "automation.aquarium_care_vacation_daily_check",

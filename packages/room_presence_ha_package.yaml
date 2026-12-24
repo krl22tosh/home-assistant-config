@@ -41,7 +41,7 @@ template:
           {% set bed = states('sensor.bedroom_bluetooth_proxy_2_room_karl_phone_rssi') | float(-127) %}
           {% set liv = states('sensor.living_room_lv_ble_proxy_room_karl_phone_rssi') | float(-127) %}
           {% set wifi = states('sensor.phone_1_wi_fi_connection') %}
-          {% set wo = states.sensor.phone_1_wi_fi_connection %}
+          {% set wo = states['sensor.phone_1_wi_fi_connection'] %}
           {% set gps = states('device_tracker.phone_1') %}
           {% set fresh = wo is not none and wo.last_reported is not none
                          and (now() - wo.last_reported).total_seconds() < (states('input_number.presence_wifi_stale_minutes') | float(60)) * 60 %}
@@ -65,7 +65,7 @@ template:
           source: >-
             {% set bed_p = is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_karl_phone_presence', 'on') %}
             {% set liv_p = is_state('binary_sensor.living_room_lv_ble_proxy_room_karl_phone_presence', 'on') %}
-            {% set wo = states.sensor.phone_1_wi_fi_connection %}
+            {% set wo = states['sensor.phone_1_wi_fi_connection'] %}
             {% set age = ((now() - wo.last_reported).total_seconds() / 60) if wo is not none and wo.last_reported is not none else 99999 %}
             {% set fresh = age < (states('input_number.presence_wifi_stale_minutes') | float(60)) %}
             {% if bed_p or liv_p %}bluetooth
@@ -76,8 +76,8 @@ template:
           wifi_state: "{{ states('sensor.phone_1_wi_fi_connection') }}"
           gps_state: "{{ states('device_tracker.phone_1') }}"
           wifi_reported_minutes_ago: >-
-            {% set wo = states.sensor.phone_1_wi_fi_connection %}
-            {{ ((now() - wo.last_reported).total_seconds() / 60) | round(0) | int if wo is not none and wo.last_reported is not none else none }}
+            {% set wo = states['sensor.phone_1_wi_fi_connection'] %}
+            {{ ((now() - wo.last_reported).total_seconds() / 60) | round(0) | int(0) if wo is not none and wo.last_reported is not none else none }}
           ble_bedroom: "{{ states('binary_sensor.bedroom_bluetooth_proxy_2_room_karl_phone_presence') }}"
           ble_living_room: "{{ states('binary_sensor.living_room_lv_ble_proxy_room_karl_phone_presence') }}"
 
@@ -120,7 +120,7 @@ template:
           {% set bed = states('sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_rssi') | float(-127) %}
           {% set liv = states('sensor.living_room_lv_ble_proxy_room_tascha_phone_rssi') | float(-127) %}
           {% set wifi = states('sensor.phone_2_wi_fi_connection') %}
-          {% set wo = states.sensor.phone_2_wi_fi_connection %}
+          {% set wo = states['sensor.phone_2_wi_fi_connection'] %}
           {% set gps = states('device_tracker.phone_2') %}
           {% set fresh = wo is not none and wo.last_reported is not none
                          and (now() - wo.last_reported).total_seconds() < (states('input_number.presence_wifi_stale_minutes') | float(60)) * 60 %}
@@ -144,7 +144,7 @@ template:
           source: >-
             {% set bed_p = is_state('binary_sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_presence', 'on') %}
             {% set liv_p = is_state('binary_sensor.living_room_lv_ble_proxy_room_tascha_phone_presence', 'on') %}
-            {% set wo = states.sensor.phone_2_wi_fi_connection %}
+            {% set wo = states['sensor.phone_2_wi_fi_connection'] %}
             {% set age = ((now() - wo.last_reported).total_seconds() / 60) if wo is not none and wo.last_reported is not none else 99999 %}
             {% set fresh = age < (states('input_number.presence_wifi_stale_minutes') | float(60)) %}
             {% if bed_p or liv_p %}bluetooth
@@ -155,8 +155,8 @@ template:
           wifi_state: "{{ states('sensor.phone_2_wi_fi_connection') }}"
           gps_state: "{{ states('device_tracker.phone_2') }}"
           wifi_reported_minutes_ago: >-
-            {% set wo = states.sensor.phone_2_wi_fi_connection %}
-            {{ ((now() - wo.last_reported).total_seconds() / 60) | round(0) | int if wo is not none and wo.last_reported is not none else none }}
+            {% set wo = states['sensor.phone_2_wi_fi_connection'] %}
+            {{ ((now() - wo.last_reported).total_seconds() / 60) | round(0) | int(0) if wo is not none and wo.last_reported is not none else none }}
           ble_bedroom: "{{ states('binary_sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_presence') }}"
           ble_living_room: "{{ states('binary_sensor.living_room_lv_ble_proxy_room_tascha_phone_presence') }}"
 
