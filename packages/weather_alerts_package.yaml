@@ -120,7 +120,8 @@ input_text:
 # State = event name ("No alert" when the slot is empty).
 # ---------------------------------------------------------------------
 rest:
-  - resource: "https://api.weather.gov/alerts/active?point=YOUR_LATITUDE,YOUR_LONGITUDE&status=actual"
+  - resource_template: >-
+      https://api.weather.gov/alerts/active?point={{ state_attr('zone.home', 'latitude') }},{{ state_attr('zone.home', 'longitude') }}&status=actual
     scan_interval: 300
     timeout: 20
     headers:
@@ -164,7 +165,7 @@ rest:
   # (Notifications still use the M3.0+ check in script.weather_poll_usgs.)
   #   sensor.quake_count, sensor.quake_1 ... sensor.quake_3 (newest first)
   - resource_template: >-
-      https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=YOUR_LATITUDE&longitude=YOUR_LONGITUDE&maxradiuskm=150&minmagnitude=2.5&orderby=time&limit=5&starttime={{ (utcnow() - timedelta(days=7)).strftime('%Y-%m-%dT%H:%M:%S') }}
+      https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude={{ state_attr('zone.home', 'latitude') }}&longitude={{ state_attr('zone.home', 'longitude') }}&maxradiuskm=150&minmagnitude=2.5&orderby=time&limit=5&starttime={{ (utcnow() - timedelta(days=7)).strftime('%Y-%m-%dT%H:%M:%S') }}
     scan_interval: 300
     timeout: 20
     headers:
@@ -197,11 +198,12 @@ rest:
         json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
 
 # ---------------------------------------------------------------------
-# REST COMMANDS (home coordinates from your KCCR weather entity)
+# REST COMMANDS (home coordinates from zone.home; set your home zone location)
 # ---------------------------------------------------------------------
 rest_command:
   weather_nws_alerts:
-    url: "https://api.weather.gov/alerts/active?point=YOUR_LATITUDE,YOUR_LONGITUDE&status=actual"
+    url: >-
+      https://api.weather.gov/alerts/active?point={{ state_attr('zone.home', 'latitude') }},{{ state_attr('zone.home', 'longitude') }}&status=actual
     method: get
     headers:
       user-agent: "HomeAssistant-HomeWeatherAlerts"
@@ -210,7 +212,7 @@ rest_command:
 
   weather_usgs_quakes:
     url: >-
-      https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=YOUR_LATITUDE&longitude=YOUR_LONGITUDE&maxradiuskm=150&minmagnitude=3.0&orderby=time&limit=10&starttime={{ (utcnow() - timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:%S') }}
+      https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude={{ state_attr('zone.home', 'latitude') }}&longitude={{ state_attr('zone.home', 'longitude') }}&maxradiuskm=150&minmagnitude=3.0&orderby=time&limit=10&starttime={{ (utcnow() - timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:%S') }}
     method: get
     headers:
       user-agent: "HomeAssistant-HomeWeatherAlerts"
@@ -673,8 +675,8 @@ automation:
     triggers:
       - trigger: template
         value_template: >-
-          {% set lat1 = YOUR_LATITUDE %}
-          {% set lon1 = YOUR_LONGITUDE %}
+          {% set lat1 = state_attr('zone.home', 'latitude') | float(0) %}
+          {% set lon1 = state_attr('zone.home', 'longitude') | float(0) %}
           {% set lat2 = state_attr('sensor.iss', 'latitude') | float(0) %}
           {% set lon2 = state_attr('sensor.iss', 'longitude') | float(0) %}
           {% set r = pi / 180 %}

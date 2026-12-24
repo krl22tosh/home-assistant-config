@@ -2,7 +2,7 @@ input_text:
   jellyfin_server_url:
     name: Jellyfin Server URL
     max: 100
-    initial: http://192.168.1.182:8096
+    initial: !secret jellyfin_server_url
   jellyfin_api_key:
     name: Jellyfin API Key
     max: 100
@@ -366,7 +366,7 @@ automation:
   max: 10
   triggers:
   - trigger: webhook
-    webhook_id: YOUR_DIRECTCAST_WEBHOOK_ID
+    webhook_id: !secret directcast_webhook_id
     allowed_methods:
     - POST
     local_only: true
