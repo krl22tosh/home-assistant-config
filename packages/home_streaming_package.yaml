@@ -7,11 +7,19 @@ input_text:
     name: Jellyfin API Key
     max: 100
     mode: password
-    initial: d9219208894b41f4b90989381d705e86
+    initial: ''
   directcast_last_event:
     name: DirectCastTV Last Event
     max: 255
     initial: None yet
+  streaming_channel_number:
+    name: Streaming Channel Number
+    max: 12
+    initial: '879'
+  streaming_channel_name:
+    name: Streaming Channel Name
+    max: 100
+    initial: STARFALL — Galactic Network
 input_boolean:
   streaming_monitor:
     name: DirectCastTV Alerts
@@ -67,6 +75,21 @@ rest:
     - iptvSources
     - virtualChannels
     - activeSessions
+- resource_template: "{{ states('input_text.jellyfin_server_url') }}/LiveTv/Channels?Limit=1000&EnableUserData=false"
+  scan_interval: 120
+  timeout: 20
+  headers:
+    Authorization: 'MediaBrowser Token="{{ states("input_text.jellyfin_api_key") | trim }}"'
+    X-Emby-Token: "{{ states('input_text.jellyfin_api_key') | trim }}"
+  sensor:
+  - name: Jellyfin Live TV Channels
+    unique_id: jellyfin_live_tv_channels_v1
+    icon: mdi:television-classic
+    value_template: "{{ value_json.TotalRecordCount | default(value_json.Items | default([]) | count) }}"
+    json_attributes:
+    - Items
+    - TotalRecordCount
+
 template:
 - binary_sensor:
   - name: DirectCast Online
