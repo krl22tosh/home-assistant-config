@@ -1,0 +1,67 @@
+# Muse Bridge -> phone (glasses mirror) notification leg.
+#
+# Flow: Muse Bridge alert rules / muse_bridge.send_alert POST JSON to the
+# bridge webhook URL. Point that URL back at Home Assistant's own webhook
+# endpoint (https://<HA host>/api/webhook/<muse_bridge_webhook_id>) and
+# this automation turns the POST into a phone notification, which the
+# glasses mirror. The email leg to Muse keeps running independently.
+#
+# Payload (from Ha_muse_bridge summary.alert_payload):
+#   {"type": "alert", "title": ..., "message": ...,
+#    "priority": "low|normal|high|urgent", "source": ...}
+# "ask" payloads also POST to the webhook; they are ignored here so
+# questions do not echo back as phone notifications.
+#
+# Requires secrets.yaml keys: muse_bridge_webhook_id (random 32+ chars,
+# see secrets.example.yaml) and notify_phone_1_service.
+
+automation:
+  - id: muse_bridge_phone_alert
+    alias: Muse Bridge - Phone Alert (glasses mirror)
+    description: >-
+      Receives Muse Bridge alert webhook POSTs and notifies Karl's phone
+      so the glasses mirror the alert.
+    mode: queued
+    max: 10
+    triggers:
+      - trigger: webhook
+        webhook_id: !secret muse_bridge_webhook_id
+        allowed_methods:
+          - POST
+        local_only: false
+    conditions:
+      - condition: template
+        value_template: >-
+          {{ (trigger.json.type | default('alert')) == 'alert' }}
+    actions:
+      - variables:
+          alert_title: >-
+            {{ trigger.json.title | default('Muse Bridge alert') }}
+          alert_message: >-
+            {{ trigger.json.message | default('') }}
+          alert_priority: >-
+            {{ (trigger.json.priority | default('normal')) | lower }}
+          alert_source: >-
+            {{ trigger.json.source | default('home_assistant') }}
+      - action: script.central_notify_log_event
+        continue_on_error: true
+        data:
+          entry: >-
+            {{ now().strftime('%m-%d %H:%M') }} MUSE_BRIDGE
+            {{ alert_priority | upper }} {{ alert_source }}:
+            {{ alert_title }}
+      - action: !secret notify_phone_1_service
+        continue_on_error: true
+        data:
+          title: "{{ alert_title }}"
+          message: "{{ alert_message }}"
+          data:
+            tag: muse_bridge
+            channel: Muse Bridge
+            importance: >-
+              {{ 'high' if alert_priority in ['high', 'urgent']
+                 else 'default' }}
+            ttl: 0
+            priority: >-
+              {{ 'high' if alert_priority in ['high', 'urgent']
+                 else 'normal' }}
