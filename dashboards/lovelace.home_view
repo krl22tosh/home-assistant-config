@@ -669,7 +669,7 @@
                 },
                 {
                   "type": "picture-glance",
-                  "title": "Back door",
+                  "title": "Doorbell",
                   "camera_image": "camera.door_bell_2",
                   "camera_view": "auto",
                   "entities": [
