@@ -65,7 +65,7 @@
                         "entity": "sensor.my_ecobee_temperature",
                         "icon": "mdi:thermometer",
                         "icon_color": "cyan",
-                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
                       }
                     }
                   ]
@@ -1158,6 +1158,141 @@
                       "name": "Disco Pulse",
                       "icon": "mdi:mirror-ball",
                       "color": "amber",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Dynamic Scenes v2",
+                  "heading_style": "title",
+                  "icon": "mdi:shimmer"
+                },
+                {
+                  "type": "entities",
+                  "entities": [
+                    "input_select.dynamic_scene_active",
+                    "input_number.dynamic_scene_minutes"
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_aurora_drift",
+                      "name": "Aurora Drift",
+                      "icon": "mdi:aurora",
+                      "color": "teal",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_sunset_drift",
+                      "name": "Sunset Drift",
+                      "icon": "mdi:weather-sunset",
+                      "color": "deep-orange",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_ocean_pulse",
+                      "name": "Ocean Pulse",
+                      "icon": "mdi:waves",
+                      "color": "blue",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_ember_flicker",
+                      "name": "Ember Flicker",
+                      "icon": "mdi:fire",
+                      "color": "orange",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_rainbow_slow",
+                      "name": "Rainbow Slow",
+                      "icon": "mdi:rainbow",
+                      "color": "pink",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_thunderstorm_glow",
+                      "name": "Thunderstorm Glow",
+                      "icon": "mdi:weather-lightning",
+                      "color": "indigo",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_movie_glow",
+                      "name": "Movie Glow",
+                      "icon": "mdi:movie-open",
+                      "color": "purple",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_focus_breathe",
+                      "name": "Focus Breathe",
+                      "icon": "mdi:meditation",
+                      "color": "amber",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_party_pulse",
+                      "name": "Party Pulse",
+                      "icon": "mdi:party-popper",
+                      "color": "pink",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_night_sky",
+                      "name": "Night Sky",
+                      "icon": "mdi:star-shooting",
+                      "color": "deep-purple",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_scene_stop",
+                      "name": "Stop Dynamic",
+                      "icon": "mdi:stop-circle-outline",
+                      "color": "red",
                       "tap_action": {
                         "action": "toggle"
                       }
