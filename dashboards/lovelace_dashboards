@@ -5,29 +5,355 @@
   "data": {
     "items": [
       {
-        "id": "dashboard_map",
-        "show_in_sidebar": true,
-        "title": "Map",
+        "id": "dashboard_daily",
         "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Daily",
+        "url_path": "dashboard-daily",
         "mode": "storage",
-        "url_path": "dashboard-map"
+        "icon": "mdi:view-dashboard"
       },
       {
-        "id": "dashboard_ipad",
+        "id": "home_view",
         "require_admin": false,
         "show_in_sidebar": true,
-        "title": "ipad",
-        "url_path": "dashboard-ipad",
+        "icon": "mdi:home",
+        "title": "Home",
+        "url_path": "home-view",
         "mode": "storage"
+      },
+      {
+        "id": "dashboard_phones",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Phones",
+        "url_path": "dashboard-phones",
+        "mode": "storage",
+        "icon": "mdi:cellphone"
+      },
+      {
+        "id": "dashboard_pets",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "icon": "mdi:dog",
+        "title": "Pets",
+        "url_path": "dashboard-pets",
+        "mode": "storage"
+      },
+      {
+        "id": "dashboard_weather",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Weather",
+        "url_path": "dashboard-weather",
+        "mode": "storage",
+        "icon": "mdi:weather-partly-cloudy"
+      },
+      {
+        "id": "dashboard_climate",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Climate",
+        "url_path": "dashboard-climate",
+        "mode": "storage",
+        "icon": "mdi:thermostat"
+      },
+      {
+        "id": "dashboard_appliances",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Appliances",
+        "url_path": "dashboard-appliances",
+        "mode": "storage",
+        "icon": "mdi:washing-machine"
       },
       {
         "id": "dashboard_aquarium",
         "require_admin": false,
         "show_in_sidebar": true,
         "icon": "mdi:fish",
-        "title": "aquarium",
+        "title": "Aquarium",
         "url_path": "dashboard-aquarium",
         "mode": "storage"
+      },
+      {
+        "id": "tank_care",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Tank Care",
+        "url_path": "tank-care",
+        "mode": "storage",
+        "icon": "mdi:water-check"
+      },
+      {
+        "id": "tank_ai",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Tank AI",
+        "url_path": "tank-ai",
+        "mode": "storage",
+        "icon": "mdi:fishbowl"
+      },
+      {
+        "id": "security_center_2",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Security",
+        "url_path": "security-center-2",
+        "mode": "storage",
+        "icon": "mdi:shield-home"
+      },
+      {
+        "id": "dashboard_doorbell",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Doorbell",
+        "url_path": "dashboard-doorbell",
+        "mode": "storage",
+        "icon": "mdi:doorbell-video"
+      },
+      {
+        "id": "dashboard_entertainment",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "icon": "mdi:television-play",
+        "title": "Entertainment",
+        "url_path": "dashboard-entertainment",
+        "mode": "storage"
+      },
+      {
+        "id": "dashboard_sports",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "icon": "mdi:tennis-ball",
+        "title": "Sports",
+        "url_path": "dashboard-sports",
+        "mode": "storage"
+      },
+      {
+        "id": "dashboard_map",
+        "show_in_sidebar": true,
+        "title": "Map",
+        "require_admin": false,
+        "mode": "storage",
+        "url_path": "dashboard-map",
+        "icon": "mdi:map"
+      },
+      {
+        "id": "dashboard_arrival",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Arrival",
+        "url_path": "dashboard-arrival",
+        "mode": "storage",
+        "icon": "mdi:home-import-outline"
+      },
+      {
+        "id": "dashboard_notifications",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Notifications",
+        "url_path": "dashboard-notifications",
+        "mode": "storage",
+        "icon": "mdi:bell"
+      },
+      {
+        "id": "dashboard_journal",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Journal",
+        "url_path": "dashboard-journal",
+        "mode": "storage",
+        "icon": "mdi:book-open-variant"
+      },
+      {
+        "id": "dashboard_insights",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Insights",
+        "url_path": "dashboard-insights",
+        "mode": "storage",
+        "icon": "mdi:chart-line"
+      },
+      {
+        "id": "circadian_lighting",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Circadian Lighting",
+        "url_path": "circadian-lighting",
+        "mode": "storage",
+        "icon": "mdi:theme-light-dark"
+      },
+      {
+        "id": "power_saving",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Power Saving",
+        "url_path": "power-saving",
+        "mode": "storage",
+        "icon": "mdi:leaf"
+      },
+      {
+        "id": "dashboard_maintenance",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Maintenance",
+        "url_path": "dashboard-maintenance",
+        "mode": "storage",
+        "icon": "mdi:wrench"
+      },
+      {
+        "id": "automation_main",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Automations",
+        "url_path": "automation-main",
+        "mode": "storage",
+        "icon": "mdi:robot"
+      },
+      {
+        "id": "cal_automation",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Calendar",
+        "url_path": "cal-automation",
+        "mode": "storage",
+        "icon": "mdi:calendar"
+      },
+      {
+        "id": "dashboard_ble",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Presence / BLE",
+        "url_path": "dashboard-ble",
+        "mode": "storage",
+        "icon": "mdi:bluetooth"
+      },
+      {
+        "id": "dashboard_commande",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Command Center",
+        "url_path": "dashboard-commande",
+        "mode": "storage",
+        "icon": "mdi:monitor-dashboard"
+      },
+      {
+        "id": "dashboard_server",
+        "require_admin": true,
+        "show_in_sidebar": true,
+        "icon": "mdi:server",
+        "title": "Server",
+        "url_path": "dashboard-server",
+        "mode": "storage"
+      },
+      {
+        "id": "dashboard_restart",
+        "require_admin": true,
+        "show_in_sidebar": true,
+        "title": "Restart",
+        "url_path": "dashboard-restart",
+        "mode": "storage",
+        "icon": "mdi:restart"
+      },
+      {
+        "id": "home_scenes",
+        "require_admin": false,
+        "show_in_sidebar": false,
+        "title": "Home Scenes (merged into Home)",
+        "url_path": "home-scenes",
+        "mode": "storage",
+        "icon": "mdi:palette"
+      },
+      {
+        "id": "dashboard_routines",
+        "require_admin": false,
+        "show_in_sidebar": false,
+        "title": "Routines (merged into Home)",
+        "url_path": "dashboard-routines",
+        "mode": "storage",
+        "icon": "mdi:play-box-multiple"
+      },
+      {
+        "id": "dashboard_tank",
+        "require_admin": false,
+        "show_in_sidebar": false,
+        "title": "Tank (duplicate of Aquarium)",
+        "url_path": "dashboard-tank",
+        "mode": "storage",
+        "icon": "mdi:fish"
+      },
+      {
+        "id": "home_commande_center",
+        "require_admin": false,
+        "show_in_sidebar": false,
+        "title": "Command Center (duplicate)",
+        "url_path": "home-commande-center",
+        "mode": "storage",
+        "icon": "mdi:monitor-dashboard"
+      },
+      {
+        "id": "security_center",
+        "require_admin": false,
+        "show_in_sidebar": false,
+        "title": "Security Center (old)",
+        "url_path": "security-center",
+        "mode": "storage",
+        "icon": "mdi:shield-home"
+      },
+      {
+        "id": "dashboard_security",
+        "require_admin": false,
+        "show_in_sidebar": false,
+        "title": "Security (stub)",
+        "url_path": "dashboard-security",
+        "mode": "storage",
+        "icon": "mdi:shield"
+      },
+      {
+        "id": "a_i_security",
+        "require_admin": false,
+        "show_in_sidebar": false,
+        "title": "AI Security",
+        "url_path": "a-i-security",
+        "mode": "storage",
+        "icon": "mdi:cctv"
+      },
+      {
+        "id": "dashboard_ipad",
+        "require_admin": false,
+        "show_in_sidebar": false,
+        "title": "iPad Wall Panel",
+        "url_path": "dashboard-ipad",
+        "mode": "storage",
+        "icon": "mdi:tablet"
+      },
+      {
+        "id": "dashboard_test",
+        "require_admin": true,
+        "show_in_sidebar": false,
+        "title": "Restart (test)",
+        "url_path": "dashboard-test",
+        "mode": "storage",
+        "icon": "mdi:flask"
+      },
+      {
+        "id": "dashboard_test_2",
+        "require_admin": true,
+        "show_in_sidebar": false,
+        "title": "Daily (test copy)",
+        "url_path": "dashboard-test-2",
+        "mode": "storage",
+        "icon": "mdi:flask"
+      },
+      {
+        "id": "test_2",
+        "require_admin": true,
+        "show_in_sidebar": false,
+        "title": "Test 2",
+        "url_path": "test-2",
+        "mode": "storage",
+        "icon": "mdi:flask"
       },
       {
         "id": "grocery",
@@ -46,299 +372,6 @@
         "require_admin": true,
         "mode": "storage",
         "url_path": "grocery-admin"
-      },
-      {
-        "id": "a_i_security",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "A.I security",
-        "url_path": "a-i-security",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_notifications",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "notifications",
-        "url_path": "dashboard-notifications",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_test",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "Restart",
-        "url_path": "dashboard-test",
-        "mode": "storage"
-      },
-      {
-        "id": "test_2",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "test 2",
-        "url_path": "test-2",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_ble",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "Ble",
-        "url_path": "dashboard-ble",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_weather",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "Weather ",
-        "url_path": "dashboard-weather",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_sports",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "icon": "mdi:tennis-ball",
-        "title": "Sports",
-        "url_path": "dashboard-sports",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_entertainment",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "icon": "hue:lightstrip-tv",
-        "title": "Entertainment ",
-        "url_path": "dashboard-entertainment",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_server",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "icon": "selfhst:codeproject-ai-server",
-        "title": "Server",
-        "url_path": "dashboard-server",
-        "mode": "storage"
-      },
-      {
-        "id": "home_view",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "icon": "mdi:home-circle",
-        "title": "home view",
-        "url_path": "home-view",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_test_2",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "Test",
-        "url_path": "dashboard-test-2",
-        "mode": "storage"
-      },
-      {
-        "id": "home_scenes",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "Home scenes",
-        "url_path": "home-scenes",
-        "mode": "storage"
-      },
-      {
-        "id": "home_commande_center",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "home commande center",
-        "url_path": "home-commande-center",
-        "mode": "storage"
-      },
-      {
-        "id": "security_center",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "security center",
-        "url_path": "security-center",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_pets",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "icon": "mdi:dog",
-        "title": "pets",
-        "url_path": "dashboard-pets",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_tank",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "tank",
-        "url_path": "dashboard-tank",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_daily",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "daily",
-        "url_path": "dashboard-daily",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_commande",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "commande",
-        "url_path": "dashboard-commande",
-        "mode": "storage"
-      },
-      {
-        "id": "tank_ai",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "tank ai",
-        "url_path": "tank-ai",
-        "mode": "storage"
-      },
-      {
-        "id": "tank_care",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "tank care",
-        "url_path": "tank-care",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_appliances",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "appliances",
-        "url_path": "dashboard-appliances",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_arrival",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "arrival ",
-        "url_path": "dashboard-arrival",
-        "mode": "storage"
-      },
-      {
-        "id": "automation_main",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "automation main",
-        "url_path": "automation-main",
-        "mode": "storage"
-      },
-      {
-        "id": "cal_automation",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "cal automation",
-        "url_path": "cal-automation",
-        "mode": "storage"
-      },
-      {
-        "id": "circadian_lighting",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "circadian lighting",
-        "url_path": "circadian-lighting",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_climate",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "climate",
-        "url_path": "dashboard-climate",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_doorbell",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "doorbell",
-        "url_path": "dashboard-doorbell",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_insights",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "insights",
-        "url_path": "dashboard-insights",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_journal",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "journal ",
-        "url_path": "dashboard-journal",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_maintenance",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "maintenance ",
-        "url_path": "dashboard-maintenance",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_phones",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "phones",
-        "url_path": "dashboard-phones",
-        "mode": "storage"
-      },
-      {
-        "id": "power_saving",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "power saving",
-        "url_path": "power-saving",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_security",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "security",
-        "url_path": "dashboard-security",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_restart",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "restart",
-        "url_path": "dashboard-restart",
-        "mode": "storage"
-      },
-      {
-        "id": "security_center_2",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "security center",
-        "url_path": "security-center-2",
-        "mode": "storage"
-      },
-      {
-        "id": "dashboard_routines",
-        "require_admin": false,
-        "show_in_sidebar": true,
-        "title": "routines",
-        "url_path": "dashboard-routines",
-        "mode": "storage"
       }
     ]
   }
