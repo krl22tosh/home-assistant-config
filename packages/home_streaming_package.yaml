@@ -67,10 +67,11 @@ rest:
     # intentionally NOT stored as attributes (recorder/state bloat every 30s;
     # nothing in packages/dashboards reads them). Counts only:
     json_attributes_template: >-
-      {{ {'iptv_source_count': value_json.iptvSources | default([]) | count,
-          'virtual_channel_count': value_json.virtualChannels | default([]) | count,
-          'active_session_count': value_json.activeSessions | default([]) | count,
-          'active_relay_count': value_json.activeRelays | default([]) | count} }}
+      {% set vj = value_json | default({}, true) %}
+      {{ {'iptv_source_count': vj.iptvSources | default([]) | count,
+          'virtual_channel_count': vj.virtualChannels | default([]) | count,
+          'active_session_count': vj.activeSessions | default([]) | count,
+          'active_relay_count': vj.activeRelays | default([]) | count} }}
 - resource_template: "{{ states('input_text.jellyfin_server_url') }}/LiveTv/Channels?Limit=1000&EnableUserData=false"
   scan_interval: 120
   timeout: 20
@@ -81,19 +82,20 @@ rest:
   - name: Jellyfin Live TV Channels
     unique_id: jellyfin_live_tv_channels_v1
     icon: mdi:television-classic
-    value_template: "{{ value_json.TotalRecordCount | default(value_json.Items | default([]) | count) }}"
+    value_template: "{{ (value_json | default({}, true)).TotalRecordCount | default((value_json | default({}, true)).Items | default([]) | count) }}"
     # Slim channel list only (number/name/type). The full Items objects were
     # stored wholesale in state+recorder; the entertainment dashboard table
     # is the only consumer and needs just these three fields.
     json_attributes_template: >-
+      {% set vj = value_json | default({}, true) %}
       {% set ns = namespace(channels=[]) %}
-      {% for ch in value_json.Items | default([]) %}
+      {% for ch in vj.Items | default([]) %}
         {% set ns.channels = ns.channels + [{'number': ch.Number | default('—'),
           'name': ch.Name | default('Unnamed channel'),
           'type': ch.ChannelType | default(ch.Type | default('Live TV'))}] %}
       {% endfor %}
       {{ {'channels': ns.channels,
-          'TotalRecordCount': value_json.TotalRecordCount | default(ns.channels | count)} }}
+          'TotalRecordCount': vj.TotalRecordCount | default(ns.channels | count)} }}
 
 template:
 - binary_sensor:

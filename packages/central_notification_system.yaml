@@ -512,6 +512,12 @@ script:
         {% set start = states('input_datetime.central_notify_quiet_start') %}
         {% set end = states('input_datetime.central_notify_quiet_end') %}
         {{ enabled and ((start > end and (current >= start or current < end)) or (start <= end and start <= current < end)) }}
+      # Karl's rule: no Alexa speech 00:30-10:00, even for critical
+      # escalation (phones still buzz, doorbell included).
+      sleep_window: >-
+        {% set current = now().strftime('%H:%M:%S') %}
+        {{ '00:30:00' <= current < '10:00:00' }}
+      alexa_blocked: "{{ quiet_now or sleep_window }}"
       voice_text: >-
         {% macro clip(text, n) -%}
           {%- if text | length <= n -%}{{ text }}{%- else -%}{{ text[:n].rsplit(' ', 1)[0] }}{%- endif -%}
@@ -708,19 +714,19 @@ script:
       - choose:
           - conditions:
               - condition: template
-                value_template: "{{ is_state('input_boolean.central_notify_shield_enabled','on') and (states.notify | selectattr('entity_id', 'search', 'shield') | list | count > 0) and ((notify_severity == 'info' and is_state('input_boolean.central_notify_info_to_shield','on')) or (notify_severity == 'normal' and is_state('input_boolean.central_notify_normal_to_shield','on')) or notify_severity in ['warning']) and (not quiet_now or notify_severity in ['warning', 'critical']) }}"
+                value_template: "{{ is_state('input_boolean.central_notify_shield_enabled','on') and (states.notify | selectattr('entity_id', 'search', 'shield') | rejectattr('state', 'in', ['unknown', 'unavailable']) | list | count > 0) and ((notify_severity == 'info' and is_state('input_boolean.central_notify_info_to_shield','on')) or (notify_severity == 'normal' and is_state('input_boolean.central_notify_normal_to_shield','on')) or notify_severity in ['warning']) and (not quiet_now or notify_severity in ['warning', 'critical']) }}"
             sequence:
               - action: notify.send_message
                 continue_on_error: true
                 target:
-                  entity_id: "{{ (states.notify | map(attribute='entity_id') | select('search', 'shield') | list | first) | default('notify.shieldtv') }}"
+                  entity_id: "{{ states.notify | rejectattr('state', 'in', ['unknown', 'unavailable']) | map(attribute='entity_id') | select('search', 'shield') | list | first }}"
                 data:
                   title: "{{ notify_title }}"
                   message: "{{ notify_message }}"
       - choose:
           - conditions:
               - condition: template
-                value_template: "{{ alexa_routine_enabled and alexa_targets | length > 0 and not quiet_now and notify_severity != 'critical' }}"
+                value_template: "{{ alexa_routine_enabled and alexa_targets | length > 0 and not alexa_blocked and notify_severity != 'critical' }}"
             sequence:
               - repeat:
                   for_each: "{{ alexa_targets }}"
@@ -797,19 +803,19 @@ script:
                     - choose:
                         - conditions:
                             - condition: template
-                              value_template: "{{ repeat.index == 2 and is_state('input_boolean.central_notify_shield_enabled','on') and (states.notify | selectattr('entity_id', 'search', 'shield') | list | count > 0) }}"
+                              value_template: "{{ repeat.index == 2 and is_state('input_boolean.central_notify_shield_enabled','on') and (states.notify | selectattr('entity_id', 'search', 'shield') | rejectattr('state', 'in', ['unknown', 'unavailable']) | list | count > 0) }}"
                           sequence:
                             - action: notify.send_message
                               continue_on_error: true
                               target:
-                                entity_id: "{{ (states.notify | map(attribute='entity_id') | select('search', 'shield') | list | first) | default('notify.shieldtv') }}"
+                                entity_id: "{{ states.notify | rejectattr('state', 'in', ['unknown', 'unavailable']) | map(attribute='entity_id') | select('search', 'shield') | list | first }}"
                               data:
                                 title: "{{ notify_title }}"
                                 message: "{{ notify_message }}"
                     - choose:
                         - conditions:
                             - condition: template
-                              value_template: "{{ repeat.index == 3 and alexa_all | length > 0 }}"
+                              value_template: "{{ repeat.index == 3 and alexa_all | length > 0 and not alexa_blocked }}"
                           sequence:
                             - repeat:
                                 for_each: "{{ alexa_all }}"
@@ -880,7 +886,7 @@ script:
       - action: notify.send_message
         continue_on_error: true
         target:
-          entity_id: "{{ (states.notify | map(attribute='entity_id') | select('search', 'shield') | list | first) | default('notify.shieldtv') }}"
+          entity_id: "{{ states.notify | rejectattr('state', 'in', ['unknown', 'unavailable']) | map(attribute='entity_id') | select('search', 'shield') | list | first }}"
         data:
           title: "Notification Test"
           message: "Central notification test to Shield."
