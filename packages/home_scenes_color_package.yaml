@@ -41,6 +41,10 @@ script:
     - variables:
         lights:
         - light.living_room_lights
+        - light.floor_lamp_1_power
+        - light.floor_lamp_2_power
+        - light.kitchen_lights
+        - light.dinning_light_2
         - light.entrance_light_2
         - light.backdoor_light_2
         n: '{{ palette | length }}'
@@ -202,11 +206,14 @@ script:
   scene_fireplace:
     alias: Scene - Fireplace
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Dragon Lair
-        world: Volcanic Lava Tube
-        mood: Warm
+        variables:
+          scene: Dragon Lair
+          world: Volcanic Lava Tube
+          mood: Romantic
       continue_on_error: true
     - action: script.scene_flicker
       data:
@@ -226,11 +233,14 @@ script:
   scene_sunset_glow:
     alias: Scene - Sunset Glow
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Coral Sunrise
-        world: Titan
-        mood: Warm
+        variables:
+          scene: Coral Sunrise
+          world: Titan
+          mood: Romantic
       continue_on_error: true
     - action: script.scene_color_loop
       data:
@@ -256,11 +266,14 @@ script:
   scene_ocean:
     alias: Scene - Ocean
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Blue Lagoon
-        world: Caribbean Lagoon
-        mood: Relaxing
+        variables:
+          scene: Blue Lagoon
+          world: Caribbean Lagoon
+          mood: Relaxing
       continue_on_error: true
     - action: script.scene_color_loop
       data:
@@ -286,11 +299,14 @@ script:
   scene_forest:
     alias: Scene - Forest
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Rainforest Canopy
-        world: Misty Jungle
-        mood: Nature
+        variables:
+          scene: Rainforest Canopy
+          world: Misty Jungle
+          mood: Nature
       continue_on_error: true
     - action: script.scene_color_loop
       data:
@@ -313,10 +329,13 @@ script:
   scene_aurora:
     alias: Scene - Aurora
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        world: Aurora Borealis
-        mood: Wonder
+        variables:
+          world: Aurora Borealis
+          mood: Dreamy
       continue_on_error: true
     - action: script.scene_color_loop
       data:
@@ -342,11 +361,14 @@ script:
   scene_lava_lamp:
     alias: Scene - Lava Lamp
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Dragon Lair
-        world: Volcanic Lava Tube
-        mood: Epic
+        variables:
+          scene: Dragon Lair
+          world: Volcanic Lava Tube
+          mood: Dramatic
       continue_on_error: true
     - action: script.scene_color_loop
       data:
@@ -372,11 +394,14 @@ script:
   scene_rainbow:
     alias: Scene - Rainbow
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Rainbow Ocean
-        world: Cosmic Rainbow
-        mood: Vibrant
+        variables:
+          scene: Rainbow Ocean
+          world: Cosmic Rainbow
+          mood: Vibrant
       continue_on_error: true
     - action: script.scene_color_loop
       data:
@@ -418,11 +443,14 @@ script:
     alias: Scene - Thunderstorm
     mode: restart
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        world: Norwegian Fjord
-        weather: Storm
-        mood: Mysterious
+        variables:
+          world: Norwegian Fjord
+          weather: Storm
+          mood: Mysterious
       continue_on_error: true
     - variables:
         steps: '{{ ((states(''input_number.scene_effect_minutes'') | int(60)) * 60
@@ -600,11 +628,14 @@ script:
   scene_valentines:
     alias: Scene - Valentine's
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Pink Nebula
-        world: Coral Garden
-        mood: Dreamy
+        variables:
+          scene: Pink Nebula
+          world: Coral Garden
+          mood: Dreamy
       continue_on_error: true
     - action: script.scene_color_loop
       data:
@@ -1483,11 +1514,14 @@ script:
     alias: 'Scene - Effect: Cyberpunk Neon'
     mode: restart
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Neon Lagoon
-        world: Neon City
-        mood: Futuristic
+        variables:
+          scene: Neon Lagoon
+          world: Neon City
+          mood: Futuristic
       continue_on_error: true
     - action: script.scene_color_loop
       data:
@@ -1514,11 +1548,14 @@ script:
     alias: 'Scene - Effect: Bioluminescence'
     mode: restart
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Ultraviolet Garden
-        world: Bioluminescent Bay
-        mood: Mysterious
+        variables:
+          scene: Ultraviolet Garden
+          world: Bioluminescent Bay
+          mood: Mysterious
       continue_on_error: true
     - action: script.scene_color_loop
       data:
@@ -1545,11 +1582,14 @@ script:
     alias: 'Scene - Effect: Stardust Nebula'
     mode: restart
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Nebula Drift
-        world: Andromeda Galaxy
-        mood: Dream
+        variables:
+          scene: Nebula Drift
+          world: Andromeda Galaxy
+          mood: Dream
       continue_on_error: true
     - action: script.scene_color_loop
       data:
@@ -1576,11 +1616,14 @@ script:
     alias: 'Scene - Effect: Campfire Hearth'
     mode: restart
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Dragon Lair
-        world: Volcanic Lava Tube
-        mood: Warm
+        variables:
+          scene: Dragon Lair
+          world: Volcanic Lava Tube
+          mood: Romantic
       continue_on_error: true
     - action: script.scene_flicker
       data:
@@ -1592,11 +1635,14 @@ script:
     alias: 'Scene - Effect: Disco Pulse'
     mode: restart
     sequence:
-    - action: script.aquarium_sync_to_scene
+    - action: script.turn_on
+      target:
+        entity_id: script.aquarium_sync_to_scene
       data:
-        scene: Rainbow Ocean
-        world: Cosmic Rainbow
-        mood: Vibrant
+        variables:
+          scene: Rainbow Ocean
+          world: Cosmic Rainbow
+          mood: Vibrant
       continue_on_error: true
     - action: script.scene_color_loop
       data:

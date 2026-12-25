@@ -149,7 +149,7 @@
                         "entity": "sensor.my_ecobee_temperature",
                         "icon": "mdi:thermometer",
                         "icon_color": "cyan",
-                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
                       }
                     }
                   ]
@@ -306,7 +306,7 @@
                 },
                 {
                   "type": "markdown",
-                  "content": "{% set d = states('sensor.security_alert_diagnosis') %} {% if d == 'All checks passed' %}✅ Security alerts look healthy{% else %}❌ {{ d }}{% endif %}"
+                  "content": "{% set d = states('sensor.security_alert_diagnosis') %} {% if d == 'All checks passed' %}\u2705 Security alerts look healthy{% else %}\u274c {{ d }}{% endif %}"
                 },
                 {
                   "type": "glance",
@@ -518,7 +518,7 @@
                 },
                 {
                   "type": "markdown",
-                  "content": "{% set a = states('input_text.weather_active_alerts') %} {% if a in ['No active alerts', 'No data yet'] %}🟢 {{ a }}{% else %}🔴 {{ a }}{% endif %}"
+                  "content": "{% set a = states('input_text.weather_active_alerts') %} {% if a in ['No active alerts', 'No data yet'] %}\ud83d\udfe2 {{ a }}{% else %}\ud83d\udd34 {{ a }}{% endif %}"
                 },
                 {
                   "type": "glance",
@@ -1007,7 +1007,7 @@
                 },
                 {
                   "type": "markdown",
-                  "content": "{% if is_state('input_boolean.home_power_saving', 'on') %}\n🍃 **Power saving is ON**{% if is_state('input_boolean.power_save_by_schedule', 'on') %} (peak-hours schedule){% endif %}\n\n- **Lights:** {% if is_state('input_boolean.power_save_limit_lights', 'off') %}not limited{% elif is_state('sun.sun', 'above_horizon') %}the sun is up, so each indoor light turns off after {{ states('input_number.power_save_light_minutes') | int(5) }} minutes{% else %}normal right now (the sun is down); the limit returns at sunrise{% endif %}\n- **Thermostat:** {% if is_state('input_boolean.power_save_block_hvac', 'off') %}not blocked{% else %}held off (it reads **{{ states('climate.my_ecobee') | replace('_', ' ') }}**){% endif %}\n- **Diffuser:** {% if is_state('input_boolean.power_save_block_diffuser', 'on') %}held off{% else %}not blocked{% endif %}\n- **Bedroom temperature:** {{ states('sensor.my_ecobee_temperature') }} degrees\n{% if states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off'] %}\nWhen it ends the thermostat returns to **{{ states('input_text.power_save_prev_hvac') | replace('_', ' ') }}**.\n{% endif %}\n{% else %}\n⚪ **Power saving is off.** Turn it on to limit indoor lights to {{ states('input_number.power_save_light_minutes') | int(5) }} minutes while the sun is up and to keep the thermostat and diffuser off.\n{% endif %}\n\n**Peak-hours schedule:** {% if is_state('input_boolean.power_save_schedule', 'on') %}on, Monday to Friday {{ states('input_datetime.power_save_peak_start')[:5] }} to {{ states('input_datetime.power_save_peak_end')[:5] }}{% if is_state('input_boolean.power_save_skip_today', 'on') %} (skipped today){% endif %}{% else %}off{% endif %}"
+                  "content": "{% if is_state('input_boolean.home_power_saving', 'on') %}\n\ud83c\udf43 **Power saving is ON**{% if is_state('input_boolean.power_save_by_schedule', 'on') %} (peak-hours schedule){% endif %}\n\n- **Lights:** {% if is_state('input_boolean.power_save_limit_lights', 'off') %}not limited{% elif is_state('sun.sun', 'above_horizon') %}the sun is up, so each indoor light turns off after {{ states('input_number.power_save_light_minutes') | int(5) }} minutes{% else %}normal right now (the sun is down); the limit returns at sunrise{% endif %}\n- **Thermostat:** {% if is_state('input_boolean.power_save_block_hvac', 'off') %}not blocked{% else %}held off (it reads **{{ states('climate.my_ecobee') | replace('_', ' ') }}**){% endif %}\n- **Diffuser:** {% if is_state('input_boolean.power_save_block_diffuser', 'on') %}held off{% else %}not blocked{% endif %}\n- **Bedroom temperature:** {{ states('sensor.my_ecobee_temperature') }} degrees\n{% if states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off'] %}\nWhen it ends the thermostat returns to **{{ states('input_text.power_save_prev_hvac') | replace('_', ' ') }}**.\n{% endif %}\n{% else %}\n\u26aa **Power saving is off.** Turn it on to limit indoor lights to {{ states('input_number.power_save_light_minutes') | int(5) }} minutes while the sun is up and to keep the thermostat and diffuser off.\n{% endif %}\n\n**Peak-hours schedule:** {% if is_state('input_boolean.power_save_schedule', 'on') %}on, Monday to Friday {{ states('input_datetime.power_save_peak_start')[:5] }} to {{ states('input_datetime.power_save_peak_end')[:5] }}{% if is_state('input_boolean.power_save_skip_today', 'on') %} (skipped today){% endif %}{% else %}off{% endif %}"
                 },
                 {
                   "type": "horizontal-stack",
@@ -1167,7 +1167,7 @@
                     },
                     {
                       "type": "markdown",
-                      "content": "{% if is_state('input_boolean.home_power_saving', 'on') %}\n🍃 **Power saving is ON**{% if is_state('input_boolean.power_save_by_schedule', 'on') %} (peak-hours schedule){% endif %}\n\n- **Lights:** {% if is_state('input_boolean.power_save_limit_lights', 'off') %}not limited{% elif is_state('sun.sun', 'above_horizon') %}the sun is up, so each indoor light turns off after {{ states('input_number.power_save_light_minutes') | int(5) }} minutes{% else %}normal right now (the sun is down); the limit returns at sunrise{% endif %}\n- **Thermostat:** {% if is_state('input_boolean.power_save_block_hvac', 'off') %}not blocked{% else %}held off (it reads **{{ states('climate.my_ecobee') | replace('_', ' ') }}**){% endif %}\n- **Diffuser:** {% if is_state('input_boolean.power_save_block_diffuser', 'on') %}held off{% else %}not blocked{% endif %}\n- **Bedroom temperature:** {{ states('sensor.my_ecobee_temperature') }} degrees\n{% if states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off'] %}\nWhen it ends the thermostat returns to **{{ states('input_text.power_save_prev_hvac') | replace('_', ' ') }}**.\n{% endif %}\n{% else %}\n⚪ **Power saving is off.** Turn it on to limit indoor lights to {{ states('input_number.power_save_light_minutes') | int(5) }} minutes while the sun is up and to keep the thermostat and diffuser off.\n{% endif %}\n\n**Peak-hours schedule:** {% if is_state('input_boolean.power_save_schedule', 'on') %}on, Monday to Friday {{ states('input_datetime.power_save_peak_start')[:5] }} to {{ states('input_datetime.power_save_peak_end')[:5] }}{% if is_state('input_boolean.power_save_skip_today', 'on') %} (skipped today){% endif %}{% else %}off{% endif %}"
+                      "content": "{% if is_state('input_boolean.home_power_saving', 'on') %}\n\ud83c\udf43 **Power saving is ON**{% if is_state('input_boolean.power_save_by_schedule', 'on') %} (peak-hours schedule){% endif %}\n\n- **Lights:** {% if is_state('input_boolean.power_save_limit_lights', 'off') %}not limited{% elif is_state('sun.sun', 'above_horizon') %}the sun is up, so each indoor light turns off after {{ states('input_number.power_save_light_minutes') | int(5) }} minutes{% else %}normal right now (the sun is down); the limit returns at sunrise{% endif %}\n- **Thermostat:** {% if is_state('input_boolean.power_save_block_hvac', 'off') %}not blocked{% else %}held off (it reads **{{ states('climate.my_ecobee') | replace('_', ' ') }}**){% endif %}\n- **Diffuser:** {% if is_state('input_boolean.power_save_block_diffuser', 'on') %}held off{% else %}not blocked{% endif %}\n- **Bedroom temperature:** {{ states('sensor.my_ecobee_temperature') }} degrees\n{% if states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off'] %}\nWhen it ends the thermostat returns to **{{ states('input_text.power_save_prev_hvac') | replace('_', ' ') }}**.\n{% endif %}\n{% else %}\n\u26aa **Power saving is off.** Turn it on to limit indoor lights to {{ states('input_number.power_save_light_minutes') | int(5) }} minutes while the sun is up and to keep the thermostat and diffuser off.\n{% endif %}\n\n**Peak-hours schedule:** {% if is_state('input_boolean.power_save_schedule', 'on') %}on, Monday to Friday {{ states('input_datetime.power_save_peak_start')[:5] }} to {{ states('input_datetime.power_save_peak_end')[:5] }}{% if is_state('input_boolean.power_save_skip_today', 'on') %} (skipped today){% endif %}{% else %}off{% endif %}"
                     },
                     {
                       "type": "horizontal-stack",
@@ -1337,7 +1337,7 @@
                   "entities": [
                     {
                       "entity": "sensor.my_ecobee_temperature",
-                      "name": "Indoor °F",
+                      "name": "Indoor \u00b0F",
                       "color": "#26c6da"
                     },
                     {
@@ -1395,7 +1395,7 @@
                   ],
                   "card": {
                     "type": "markdown",
-                    "title": "⚠️ Weather alert",
+                    "title": "\u26a0\ufe0f Weather alert",
                     "content": "{{ states('input_text.weather_active_alerts') }}"
                   }
                 }
@@ -1677,7 +1677,7 @@
                 {
                   "type": "custom:button-card",
                   "name": "Make the house feel right",
-                  "label": "Everyday modes · one tap on, one tap off",
+                  "label": "Everyday modes \u00b7 one tap on, one tap off",
                   "icon": "mdi:home-switch",
                   "show_label": true,
                   "styles": {
@@ -2142,7 +2142,7 @@
                         "entity": "sensor.my_ecobee_temperature",
                         "icon": "mdi:thermometer",
                         "icon_color": "cyan",
-                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
                       }
                     }
                   ]
@@ -3235,6 +3235,141 @@
                       "name": "Disco Pulse",
                       "icon": "mdi:mirror-ball",
                       "color": "amber",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Dynamic Scenes v2",
+                  "heading_style": "title",
+                  "icon": "mdi:shimmer"
+                },
+                {
+                  "type": "entities",
+                  "entities": [
+                    "input_select.dynamic_scene_active",
+                    "input_number.dynamic_scene_minutes"
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_aurora_drift",
+                      "name": "Aurora Drift",
+                      "icon": "mdi:aurora",
+                      "color": "teal",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_sunset_drift",
+                      "name": "Sunset Drift",
+                      "icon": "mdi:weather-sunset",
+                      "color": "deep-orange",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_ocean_pulse",
+                      "name": "Ocean Pulse",
+                      "icon": "mdi:waves",
+                      "color": "blue",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_ember_flicker",
+                      "name": "Ember Flicker",
+                      "icon": "mdi:fire",
+                      "color": "orange",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_rainbow_slow",
+                      "name": "Rainbow Slow",
+                      "icon": "mdi:rainbow",
+                      "color": "pink",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_thunderstorm_glow",
+                      "name": "Thunderstorm Glow",
+                      "icon": "mdi:weather-lightning",
+                      "color": "indigo",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_movie_glow",
+                      "name": "Movie Glow",
+                      "icon": "mdi:movie-open",
+                      "color": "purple",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_focus_breathe",
+                      "name": "Focus Breathe",
+                      "icon": "mdi:meditation",
+                      "color": "amber",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_party_pulse",
+                      "name": "Party Pulse",
+                      "icon": "mdi:party-popper",
+                      "color": "pink",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_night_sky",
+                      "name": "Night Sky",
+                      "icon": "mdi:star-shooting",
+                      "color": "deep-purple",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "script.dynamic_scene_stop",
+                      "name": "Stop Dynamic",
+                      "icon": "mdi:stop-circle-outline",
+                      "color": "red",
                       "tap_action": {
                         "action": "toggle"
                       }
