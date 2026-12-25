@@ -1042,6 +1042,13 @@ automation:
       - condition: state
         entity_id: input_boolean.home_auto_bedroom_lights
         state: "on"
+      # "Empty" from a dead proxy is unknown, not empty: do not act
+      # while proxies are unhealthy and a phone still says home.
+      - condition: template
+        value_template: >-
+          {{ is_state('binary_sensor.presence_proxies_healthy', 'on')
+             or (not is_state('person.karl', 'home')
+                 and not is_state('person.tascha', 'home')) }}
     actions:
       - action: switch.turn_off
         target:
@@ -1249,6 +1256,13 @@ automation:
       - condition: state
         entity_id: input_boolean.home_auto_everyone_left
         state: "on"
+      # A Bluetooth proxy flap must not shut the house down while a
+      # phone still says home, or while the household is asleep.
+      - condition: template
+        value_template: "{{ not is_state('person.karl', 'home') and not is_state('person.tascha', 'home') }}"
+      - condition: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        state: "off"
     actions:
       - action: script.home_all_off
       - action: script.central_notify

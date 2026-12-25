@@ -72,10 +72,13 @@ automation:
       - condition: state
         entity_id: input_boolean.home_auto_wake_ramp
         state: "on"
-      # Only morning alarms
-      - condition: time
-        after: "03:00:00"
-        before: "11:00:00"
+      # Only alarms at/after the household wake time: an early phone
+      # alarm must not ramp the bedroom light before wake time
+      # (2026-12-25 an 8:45 AM alarm ended Sleep Mode early).
+      - condition: template
+        value_template: >-
+          {{ now().timestamp() + 600
+             >= today_at(states('input_datetime.home_auto_wake_time')).timestamp() }}
       - condition: or
         conditions:
           - condition: state
@@ -105,9 +108,12 @@ automation:
       - condition: state
         entity_id: input_boolean.phone_alarm_wake
         state: "on"
-      - condition: time
-        after: "03:00:00"
-        before: "11:00:00"
+      # Ignore phone alarms earlier than the household wake time;
+      # Sleep Mode ends at wake time, not at the first early alarm.
+      - condition: template
+        value_template: >-
+          {{ now().timestamp()
+             >= today_at(states('input_datetime.home_auto_wake_time')).timestamp() }}
     actions:
       - action: input_boolean.turn_off
         target:
