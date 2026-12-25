@@ -49,11 +49,24 @@
                       }
                     },
                     {
-                      "type": "template",
-                      "entity": "sensor.my_ecobee_temperature",
-                      "icon": "mdi:thermometer",
-                      "icon_color": "cyan",
-                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.my_ecobee_temperature",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "chip": {
+                        "type": "template",
+                        "entity": "sensor.my_ecobee_temperature",
+                        "icon": "mdi:thermometer",
+                        "icon_color": "cyan",
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                      }
                     }
                   ]
                 }
@@ -64,12 +77,12 @@
               "cards": [
                 {
                   "type": "markdown",
-                  "title": "\ud83d\udd14 Central Notifications",
+                  "title": "🔔 Central Notifications",
                   "content": "Routes alerts to phones, Shield, and Alexa speakers. **Master off stops delivery**; events still log."
                 },
                 {
                   "type": "entities",
-                  "title": "\u2699\ufe0f Main Controls",
+                  "title": "⚙️ Main Controls",
                   "show_header_toggle": false,
                   "entities": [
                     {
@@ -109,7 +122,7 @@
               "cards": [
                 {
                   "type": "entities",
-                  "title": "\ud83d\udd0a Alexa Speakers",
+                  "title": "🔊 Alexa Speakers",
                   "show_header_toggle": false,
                   "entities": [
                     {
@@ -140,7 +153,7 @@
                 },
                 {
                   "type": "entities",
-                  "title": "\ud83c\udf19 Quiet Hours & Snooze",
+                  "title": "🌙 Quiet Hours & Snooze",
                   "show_header_toggle": false,
                   "entities": [
                     {
@@ -165,12 +178,12 @@
               "cards": [
                 {
                   "type": "markdown",
-                  "title": "\ud83d\udce3 Last Alert",
-                  "content": "**Title:** {{ states('input_text.central_notify_last_title') }}\n\n**Message:** {{ states('input_text.central_notify_last_message') }}\n\n**Category:** `{{ states('input_text.central_notify_last_category') }}` \u00b7 **Severity:** `{{ states('input_text.central_notify_last_severity') }}`\n\n**Status:** `{{ states('input_text.central_notify_last_status') }}` \u00b7 **ID:** `{{ states('input_text.central_notify_last_alert_id') }}`\n"
+                  "title": "📣 Last Alert",
+                  "content": "**Title:** {{ states('input_text.central_notify_last_title') }}\n\n**Message:** {{ states('input_text.central_notify_last_message') }}\n\n**Category:** `{{ states('input_text.central_notify_last_category') }}` · **Severity:** `{{ states('input_text.central_notify_last_severity') }}`\n\n**Status:** `{{ states('input_text.central_notify_last_status') }}` · **ID:** `{{ states('input_text.central_notify_last_alert_id') }}`\n"
                 },
                 {
                   "type": "markdown",
-                  "title": "\ud83d\udd58 Recent Log",
+                  "title": "🕘 Recent Log",
                   "content": "```text\n{{ states('input_text.central_notify_recent_history') }}\n```\n"
                 }
               ]
@@ -371,7 +384,7 @@
               "cards": [
                 {
                   "type": "history-graph",
-                  "title": "\ud83d\udcc8 Helper History (7d)",
+                  "title": "📈 Helper History (7d)",
                   "hours_to_show": 168,
                   "refresh_interval": 60,
                   "entities": [
@@ -405,31 +418,31 @@
               "cards": [
                 {
                   "type": "markdown",
-                  "title": "\ud83e\uddf0 Advanced Routing",
+                  "title": "🧰 Advanced Routing",
                   "content": "Routine Alexa speech applies to enabled speakers (set by **Speak Where**). Critical escalation speaks on all enabled speakers. Bedroom stays quiet during Sleep Mode, and routine speech obeys quiet hours."
                 },
                 {
                   "type": "entities",
-                  "title": "\ud83d\udcf1 Phones & Shield",
+                  "title": "📱 Phones & Shield",
                   "show_header_toggle": false,
                   "entities": [
                     {
                       "entity": "input_boolean.central_notify_info_to_phones",
-                      "name": "Info \u2192 Phones"
+                      "name": "Info → Phones"
                     },
                     {
                       "entity": "input_boolean.central_notify_info_to_shield",
-                      "name": "Info \u2192 Shield"
+                      "name": "Info → Shield"
                     },
                     {
                       "entity": "input_boolean.central_notify_normal_to_shield",
-                      "name": "Normal \u2192 Shield"
+                      "name": "Normal → Shield"
                     }
                   ]
                 },
                 {
                   "type": "entities",
-                  "title": "\ud83d\udde3\ufe0f Alexa \u2014 Security",
+                  "title": "🗣️ Alexa — Security",
                   "show_header_toggle": false,
                   "entities": [
                     {
@@ -452,7 +465,7 @@
                 },
                 {
                   "type": "entities",
-                  "title": "\ud83d\udde3\ufe0f Alexa \u2014 System",
+                  "title": "🗣️ Alexa — System",
                   "show_header_toggle": false,
                   "entities": [
                     {
@@ -480,7 +493,7 @@
               "cards": [
                 {
                   "type": "entities",
-                  "title": "\ud83d\udde3\ufe0f Alexa \u2014 Aquarium",
+                  "title": "🗣️ Alexa — Aquarium",
                   "show_header_toggle": false,
                   "entities": [
                     {
@@ -503,7 +516,7 @@
                 },
                 {
                   "type": "entities",
-                  "title": "\ud83d\udde3\ufe0f Alexa \u2014 General",
+                  "title": "🗣️ Alexa — General",
                   "show_header_toggle": false,
                   "entities": [
                     {
@@ -526,7 +539,7 @@
                 },
                 {
                   "type": "entities",
-                  "title": "\ud83d\udde3\ufe0f Alexa \u2014 Weather",
+                  "title": "🗣️ Alexa — Weather",
                   "show_header_toggle": false,
                   "entities": [
                     {
@@ -549,7 +562,7 @@
                 },
                 {
                   "type": "markdown",
-                  "title": "\ud83d\uddc2\ufe0f Retention",
+                  "title": "🗂️ Retention",
                   "content": "- Rolling event log is a compact summary.\n- Helper history targets 7-day retention; global Recorder settings are unchanged.\n- Images send to supported phones without archiving files."
                 }
               ]
@@ -568,7 +581,7 @@
               "cards": [
                 {
                   "type": "entities",
-                  "title": "\ud83e\udd16 Local AI Rewrite (Ollama)",
+                  "title": "🤖 Local AI Rewrite (Ollama)",
                   "show_header_toggle": false,
                   "entities": [
                     {
@@ -608,7 +621,7 @@
               "cards": [
                 {
                   "type": "entities",
-                  "title": "\u2699\ufe0f Automations",
+                  "title": "⚙️ Automations",
                   "show_header_toggle": false,
                   "entities": [
                     {
@@ -627,7 +640,7 @@
                 },
                 {
                   "type": "entities",
-                  "title": "\ud83d\udcdc Core Scripts",
+                  "title": "📜 Core Scripts",
                   "show_header_toggle": false,
                   "entities": [
                     {

@@ -49,11 +49,24 @@
                       }
                     },
                     {
-                      "type": "template",
-                      "entity": "sensor.my_ecobee_temperature",
-                      "icon": "mdi:thermometer",
-                      "icon_color": "cyan",
-                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.my_ecobee_temperature",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "chip": {
+                        "type": "template",
+                        "entity": "sensor.my_ecobee_temperature",
+                        "icon": "mdi:thermometer",
+                        "icon_color": "cyan",
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                      }
                     }
                   ]
                 }

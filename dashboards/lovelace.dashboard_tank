@@ -81,7 +81,7 @@
                 {
                   "type": "custom:mushroom-template-card",
                   "primary": "{{ state_attr('sensor.tank_status', 'phase') or 'Waiting for controller' }}",
-                  "secondary": "{{ state_attr('sensor.tank_status', 'scene') or 'No active program' }} \u00b7 {{ state_attr('sensor.tank_status', 'world') or '\u2014' }}",
+                  "secondary": "{{ state_attr('sensor.tank_status', 'scene') or 'No active program' }} · {{ state_attr('sensor.tank_status', 'world') or '—' }}",
                   "icon": "mdi:fishbowl",
                   "entity": "sensor.tank_status",
                   "icon_color": "{% set p = state_attr('sensor.tank_status','phase') %}{% if p == 'Midday' %}amber{% elif p == 'Sunrise' %}orange{% elif p == 'Sunset' %}deep-orange{% elif p in ['Early Night','Late Night'] %}indigo{% elif p == 'Blackout' %}grey{% else %}teal{% endif %}",
@@ -100,23 +100,23 @@
                   "entities": [
                     {
                       "entity": "number.tank_lighting_blackout_to_sunrise_ramp",
-                      "name": "Blackout \u2192 Sunrise"
+                      "name": "Blackout → Sunrise"
                     },
                     {
                       "entity": "number.tank_lighting_sunrise_to_midday_ramp",
-                      "name": "Sunrise \u2192 Midday"
+                      "name": "Sunrise → Midday"
                     },
                     {
                       "entity": "number.tank_lighting_midday_to_sunset_ramp",
-                      "name": "Midday \u2192 Sunset"
+                      "name": "Midday → Sunset"
                     },
                     {
                       "entity": "number.tank_lighting_sunset_to_moonlight_ramp",
-                      "name": "Sunset \u2192 Moonlight"
+                      "name": "Sunset → Moonlight"
                     },
                     {
                       "entity": "number.tank_lighting_moonlight_fade_duration",
-                      "name": "Moonlight \u2192 Blackout"
+                      "name": "Moonlight → Blackout"
                     }
                   ]
                 },
@@ -127,11 +127,11 @@
                   "entities": [
                     {
                       "entity": "select.tank_lighting_aquarium_operating_mode",
-                      "name": "Operating Mode \u2014 Auto or Manual"
+                      "name": "Operating Mode — Auto or Manual"
                     },
                     {
                       "entity": "select.tank_lighting_aquarium_day_program",
-                      "name": "Aquarium Day Program \u2014 20 coordinated daily experiences"
+                      "name": "Aquarium Day Program — 20 coordinated daily experiences"
                     },
                     {
                       "entity": "switch.tank_schedule",
@@ -175,7 +175,7 @@
                   "series": [
                     {
                       "entity": "sensor.aquarium_glowrium_water_temperature",
-                      "name": "Water \u00b0F",
+                      "name": "Water °F",
                       "type": "line",
                       "group_by": {
                         "func": "avg",
@@ -191,92 +191,92 @@
                 {
                   "type": "markdown",
                   "title": "HACS Dashboard Cards",
-                  "content": "This dashboard uses Mushroom Cards for the master controls and ApexCharts Card for the temperature history. Install **Mushroom** and **ApexCharts Card** through HACS \u2192 Frontend, then reload the browser. The temperature is a read-only sensor; it does not control a heater."
+                  "content": "This dashboard uses Mushroom Cards for the master controls and ApexCharts Card for the temperature history. Install **Mushroom** and **ApexCharts Card** through HACS → Frontend, then reload the browser. The temperature is a read-only sensor; it does not control a heater."
                 },
                 {
                   "type": "heading",
-                  "heading": "Tank Status \u2014 Live Debug Console",
+                  "heading": "Tank Status — Live Debug Console",
                   "heading_style": "title",
                   "icon": "mdi:bug-check"
                 },
                 {
                   "type": "markdown",
                   "title": "Live Controller State",
-                  "content": "{% set a = state_attr('sensor.tank_status','') or dict() %}{% set s = states.sensor.tank_status %}{% set a = s.attributes if s else dict() %}\n**Controller:** {{ states('sensor.tank_status') }}  \n**Phase:** {{ a.get('phase','\u2014') }} \u00b7 **Scene:** {{ a.get('scene','\u2014') }} \u00b7 **World:** {{ a.get('world','\u2014') }}  \n**Event:** {{ a.get('event','Off') }} ({{ a.get('event_variant','none') }}) \u00b7 **Weather:** {{ a.get('weather','\u2014') }}  \n**Glowrium profile:** {{ a.get('lighting_setup','\u2014') }} \u00b7 **Fluval effect:** {{ a.get('fluval_effect','\u2014') }}  \n**Startup recovery:** {{ a.get('controller_diagnostics',{}).get('startup_recovery_complete','\u2014') }} \u00b7 **Blackout:** {{ a.get('controller_diagnostics',{}).get('blackout_active','\u2014') }}"
+                  "content": "{% set a = state_attr('sensor.tank_status','') or dict() %}{% set s = states.sensor.tank_status %}{% set a = s.attributes if s else dict() %}\n**Controller:** {{ states('sensor.tank_status') }}  \n**Phase:** {{ a.get('phase','—') }} · **Scene:** {{ a.get('scene','—') }} · **World:** {{ a.get('world','—') }}  \n**Event:** {{ a.get('event','Off') }} ({{ a.get('event_variant','none') }}) · **Weather:** {{ a.get('weather','—') }}  \n**Glowrium profile:** {{ a.get('lighting_setup','—') }} · **Fluval effect:** {{ a.get('fluval_effect','—') }}  \n**Startup recovery:** {{ a.get('controller_diagnostics',{}).get('startup_recovery_complete','—') }} · **Blackout:** {{ a.get('controller_diagnostics',{}).get('blackout_active','—') }}"
                 },
                 {
                   "type": "markdown",
                   "title": "Phase Progress & ColorCast Output",
-                  "content": "{% set p = state_attr('sensor.tank_status','phase_transition') or dict() %} {% set c = state_attr('sensor.tank_status','colorcast') or dict() %} **Phase segment:** {{ p.get('label','\u2014') }}   **Progress:** {{ p.get('progress_percent','\u2014') }}%   **Transition active:** {{ p.get('transition_active','\u2014') }} \u00b7 **Hold active:** {{ p.get('phase_hold_active','\u2014') }}   **Remaining minutes:** {{ p.get('transition_remaining_minutes', p.get('hold_remaining_minutes','\u2014')) }}   **Next boundary:** {{ as_timestamp(p.get('ends_at')) | timestamp_custom('%-I:%M %p', true) if p.get('ends_at') else '\u2014' }}   **ColorCast:** {{ c.get('entity_id','light.aquarium_atmosphere') }} \u00b7 {{ c.get('state','unknown') }}   **Actual RGB:** {{ c.get('rgb_color','\u2014') }} \u00b7 **Brightness:** {{ c.get('brightness_percent','\u2014') }}%   **Intended RGB:** {{ c.get('intended_rgb','\u2014') }} \u00b7 **Intended brightness:** {{ c.get('intended_brightness_percent','\u2014') }}%   **Output owner:** {{ c.get('output_owner','\u2014') }}   **RGB channel delta:** {{ c.get('rgb_channel_delta','\u2014') }} (tolerance \u00b1{{ c.get('rgb_tolerance_per_channel','\u2014') }})  \\n        **Color match:** {{ c.get('matches_intended_color','unknown') }} \u00b7 **Brightness match:** {{ c.get('matches_intended_brightness','unknown') }}  \\n        {% set wm = state_attr('sensor.tank_status','weather_moonlight_link') or dict() %}**Weather \u2192 Moonlight link:** {{ wm.get('enabled','\u2014') }}"
+                  "content": "{% set p = state_attr('sensor.tank_status','phase_transition') or dict() %} {% set c = state_attr('sensor.tank_status','colorcast') or dict() %} **Phase segment:** {{ p.get('label','—') }}   **Progress:** {{ p.get('progress_percent','—') }}%   **Transition active:** {{ p.get('transition_active','—') }} · **Hold active:** {{ p.get('phase_hold_active','—') }}   **Remaining minutes:** {{ p.get('transition_remaining_minutes', p.get('hold_remaining_minutes','—')) }}   **Next boundary:** {{ as_timestamp(p.get('ends_at')) | timestamp_custom('%-I:%M %p', true) if p.get('ends_at') else '—' }}   **ColorCast:** {{ c.get('entity_id','light.aquarium_atmosphere') }} · {{ c.get('state','unknown') }}   **Actual RGB:** {{ c.get('rgb_color','—') }} · **Brightness:** {{ c.get('brightness_percent','—') }}%   **Intended RGB:** {{ c.get('intended_rgb','—') }} · **Intended brightness:** {{ c.get('intended_brightness_percent','—') }}%   **Output owner:** {{ c.get('output_owner','—') }}   **RGB channel delta:** {{ c.get('rgb_channel_delta','—') }} (tolerance ±{{ c.get('rgb_tolerance_per_channel','—') }})  \\n        **Color match:** {{ c.get('matches_intended_color','unknown') }} · **Brightness match:** {{ c.get('matches_intended_brightness','unknown') }}  \\n        {% set wm = state_attr('sensor.tank_status','weather_moonlight_link') or dict() %}**Weather → Moonlight link:** {{ wm.get('enabled','—') }}"
                 },
                 {
                   "type": "entities",
-                  "title": "Master & Hierarchy \u2014 choose in this order",
+                  "title": "Master & Hierarchy — choose in this order",
                   "show_header_toggle": false,
                   "entities": [
                     {
                       "entity": "select.tank_lighting_aquarium_scene",
-                      "name": "1 \u00b7 Scene \u2014 coordinated preset for the whole tank"
+                      "name": "1 · Scene — coordinated preset for the whole tank"
                     },
                     {
                       "entity": "select.tank_world",
-                      "name": "2 \u00b7 World \u2014 environment palette and visual identity"
+                      "name": "2 · World — environment palette and visual identity"
                     },
                     {
                       "entity": "select.tank_profile",
-                      "name": "3 \u00b7 Profile \u2014 fixture output recipe and Glowrium eligibility"
+                      "name": "3 · Profile — fixture output recipe and Glowrium eligibility"
                     },
                     {
                       "entity": "select.tank_daylight",
-                      "name": "4 \u00b7 Photoperiod \u2014 daily light curve"
+                      "name": "4 · Photoperiod — daily light curve"
                     },
                     {
                       "entity": "select.tank_lighting_daylight_schedule",
-                      "name": "5 \u00b7 Schedule mode \u2014 actual sun, daily times, or override"
+                      "name": "5 · Schedule mode — actual sun, daily times, or override"
                     },
                     {
                       "entity": "select.tank_weather",
-                      "name": "6 \u00b7 Weather \u2014 ambient weather layer"
+                      "name": "6 · Weather — ambient weather layer"
                     },
                     {
                       "entity": "select.tank_lighting_tank_atmosphere",
-                      "name": "7 \u00b7 Atmosphere \u2014 environmental color/texture"
+                      "name": "7 · Atmosphere — environmental color/texture"
                     },
                     {
                       "entity": "select.tank_lighting_tank_mood",
-                      "name": "8 \u00b7 Mood \u2014 emotional color direction"
+                      "name": "8 · Mood — emotional color direction"
                     },
                     {
                       "entity": "select.tank_lighting_tank_director",
-                      "name": "9 \u00b7 Director \u2014 automated scene direction"
+                      "name": "9 · Director — automated scene direction"
                     },
                     {
                       "entity": "select.tank_lighting_tank_spectrum",
-                      "name": "10 \u00b7 Spectrum \u2014 color palette selection"
+                      "name": "10 · Spectrum — color palette selection"
                     },
                     {
                       "entity": "select.tank_moonlight",
-                      "name": "11 \u00b7 Moonlight \u2014 lunar hue and intensity"
+                      "name": "11 · Moonlight — lunar hue and intensity"
                     },
                     {
                       "entity": "select.tank_lighting_tank_event",
-                      "name": "12 \u00b7 Tank Event \u2014 temporary cinematic event"
+                      "name": "12 · Tank Event — temporary cinematic event"
                     },
                     {
                       "entity": "select.tank_lighting_tank_time_machine",
-                      "name": "13 \u00b7 Time Machine \u2014 time-of-day visual override"
+                      "name": "13 · Time Machine — time-of-day visual override"
                     },
                     {
                       "entity": "select.tank_lighting_tank_season",
-                      "name": "14 \u00b7 Season \u2014 seasonal overlay"
+                      "name": "14 · Season — seasonal overlay"
                     },
                     {
                       "entity": "select.tank_lighting_motion_mode",
-                      "name": "15 \u00b7 Motion Mode \u2014 animation behavior"
+                      "name": "15 · Motion Mode — animation behavior"
                     },
                     {
                       "entity": "select.tank_lighting_lighting_animation",
-                      "name": "16 \u00b7 Animation \u2014 selected motion pattern"
+                      "name": "16 · Animation — selected motion pattern"
                     }
                   ]
                 },
@@ -297,13 +297,13 @@
                 },
                 {
                   "type": "heading",
-                  "heading": "Lighting Hardware \u2014 Individual Channels",
+                  "heading": "Lighting Hardware — Individual Channels",
                   "heading_style": "title",
                   "icon": "mdi:lightbulb-group"
                 },
                 {
                   "type": "entities",
-                  "title": "Glowrium \u2014 Six Independent Channels",
+                  "title": "Glowrium — Six Independent Channels",
                   "show_header_toggle": false,
                   "entities": [
                     "light.aquarium_glowrium_white",
@@ -316,7 +316,7 @@
                 },
                 {
                   "type": "entities",
-                  "title": "Fluval \u2014 Native Schedule / Channels",
+                  "title": "Fluval — Native Schedule / Channels",
                   "show_header_toggle": false,
                   "entities": [
                     "light.aquarium_fluval_light",
@@ -371,7 +371,7 @@
                 {
                   "type": "markdown",
                   "title": "Feeding safety",
-                  "content": "Feeding pauses the canister filter using `switch.aquariumfilter`. Because aeration is integrated, aeration pauses too. The filter is automatically restored after the selected interval (1\u201315 minutes)."
+                  "content": "Feeding pauses the canister filter using `switch.aquariumfilter`. Because aeration is integrated, aeration pauses too. The filter is automatically restored after the selected interval (1–15 minutes)."
                 },
                 {
                   "type": "custom:mushroom-template-card",
@@ -468,7 +468,7 @@
                 },
                 {
                   "type": "entities",
-                  "title": "Water Temperature \u2014 Read Only",
+                  "title": "Water Temperature — Read Only",
                   "show_header_toggle": false,
                   "entities": [
                     "sensor.aquarium_glowrium_water_temperature",
@@ -499,12 +499,102 @@
                   "show_header_toggle": false,
                   "entities": [
                     "input_text.aquarium_water_test_ph",
-                    "input_text.aquarium_water_test_ammonia",
-                    "input_text.aquarium_water_test_nitrite",
-                    "input_text.aquarium_water_test_nitrate",
-                    "input_text.aquarium_water_test_gh",
-                    "input_text.aquarium_water_test_kh",
-                    "input_text.aquarium_water_test_phosphate"
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_ammonia",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_ammonia"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_nitrite",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_nitrite"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_nitrate",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_nitrate"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_gh",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_gh"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_kh",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_kh"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_phosphate",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_phosphate"
+                      }
+                    }
                   ]
                 },
                 {
@@ -598,15 +688,75 @@
                   "title": "Plant Growth Tracker",
                   "show_header_toggle": false,
                   "entities": [
-                    "input_text.aquarium_plant_amazon_sword_notes",
-                    "input_text.aquarium_plant_bucephalandra_notes",
-                    "input_text.aquarium_plant_java_fern_notes",
-                    "input_text.aquarium_plant_tiger_lily_notes"
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_plant_amazon_sword_notes",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_plant_amazon_sword_notes"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_plant_bucephalandra_notes",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_plant_bucephalandra_notes"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_plant_java_fern_notes",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_plant_java_fern_notes"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_plant_tiger_lily_notes",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_plant_tiger_lily_notes"
+                      }
+                    }
                   ]
                 },
                 {
                   "type": "logbook",
-                  "title": "Aquarium Journal \u2014 Recent Events",
+                  "title": "Aquarium Journal — Recent Events",
                   "hours_to_show": 168,
                   "entities": [
                     "sensor.tank_status",
@@ -636,7 +786,7 @@
                 {
                   "type": "markdown",
                   "title": "Live Status",
-                  "content": "{% set s = states.sensor.tank_status %}{% set a = s.attributes if s is not none else dict() %}\n**{{ states('sensor.tank_status') }}**  \n**Scene:** {{ a.get('scene','\u2014') }} \u00b7 **World:** {{ a.get('world','\u2014') }} \u00b7 **Phase:** {{ a.get('phase','\u2014') }}  \n**Profile:** {{ a.get('lighting_setup','\u2014') }} \u00b7 **Mood:** {{ a.get('mood','Natural') }}  \n**Director:** {{ a.get('director','Natural') }} \u00b7 **Atmosphere:** {{ a.get('atmosphere','Natural') }}  \n**Event:** {{ a.get('event','Off') }} \u00b7 **Weather:** {{ a.get('weather','\u2014') }}  \n**Fluval effect:** {{ a.get('fluval_effect','Off') }} \u00b7 **Glowrium:** {{ 'Allowed' if a.get('glowrium_enabled',false) else 'Restricted by profile' }}"
+                  "content": "{% set s = states.sensor.tank_status %}{% set a = s.attributes if s is not none else dict() %}\n**{{ states('sensor.tank_status') }}**  \n**Scene:** {{ a.get('scene','—') }} · **World:** {{ a.get('world','—') }} · **Phase:** {{ a.get('phase','—') }}  \n**Profile:** {{ a.get('lighting_setup','—') }} · **Mood:** {{ a.get('mood','Natural') }}  \n**Director:** {{ a.get('director','Natural') }} · **Atmosphere:** {{ a.get('atmosphere','Natural') }}  \n**Event:** {{ a.get('event','Off') }} · **Weather:** {{ a.get('weather','—') }}  \n**Fluval effect:** {{ a.get('fluval_effect','Off') }} · **Glowrium:** {{ 'Allowed' if a.get('glowrium_enabled',false) else 'Restricted by profile' }}"
                 },
                 {
                   "type": "entities",
@@ -693,7 +843,7 @@
                 {
                   "type": "markdown",
                   "title": "Room Environment",
-                  "content": "{% set e = state_attr('sensor.tank_status','environmental_awareness') or dict() %}\n**Aquarium-area ambient:** {{ e.get('aquarium_room_temperature','\u2014') }} {{ e.get('aquarium_room_unit','') }}  \n**Living room ambient:** {{ e.get('living_room_temperature','\u2014') }} {{ e.get('living_room_unit','') }}  \n**Difference:** {{ e.get('difference','\u2014') }} {{ e.get('difference_unit','') }}  \n*Both are room ambient sensors, not aquarium water temperature.*"
+                  "content": "{% set e = state_attr('sensor.tank_status','environmental_awareness') or dict() %}\n**Aquarium-area ambient:** {{ e.get('aquarium_room_temperature','—') }} {{ e.get('aquarium_room_unit','') }}  \n**Living room ambient:** {{ e.get('living_room_temperature','—') }} {{ e.get('living_room_unit','') }}  \n**Difference:** {{ e.get('difference','—') }} {{ e.get('difference_unit','') }}  \n*Both are room ambient sensors, not aquarium water temperature.*"
                 }
               ]
             }
@@ -745,7 +895,7 @@
                 {
                   "type": "markdown",
                   "title": "Today",
-                  "content": "{% set a = state_attr('sensor.tank_status','sunrise') %}{% set b = state_attr('sensor.tank_status','sunset') %}\n**Mode:** {{ state_attr('sensor.tank_status','schedule_mode') }}  \n**Sunrise:** {{ as_timestamp(a) | timestamp_custom('%-I:%M %p', true) if a else '\u2014' }}  \n**Sunset:** {{ as_timestamp(b) | timestamp_custom('%-I:%M %p', true) if b else '\u2014' }}  \n**Phase:** {{ state_attr('sensor.tank_status','phase') }}"
+                  "content": "{% set a = state_attr('sensor.tank_status','sunrise') %}{% set b = state_attr('sensor.tank_status','sunset') %}\n**Mode:** {{ state_attr('sensor.tank_status','schedule_mode') }}  \n**Sunrise:** {{ as_timestamp(a) | timestamp_custom('%-I:%M %p', true) if a else '—' }}  \n**Sunset:** {{ as_timestamp(b) | timestamp_custom('%-I:%M %p', true) if b else '—' }}  \n**Phase:** {{ state_attr('sensor.tank_status','phase') }}"
                 }
               ]
             },
@@ -775,18 +925,18 @@
                 },
                 {
                   "type": "markdown",
-                  "title": "Rotation Authority \u2014 Live",
+                  "title": "Rotation Authority — Live",
                   "content": "{% set r = state_attr('sensor.tank_status','rotation_diagnostics') or dict() %} {% set suspended = r.get('suspended_by_day_program',[]) %} **Day Program authority:** {{ 'ACTIVE' if state_attr('sensor.tank_status','day_program_authority') else 'OFF' }}   **Suspended creative rotations:** {{ suspended | join(', ') if suspended else 'None' }}   **Effective rotations:** {{ r.get('effective_enabled',{}) }}   **Rule:** creative rotations cannot replace the selected Day Program; cinematic events remain phase-limited."
                 },
                 {
                   "type": "markdown",
                   "title": "Rotation Cadence",
-                  "content": "- World: every 4 hours\n- Weather and atmosphere: every 90 minutes\n- Mood: every 60 minutes\n- Director and spectrum: every 3 hours\n- Moonlight color: every 2 hours at night\n- Events: randomized every 2\u20136 hours\n- Seasons remain manual."
+                  "content": "- World: every 4 hours\n- Weather and atmosphere: every 90 minutes\n- Mood: every 60 minutes\n- Director and spectrum: every 3 hours\n- Moonlight color: every 2 hours at night\n- Events: randomized every 2–6 hours\n- Seasons remain manual."
                 },
                 {
                   "type": "markdown",
                   "title": "Recent Activity",
-                  "content": "{% set h = state_attr('sensor.tank_status','rotation_history') or [] %}\n{% if h %}{% for item in h[-12:] | reverse %}- {{ as_timestamp(item.time) | timestamp_custom('%-I:%M %p', true) }} \u2014 {{ item.message }}\n{% endfor %}{% else %}No rotation events recorded yet.{% endif %}"
+                  "content": "{% set h = state_attr('sensor.tank_status','rotation_history') or [] %}\n{% if h %}{% for item in h[-12:] | reverse %}- {{ as_timestamp(item.time) | timestamp_custom('%-I:%M %p', true) }} — {{ item.message }}\n{% endfor %}{% else %}No rotation events recorded yet.{% endif %}"
                 }
               ]
             },
@@ -922,11 +1072,24 @@
                   "icon": "mdi:camera"
                 },
                 {
-                  "type": "picture-entity",
-                  "entity": "camera.fishcam",
-                  "camera_view": "live",
-                  "show_name": true,
-                  "show_state": false
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "camera.fishcam",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "picture-entity",
+                    "entity": "camera.fishcam",
+                    "camera_view": "live",
+                    "show_name": true,
+                    "show_state": false
+                  }
                 },
                 {
                   "type": "markdown",
@@ -981,7 +1144,7 @@
                 {
                   "type": "markdown",
                   "title": "Environmental Context",
-                  "content": "{% set e = state_attr('sensor.tank_status','environmental_awareness') or dict() %}\n**Aquarium-area room temperature:** {{ e.get('aquarium_room_temperature','\u2014') }} {{ e.get('aquarium_room_unit','') }}  \n**Living-room temperature:** {{ e.get('living_room_temperature','\u2014') }} {{ e.get('living_room_unit','') }}  \n{{ e.get('note','Room ambient only; not water temperature.') }}"
+                  "content": "{% set e = state_attr('sensor.tank_status','environmental_awareness') or dict() %}\n**Aquarium-area room temperature:** {{ e.get('aquarium_room_temperature','—') }} {{ e.get('aquarium_room_unit','') }}  \n**Living-room temperature:** {{ e.get('living_room_temperature','—') }} {{ e.get('living_room_unit','') }}  \n{{ e.get('note','Room ambient only; not water temperature.') }}"
                 }
               ]
             }
@@ -1018,7 +1181,7 @@
                 {
                   "type": "markdown",
                   "title": "Fluval Safety",
-                  "content": "Native Fluval effects are effect-only. Do not write RGB channels while a native effect is active. Channel values use the integration-supported 0\u2013100 scale."
+                  "content": "Native Fluval effects are effect-only. Do not write RGB channels while a native effect is active. Channel values use the integration-supported 0–100 scale."
                 }
               ]
             },
@@ -1071,13 +1234,13 @@
                 {
                   "type": "markdown",
                   "title": "Fixture Mapping & Settings Backup",
-                  "content": "{% set d = state_attr('sensor.tank_status', 'fixture_mapping_diagnostics') or dict() %}\n**Fixture mappings:** {{ 'Valid' if d.get('valid') else 'Review required' }}  \n**Unavailable:** {{ d.get('unavailable', []) or 'None' }}  \n**Duplicate mappings:** {{ d.get('duplicate_entities', {}) or 'None' }}\n\nCopy this JSON backup somewhere safe. To restore it, use Developer Tools \u2192 Actions and call `aquarium_lighting_v2.import_settings` with `settings` set to the JSON below as a string.\n\n```json\n{{ state_attr('sensor.tank_status', 'settings_backup_json') or '{}' }}\n```\n"
+                  "content": "{% set d = state_attr('sensor.tank_status', 'fixture_mapping_diagnostics') or dict() %}\n**Fixture mappings:** {{ 'Valid' if d.get('valid') else 'Review required' }}  \n**Unavailable:** {{ d.get('unavailable', []) or 'None' }}  \n**Duplicate mappings:** {{ d.get('duplicate_entities', {}) or 'None' }}\n\nCopy this JSON backup somewhere safe. To restore it, use Developer Tools → Actions and call `aquarium_lighting_v2.import_settings` with `settings` set to the JSON below as a string.\n\n```json\n{{ state_attr('sensor.tank_status', 'settings_backup_json') or '{}' }}\n```\n"
                 },
                 {
                   "type": "custom:apexcharts-card",
                   "header": {
                     "show": true,
-                    "title": "All Light Channels \u2014 Last 24 Hours",
+                    "title": "All Light Channels — Last 24 Hours",
                     "show_states": true
                   },
                   "graph_span": "24h",
@@ -1216,7 +1379,7 @@
                 {
                   "type": "markdown",
                   "title": "Current Fixture Output",
-                  "content": "{% set a = state_attr('sensor.tank_status','spectrum_monitor') or dict() %}{% set c = a.get('fluval_channels',dict()) %}{% set g = state_attr('sensor.tank_status','glowrium_channels') or dict() %}\n**Fluval native effect:** {{ a.get('fluval_effect','Unknown') }}  \n**Fluval W/R/G/B:** {{ c.get('white','\u2014') }} / {{ c.get('red','\u2014') }} / {{ c.get('green','\u2014') }} / {{ c.get('blue','\u2014') }}  \n**Glowrium channel state (brightness %):**  \nWhite {{ g.get('white',{}).get('state','\u2014') }} ({{ g.get('white',{}).get('brightness_percent','\u2014') }}%) \u00b7 Red {{ g.get('red',{}).get('state','\u2014') }} ({{ g.get('red',{}).get('brightness_percent','\u2014') }}%) \u00b7 Blue {{ g.get('blue',{}).get('state','\u2014') }} ({{ g.get('blue',{}).get('brightness_percent','\u2014') }}%)  \nCyan {{ g.get('cyan',{}).get('state','\u2014') }} ({{ g.get('cyan',{}).get('brightness_percent','\u2014') }}%) \u00b7 Violet {{ g.get('violet',{}).get('state','\u2014') }} ({{ g.get('violet',{}).get('brightness_percent','\u2014') }}%) \u00b7 UVA {{ g.get('uva',{}).get('state','\u2014') }} ({{ g.get('uva',{}).get('brightness_percent','\u2014') }}%)  \n**ColorCast:** {{ states('light.aquarium_atmosphere') }}"
+                  "content": "{% set a = state_attr('sensor.tank_status','spectrum_monitor') or dict() %}{% set c = a.get('fluval_channels',dict()) %}{% set g = state_attr('sensor.tank_status','glowrium_channels') or dict() %}\n**Fluval native effect:** {{ a.get('fluval_effect','Unknown') }}  \n**Fluval W/R/G/B:** {{ c.get('white','—') }} / {{ c.get('red','—') }} / {{ c.get('green','—') }} / {{ c.get('blue','—') }}  \n**Glowrium channel state (brightness %):**  \nWhite {{ g.get('white',{}).get('state','—') }} ({{ g.get('white',{}).get('brightness_percent','—') }}%) · Red {{ g.get('red',{}).get('state','—') }} ({{ g.get('red',{}).get('brightness_percent','—') }}%) · Blue {{ g.get('blue',{}).get('state','—') }} ({{ g.get('blue',{}).get('brightness_percent','—') }}%)  \nCyan {{ g.get('cyan',{}).get('state','—') }} ({{ g.get('cyan',{}).get('brightness_percent','—') }}%) · Violet {{ g.get('violet',{}).get('state','—') }} ({{ g.get('violet',{}).get('brightness_percent','—') }}%) · UVA {{ g.get('uva',{}).get('state','—') }} ({{ g.get('uva',{}).get('brightness_percent','—') }}%)  \n**ColorCast:** {{ states('light.aquarium_atmosphere') }}"
                 }
               ]
             }

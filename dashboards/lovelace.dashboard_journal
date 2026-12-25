@@ -19,7 +19,7 @@
                 {
                   "type": "custom:button-card",
                   "name": "Home Journal",
-                  "label": "PACKAGE CONTROL CENTER  \u2022  LIVE STATUS  \u2022  ROUTINES",
+                  "label": "PACKAGE CONTROL CENTER  •  LIVE STATUS  •  ROUTINES",
                   "icon": "mdi:notebook",
                   "show_name": true,
                   "show_label": true,
@@ -327,7 +327,7 @@
                 {
                   "type": "custom:mushroom-title-card",
                   "title": "Routines & Actions",
-                  "subtitle": "Enable, pause or run this package\u2019s automations"
+                  "subtitle": "Enable, pause or run this package’s automations"
                 },
                 {
                   "type": "grid",
@@ -343,7 +343,7 @@
                 {
                   "type": "custom:mushroom-title-card",
                   "title": "Scripts",
-                  "subtitle": "Tap to run \u00b7 open more info for fields"
+                  "subtitle": "Tap to run · open more info for fields"
                 },
                 {
                   "type": "grid",

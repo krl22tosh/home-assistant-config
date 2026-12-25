@@ -49,11 +49,24 @@
                       }
                     },
                     {
-                      "type": "template",
-                      "entity": "sensor.my_ecobee_temperature",
-                      "icon": "mdi:thermometer",
-                      "icon_color": "cyan",
-                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.my_ecobee_temperature",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "chip": {
+                        "type": "template",
+                        "entity": "sensor.my_ecobee_temperature",
+                        "icon": "mdi:thermometer",
+                        "icon_color": "cyan",
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                      }
                     }
                   ]
                 }
@@ -299,12 +312,8 @@
                       "name": "Proj Empty Alert"
                     },
                     {
-                      "entity": "automation.home_auto_living_room_lighting_for_what_is_playing",
+                      "entity": "automation.home_auto_dim_living_room_when_shield_plays",
                       "name": "Dim on Shield"
-                    },
-                    {
-                      "entity": "automation.home_auto_restore_living_room_after_playback_stops",
-                      "name": "Restore After Shield"
                     },
                     {
                       "entity": "automation.home_auto_tv_off_when_living_room_empty",
@@ -313,14 +322,6 @@
                     {
                       "entity": "automation.home_auto_manual_override_clears",
                       "name": "Override Clears"
-                    },
-                    {
-                      "entity": "automation.home_auto_hallway_clock_lights_on_at_sunset",
-                      "name": "Hallway & Clock Sunset"
-                    },
-                    {
-                      "entity": "automation.home_auto_hallway_clock_lights_off_at_set_time",
-                      "name": "Hallway & Clock Off"
                     },
                     {
                       "entity": "automation.home_auto_everything_off_when_everyone_leaves",
@@ -347,8 +348,21 @@
                       "name": "Beacon Tascha"
                     },
                     {
-                      "entity": "automation.home_assistant_restart_notification",
-                      "name": "HA Restart Notice"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "automation.home_assistant_restart_notification",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "automation.home_assistant_restart_notification",
+                        "name": "HA Restart Notice"
+                      }
                     }
                   ]
                 },
@@ -358,24 +372,63 @@
                   "show_header_toggle": false,
                   "entities": [
                     {
-                      "entity": "automation.doorbell_someone_rang",
-                      "name": "Someone Rang"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "automation.doorbell_someone_rang",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "automation.doorbell_someone_rang",
+                        "name": "Someone Rang"
+                      }
                     },
                     {
                       "entity": "automation.doorbell_package_delivered",
                       "name": "Pkg Delivered"
                     },
                     {
-                      "entity": "automation.doorbell_package_waiting_when_you_get_home",
-                      "name": "Pkg Waiting"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "automation.doorbell_package_waiting_when_you_get_home",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "automation.doorbell_package_waiting_when_you_get_home",
+                        "name": "Pkg Waiting"
+                      }
                     },
                     {
                       "entity": "automation.doorbell_chime_follows_home_base",
                       "name": "Chime Follows Base"
                     },
                     {
-                      "entity": "automation.doorbell_enable_alexa_security_alerts_after_startup",
-                      "name": "Alexa Sec Boot"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "automation.doorbell_enable_alexa_security_alerts_after_startup",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "automation.doorbell_enable_alexa_security_alerts_after_startup",
+                        "name": "Alexa Sec Boot"
+                      }
                     },
                     {
                       "entity": "automation.aquarium_ai_observer_hourly_check",
@@ -514,7 +567,7 @@
                   "entities": [
                     {
                       "entity": "sensor.my_ecobee_temperature",
-                      "name": "Indoor \u00b0F",
+                      "name": "Indoor °F",
                       "color": "#26c6da"
                     },
                     {
@@ -1709,8 +1762,21 @@
                       "name": "Last Start"
                     },
                     {
-                      "entity": "input_text.post_restart_recovery_last_host_boot",
-                      "name": "Last Host Boot"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.post_restart_recovery_last_host_boot",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.post_restart_recovery_last_host_boot",
+                        "name": "Last Host Boot"
+                      }
                     },
                     {
                       "entity": "input_text.post_restart_recovery_host_boot_entity",

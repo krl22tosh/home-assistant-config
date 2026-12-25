@@ -46,11 +46,24 @@
                       }
                     },
                     {
-                      "type": "template",
-                      "entity": "sensor.my_ecobee_temperature",
-                      "icon": "mdi:thermometer",
-                      "icon_color": "cyan",
-                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.my_ecobee_temperature",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "chip": {
+                        "type": "template",
+                        "entity": "sensor.my_ecobee_temperature",
+                        "icon": "mdi:thermometer",
+                        "icon_color": "cyan",
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                      }
                     }
                   ]
                 }
@@ -62,7 +75,7 @@
                 {
                   "type": "heading",
                   "heading_style": "title",
-                  "heading": "\ud83d\udda5\ufe0f Node Alpha (Main Server - 192.168.1.182)",
+                  "heading": "🖥️ Node Alpha (Main Server - 192.168.1.182)",
                   "icon": "mdi:view-dashboard"
                 },
                 {
@@ -71,68 +84,146 @@
                   "subtitle": "CPU, Memory, GPU & Thermal Specs"
                 },
                 {
-                  "type": "gauge",
-                  "entity": "sensor.192_168_1_182_cpu_usage",
-                  "name": "CPU Usage",
-                  "needle": true,
-                  "severity": {
-                    "green": 0,
-                    "yellow": 65,
-                    "red": 85
-                  },
-                  "card_mod": {
-                    "style": "ha-card {\n  background: var(--card-background-color);\n  border-radius: 12px;\n}\n"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_cpu_usage",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "gauge",
+                    "entity": "sensor.192_168_1_182_cpu_usage",
+                    "name": "CPU Usage",
+                    "needle": true,
+                    "severity": {
+                      "green": 0,
+                      "yellow": 65,
+                      "red": 85
+                    },
+                    "card_mod": {
+                      "style": "ha-card {\n  background: var(--card-background-color);\n  border-radius: 12px;\n}\n"
+                    }
                   }
                 },
                 {
-                  "type": "gauge",
-                  "entity": "sensor.192_168_1_182_intel_gpu_gpu_intel0_processor_usage",
-                  "name": "iGPU Usage",
-                  "needle": true,
-                  "severity": {
-                    "green": 0,
-                    "yellow": 60,
-                    "red": 85
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_intel_gpu_gpu_intel0_processor_usage",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "gauge",
+                    "entity": "sensor.192_168_1_182_intel_gpu_gpu_intel0_processor_usage",
+                    "name": "iGPU Usage",
+                    "needle": true,
+                    "severity": {
+                      "green": 0,
+                      "yellow": 60,
+                      "red": 85
+                    }
                   }
                 },
                 {
-                  "type": "gauge",
-                  "entity": "sensor.192_168_1_182_containers_cpu_usage",
-                  "name": "Container CPU Load",
-                  "needle": true,
-                  "severity": {
-                    "green": 0,
-                    "yellow": 70,
-                    "red": 90
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_containers_cpu_usage",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "gauge",
+                    "entity": "sensor.192_168_1_182_containers_cpu_usage",
+                    "name": "Container CPU Load",
+                    "needle": true,
+                    "severity": {
+                      "green": 0,
+                      "yellow": 70,
+                      "red": 90
+                    }
                   }
                 },
                 {
-                  "type": "gauge",
-                  "entity": "sensor.192_168_1_182_swap_usage",
-                  "name": "Swap Memory",
-                  "needle": true,
-                  "severity": {
-                    "green": 0,
-                    "yellow": 40,
-                    "red": 75
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_swap_usage",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "gauge",
+                    "entity": "sensor.192_168_1_182_swap_usage",
+                    "name": "Swap Memory",
+                    "needle": true,
+                    "severity": {
+                      "green": 0,
+                      "yellow": 40,
+                      "red": 75
+                    }
                   }
                 },
                 {
-                  "type": "tile",
-                  "entity": "sensor.192_168_1_182_containers_active",
-                  "name": "Active Containers",
-                  "icon": "mdi:docker",
-                  "card_mod": {
-                    "style": "ha-card {\n  --card-mod-icon-color: #2496ED;\n}\n"
-                  },
-                  "color": "teal"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_containers_active",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.192_168_1_182_containers_active",
+                    "name": "Active Containers",
+                    "icon": "mdi:docker",
+                    "card_mod": {
+                      "style": "ha-card {\n  --card-mod-icon-color: #2496ED;\n}\n"
+                    },
+                    "color": "teal"
+                  }
                 },
                 {
-                  "type": "tile",
-                  "entity": "sensor.192_168_1_182_containers_memory_used",
-                  "name": "Container RAM Usage",
-                  "icon": "mdi:memory",
-                  "color": "teal"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_containers_memory_used",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.192_168_1_182_containers_memory_used",
+                    "name": "Container RAM Usage",
+                    "icon": "mdi:memory",
+                    "color": "teal"
+                  }
                 },
                 {
                   "type": "custom:mushroom-title-card",
@@ -140,94 +231,172 @@
                   "subtitle": "Seagate Array & Ethernet Throughput"
                 },
                 {
-                  "type": "tile",
-                  "entity": "sensor.192_168_1_182_etc_hostname_disk_usage",
-                  "name": "Host Root Usage",
-                  "features": [
+                  "type": "conditional",
+                  "conditions": [
                     {
-                      "type": "bar-gauge"
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_etc_hostname_disk_usage",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
                     }
                   ],
-                  "color": "teal"
-                },
-                {
-                  "type": "gauge",
-                  "entity": "sensor.192_168_1_182_rootfs_home_karl_drives_seagate_disk_usage",
-                  "name": "Seagate Storage Array",
-                  "needle": true,
-                  "severity": {
-                    "green": 0,
-                    "yellow": 75,
-                    "red": 90
-                  }
-                },
-                {
-                  "type": "custom:bubble-card",
-                  "card_type": "button",
-                  "entity": "sensor.192_168_1_182_dm_0_disk_read",
-                  "name": "Disk Read Rate",
-                  "button_type": "state",
-                  "sub_button": {
-                    "bottom": [
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.192_168_1_182_etc_hostname_disk_usage",
+                    "name": "Host Root Usage",
+                    "features": [
                       {
-                        "name": "Controls",
-                        "group": [
-                          {
-                            "name": "State",
-                            "css_class": "highlight",
-                            "show_icon": false,
-                            "state_content": "state"
-                          }
-                        ]
+                        "type": "bar-gauge"
                       }
-                    ]
-                  },
-                  "styles": ".highlight {\n  font-size: 14px !important;\n  font-weight: 600 !important;\n  color: #4CAF50 !important;\n}",
-                  "grid_options": {
-                    "rows": "1.656",
-                    "columns": 6
+                    ],
+                    "color": "teal"
                   }
                 },
                 {
-                  "type": "custom:bubble-card",
-                  "card_type": "button",
-                  "entity": "sensor.192_168_1_182_dm_0_disk_write",
-                  "name": "Disk Write Rate",
-                  "button_type": "state",
-                  "sub_button": {
-                    "bottom": [
-                      {
-                        "name": "Controls",
-                        "group": [
-                          {
-                            "name": "State",
-                            "css_class": "highlight",
-                            "show_icon": false,
-                            "state_content": "state"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "styles": ".highlight {\n  font-size: 14px !important;\n  font-weight: 600 !important;\n  color: #FF9800 !important;\n}",
-                  "grid_options": {
-                    "rows": "1.656",
-                    "columns": 6
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_rootfs_home_karl_drives_seagate_disk_usage",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "gauge",
+                    "entity": "sensor.192_168_1_182_rootfs_home_karl_drives_seagate_disk_usage",
+                    "name": "Seagate Storage Array",
+                    "needle": true,
+                    "severity": {
+                      "green": 0,
+                      "yellow": 75,
+                      "red": 90
+                    }
                   }
                 },
                 {
-                  "type": "tile",
-                  "entity": "sensor.192_168_1_182_enp1s0_rx",
-                  "name": "Network In (RX)",
-                  "icon": "mdi:download-network",
-                  "color": "teal"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_dm_0_disk_read",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "custom:bubble-card",
+                    "card_type": "button",
+                    "entity": "sensor.192_168_1_182_dm_0_disk_read",
+                    "name": "Disk Read Rate",
+                    "button_type": "state",
+                    "sub_button": {
+                      "bottom": [
+                        {
+                          "name": "Controls",
+                          "group": [
+                            {
+                              "name": "State",
+                              "css_class": "highlight",
+                              "show_icon": false,
+                              "state_content": "state"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "styles": ".highlight {\n  font-size: 14px !important;\n  font-weight: 600 !important;\n  color: #4CAF50 !important;\n}",
+                    "grid_options": {
+                      "rows": "1.656",
+                      "columns": 6
+                    }
+                  }
                 },
                 {
-                  "type": "tile",
-                  "entity": "sensor.192_168_1_182_enp1s0_tx",
-                  "name": "Network Out (TX)",
-                  "icon": "mdi:upload-network",
-                  "color": "teal"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_dm_0_disk_write",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "custom:bubble-card",
+                    "card_type": "button",
+                    "entity": "sensor.192_168_1_182_dm_0_disk_write",
+                    "name": "Disk Write Rate",
+                    "button_type": "state",
+                    "sub_button": {
+                      "bottom": [
+                        {
+                          "name": "Controls",
+                          "group": [
+                            {
+                              "name": "State",
+                              "css_class": "highlight",
+                              "show_icon": false,
+                              "state_content": "state"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "styles": ".highlight {\n  font-size: 14px !important;\n  font-weight: 600 !important;\n  color: #FF9800 !important;\n}",
+                    "grid_options": {
+                      "rows": "1.656",
+                      "columns": 6
+                    }
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_enp1s0_rx",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.192_168_1_182_enp1s0_rx",
+                    "name": "Network In (RX)",
+                    "icon": "mdi:download-network",
+                    "color": "teal"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.192_168_1_182_enp1s0_tx",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.192_168_1_182_enp1s0_tx",
+                    "name": "Network Out (TX)",
+                    "icon": "mdi:upload-network",
+                    "color": "teal"
+                  }
                 },
                 {
                   "type": "statistics-graph",
@@ -430,7 +599,7 @@
                 {
                   "type": "heading",
                   "heading_style": "title",
-                  "heading": "\u26a1 Node Beta (Worker Node - YOUR_NODE_BETA_IP)",
+                  "heading": "⚡ Node Beta (Worker Node)",
                   "icon": "mdi:view-dashboard"
                 },
                 {
@@ -699,34 +868,73 @@
                   "name": "ErsatzTV State"
                 },
                 {
-                  "type": "custom:bubble-card",
-                  "card_type": "button",
-                  "button_type": "state",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "entity": "sensor.server_ersatztv_health",
-                  "name": "ErsatzTV Health"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.server_ersatztv_health",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "custom:bubble-card",
+                    "card_type": "button",
+                    "button_type": "state",
+                    "grid_options": {
+                      "columns": 6
+                    },
+                    "entity": "sensor.server_ersatztv_health",
+                    "name": "ErsatzTV Health"
+                  }
                 },
                 {
-                  "type": "custom:bubble-card",
-                  "card_type": "button",
-                  "button_type": "state",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "entity": "sensor.server_ersatztv_cpu",
-                  "name": "ErsatzTV CPU %"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.server_ersatztv_cpu",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "custom:bubble-card",
+                    "card_type": "button",
+                    "button_type": "state",
+                    "grid_options": {
+                      "columns": 6
+                    },
+                    "entity": "sensor.server_ersatztv_cpu",
+                    "name": "ErsatzTV CPU %"
+                  }
                 },
                 {
-                  "type": "custom:bubble-card",
-                  "card_type": "button",
-                  "button_type": "state",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "entity": "sensor.server_ersatztv_memory_percent",
-                  "name": "ErsatzTV RAM %"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.server_ersatztv_memory_percent",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "custom:bubble-card",
+                    "card_type": "button",
+                    "button_type": "state",
+                    "grid_options": {
+                      "columns": 6
+                    },
+                    "entity": "sensor.server_ersatztv_memory_percent",
+                    "name": "ErsatzTV RAM %"
+                  }
                 }
               ]
             },
@@ -749,34 +957,73 @@
                   "name": "Dispatcharr State"
                 },
                 {
-                  "type": "custom:bubble-card",
-                  "card_type": "button",
-                  "button_type": "state",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "entity": "sensor.server_ersatztv_health",
-                  "name": "Dispatcharr  Health"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.server_ersatztv_health",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "custom:bubble-card",
+                    "card_type": "button",
+                    "button_type": "state",
+                    "grid_options": {
+                      "columns": 6
+                    },
+                    "entity": "sensor.server_ersatztv_health",
+                    "name": "Dispatcharr  Health"
+                  }
                 },
                 {
-                  "type": "custom:bubble-card",
-                  "card_type": "button",
-                  "button_type": "state",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "entity": "sensor.server_ersatztv_cpu",
-                  "name": "Dispatcharr CPU %"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.server_ersatztv_cpu",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "custom:bubble-card",
+                    "card_type": "button",
+                    "button_type": "state",
+                    "grid_options": {
+                      "columns": 6
+                    },
+                    "entity": "sensor.server_ersatztv_cpu",
+                    "name": "Dispatcharr CPU %"
+                  }
                 },
                 {
-                  "type": "custom:bubble-card",
-                  "card_type": "button",
-                  "button_type": "state",
-                  "grid_options": {
-                    "columns": 6
-                  },
-                  "entity": "sensor.server_ersatztv_memory_percent",
-                  "name": "Dispatcharr RAM %"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.server_ersatztv_memory_percent",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "custom:bubble-card",
+                    "card_type": "button",
+                    "button_type": "state",
+                    "grid_options": {
+                      "columns": 6
+                    },
+                    "entity": "sensor.server_ersatztv_memory_percent",
+                    "name": "Dispatcharr RAM %"
+                  }
                 }
               ]
             },

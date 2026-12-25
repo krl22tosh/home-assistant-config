@@ -49,11 +49,24 @@
                       }
                     },
                     {
-                      "type": "template",
-                      "entity": "sensor.my_ecobee_temperature",
-                      "icon": "mdi:thermometer",
-                      "icon_color": "cyan",
-                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.my_ecobee_temperature",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "chip": {
+                        "type": "template",
+                        "entity": "sensor.my_ecobee_temperature",
+                        "icon": "mdi:thermometer",
+                        "icon_color": "cyan",
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                      }
                     }
                   ]
                 }
@@ -65,7 +78,7 @@
                 {
                   "type": "custom:button-card",
                   "name": "Home Insights",
-                  "label": "PACKAGE CONTROL CENTER  \u2022  LIVE STATUS  \u2022  ROUTINES",
+                  "label": "PACKAGE CONTROL CENTER  •  LIVE STATUS  •  ROUTINES",
                   "icon": "mdi:home-automation",
                   "show_name": true,
                   "show_label": true,
@@ -215,7 +228,7 @@
                 {
                   "type": "custom:mushroom-title-card",
                   "title": "Routines & Actions",
-                  "subtitle": "Enable, pause or run this package\u2019s automations"
+                  "subtitle": "Enable, pause or run this package’s automations"
                 },
                 {
                   "type": "entities",

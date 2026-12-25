@@ -4,48 +4,123 @@
   "key": "lovelace.dashboard_phones",
   "data": {
     "config": {
-      "title": "Phone Sensors",
+      "title": "Phones",
       "views": [
         {
           "title": "Phones",
           "path": "phones",
           "icon": "mdi:cellphone",
-          "cards": [
+          "type": "sections",
+          "sections": [
             {
-              "type": "entities",
-              "title": "Phone automation",
-              "entities": [
-                "input_boolean.phone_alarm_wake",
-                "input_boolean.phone_sleep_detection",
-                "input_boolean.phone_sleep_goodnight",
-                "input_number.phone_sleep_confidence_min",
-                "input_number.phone_sleep_minutes"
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Karl",
+                  "heading_style": "title",
+                  "icon": "mdi:cellphone"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.kflip7_battery_level",
+                  "name": "Battery",
+                  "icon": "mdi:battery"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "binary_sensor.kflip7_is_charging",
+                  "name": "Charging"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.kflip7_wi_fi_connection",
+                  "name": "Wi-Fi",
+                  "icon": "mdi:wifi"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "device_tracker.kflip7",
+                  "name": "Location"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.kflip7_next_alarm",
+                  "name": "Next Alarm",
+                  "icon": "mdi:alarm"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.kflip7_sleep_confidence",
+                  "name": "Sleep Confidence",
+                  "icon": "mdi:sleep"
+                }
               ]
             },
             {
-              "type": "entities",
-              "title": "Karl",
-              "entities": [
-                "sensor.kflip7_next_alarm",
-                "sensor.kflip7_sleep_confidence",
-                "binary_sensor.kflip7_is_charging",
-                "binary_sensor.kflip7_interactive",
-                "sensor.kflip7_battery_level",
-                "sensor.kflip7_wi_fi_connection",
-                "device_tracker.kflip7"
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Tascha",
+                  "heading_style": "title",
+                  "icon": "mdi:cellphone-heart"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.tflip7_battery_level",
+                  "name": "Battery",
+                  "icon": "mdi:battery"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "binary_sensor.tflip7_is_charging",
+                  "name": "Charging"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.tflip7_wi_fi_connection",
+                  "name": "Wi-Fi",
+                  "icon": "mdi:wifi"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "device_tracker.tflip7",
+                  "name": "Location"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.tflip7_next_alarm",
+                  "name": "Next Alarm",
+                  "icon": "mdi:alarm"
+                },
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "sensor.tflip7_sleep_confidence",
+                  "name": "Sleep Confidence",
+                  "icon": "mdi:sleep"
+                }
               ]
             },
             {
-              "type": "entities",
-              "title": "Tascha",
-              "entities": [
-                "sensor.tflip7_next_alarm",
-                "sensor.tflip7_sleep_confidence",
-                "binary_sensor.tflip7_is_charging",
-                "binary_sensor.tflip7_interactive",
-                "sensor.tflip7_battery_level",
-                "sensor.tflip7_wi_fi_connection",
-                "device_tracker.tflip7"
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Phone Automation",
+                  "heading_style": "title",
+                  "icon": "mdi:robot"
+                },
+                {
+                  "type": "entities",
+                  "entities": [
+                    "input_boolean.phone_alarm_wake",
+                    "input_boolean.phone_sleep_detection",
+                    "input_boolean.phone_sleep_goodnight",
+                    "input_number.phone_sleep_confidence_min",
+                    "input_number.phone_sleep_minutes"
+                  ]
+                }
               ]
             }
           ]
