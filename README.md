@@ -12,7 +12,7 @@ Collection of Home Assistant custom integrations, YAML packages, and Lovelace da
 
 ## Structure
 - `custom_integrations/` — Copy desired folders into Home Assistant `config/custom_components/`
-- `packages/` — 31 YAML automation & helper packages (lighting, climate, notifications, security, weather, media, aquarium)
+- `packages/` — 32 YAML automation & helper packages (lighting, climate, notifications, security, weather, media, aquarium)
 - `dashboards/` — 43 Lovelace dashboard definitions
 
 ## Restore from GitHub
@@ -26,8 +26,9 @@ The packages deploy as-is; site-specific values live in `secrets.yaml`
    `config/custom_components/` (note the rename), then restart and add the
    integrations under Settings → Devices & services.
 3. Copy `secrets.example.yaml` to `secrets.yaml` in the config directory and
-   fill in the four real values (`directcast_webhook_id`,
-   `notify_phone_1_service`, `notify_phone_2_service`, `jellyfin_server_url`).
+   fill in the five real values (`directcast_webhook_id`,
+   `notify_phone_1_service`, `notify_phone_2_service`, `jellyfin_server_url`,
+   `muse_bridge_webhook_id`).
    The example file says where to read each value from a live install.
    Never commit `secrets.yaml`.
 4. Set your home zone location (Settings → Areas, labels & zones → Zones →
@@ -45,6 +46,24 @@ only manual substitutions on restore:
   `YOUR_DIRECTCAST_WEBHOOK_ID` in the instructional webhook text.
 - `dashboards/lovelace.dashboard_server` — replace `YOUR_NODE_BETA_IP` in the
   Node Beta heading.
+
+## Muse Bridge phone alerts (glasses mirror)
+`packages/muse_bridge_phone_alerts.yaml` closes the alert loop to the
+phone: Muse Bridge POSTs alert JSON to its configured webhook URL, so
+point that URL back at Home Assistant itself and the automation turns
+each alert into a phone notification (channel "Muse Bridge"), which
+the glasses mirror. The email leg to Muse runs independently.
+
+1. Generate a random 32+ character ID and add it to `secrets.yaml` as
+   `muse_bridge_webhook_id` (see `secrets.example.yaml`). It is the only
+   credential on the endpoint — treat it like a password.
+2. Deploy the package, config check, reload automations or restart.
+3. In the Muse Bridge integration options, set the webhook URL to
+   `https://<your HA host>/api/webhook/<muse_bridge_webhook_id>`.
+4. Test with the `muse_bridge.send_alert` action; the phone (and
+   glasses, if they mirror phone notifications) should show the alert.
+   High/urgent priorities arrive with high importance; "ask" payloads
+   are ignored so questions do not echo as notifications.
 
 ## Human–AI Collaboration & Credits
 
