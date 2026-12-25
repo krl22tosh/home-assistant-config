@@ -77,7 +77,8 @@ automation:
       - variables:
           late: >-
             {{ is_state('input_boolean.home_auto_sleep_mode', 'on')
-               or now().hour < 5 or (now().hour == 5 and now().minute < 30) }}
+               or ((now().hour * 60 + now().minute) >= 30
+                   and now().hour < 10) }}
           pct: >-
             {% if late %}{{ states('input_number.home_auto_kitchen_night_pct') | int(12) }}
             {% else %}{{ states('sensor.home_auto_target_brightness') | int(60) }}{% endif %}

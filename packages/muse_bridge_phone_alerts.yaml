@@ -50,18 +50,32 @@ automation:
             {{ now().strftime('%m-%d %H:%M') }} MUSE_BRIDGE
             {{ alert_priority | upper }} {{ alert_source }}:
             {{ alert_title }}
-      - action: !secret notify_phone_1_service
-        continue_on_error: true
-        data:
-          title: "{{ alert_title }}"
-          message: "{{ alert_message }}"
-          data:
-            tag: muse_bridge
-            channel: Muse Bridge
-            importance: >-
-              {{ 'high' if alert_priority in ['high', 'urgent']
-                 else 'default' }}
-            ttl: 0
-            priority: >-
-              {{ 'high' if alert_priority in ['high', 'urgent']
-                 else 'normal' }}
+      # Sleep window (central quiet hours, default 00:30-10:00):
+      # low/normal bridge alerts are logged above but do not buzz the
+      # phone/glasses; high/urgent always deliver.
+      - if:
+          - condition: template
+            value_template: >-
+              {% set qs = states('input_datetime.central_notify_quiet_start') %}
+              {% set qe = states('input_datetime.central_notify_quiet_end') %}
+              {% set t = now().strftime('%H:%M:%S') %}
+              {% set quiet = is_state('input_boolean.central_notify_quiet_hours_enabled', 'on')
+                 and ((qs > qe and (t >= qs or t < qe))
+                      or (qs <= qe and qs <= t < qe)) %}
+              {{ not quiet or alert_priority in ['high', 'urgent'] }}
+        then:
+          - action: !secret notify_phone_1_service
+            continue_on_error: true
+            data:
+              title: "{{ alert_title }}"
+              message: "{{ alert_message }}"
+              data:
+                tag: muse_bridge
+                channel: Muse Bridge
+                importance: >-
+                  {{ 'high' if alert_priority in ['high', 'urgent']
+                     else 'default' }}
+                ttl: 0
+                priority: >-
+                  {{ 'high' if alert_priority in ['high', 'urgent']
+                     else 'normal' }}

@@ -26,8 +26,8 @@
 # NOTE: the Echo speaks weather "normal" and "warning" alerts and the
 # morning brief. This package turns those two Echo toggles on after each
 # restart (the central package resets them to off at startup).
-# Quiet hours (default 23:00-09:00) still silence the Echo, so the brief
-# defaults to 09:00. Move the quiet-hours end and the brief time together.
+# Quiet hours (household schedule 00:30-10:00) still silence the Echo,
+# so the brief defaults to 10:30, after wake. Move them together.
 # =====================================================================
 
 # ---------------------------------------------------------------------
@@ -73,6 +73,7 @@ input_datetime:
     name: Morning Brief Time
     has_date: false
     has_time: true
+    initial: "10:30:00"
   weather_nws_last_ok:
     name: NWS Last Successful Check
     has_date: true

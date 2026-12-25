@@ -143,14 +143,19 @@ input_select:
       - Living room only
 
 input_datetime:
+  # Household sleep schedule: bed ~00:30-01:00, wake ~10:00.
+  # initial: re-applies the schedule on every restart (Batch B removed
+  # initial: from most helpers; these two keep it on purpose).
   central_notify_quiet_start:
     name: Central Notify Quiet Start
     has_date: false
     has_time: true
+    initial: "00:30:00"
   central_notify_quiet_end:
     name: Central Notify Quiet End
     has_date: false
     has_time: true
+    initial: "10:00:00"
 
 input_number:
   central_notify_ai_timeout:
@@ -608,7 +613,7 @@ script:
       - choose:
           - conditions:
               - condition: template
-                value_template: "{{ is_state('input_boolean.central_notify_phones_enabled','on') and (notify_severity != 'info' or is_state('input_boolean.central_notify_info_to_phones','on')) }}"
+                value_template: "{{ is_state('input_boolean.central_notify_phones_enabled','on') and (notify_severity != 'info' or is_state('input_boolean.central_notify_info_to_phones','on')) and (not quiet_now or notify_severity in ['warning', 'critical'] or notify_category == 'security') }}"
             sequence:
               - choose:
                   - conditions:
@@ -703,7 +708,7 @@ script:
       - choose:
           - conditions:
               - condition: template
-                value_template: "{{ is_state('input_boolean.central_notify_shield_enabled','on') and (states.notify | selectattr('entity_id', 'search', 'shield') | list | count > 0) and ((notify_severity == 'info' and is_state('input_boolean.central_notify_info_to_shield','on')) or (notify_severity == 'normal' and is_state('input_boolean.central_notify_normal_to_shield','on')) or notify_severity in ['warning']) }}"
+                value_template: "{{ is_state('input_boolean.central_notify_shield_enabled','on') and (states.notify | selectattr('entity_id', 'search', 'shield') | list | count > 0) and ((notify_severity == 'info' and is_state('input_boolean.central_notify_info_to_shield','on')) or (notify_severity == 'normal' and is_state('input_boolean.central_notify_normal_to_shield','on')) or notify_severity in ['warning']) and (not quiet_now or notify_severity in ['warning', 'critical']) }}"
             sequence:
               - action: notify.send_message
                 continue_on_error: true
@@ -804,7 +809,7 @@ script:
                     - choose:
                         - conditions:
                             - condition: template
-                              value_template: "{{ repeat.index == 3 and alexa_all | length > 0 and not quiet_now }}"
+                              value_template: "{{ repeat.index == 3 and alexa_all | length > 0 }}"
                           sequence:
                             - repeat:
                                 for_each: "{{ alexa_all }}"

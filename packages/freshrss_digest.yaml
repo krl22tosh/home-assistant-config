@@ -10,10 +10,10 @@
 automation:
   - id: freshrss_morning_evening_digest
     alias: FreshRSS Morning & Evening Digest
-    description: Send a bundled FreshRSS digest at 8:00 AM and 7:00 PM
+    description: Send a bundled FreshRSS digest at 10:15 AM (after wake ~10:00) and 7:00 PM
     triggers:
       - trigger: time
-        at: "08:00:00"
+        at: "10:15:00"
         id: morning
       - trigger: time
         at: "19:00:00"

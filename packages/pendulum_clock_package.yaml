@@ -18,10 +18,12 @@ input_datetime:
     name: Pendulum Clock Quiet Hours Start
     has_date: false
     has_time: true
+    initial: '00:30:00'
   pendulum_clock_quiet_end:
     name: Pendulum Clock Quiet Hours End
     has_date: false
     has_time: true
+    initial: '10:00:00'
 script:
   pendulum_clock_chime_effect:
     alias: 'Pendulum Clock: Run Chime Effect'
@@ -205,8 +207,7 @@ automation:
       state: 'on'
   - condition: template
     value_template: "{% set qs = states('input_datetime.pendulum_clock_quiet_start') %} {% set qe = states('input_datetime.pendulum_clock_quiet_end')\
-      \ %} {% if qs in ['unknown', 'unavailable', 'none'] or qe in ['unknown', 'unavailable', 'none'] %}\n  {{ 7 <= now().hour\
-      \ < 22 }}\n{% else %}\n  {% set s_min = (state_attr('input_datetime.pendulum_clock_quiet_start', 'timestamp') | int(79200)\
+      \ %} {% if qs in ['unknown', 'unavailable', 'none'] or qe in ['unknown', 'unavailable', 'none'] %}\n  {{ now().hour >= 10 or (now().hour == 0 and now().minute < 30) }}\n{% else %}\n  {% set s_min = (state_attr('input_datetime.pendulum_clock_quiet_start', 'timestamp') | int(79200)\
       \ // 60) % 1440 %}\n  {% set e_min = (state_attr('input_datetime.pendulum_clock_quiet_end', 'timestamp') | int(27000)\
       \ // 60) % 1440 %}\n  {% set n_min = now().hour * 60 + now().minute %}\n  {% if s_min < e_min %}\n    {{ not (s_min\
       \ <= n_min < e_min) }}\n  {% else %}\n    {{ not (n_min >= s_min or n_min < e_min) }}\n  {% endif %}\n{% endif %}\n"
@@ -241,8 +242,7 @@ automation:
   - &id001
     condition: template
     value_template: '{% set qs = states(''input_datetime.pendulum_clock_quiet_start'') %}{% set qe = states(''input_datetime.pendulum_clock_quiet_end'')
-      %}{% if qs in [''unknown'', ''unavailable'', ''none''] or qe in [''unknown'', ''unavailable'', ''none''] %}{{ 7 <= now().hour
-      < 22 }}{% else %}{% set s_min = (state_attr(''input_datetime.pendulum_clock_quiet_start'', ''timestamp'') | int(79200)
+      %}{% if qs in [''unknown'', ''unavailable'', ''none''] or qe in [''unknown'', ''unavailable'', ''none''] %}{{ now().hour >= 10 or (now().hour == 0 and now().minute < 30) }}{% else %}{% set s_min = (state_attr(''input_datetime.pendulum_clock_quiet_start'', ''timestamp'') | int(79200)
       // 60) % 1440 %}{% set e_min = (state_attr(''input_datetime.pendulum_clock_quiet_end'', ''timestamp'') | int(27000)
       // 60) % 1440 %}{% set n_min = now().hour * 60 + now().minute %}{% if s_min < e_min %}{{ not (s_min <= n_min < e_min)
       }}{% else %}{{ not (n_min >= s_min or n_min < e_min) }}{% endif %}{% endif %}'

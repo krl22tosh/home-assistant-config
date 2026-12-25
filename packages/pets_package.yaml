@@ -35,10 +35,12 @@ input_datetime:
     name: Pet Breakfast Reminder
     has_date: false
     has_time: true
+    initial: '10:30:00'
   pets_dinner_time:
     name: Pet Dinner Reminder
     has_date: false
     has_time: true
+    initial: '18:30:00'
   pets_litter_last_cleaned:
     name: Litter Box Last Cleaned
     has_date: true
@@ -149,6 +151,13 @@ automation:
   - condition: state
     entity_id: binary_sensor.anyone_home_ble
     state: 'on'
+  # Sleep window 00:30-10:00: never remind (unset times used to fire 00:00)
+  - condition: state
+    entity_id: input_boolean.home_auto_sleep_mode
+    state: 'off'
+  - condition: time
+    after: '10:00:00'
+    before: '23:59:00'
   - condition: template
     value_template: '{% set r = states(''sensor.raven_most_recent_food'') %} {% set s = states(''sensor.stormy_most_recent_food'')
       %} {% set r_due = r in [''unknown'', ''unavailable'', ''none'', ''''] or (now() - as_datetime(r)).total_seconds() >
@@ -206,8 +215,8 @@ automation:
     entity_id: binary_sensor.anyone_home_ble
     state: 'on'
   - condition: time
-    after: 07:00:00
-    before: '21:30:00'
+    after: '10:00:00'
+    before: '23:30:00'
   - condition: template
     value_template: '{% set snooze = states(''input_datetime.pets_walk_snooze_until'') %} {{ snooze in [''unknown'', ''unavailable'',
       ''none'', ''''] or now() >= as_datetime(snooze) }}

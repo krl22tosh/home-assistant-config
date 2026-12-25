@@ -139,11 +139,12 @@ automation:
       - condition: state
         entity_id: input_boolean.home_auto_sleep_mode
         state: "off"
-      # Night hours only
+      # Night hours only (household bed ~00:30-01:00; do not let an
+      # idle evening phone start Sleep Mode hours early)
       - condition: or
         conditions:
           - condition: time
-            after: "20:30:00"
+            after: "23:45:00"
           - condition: time
             before: "05:00:00"
       # The phone that is asleep must be at home
