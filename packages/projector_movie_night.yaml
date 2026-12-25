@@ -1,0 +1,187 @@
+# HY300 Pro projector movie night (living room).
+#
+# Projector: media_player.android_tv_192_168_1_138 (Android Debug Bridge,
+# explicit Android TV type). Verified 2026-12-24:
+#   - media_player.turn_off does nothing on this projector.
+#   - ADB sleep key (input keyevent 223) turns the lamp off.
+#   - Wake over the network does NOT work (WAKEUP 224 / POWER 26 both
+#     failed). Karl presses remote power; HA reconnects ~90 s later with
+#     the entity idle on Projectivy. That reconnect is the movie-night
+#     trigger below.
+#
+# Sleep schedule: household sleeps 00:30-10:00. Nothing here turns any
+# light on (dimming only applies when the living-room lights are already
+# on), bedroom lights are never touched, and there is no Alexa/TTS.
+#
+# Toggles:
+#   projector_movie_night_auto  initial on  - dim lights on projector start
+#   projector_auto_jellyfin     initial off - also launch Jellyfin on start
+#                               (off so power-on never hijacks STARFALL/HDMI)
+#   projector_bedtime_off       initial on  - sleep projector at 00:30
+# NOTE: `initial:` re-applies at every HA restart. Remove the initial:
+# lines after first start if Karl wants toggle states to persist as-is.
+
+input_boolean:
+  projector_movie_night_auto:
+    name: Projector Movie Night Auto-Dim
+    icon: mdi:projector
+    initial: true
+  projector_auto_jellyfin:
+    name: Projector Auto-Launch Jellyfin
+    icon: mdi:movie-open
+    initial: false
+  projector_bedtime_off:
+    name: Projector Off At Bedtime (00:30)
+    icon: mdi:projector-off
+    initial: true
+
+script:
+  projector_dim_living_room:
+    alias: Projector - Dim Living Room For Movie
+    icon: mdi:lightbulb-night
+    mode: single
+    description: >
+      Dim living-room lights to the existing movie level
+      (input_number.home_auto_movie_lamp_pct) only if they are already
+      on, so this never turns lights on during sleep hours.
+    sequence:
+      - if:
+          - condition: state
+            entity_id: light.living_room_lights
+            state: "on"
+        then:
+          - action: light.turn_on
+            target:
+              entity_id: light.living_room_lights
+            data:
+              brightness_pct: >
+                {{ states('input_number.home_auto_movie_lamp_pct')
+                   | int(10) }}
+              transition: 5
+
+  projector_starfall_theatre:
+    alias: Projector - STARFALL Theatre
+    icon: mdi:rocket-launch
+    mode: single
+    description: >
+      Launch STARFALL TV on the projector and dim the living room.
+      The projector cannot wake over the network, so if it is
+      unavailable Karl gets a phone notification to press remote power
+      first, then run this again.
+    sequence:
+      - if:
+          - condition: template
+            value_template: >
+              {{ states('media_player.android_tv_192_168_1_138')
+                 in ['idle', 'playing', 'paused', 'on'] }}
+        then:
+          - action: androidtv.adb_command
+            target:
+              entity_id: media_player.android_tv_192_168_1_138
+            data:
+              command: am start -n com.starfalldescent.tv/.MainActivity
+          - action: script.projector_dim_living_room
+        else:
+          - action: notify.send_message
+            target:
+              entity_id: notify.kflip7
+            data:
+              title: Projector is off
+              message: >
+                STARFALL theatre needs the projector on first - press
+                power on the remote, wait about 90 seconds for Home
+                Assistant to reconnect, then run STARFALL Theatre again.
+
+  projector_off:
+    alias: Projector - Off (ADB Sleep Key)
+    icon: mdi:projector-off
+    mode: single
+    description: >
+      Turn the projector lamp off with the ADB sleep key (223).
+      media_player.turn_off does nothing on this projector. Wake is
+      remote-power only.
+    sequence:
+      - if:
+          - condition: template
+            value_template: >
+              {{ states('media_player.android_tv_192_168_1_138')
+                 not in ['off', 'unavailable', 'unknown'] }}
+        then:
+          - action: androidtv.adb_command
+            target:
+              entity_id: media_player.android_tv_192_168_1_138
+            data:
+              command: input keyevent 223
+
+automation:
+  - id: projector_movie_night_on_start
+    alias: Projector - Movie Night When Projector Starts
+    description: >
+      Karl pressed remote power and HA reconnected to the projector
+      (unavailable/off -> idle/playing, stable 30 s): dim the living
+      room for a movie, and launch Jellyfin only if auto-Jellyfin is
+      on. Evening window 17:00-00:30 only; 10-minute cooldown plus the
+      from-state requirement keep ADB flaps during playback from
+      re-dimming or relaunching.
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: media_player.android_tv_192_168_1_138
+        from:
+          - "unavailable"
+          - "off"
+          - "unknown"
+        to:
+          - "idle"
+          - "playing"
+          - "paused"
+          - "on"
+        for: "00:00:30"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.projector_movie_night_auto
+        state: "on"
+      # Evening window; crosses midnight (17:00 -> 00:30).
+      - condition: time
+        after: "17:00:00"
+        before: "00:30:00"
+      # Cooldown: at most one movie-night start per 10 minutes.
+      - condition: template
+        value_template: >
+          {{ this.attributes.last_triggered is none
+             or (now() - this.attributes.last_triggered).total_seconds()
+                > 600 }}
+    actions:
+      - action: script.projector_dim_living_room
+      - if:
+          - condition: state
+            entity_id: input_boolean.projector_auto_jellyfin
+            state: "on"
+        then:
+          - action: androidtv.adb_command
+            target:
+              entity_id: media_player.android_tv_192_168_1_138
+            data:
+              command: >-
+                am start -n
+                org.jellyfin.androidtv/.ui.browsing.MainActivity
+
+  - id: projector_bedtime_off
+    alias: Projector - Off At Bedtime (00:30)
+    description: >
+      At 00:30 (household sleep start), sleep the projector if it is
+      still on and the bedtime toggle is on. No lights, no Alexa/TTS.
+    mode: single
+    triggers:
+      - trigger: time
+        at: "00:30:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.projector_bedtime_off
+        state: "on"
+      - condition: template
+        value_template: >
+          {{ states('media_player.android_tv_192_168_1_138')
+             not in ['off', 'unavailable', 'unknown'] }}
+    actions:
+      - action: script.projector_off
