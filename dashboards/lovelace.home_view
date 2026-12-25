@@ -15,6 +15,90 @@
           "sections": [
             {
               "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "House Summary",
+                  "heading_style": "title",
+                  "icon": "mdi:home-heart"
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "entity",
+                      "entity": "person.karl",
+                      "icon": "mdi:account",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "person.tascha",
+                      "icon": "mdi:account-heart",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "weather.forecast_home",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "sensor.aquarium_glowrium_water_temperature",
+                      "icon": "mdi:fish",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "sensor.kflip7_battery_level",
+                      "icon": "mdi:cellphone",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "binary_sensor.muse_bridge_home_home_muse_bridge_connected",
+                      "icon": "mdi:bridge",
+                      "content_info": "name"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ states('sensor.home_status_summary') }}",
+                  "secondary": "Home",
+                  "icon": "mdi:home",
+                  "icon_color": "blue",
+                  "multiline_secondary": true
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ states('sensor.security_status') }}",
+                  "secondary": "Security",
+                  "icon": "mdi:shield-home",
+                  "icon_color": "green",
+                  "multiline_secondary": true
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ states('sensor.energy_status') }}",
+                  "secondary": "Energy",
+                  "icon": "mdi:lightning-bolt",
+                  "icon_color": "amber",
+                  "multiline_secondary": true
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ state_attr('input_text.central_notify_last_title','friendly_name') and states('input_text.central_notify_last_title') }}",
+                  "secondary": "{{ states('input_text.central_notify_last_message') }}",
+                  "icon": "mdi:bell",
+                  "icon_color": "purple",
+                  "multiline_secondary": true
+                }
+              ]
+            },
+            {
+              "type": "grid",
               "column_span": 3,
               "cards": [
                 {
@@ -49,11 +133,24 @@
                       }
                     },
                     {
-                      "type": "template",
-                      "entity": "sensor.my_ecobee_temperature",
-                      "icon": "mdi:thermometer",
-                      "icon_color": "cyan",
-                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.my_ecobee_temperature",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "chip": {
+                        "type": "template",
+                        "entity": "sensor.my_ecobee_temperature",
+                        "icon": "mdi:thermometer",
+                        "icon_color": "cyan",
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                      }
                     }
                   ]
                 }
@@ -209,7 +306,7 @@
                 },
                 {
                   "type": "markdown",
-                  "content": "{% set d = states('sensor.security_alert_diagnosis') %} {% if d == 'All checks passed' %}\u2705 Security alerts look healthy{% else %}\u274c {{ d }}{% endif %}"
+                  "content": "{% set d = states('sensor.security_alert_diagnosis') %} {% if d == 'All checks passed' %}✅ Security alerts look healthy{% else %}❌ {{ d }}{% endif %}"
                 },
                 {
                   "type": "glance",
@@ -275,15 +372,28 @@
                   "color": "amber"
                 },
                 {
-                  "type": "tile",
-                  "entity": "light.tp_link_smart_dimmer_d16a",
-                  "name": "Ceiling light",
-                  "features": [
+                  "type": "conditional",
+                  "conditions": [
                     {
-                      "type": "light-brightness"
+                      "condition": "state",
+                      "entity": "light.tp_link_smart_dimmer_d16a",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
                     }
                   ],
-                  "color": "amber"
+                  "card": {
+                    "type": "tile",
+                    "entity": "light.tp_link_smart_dimmer_d16a",
+                    "name": "Ceiling light",
+                    "features": [
+                      {
+                        "type": "light-brightness"
+                      }
+                    ],
+                    "color": "amber"
+                  }
                 },
                 {
                   "type": "tile",
@@ -363,11 +473,24 @@
                   "color": "amber"
                 },
                 {
-                  "type": "tile",
-                  "entity": "sensor.my_ecobee_temperature",
-                  "name": "Bedroom temp",
-                  "icon": "mdi:bed",
-                  "color": "cyan"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.my_ecobee_temperature",
+                    "name": "Bedroom temp",
+                    "icon": "mdi:bed",
+                    "color": "cyan"
+                  }
                 },
                 {
                   "type": "tile",
@@ -395,7 +518,7 @@
                 },
                 {
                   "type": "markdown",
-                  "content": "{% set a = states('input_text.weather_active_alerts') %} {% if a in ['No active alerts', 'No data yet'] %}\ud83d\udfe2 {{ a }}{% else %}\ud83d\udd34 {{ a }}{% endif %}"
+                  "content": "{% set a = states('input_text.weather_active_alerts') %} {% if a in ['No active alerts', 'No data yet'] %}🟢 {{ a }}{% else %}🔴 {{ a }}{% endif %}"
                 },
                 {
                   "type": "glance",
@@ -581,23 +704,49 @@
                   "icon": "mdi:thermostat"
                 },
                 {
-                  "type": "custom:mushroom-climate-card",
-                  "entity": "climate.my_ecobee",
-                  "show_temperature_control": true,
-                  "hvac_modes": [
-                    "heat",
-                    "cool",
-                    "heat_cool",
-                    "off"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "climate.my_ecobee",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
                   ],
-                  "collapsible_controls": false
+                  "card": {
+                    "type": "custom:mushroom-climate-card",
+                    "entity": "climate.my_ecobee",
+                    "show_temperature_control": true,
+                    "hvac_modes": [
+                      "heat",
+                      "cool",
+                      "heat_cool",
+                      "off"
+                    ],
+                    "collapsible_controls": false
+                  }
                 },
                 {
-                  "type": "tile",
-                  "entity": "sensor.my_ecobee_humidity",
-                  "name": "Humidity",
-                  "icon": "mdi:water-percent",
-                  "color": "teal"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.my_ecobee_humidity",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.my_ecobee_humidity",
+                    "name": "Humidity",
+                    "icon": "mdi:water-percent",
+                    "color": "teal"
+                  }
                 },
                 {
                   "type": "tile",
@@ -858,7 +1007,7 @@
                 },
                 {
                   "type": "markdown",
-                  "content": "{% if is_state('input_boolean.home_power_saving', 'on') %}\n\ud83c\udf43 **Power saving is ON**{% if is_state('input_boolean.power_save_by_schedule', 'on') %} (peak-hours schedule){% endif %}\n\n- **Lights:** {% if is_state('input_boolean.power_save_limit_lights', 'off') %}not limited{% elif is_state('sun.sun', 'above_horizon') %}the sun is up, so each indoor light turns off after {{ states('input_number.power_save_light_minutes') | int(5) }} minutes{% else %}normal right now (the sun is down); the limit returns at sunrise{% endif %}\n- **Thermostat:** {% if is_state('input_boolean.power_save_block_hvac', 'off') %}not blocked{% else %}held off (it reads **{{ states('climate.my_ecobee') | replace('_', ' ') }}**){% endif %}\n- **Diffuser:** {% if is_state('input_boolean.power_save_block_diffuser', 'on') %}held off{% else %}not blocked{% endif %}\n- **Bedroom temperature:** {{ states('sensor.my_ecobee_temperature') }} degrees\n{% if states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off'] %}\nWhen it ends the thermostat returns to **{{ states('input_text.power_save_prev_hvac') | replace('_', ' ') }}**.\n{% endif %}\n{% else %}\n\u26aa **Power saving is off.** Turn it on to limit indoor lights to {{ states('input_number.power_save_light_minutes') | int(5) }} minutes while the sun is up and to keep the thermostat and diffuser off.\n{% endif %}\n\n**Peak-hours schedule:** {% if is_state('input_boolean.power_save_schedule', 'on') %}on, Monday to Friday {{ states('input_datetime.power_save_peak_start')[:5] }} to {{ states('input_datetime.power_save_peak_end')[:5] }}{% if is_state('input_boolean.power_save_skip_today', 'on') %} (skipped today){% endif %}{% else %}off{% endif %}"
+                  "content": "{% if is_state('input_boolean.home_power_saving', 'on') %}\n🍃 **Power saving is ON**{% if is_state('input_boolean.power_save_by_schedule', 'on') %} (peak-hours schedule){% endif %}\n\n- **Lights:** {% if is_state('input_boolean.power_save_limit_lights', 'off') %}not limited{% elif is_state('sun.sun', 'above_horizon') %}the sun is up, so each indoor light turns off after {{ states('input_number.power_save_light_minutes') | int(5) }} minutes{% else %}normal right now (the sun is down); the limit returns at sunrise{% endif %}\n- **Thermostat:** {% if is_state('input_boolean.power_save_block_hvac', 'off') %}not blocked{% else %}held off (it reads **{{ states('climate.my_ecobee') | replace('_', ' ') }}**){% endif %}\n- **Diffuser:** {% if is_state('input_boolean.power_save_block_diffuser', 'on') %}held off{% else %}not blocked{% endif %}\n- **Bedroom temperature:** {{ states('sensor.my_ecobee_temperature') }} degrees\n{% if states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off'] %}\nWhen it ends the thermostat returns to **{{ states('input_text.power_save_prev_hvac') | replace('_', ' ') }}**.\n{% endif %}\n{% else %}\n⚪ **Power saving is off.** Turn it on to limit indoor lights to {{ states('input_number.power_save_light_minutes') | int(5) }} minutes while the sun is up and to keep the thermostat and diffuser off.\n{% endif %}\n\n**Peak-hours schedule:** {% if is_state('input_boolean.power_save_schedule', 'on') %}on, Monday to Friday {{ states('input_datetime.power_save_peak_start')[:5] }} to {{ states('input_datetime.power_save_peak_end')[:5] }}{% if is_state('input_boolean.power_save_skip_today', 'on') %} (skipped today){% endif %}{% else %}off{% endif %}"
                 },
                 {
                   "type": "horizontal-stack",
@@ -1018,7 +1167,7 @@
                     },
                     {
                       "type": "markdown",
-                      "content": "{% if is_state('input_boolean.home_power_saving', 'on') %}\n\ud83c\udf43 **Power saving is ON**{% if is_state('input_boolean.power_save_by_schedule', 'on') %} (peak-hours schedule){% endif %}\n\n- **Lights:** {% if is_state('input_boolean.power_save_limit_lights', 'off') %}not limited{% elif is_state('sun.sun', 'above_horizon') %}the sun is up, so each indoor light turns off after {{ states('input_number.power_save_light_minutes') | int(5) }} minutes{% else %}normal right now (the sun is down); the limit returns at sunrise{% endif %}\n- **Thermostat:** {% if is_state('input_boolean.power_save_block_hvac', 'off') %}not blocked{% else %}held off (it reads **{{ states('climate.my_ecobee') | replace('_', ' ') }}**){% endif %}\n- **Diffuser:** {% if is_state('input_boolean.power_save_block_diffuser', 'on') %}held off{% else %}not blocked{% endif %}\n- **Bedroom temperature:** {{ states('sensor.my_ecobee_temperature') }} degrees\n{% if states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off'] %}\nWhen it ends the thermostat returns to **{{ states('input_text.power_save_prev_hvac') | replace('_', ' ') }}**.\n{% endif %}\n{% else %}\n\u26aa **Power saving is off.** Turn it on to limit indoor lights to {{ states('input_number.power_save_light_minutes') | int(5) }} minutes while the sun is up and to keep the thermostat and diffuser off.\n{% endif %}\n\n**Peak-hours schedule:** {% if is_state('input_boolean.power_save_schedule', 'on') %}on, Monday to Friday {{ states('input_datetime.power_save_peak_start')[:5] }} to {{ states('input_datetime.power_save_peak_end')[:5] }}{% if is_state('input_boolean.power_save_skip_today', 'on') %} (skipped today){% endif %}{% else %}off{% endif %}"
+                      "content": "{% if is_state('input_boolean.home_power_saving', 'on') %}\n🍃 **Power saving is ON**{% if is_state('input_boolean.power_save_by_schedule', 'on') %} (peak-hours schedule){% endif %}\n\n- **Lights:** {% if is_state('input_boolean.power_save_limit_lights', 'off') %}not limited{% elif is_state('sun.sun', 'above_horizon') %}the sun is up, so each indoor light turns off after {{ states('input_number.power_save_light_minutes') | int(5) }} minutes{% else %}normal right now (the sun is down); the limit returns at sunrise{% endif %}\n- **Thermostat:** {% if is_state('input_boolean.power_save_block_hvac', 'off') %}not blocked{% else %}held off (it reads **{{ states('climate.my_ecobee') | replace('_', ' ') }}**){% endif %}\n- **Diffuser:** {% if is_state('input_boolean.power_save_block_diffuser', 'on') %}held off{% else %}not blocked{% endif %}\n- **Bedroom temperature:** {{ states('sensor.my_ecobee_temperature') }} degrees\n{% if states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off'] %}\nWhen it ends the thermostat returns to **{{ states('input_text.power_save_prev_hvac') | replace('_', ' ') }}**.\n{% endif %}\n{% else %}\n⚪ **Power saving is off.** Turn it on to limit indoor lights to {{ states('input_number.power_save_light_minutes') | int(5) }} minutes while the sun is up and to keep the thermostat and diffuser off.\n{% endif %}\n\n**Peak-hours schedule:** {% if is_state('input_boolean.power_save_schedule', 'on') %}on, Monday to Friday {{ states('input_datetime.power_save_peak_start')[:5] }} to {{ states('input_datetime.power_save_peak_end')[:5] }}{% if is_state('input_boolean.power_save_skip_today', 'on') %} (skipped today){% endif %}{% else %}off{% endif %}"
                     },
                     {
                       "type": "horizontal-stack",
@@ -1188,7 +1337,7 @@
                   "entities": [
                     {
                       "entity": "sensor.my_ecobee_temperature",
-                      "name": "Indoor \u00b0F",
+                      "name": "Indoor °F",
                       "color": "#26c6da"
                     },
                     {
@@ -1246,7 +1395,7 @@
                   ],
                   "card": {
                     "type": "markdown",
-                    "title": "\u26a0\ufe0f Weather alert",
+                    "title": "⚠️ Weather alert",
                     "content": "{{ states('input_text.weather_active_alerts') }}"
                   }
                 }
@@ -1333,15 +1482,28 @@
                   "color": "amber"
                 },
                 {
-                  "type": "tile",
-                  "entity": "light.tp_link_smart_dimmer_d16a",
-                  "name": "Ceiling light",
-                  "features": [
+                  "type": "conditional",
+                  "conditions": [
                     {
-                      "type": "light-brightness"
+                      "condition": "state",
+                      "entity": "light.tp_link_smart_dimmer_d16a",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
                     }
                   ],
-                  "color": "amber"
+                  "card": {
+                    "type": "tile",
+                    "entity": "light.tp_link_smart_dimmer_d16a",
+                    "name": "Ceiling light",
+                    "features": [
+                      {
+                        "type": "light-brightness"
+                      }
+                    ],
+                    "color": "amber"
+                  }
                 },
                 {
                   "type": "tile",
@@ -1375,18 +1537,31 @@
                   ]
                 },
                 {
-                  "type": "tile",
-                  "entity": "climate.my_ecobee",
-                  "name": "Thermostat",
-                  "features": [
+                  "type": "conditional",
+                  "conditions": [
                     {
-                      "type": "climate-hvac-modes"
-                    },
-                    {
-                      "type": "target-temperature"
+                      "condition": "state",
+                      "entity": "climate.my_ecobee",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
                     }
                   ],
-                  "color": "cyan"
+                  "card": {
+                    "type": "tile",
+                    "entity": "climate.my_ecobee",
+                    "name": "Thermostat",
+                    "features": [
+                      {
+                        "type": "climate-hvac-modes"
+                      },
+                      {
+                        "type": "target-temperature"
+                      }
+                    ],
+                    "color": "cyan"
+                  }
                 },
                 {
                   "type": "tile",
@@ -1502,7 +1677,7 @@
                 {
                   "type": "custom:button-card",
                   "name": "Make the house feel right",
-                  "label": "Everyday modes \u00b7 one tap on, one tap off",
+                  "label": "Everyday modes · one tap on, one tap off",
                   "icon": "mdi:home-switch",
                   "show_label": true,
                   "styles": {
@@ -1951,11 +2126,24 @@
                       }
                     },
                     {
-                      "type": "template",
-                      "entity": "sensor.my_ecobee_temperature",
-                      "icon": "mdi:thermometer",
-                      "icon_color": "cyan",
-                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.my_ecobee_temperature",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "chip": {
+                        "type": "template",
+                        "entity": "sensor.my_ecobee_temperature",
+                        "icon": "mdi:thermometer",
+                        "icon_color": "cyan",
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                      }
                     }
                   ]
                 }

@@ -7,320 +7,6 @@
       "title": "Daily Home",
       "views": [
         {
-          "title": "Lights",
-          "path": "lights",
-          "icon": "mdi:lightbulb-group",
-          "type": "sections",
-          "max_columns": 3,
-          "sections": [
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "type": "custom:mushroom-chips-card",
-                  "alignment": "center",
-                  "chips": [
-                    {
-                      "type": "template",
-                      "icon": "mdi:home-heart",
-                      "content": "Home",
-                      "tap_action": {
-                        "action": "navigate",
-                        "navigation_path": "/codex-daily-home/home"
-                      }
-                    },
-                    {
-                      "type": "template",
-                      "icon": "mdi:thermostat",
-                      "content": "Climate",
-                      "tap_action": {
-                        "action": "navigate",
-                        "navigation_path": "/codex-daily-home/climate"
-                      }
-                    },
-                    {
-                      "type": "template",
-                      "icon": "mdi:television",
-                      "content": "Media",
-                      "tap_action": {
-                        "action": "navigate",
-                        "navigation_path": "/codex-daily-home/media"
-                      }
-                    },
-                    {
-                      "type": "template",
-                      "icon": "mdi:countertop",
-                      "content": "Kitchen",
-                      "tap_action": {
-                        "action": "navigate",
-                        "navigation_path": "/codex-daily-home/kitchen"
-                      }
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "type": "custom:mushroom-title-card",
-                  "title": "Room Lights"
-                },
-                {
-                  "type": "grid",
-                  "columns": 2,
-                  "square": false,
-                  "cards": [
-                    {
-                      "type": "custom:mushroom-light-card",
-                      "entity": "light.living_room_lights",
-                      "name": "Living Rm",
-                      "use_light_color": true,
-                      "show_brightness_control": true,
-                      "collapsible_controls": true
-                    },
-                    {
-                      "type": "custom:mushroom-light-card",
-                      "entity": "light.kitchen_lights",
-                      "name": "Kitchen",
-                      "use_light_color": true,
-                      "show_brightness_control": true,
-                      "collapsible_controls": true
-                    },
-                    {
-                      "type": "custom:mushroom-light-card",
-                      "entity": "light.kitchen_led",
-                      "name": "Kitchen LED",
-                      "use_light_color": true,
-                      "show_brightness_control": true,
-                      "collapsible_controls": true
-                    },
-                    {
-                      "type": "custom:mushroom-light-card",
-                      "entity": "light.dinning_light_2",
-                      "name": "Dining",
-                      "use_light_color": true,
-                      "show_brightness_control": true,
-                      "collapsible_controls": true
-                    },
-                    {
-                      "type": "custom:mushroom-light-card",
-                      "entity": "light.bedroom_light_main_light",
-                      "name": "Bedroom",
-                      "use_light_color": true,
-                      "show_brightness_control": true,
-                      "collapsible_controls": true
-                    },
-                    {
-                      "type": "custom:mushroom-light-card",
-                      "entity": "light.entrance_light_2",
-                      "name": "Entry",
-                      "use_light_color": true,
-                      "show_brightness_control": true,
-                      "collapsible_controls": true
-                    },
-                    {
-                      "type": "custom:mushroom-light-card",
-                      "entity": "light.outdoor_lights",
-                      "name": "Hallway & Clock",
-                      "use_light_color": true,
-                      "show_brightness_control": true,
-                      "collapsible_controls": true
-                    },
-                    {
-                      "type": "custom:mushroom-light-card",
-                      "entity": "light.tp_link_smart_dimmer_d16a",
-                      "name": "Dimmer",
-                      "use_light_color": true,
-                      "show_brightness_control": true,
-                      "collapsible_controls": true
-                    },
-                    {
-                      "type": "custom:mushroom-light-card",
-                      "entity": "light.porch_light_2",
-                      "name": "Hallway Light",
-                      "icon": "mdi:ceiling-light",
-                      "use_light_color": true,
-                      "show_brightness_control": true,
-                      "collapsible_controls": true
-                    },
-                    {
-                      "type": "custom:mushroom-template-card",
-                      "entity": "switch.heartlight",
-                      "primary": "Heart Light",
-                      "secondary": "{{ 'On' if is_state('switch.heartlight', 'on') else 'Off' }}",
-                      "icon": "mdi:heart",
-                      "icon_color": "{{ 'pink' if is_state('switch.heartlight', 'on') else 'disabled' }}",
-                      "tap_action": {
-                        "action": "toggle"
-                      }
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "type": "custom:mushroom-title-card",
-                  "title": "Lighting Scenes"
-                },
-                {
-                  "type": "grid",
-                  "columns": 2,
-                  "square": false,
-                  "cards": [
-                    {
-                      "type": "custom:mushroom-template-card",
-                      "primary": "Movie",
-                      "secondary": "Low & cozy",
-                      "icon": "mdi:movie-open",
-                      "icon_color": "deep-purple",
-                      "tap_action": {
-                        "action": "perform-action",
-                        "perform_action": "script.turn_on",
-                        "target": {
-                          "entity_id": "script.scene_movie_night"
-                        }
-                      }
-                    },
-                    {
-                      "type": "custom:mushroom-template-card",
-                      "primary": "Dinner",
-                      "secondary": "Warm table",
-                      "icon": "mdi:silverware-fork-knife",
-                      "icon_color": "amber",
-                      "tap_action": {
-                        "action": "perform-action",
-                        "perform_action": "script.turn_on",
-                        "target": {
-                          "entity_id": "script.scene_dinner"
-                        }
-                      }
-                    },
-                    {
-                      "type": "custom:mushroom-template-card",
-                      "primary": "Auto Lights",
-                      "secondary": "Release scene",
-                      "icon": "mdi:brightness-auto",
-                      "icon_color": "light-blue",
-                      "tap_action": {
-                        "action": "perform-action",
-                        "perform_action": "script.turn_on",
-                        "target": {
-                          "entity_id": "script.scene_release"
-                        }
-                      }
-                    },
-                    {
-                      "type": "custom:mushroom-template-card",
-                      "primary": "Lights Off",
-                      "secondary": "Indoor only",
-                      "icon": "mdi:lightbulb-off",
-                      "icon_color": "orange",
-                      "tap_action": {
-                        "action": "perform-action",
-                        "perform_action": "script.turn_on",
-                        "target": {
-                          "entity_id": "script.scene_lights_off"
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Aquarium Lights",
-                  "secondary": "Open Tank dashboard",
-                  "icon": "mdi:fishbowl",
-                  "icon_color": "teal",
-                  "tap_action": {
-                    "action": "navigate",
-                    "navigation_path": "/codex-aquarium-os"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "type": "heading",
-                  "heading": "Pendulum Clock",
-                  "heading_style": "title",
-                  "icon": "mdi:clock-time-four-outline"
-                },
-                {
-                  "type": "custom:mushroom-light-card",
-                  "entity": "light.backdoor_light_2",
-                  "name": "Pendulum Clock Light",
-                  "icon": "mdi:clock-outline",
-                  "use_light_color": true,
-                  "show_brightness_control": true,
-                  "show_color_control": true,
-                  "show_color_temp_control": false,
-                  "collapsible_controls": false
-                },
-                {
-                  "type": "horizontal-stack",
-                  "cards": [
-                    {
-                      "type": "custom:mushroom-template-card",
-                      "entity": "input_boolean.pendulum_clock_effect_enabled",
-                      "primary": "15-Min Chime",
-                      "secondary": "{{ 'Active' if is_state('input_boolean.pendulum_clock_effect_enabled', 'on') else 'Paused' }}",
-                      "icon": "mdi:bell-ring-outline",
-                      "icon_color": "{{ 'amber' if is_state('input_boolean.pendulum_clock_effect_enabled', 'on') else 'disabled' }}",
-                      "tap_action": {
-                        "action": "toggle"
-                      }
-                    },
-                    {
-                      "type": "custom:mushroom-template-card",
-                      "entity": "script.pendulum_clock_chime_effect",
-                      "primary": "Test Chime",
-                      "secondary": "Run RGB pulse now",
-                      "icon": "mdi:play-circle-outline",
-                      "icon_color": "cyan",
-                      "tap_action": {
-                        "action": "perform-action",
-                        "perform_action": "script.pendulum_clock_chime_effect",
-                        "data": {
-                          "top_of_hour": true
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "entities",
-                  "show_header_toggle": false,
-                  "entities": [
-                    {
-                      "entity": "input_boolean.pendulum_clock_only_when_home",
-                      "name": "Only When Home"
-                    },
-                    {
-                      "entity": "input_number.pendulum_clock_chime_brightness",
-                      "name": "Chime Brightness"
-                    },
-                    {
-                      "entity": "input_datetime.pendulum_clock_quiet_start",
-                      "name": "Quiet Hours Start"
-                    },
-                    {
-                      "entity": "input_datetime.pendulum_clock_quiet_end",
-                      "name": "Quiet Hours End"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
           "title": "Home",
           "path": "home",
           "icon": "mdi:home-heart",
@@ -331,11 +17,95 @@
               "type": "grid",
               "cards": [
                 {
+                  "type": "heading",
+                  "heading": "Today at Home",
+                  "heading_style": "title",
+                  "icon": "mdi:home-heart"
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "entity",
+                      "entity": "person.karl",
+                      "icon": "mdi:account",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "person.tascha",
+                      "icon": "mdi:account-heart",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "weather.forecast_home",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "sensor.aquarium_glowrium_water_temperature",
+                      "icon": "mdi:fish",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "sensor.kflip7_battery_level",
+                      "icon": "mdi:cellphone",
+                      "content_info": "state"
+                    },
+                    {
+                      "type": "entity",
+                      "entity": "binary_sensor.muse_bridge_home_home_muse_bridge_connected",
+                      "icon": "mdi:bridge",
+                      "content_info": "name"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ states('sensor.home_status_summary') }}",
+                  "secondary": "Home",
+                  "icon": "mdi:home",
+                  "icon_color": "blue",
+                  "multiline_secondary": true
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ states('sensor.security_status') }}",
+                  "secondary": "Security",
+                  "icon": "mdi:shield-home",
+                  "icon_color": "green",
+                  "multiline_secondary": true
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ states('sensor.energy_status') }}",
+                  "secondary": "Energy",
+                  "icon": "mdi:lightning-bolt",
+                  "icon_color": "amber",
+                  "multiline_secondary": true
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ state_attr('input_text.central_notify_last_title','friendly_name') and states('input_text.central_notify_last_title') }}",
+                  "secondary": "{{ states('input_text.central_notify_last_message') }}",
+                  "icon": "mdi:bell",
+                  "icon_color": "purple",
+                  "multiline_secondary": true
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
                   "type": "custom:button-card",
                   "show_icon": false,
                   "show_label": true,
                   "name": "[[[ return new Date().getHours() < 12 ? \"Good morning\" : (new Date().getHours() < 18 ? \"Good afternoon\" : \"Good evening\"); ]]]",
-                  "label": "[[[ return \"MU-TH-UR 6000 \u00b7 \" + new Date().toLocaleDateString(undefined, {weekday:\"short\", month:\"short\", day:\"numeric\"}); ]]]",
+                  "label": "[[[ return \"MU-TH-UR 6000 · \" + new Date().toLocaleDateString(undefined, {weekday:\"short\", month:\"short\", day:\"numeric\"}); ]]]",
                   "styles": {
                     "card": [
                       {
@@ -716,6 +486,333 @@
           ]
         },
         {
+          "title": "Lights",
+          "path": "lights",
+          "icon": "mdi:lightbulb-group",
+          "type": "sections",
+          "max_columns": 3,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "icon": "mdi:home-heart",
+                      "content": "Home",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/home"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:thermostat",
+                      "content": "Climate",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/climate"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:television",
+                      "content": "Media",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/media"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:countertop",
+                      "content": "Kitchen",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/codex-daily-home/kitchen"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Room Lights"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.living_room_lights",
+                      "name": "Living Rm",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.kitchen_lights",
+                      "name": "Kitchen",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.kitchen_led",
+                      "name": "Kitchen LED",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.dinning_light_2",
+                      "name": "Dining",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.bedroom_light_main_light",
+                      "name": "Bedroom",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.entrance_light_2",
+                      "name": "Entry",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.outdoor_lights",
+                      "name": "Hallway & Clock",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "light.tp_link_smart_dimmer_d16a",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "card": {
+                        "type": "custom:mushroom-light-card",
+                        "entity": "light.tp_link_smart_dimmer_d16a",
+                        "name": "Dimmer",
+                        "use_light_color": true,
+                        "show_brightness_control": true,
+                        "collapsible_controls": true
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-light-card",
+                      "entity": "light.porch_light_2",
+                      "name": "Hallway Light",
+                      "icon": "mdi:ceiling-light",
+                      "use_light_color": true,
+                      "show_brightness_control": true,
+                      "collapsible_controls": true
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "entity": "switch.heartlight",
+                      "primary": "Heart Light",
+                      "secondary": "{{ 'On' if is_state('switch.heartlight', 'on') else 'Off' }}",
+                      "icon": "mdi:heart",
+                      "icon_color": "{{ 'pink' if is_state('switch.heartlight', 'on') else 'disabled' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "custom:mushroom-title-card",
+                  "title": "Lighting Scenes"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Movie",
+                      "secondary": "Low & cozy",
+                      "icon": "mdi:movie-open",
+                      "icon_color": "deep-purple",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_movie_night"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Dinner",
+                      "secondary": "Warm table",
+                      "icon": "mdi:silverware-fork-knife",
+                      "icon_color": "amber",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_dinner"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Auto Lights",
+                      "secondary": "Release scene",
+                      "icon": "mdi:brightness-auto",
+                      "icon_color": "light-blue",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_release"
+                        }
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "primary": "Lights Off",
+                      "secondary": "Indoor only",
+                      "icon": "mdi:lightbulb-off",
+                      "icon_color": "orange",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.turn_on",
+                        "target": {
+                          "entity_id": "script.scene_lights_off"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Aquarium Lights",
+                  "secondary": "Open Tank dashboard",
+                  "icon": "mdi:fishbowl",
+                  "icon_color": "teal",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/codex-aquarium-os"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Pendulum Clock",
+                  "heading_style": "title",
+                  "icon": "mdi:clock-time-four-outline"
+                },
+                {
+                  "type": "custom:mushroom-light-card",
+                  "entity": "light.backdoor_light_2",
+                  "name": "Pendulum Clock Light",
+                  "icon": "mdi:clock-outline",
+                  "use_light_color": true,
+                  "show_brightness_control": true,
+                  "show_color_control": true,
+                  "show_color_temp_control": false,
+                  "collapsible_controls": false
+                },
+                {
+                  "type": "horizontal-stack",
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "entity": "input_boolean.pendulum_clock_effect_enabled",
+                      "primary": "15-Min Chime",
+                      "secondary": "{{ 'Active' if is_state('input_boolean.pendulum_clock_effect_enabled', 'on') else 'Paused' }}",
+                      "icon": "mdi:bell-ring-outline",
+                      "icon_color": "{{ 'amber' if is_state('input_boolean.pendulum_clock_effect_enabled', 'on') else 'disabled' }}",
+                      "tap_action": {
+                        "action": "toggle"
+                      }
+                    },
+                    {
+                      "type": "custom:mushroom-template-card",
+                      "entity": "script.pendulum_clock_chime_effect",
+                      "primary": "Test Chime",
+                      "secondary": "Run RGB pulse now",
+                      "icon": "mdi:play-circle-outline",
+                      "icon_color": "cyan",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.pendulum_clock_chime_effect",
+                        "data": {
+                          "top_of_hour": true
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.pendulum_clock_only_when_home",
+                      "name": "Only When Home"
+                    },
+                    {
+                      "entity": "input_number.pendulum_clock_chime_brightness",
+                      "name": "Chime Brightness"
+                    },
+                    {
+                      "entity": "input_datetime.pendulum_clock_quiet_start",
+                      "name": "Quiet Hours Start"
+                    },
+                    {
+                      "entity": "input_datetime.pendulum_clock_quiet_end",
+                      "name": "Quiet Hours End"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "title": "Climate",
           "path": "climate",
           "icon": "mdi:thermostat",
@@ -768,17 +865,30 @@
                   ]
                 },
                 {
-                  "type": "custom:mushroom-climate-card",
-                  "entity": "climate.my_ecobee",
-                  "name": "Thermostat",
-                  "show_temperature_control": true,
-                  "hvac_modes": [
-                    "heat",
-                    "cool",
-                    "heat_cool",
-                    "off"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "climate.my_ecobee",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
                   ],
-                  "collapsible_controls": false
+                  "card": {
+                    "type": "custom:mushroom-climate-card",
+                    "entity": "climate.my_ecobee",
+                    "name": "Thermostat",
+                    "show_temperature_control": true,
+                    "hvac_modes": [
+                      "heat",
+                      "cool",
+                      "heat_cool",
+                      "off"
+                    ],
+                    "collapsible_controls": false
+                  }
                 },
                 {
                   "type": "custom:mini-graph-card",
@@ -900,7 +1010,7 @@
                   "cards": [
                     {
                       "type": "markdown",
-                      "content": "{% set running = is_state('fan.bedroom_diffuser_oil_diffuser_mist', 'on') %} {% set sleep = is_state('input_boolean.home_auto_sleep_mode', 'on') %} {% set power = is_state('input_boolean.home_power_saving', 'on') %} {% set sched = is_state('input_boolean.bedroom_diffuser_schedule_enabled', 'on') %} {% set count = states('counter.bedroom_diffuser_runs_today') | int(0) %} {% set target = states('input_number.bedroom_diffuser_daily_runs') | int(4) %} ## \ud83c\udf3f Bedroom Diffuser {% if running %} \ud83d\udfe2 **Misting Now** \u2014 Run **{{ count }}/{{ target }}** today {% elif sleep %} \ud83d\udfe3 **Paused** \u2014 Sleep Mode is active {% elif power %} \ud83d\udfe0 **Paused** \u2014 Power Saving Mode is active {% elif not sched %} \u26aa **Schedule Off** \u2014 {{ count }}/{{ target }} runs completed today {% else %} \ud83e\ude75 **Ready** \u2014 {{ count }}/{{ target }} runs completed today {% endif %}\n"
+                      "content": "{% set running = is_state('fan.bedroom_diffuser_oil_diffuser_mist', 'on') %} {% set sleep = is_state('input_boolean.home_auto_sleep_mode', 'on') %} {% set power = is_state('input_boolean.home_power_saving', 'on') %} {% set sched = is_state('input_boolean.bedroom_diffuser_schedule_enabled', 'on') %} {% set count = states('counter.bedroom_diffuser_runs_today') | int(0) %} {% set target = states('input_number.bedroom_diffuser_daily_runs') | int(4) %} ## 🌿 Bedroom Diffuser {% if running %} 🟢 **Misting Now** — Run **{{ count }}/{{ target }}** today {% elif sleep %} 🟣 **Paused** — Sleep Mode is active {% elif power %} 🟠 **Paused** — Power Saving Mode is active {% elif not sched %} ⚪ **Schedule Off** — {{ count }}/{{ target }} runs completed today {% else %} 🩵 **Ready** — {{ count }}/{{ target }} runs completed today {% endif %}\n"
                     },
                     {
                       "type": "grid",
@@ -1106,22 +1216,35 @@
                   "title": "TVs & Players"
                 },
                 {
-                  "type": "custom:mushroom-media-player-card",
-                  "entity": "media_player.55_crystal_uhd_4",
-                  "name": "Living TV",
-                  "use_media_info": true,
-                  "show_volume_level": true,
-                  "media_controls": [
-                    "on_off",
-                    "play_pause_stop",
-                    "previous",
-                    "next"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "media_player.55_crystal_uhd_4",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
                   ],
-                  "volume_controls": [
-                    "volume_mute",
-                    "volume_set"
-                  ],
-                  "collapsible_controls": true
+                  "card": {
+                    "type": "custom:mushroom-media-player-card",
+                    "entity": "media_player.55_crystal_uhd_4",
+                    "name": "Living TV",
+                    "use_media_info": true,
+                    "show_volume_level": true,
+                    "media_controls": [
+                      "on_off",
+                      "play_pause_stop",
+                      "previous",
+                      "next"
+                    ],
+                    "volume_controls": [
+                      "volume_mute",
+                      "volume_set"
+                    ],
+                    "collapsible_controls": true
+                  }
                 },
                 {
                   "type": "custom:mushroom-media-player-card",
@@ -1153,15 +1276,28 @@
                   "collapsible_controls": true
                 },
                 {
-                  "type": "custom:mushroom-media-player-card",
-                  "entity": "media_player.hy300pro_3",
-                  "name": "Projector",
-                  "use_media_info": true,
-                  "media_controls": [
-                    "on_off",
-                    "play_pause_stop"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "media_player.hy300pro_3",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
                   ],
-                  "collapsible_controls": true
+                  "card": {
+                    "type": "custom:mushroom-media-player-card",
+                    "entity": "media_player.hy300pro_3",
+                    "name": "Projector",
+                    "use_media_info": true,
+                    "media_controls": [
+                      "on_off",
+                      "play_pause_stop"
+                    ],
+                    "collapsible_controls": true
+                  }
                 }
               ]
             }

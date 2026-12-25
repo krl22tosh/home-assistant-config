@@ -19,7 +19,7 @@
                 {
                   "type": "custom:button-card",
                   "name": "Aquarium Care & Water Quality",
-                  "label": "PACKAGE CONTROL CENTER  \u2022  LIVE STATUS  \u2022  ROUTINES",
+                  "label": "PACKAGE CONTROL CENTER  •  LIVE STATUS  •  ROUTINES",
                   "icon": "mdi:fishbowl",
                   "show_name": true,
                   "show_label": true,
@@ -267,13 +267,118 @@
                   "title": "Live Status",
                   "show_header_toggle": false,
                   "entities": [
-                    "sensor.aquarium_water_test_ph",
-                    "sensor.aquarium_water_test_ammonia",
-                    "sensor.aquarium_water_test_nitrite",
-                    "sensor.aquarium_water_test_nitrate",
-                    "sensor.aquarium_water_test_gh",
-                    "sensor.aquarium_water_test_kh",
-                    "sensor.aquarium_water_test_phosphate"
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_ph",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_ph"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_ammonia",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_ammonia"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_nitrite",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_nitrite"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_nitrate",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_nitrate"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_gh",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_gh"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_kh",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_kh"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_phosphate",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_phosphate"
+                      }
+                    }
                   ]
                 }
               ]
@@ -463,24 +568,264 @@
                   "show_header_toggle": false,
                   "entities": [
                     "input_text.aquarium_water_test_ph",
-                    "input_text.aquarium_water_test_ammonia",
-                    "input_text.aquarium_water_test_nitrite",
-                    "input_text.aquarium_water_test_nitrate",
-                    "input_text.aquarium_water_test_gh",
-                    "input_text.aquarium_water_test_kh",
-                    "input_text.aquarium_water_test_phosphate",
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_ammonia",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_ammonia"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_nitrite",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_nitrite"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_nitrate",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_nitrate"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_gh",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_gh"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_kh",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_kh"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_phosphate",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_phosphate"
+                      }
+                    },
                     "input_text.aquarium_journal_last_entry",
-                    "input_text.aquarium_plant_amazon_sword_notes",
-                    "input_text.aquarium_plant_bucephalandra_notes",
-                    "input_text.aquarium_plant_java_fern_notes",
-                    "input_text.aquarium_plant_tiger_lily_notes",
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_plant_amazon_sword_notes",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_plant_amazon_sword_notes"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_plant_bucephalandra_notes",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_plant_bucephalandra_notes"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_plant_java_fern_notes",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_plant_java_fern_notes"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_plant_tiger_lily_notes",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_plant_tiger_lily_notes"
+                      }
+                    },
                     "input_text.aquarium_water_test_ph",
-                    "input_text.aquarium_water_test_ammonia",
-                    "input_text.aquarium_water_test_nitrite",
-                    "input_text.aquarium_water_test_nitrate",
-                    "input_text.aquarium_water_test_gh",
-                    "input_text.aquarium_water_test_kh",
-                    "input_text.aquarium_water_test_phosphate"
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_ammonia",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_ammonia"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_nitrite",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_nitrite"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_nitrate",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_nitrate"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_gh",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_gh"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_kh",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_kh"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "input_text.aquarium_water_test_phosphate",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "input_text.aquarium_water_test_phosphate"
+                      }
+                    }
                   ]
                 }
               ]
@@ -500,7 +845,7 @@
                 {
                   "type": "custom:mushroom-title-card",
                   "title": "Routines & Actions",
-                  "subtitle": "Enable, pause or run this package\u2019s automations"
+                  "subtitle": "Enable, pause or run this package’s automations"
                 },
                 {
                   "type": "grid",
@@ -516,7 +861,7 @@
                 {
                   "type": "custom:mushroom-title-card",
                   "title": "Scripts",
-                  "subtitle": "Tap to run \u00b7 open more info for fields"
+                  "subtitle": "Tap to run · open more info for fields"
                 },
                 {
                   "type": "grid",
@@ -607,13 +952,118 @@
                   "title": "Package Status",
                   "show_header_toggle": false,
                   "entities": [
-                    "sensor.aquarium_water_test_ph",
-                    "sensor.aquarium_water_test_ammonia",
-                    "sensor.aquarium_water_test_nitrite",
-                    "sensor.aquarium_water_test_nitrate",
-                    "sensor.aquarium_water_test_gh",
-                    "sensor.aquarium_water_test_kh",
-                    "sensor.aquarium_water_test_phosphate"
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_ph",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_ph"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_ammonia",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_ammonia"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_nitrite",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_nitrite"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_nitrate",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_nitrate"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_gh",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_gh"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_kh",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_kh"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.aquarium_water_test_phosphate",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.aquarium_water_test_phosphate"
+                      }
+                    }
                   ]
                 },
                 {

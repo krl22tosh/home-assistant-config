@@ -36,14 +36,6 @@
               "show_name": true,
               "show_state": true,
               "show_icon": true,
-              "name": "Living temp",
-              "entity": "sensor.livingroom_temperature"
-            },
-            {
-              "type": "entity",
-              "show_name": true,
-              "show_state": true,
-              "show_icon": true,
               "entity": "sensor.feels_like_temperature",
               "name": "feels like"
             },
@@ -65,12 +57,12 @@
             },
             {
               "type": "entity",
-              "entity": "binary_sensor.backdoor_motion_detected",
+              "entity": "binary_sensor.backdoor_motion",
               "show_name": true
             },
             {
               "type": "entity",
-              "entity": "binary_sensor.front_door_motion_detected",
+              "entity": "binary_sensor.front_door_motion",
               "show_name": true
             },
             {
@@ -78,7 +70,7 @@
               "show_name": true,
               "show_state": true,
               "show_icon": true,
-              "entity": "person.member_1",
+              "entity": "person.karl",
               "icon": "mdi:account-cowboy-hat"
             },
             {
@@ -86,7 +78,7 @@
               "show_name": true,
               "show_state": true,
               "show_icon": true,
-              "entity": "person.member_2",
+              "entity": "person.tascha",
               "icon": "mdi:face-woman-shimmer"
             }
           ],
@@ -127,11 +119,24 @@
                       }
                     },
                     {
-                      "type": "template",
-                      "entity": "sensor.my_ecobee_temperature",
-                      "icon": "mdi:thermometer",
-                      "icon_color": "cyan",
-                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.my_ecobee_temperature",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "chip": {
+                        "type": "template",
+                        "entity": "sensor.my_ecobee_temperature",
+                        "icon": "mdi:thermometer",
+                        "icon_color": "cyan",
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                      }
                     }
                   ]
                 }
@@ -141,7 +146,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "\ud83c\udfe0 QUICK CONTROLS",
+                  "title": "🏠 QUICK CONTROLS",
                   "card_mod": {
                     "style": "ha-card {\n  border: 1px solid rgba(0,255,170,0.35) !important;\n  background: linear-gradient(180deg, rgba(0,25,15,0.75), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important;\n  position: relative;\n}\n.title { \n  color: #00FFaa !important; \n  font-family: monospace !important;\n  letter-spacing: 2px; \n  font-weight: bold;\n}\n.subtitle {\n  font-family: monospace !important;\n  letter-spacing: 1px;\n}\n"
                   }
@@ -476,7 +481,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "light.bedroom_light_main_light",
-                      "name": "\ud83d\udca1 Fan Light",
+                      "name": "💡 Fan Light",
                       "icon": "mdi:lightbulb",
                       "show_state": true,
                       "tap_action": {
@@ -631,7 +636,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "light.outdoor_lights",
-                      "name": "\ud83c\udf03 Outdoor Lights",
+                      "name": "🌃 Outdoor Lights",
                       "icon": "mdi:coach-lamp",
                       "show_state": true,
                       "tap_action": {
@@ -760,7 +765,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "fan.bedroom_light_main_fan",
-                      "name": "\ud83c\udf00 Ceiling Fan",
+                      "name": "🌀 Ceiling Fan",
                       "icon": "mdi:fan",
                       "show_state": true,
                       "tap_action": {
@@ -925,7 +930,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "switch.kitchen_fan_2",
-                      "name": "\ud83c\udf00 Kitchen Fan",
+                      "name": "🌀 Kitchen Fan",
                       "icon": "mdi:fan",
                       "show_state": true,
                       "tap_action": {
@@ -979,50 +984,8 @@
                           }
                         ]
                       }
-                    },
-                    {
-                      "type": "custom:button-card",
-                      "entity": "sensor.livingroom_temperature",
-                      "name": "\ud83c\udf21\ufe0f livingroom Temp",
-                      "icon": "mdi:thermometer",
-                      "show_state": true,
-                      "tap_action": {
-                        "action": "more-info"
-                      },
-                      "styles": {
-                        "card": [
-                          {
-                            "padding": "10px"
-                          },
-                          {
-                            "border-radius": "22px"
-                          },
-                          {
-                            "background": "[[[\n  const t = parseFloat(entity.state || 0);\n  if (t >= 85) return \"linear-gradient(145deg,#5c0000,#ff0000)\";\n  if (t >= 76) return \"linear-gradient(145deg,#664400,#ffaa00)\";\n  return \"linear-gradient(145deg,#003b1f,#00c853)\";\n]]]\n"
-                          }
-                        ],
-                        "name": [
-                          {
-                            "color": "white"
-                          }
-                        ],
-                        "state": [
-                          {
-                            "color": "white"
-                          }
-                        ],
-                        "icon": [
-                          {
-                            "color": "white"
-                          }
-                        ]
-                      }
                     }
                   ]
-                },
-                {
-                  "type": "custom:mushroom-select-card",
-                  "entity": "select.aquarium_lighting_v2_preset"
                 }
               ]
             },
@@ -1051,8 +1014,8 @@
                 },
                 {
                   "type": "markdown",
-                  "title": "\ud83d\udea8 GDACS Alerts",
-                  "content": "type: markdown\ntitle: \ud83d\udea8 GDACS Alerts\ncontent: |\n  {% set alerts = states.geo_location\n      | selectattr('attributes.source', 'defined')\n      | selectattr('attributes.source', 'eq', 'gdacs')\n      | list %}\n\n  {% if alerts | length == 0 %}\n\n  ## \u2705 No GDACS Alerts\n\n  No active GDACS events are currently being reported.\n\n  {% else %}\n\n  {% for alert in alerts %}\n\n  ## \ud83d\udea8 {{ alert.attributes.get('event_type', 'Disaster') }}\n\n  ### {{ alert.name }}\n\n  **\ud83d\udccd Coordinates:**  \n  [{{ alert.attributes.get('latitude') }}, {{ alert.attributes.get('longitude') }}](https://www.google.com/maps/search/?api=1&query={{ alert.attributes.get('latitude') }},{{ alert.attributes.get('longitude') }})\n\n  **\ud83d\udea8 Alert Level:**  \n  {{ alert.attributes.get('alert_level', 'Unknown') }}\n\n  **\ud83d\udcca Severity:**  \n  {{ alert.attributes.get('severity', 'Unknown') }}\n\n  **\ud83c\udf0e Country:**  \n  {{ alert.attributes.get('country', 'Unknown') }}\n\n  **\ud83d\udd25 Area:**  \n  {{ alert.attributes.get('severity', 'Unknown') }}\n\n  **\ud83d\udcdd Description:**  \n  {{ alert.attributes.get('description', 'No description available') }}\n\n  **\ud83d\udc65 Population Affected:**  \n  {{ alert.attributes.get('population', 'Unknown') }}\n\n  **\ud83d\udcc5 Started:**  \n  {{ alert.attributes.get('from_date', 'Unknown') }}\n\n  **\ud83d\udcc5 Ended:**  \n  {{ alert.attributes.get('to_date', 'Unknown') }}\n\n  **\ud83c\udd94 GDACS ID:**  \n  {{ alert.attributes.get('external_id', 'Unknown') }}\n\n  ---\n\n  {% endfor %}\n  {% endif %}"
+                  "title": "🚨 GDACS Alerts",
+                  "content": "type: markdown\ntitle: 🚨 GDACS Alerts\ncontent: |\n  {% set alerts = states.geo_location\n      | selectattr('attributes.source', 'defined')\n      | selectattr('attributes.source', 'eq', 'gdacs')\n      | list %}\n\n  {% if alerts | length == 0 %}\n\n  ## ✅ No GDACS Alerts\n\n  No active GDACS events are currently being reported.\n\n  {% else %}\n\n  {% for alert in alerts %}\n\n  ## 🚨 {{ alert.attributes.get('event_type', 'Disaster') }}\n\n  ### {{ alert.name }}\n\n  **📍 Coordinates:**  \n  [{{ alert.attributes.get('latitude') }}, {{ alert.attributes.get('longitude') }}](https://www.google.com/maps/search/?api=1&query={{ alert.attributes.get('latitude') }},{{ alert.attributes.get('longitude') }})\n\n  **🚨 Alert Level:**  \n  {{ alert.attributes.get('alert_level', 'Unknown') }}\n\n  **📊 Severity:**  \n  {{ alert.attributes.get('severity', 'Unknown') }}\n\n  **🌎 Country:**  \n  {{ alert.attributes.get('country', 'Unknown') }}\n\n  **🔥 Area:**  \n  {{ alert.attributes.get('severity', 'Unknown') }}\n\n  **📝 Description:**  \n  {{ alert.attributes.get('description', 'No description available') }}\n\n  **👥 Population Affected:**  \n  {{ alert.attributes.get('population', 'Unknown') }}\n\n  **📅 Started:**  \n  {{ alert.attributes.get('from_date', 'Unknown') }}\n\n  **📅 Ended:**  \n  {{ alert.attributes.get('to_date', 'Unknown') }}\n\n  **🆔 GDACS ID:**  \n  {{ alert.attributes.get('external_id', 'Unknown') }}\n\n  ---\n\n  {% endfor %}\n  {% endif %}"
                 }
               ]
             },
@@ -1086,7 +1049,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "\ud83d\udecb\ufe0f LIVING ROOM",
+                  "title": "🛋️ LIVING ROOM",
                   "subtitle": "REC MODULE // ENTERTAINMENT BUS",
                   "card_mod": {
                     "style": "ha-card { \n  border: 1px solid rgba(0,180,255,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,15,30,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00B0FF !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
@@ -1245,7 +1208,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "media_player.55_crystal_uhd_4",
-                      "name": "\ud83d\udda5\ufe0f 55 Crystal UHD",
+                      "name": "🖥️ 55 Crystal UHD",
                       "icon": "mdi:television",
                       "aspect_ratio": "1/1",
                       "layout": "vertical",
@@ -1315,7 +1278,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "light.living_room_lights",
-                      "name": "\ud83d\udca1 Living Lights",
+                      "name": "💡 Living Lights",
                       "icon": "mdi:lightbulb",
                       "aspect_ratio": "1/1",
                       "layout": "vertical",
@@ -1412,7 +1375,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "\ud83d\udecf\ufe0f BEDROOM",
+                  "title": "🛏️ BEDROOM",
                   "subtitle": "HAB MODULE // ENV CONTROL",
                   "card_mod": {
                     "style": "ha-card { \n  border: 1px solid rgba(0,180,255,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,15,30,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00B0FF !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
@@ -1426,7 +1389,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "fan.bedroom_light_main_fan",
-                      "name": "\ud83c\udf00 Ceiling Fan",
+                      "name": "🌀 Ceiling Fan",
                       "icon": "mdi:fan",
                       "show_state": true,
                       "tap_action": {
@@ -1490,7 +1453,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "light.bedroom_light_main_light",
-                      "name": "\ud83d\udca1 Fan Light",
+                      "name": "💡 Fan Light",
                       "icon": "mdi:lightbulb",
                       "show_state": true,
                       "tap_action": {
@@ -1553,7 +1516,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "media_player.hy300pro_3",
-                      "name": "\ud83c\udf9b\ufe0f projector",
+                      "name": "🎛️ projector",
                       "icon": "mdi:remote",
                       "show_state": true,
                       "tap_action": {
@@ -1687,124 +1650,6 @@
                   "content": "<font color=\"#ffb000\">### MU/TH/UR 6000 // ATMOSPHERIC DECONTAMINATION ARRAY</font>\n**STATUS:** {% if is_state('fan.bedroom_diffuser_oil_diffuser_mist', 'on') %} <font color=\"#00ff00\">DISPERSING ACTIVE MATRIX</font> {% else %} <font color=\"#ff0000\">IDLE</font> {% endif %}\n"
                 },
                 {
-                  "type": "entities",
-                  "title": "Atmospheric Diffuser (MU/TH/UR)",
-                  "icon": "mdi:scent",
-                  "show_header_toggle": false,
-                  "card_mod": {
-                    "style": "ha-card {\n  background: var(--card-background-color, rgba(28, 28, 38, 0.85));\n  border-radius: 16px;\n  border: 1px solid rgba(179, 136, 255, 0.25);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);\n}\n.card-header {\n  font-weight: 700;\n  color: #b388ff;\n  letter-spacing: 0.5px;\n  padding-bottom: 12px;\n}\n.card-content {\n  padding-top: 0;\n}\n"
-                  },
-                  "entities": [
-                    {
-                      "type": "section",
-                      "label": "Controls & Power"
-                    },
-                    {
-                      "entity": "input_boolean.muthur_diffuser_master_control",
-                      "name": "Master Control",
-                      "icon": "mdi:power-settings",
-                      "card_mod": {
-                        "style": ":host {\n  --paper-item-icon-color: #b388ff;\n}\n"
-                      }
-                    },
-                    {
-                      "entity": "fan.bedroom_diffuser_oil_diffuser_mist",
-                      "name": "Mist Fan",
-                      "icon": "mdi:weather-fog",
-                      "card_mod": {
-                        "style": ":host {\n  --paper-item-icon-color: #00e5ff;\n}\n"
-                      }
-                    },
-                    {
-                      "entity": "light.bedroom_diffuser_bed_diffuser_light",
-                      "name": "Diffuser Light",
-                      "icon": "mdi:lightbulb-outline",
-                      "card_mod": {
-                        "style": ":host {\n  --paper-item-icon-color: #ffd700;\n}\n"
-                      }
-                    },
-                    {
-                      "entity": "switch.bedroom_diffuser",
-                      "name": "Main Power Switch",
-                      "icon": "mdi:toggle-switch-outline"
-                    },
-                    {
-                      "entity": "switch.diffuser_on",
-                      "name": "Diffuser Relay",
-                      "icon": "mdi:air-purifier"
-                    },
-                    {
-                      "entity": "switch.bed_diffuser_on",
-                      "name": "Bed Diffuser Relay",
-                      "icon": "mdi:bed-outline"
-                    },
-                    {
-                      "type": "section",
-                      "label": "Status & Water Level"
-                    },
-                    {
-                      "entity": "binary_sensor.oil_diffuser_diffuser_water_level",
-                      "name": "Water Level",
-                      "icon": "mdi:water-opacity",
-                      "card_mod": {
-                        "style": ":host {\n  --paper-item-icon-color: {{ '#ff5252' if is_state('binary_sensor.oil_diffuser_diffuser_water_level', 'off') else '#29b6f6' }};\n}\n"
-                      }
-                    },
-                    {
-                      "entity": "input_boolean.muthur_diffuser_depletion_fault",
-                      "name": "Hydro Depletion Fault",
-                      "icon": "mdi:alert-rhombus",
-                      "card_mod": {
-                        "style": ":host {\n  --paper-item-icon-color: {{ '#ff1744' if is_state('input_boolean.muthur_diffuser_depletion_fault', 'on') else '#4caf50' }};\n}\n"
-                      }
-                    },
-                    {
-                      "entity": "sensor.oil_diffuser_diffuser_time_left",
-                      "name": "Time Remaining",
-                      "icon": "mdi:timer-sand"
-                    },
-                    {
-                      "entity": "sensor.bedroom_diffuser_oil_diffuser_timer_mode",
-                      "name": "Timer Mode",
-                      "icon": "mdi:clock-outline"
-                    },
-                    {
-                      "entity": "sensor.humidifiers",
-                      "name": "Active Humidifiers",
-                      "icon": "mdi:humidity-high"
-                    },
-                    {
-                      "entity": "input_text.diffuser_last_event",
-                      "name": "Last Event Log",
-                      "icon": "mdi:history"
-                    },
-                    {
-                      "type": "section",
-                      "label": "Settings & Automations"
-                    },
-                    {
-                      "entity": "input_number.muthur_diffuser_runtime_minutes",
-                      "name": "Runtime (Minutes)",
-                      "icon": "mdi:clock-start"
-                    },
-                    {
-                      "entity": "input_number.muthur_diffuser_frequency_per_hour",
-                      "name": "Frequency (Per Hour)",
-                      "icon": "mdi:repeat"
-                    },
-                    {
-                      "entity": "automation.mu_th_ur_diffuser_hydro_depletion_detection",
-                      "name": "Auto: Depletion Detection",
-                      "icon": "mdi:robot-industrial"
-                    },
-                    {
-                      "entity": "automation.mu_th_ur_atmospheric_diffuser_variable_cycle",
-                      "name": "Auto: Variable Cycle",
-                      "icon": "mdi:sync"
-                    }
-                  ]
-                },
-                {
                   "type": "custom:teamtracker-card",
                   "entity": "sensor.warriors",
                   "outline": true,
@@ -1872,7 +1717,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "\ud83c\udf73 KITCHEN",
+                  "title": "🍳 KITCHEN",
                   "subtitle": "GALLEY // CLIMATE TELEMETRY",
                   "card_mod": {
                     "style": "ha-card { \n  border: 1px solid rgba(0,255,170,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,25,12,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00FFaa !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
@@ -1883,44 +1728,6 @@
                   "columns": 3,
                   "square": false,
                   "cards": [
-                    {
-                      "type": "custom:button-card",
-                      "entity": "sensor.livingroom_temperature",
-                      "name": "\ud83c\udf21\ufe0f livingroom Temp",
-                      "icon": "mdi:thermometer",
-                      "show_state": true,
-                      "tap_action": {
-                        "action": "more-info"
-                      },
-                      "styles": {
-                        "card": [
-                          {
-                            "padding": "10px"
-                          },
-                          {
-                            "border-radius": "22px"
-                          },
-                          {
-                            "background": "[[[\n  const t = parseFloat(entity.state || 0);\n  if (t >= 85) return \"linear-gradient(145deg,#5c0000,#ff0000)\";\n  if (t >= 76) return \"linear-gradient(145deg,#664400,#ffaa00)\";\n  return \"linear-gradient(145deg,#003b1f,#00c853)\";\n]]]\n"
-                          }
-                        ],
-                        "name": [
-                          {
-                            "color": "white"
-                          }
-                        ],
-                        "state": [
-                          {
-                            "color": "white"
-                          }
-                        ],
-                        "icon": [
-                          {
-                            "color": "white"
-                          }
-                        ]
-                      }
-                    },
                     {
                       "type": "custom:button-card",
                       "entity": "light.kitchen_led",
@@ -1981,7 +1788,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "light.entrance_light_2",
-                      "name": "\ud83d\udeaa Entrance",
+                      "name": "🚪 Entrance",
                       "icon": "mdi:lightbulb",
                       "show_state": true,
                       "tap_action": {
@@ -2038,7 +1845,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "switch.kitchen_lamp",
-                      "name": "\ud83e\ude94 Kitchen Lamp",
+                      "name": "🪔 Kitchen Lamp",
                       "icon": "mdi:lamp",
                       "show_state": true,
                       "tap_action": {
@@ -2095,7 +1902,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "switch.kitchen_fan_2",
-                      "name": "\ud83c\udf00 Kitchen Fan",
+                      "name": "🌀 Kitchen Fan",
                       "icon": "mdi:fan",
                       "show_state": true,
                       "tap_action": {
@@ -2153,7 +1960,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "light.kitchen_lights",
-                      "name": "\ud83d\udca1 Kitchen Lights",
+                      "name": "💡 Kitchen Lights",
                       "icon": "mdi:ceiling-light",
                       "show_state": true,
                       "tap_action": {
@@ -2213,7 +2020,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "light.dinning_light_2",
-                      "name": "\ud83c\udf7d\ufe0f Dining Light",
+                      "name": "🍽️ Dining Light",
                       "icon": "mdi:chandelier",
                       "show_state": true,
                       "tap_action": {
@@ -2270,7 +2077,7 @@
                     {
                       "type": "custom:button-card",
                       "entity": "light.outdoor_lights",
-                      "name": "\ud83c\udf03 Outdoor Lights",
+                      "name": "🌃 Outdoor Lights",
                       "icon": "mdi:coach-lamp",
                       "show_state": true,
                       "tap_action": {
@@ -2351,73 +2158,6 @@
                   "today_color": "#0edd30",
                   "transparent_background": true,
                   "card_background": "transparent"
-                },
-                {
-                  "layout": "vertical",
-                  "show_layout_toggle": true,
-                  "max_events": 50,
-                  "days_back": 7,
-                  "time_format": "24h",
-                  "show_header": true,
-                  "filters": {
-                    "categories": [],
-                    "severities": [],
-                    "sources": [],
-                    "entities": [],
-                    "search": "",
-                    "exclude_categories": [],
-                    "exclude_severities": [],
-                    "exclude_sources": [],
-                    "exclude_entities": [],
-                    "exclude_search": ""
-                  },
-                  "grouping": {
-                    "enabled": true,
-                    "window_seconds": 120,
-                    "min_group_size": 3,
-                    "group_by": "category"
-                  },
-                  "appearance": {
-                    "card_height": "400px",
-                    "compact": true,
-                    "show_images": true,
-                    "show_icons": true,
-                    "show_severity_badge": true,
-                    "show_source_badge": false,
-                    "show_category": true,
-                    "animate_new_events": true,
-                    "severity_colors": {
-                      "critical": "#D32F2F",
-                      "warning": "#FF9800",
-                      "info": "#2196F3",
-                      "debug": "#9E9E9E"
-                    }
-                  },
-                  "type": "custom:chronicle-card",
-                  "title": "Home Timeline",
-                  "sources": [
-                    {
-                      "type": "calendar",
-                      "entity": "calendar.family"
-                    },
-                    {
-                      "type": "history",
-                      "name": "Entity State",
-                      "entities": [
-                        "image.backdoor_event_image"
-                      ],
-                      "tap_action": {
-                        "action": "more-info"
-                      }
-                    },
-                    {
-                      "type": "logbook",
-                      "name": "Logbook",
-                      "entities": [
-                        "image.backdoor_event_image"
-                      ]
-                    }
-                  ]
                 }
               ]
             }
@@ -2439,7 +2179,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "\ud83c\udf0a AQUATIC BIOSPHERE",
+                  "title": "🌊 AQUATIC BIOSPHERE",
                   "subtitle": "XENO BIOME // LIFE SUPPORT",
                   "card_mod": {
                     "style": "ha-card { \n  border: 1px solid rgba(0,255,170,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,25,12,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00FFaa !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
@@ -2519,76 +2259,6 @@
                           }
                         }
                       ]
-                    },
-                    {
-                      "type": "custom:button-card",
-                      "entity": "switch.fluvalble_bigtank_led_switch",
-                      "name": "fluval",
-                      "icon": "mdi:light-flood-down",
-                      "aspect_ratio": "1/1",
-                      "layout": "vertical",
-                      "show_state": true,
-                      "tap_action": {
-                        "action": "more-info",
-                        "haptic": "light"
-                      },
-                      "styles": {
-                        "card": [
-                          {
-                            "padding": "6px"
-                          },
-                          {
-                            "cursor": "pointer"
-                          }
-                        ],
-                        "name": [
-                          {
-                            "font-size": "11px"
-                          },
-                          {
-                            "font-weight": "bold"
-                          },
-                          {
-                            "text-transform": "uppercase"
-                          },
-                          {
-                            "color": "var(--secondary-text-color)"
-                          }
-                        ],
-                        "icon": [
-                          {
-                            "width": "28px"
-                          }
-                        ],
-                        "state": [
-                          {
-                            "font-size": "9px"
-                          },
-                          {
-                            "opacity": 0.6
-                          }
-                        ]
-                      },
-                      "state": [
-                        {
-                          "value": "on",
-                          "styles": {
-                            "card": [
-                              {
-                                "background": "rgba(0,255,120,0.12)"
-                              },
-                              {
-                                "box-shadow": "0 0 25px rgba(0,180,255,0.35)"
-                              }
-                            ],
-                            "name": [
-                              {
-                                "color": "var(--accent-color)"
-                              }
-                            ]
-                          }
-                        }
-                      ]
                     }
                   ]
                 }
@@ -2612,7 +2282,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "\ud83d\udee1\ufe0f SECURITY OVERWATCH",
+                  "title": "🛡️ SECURITY OVERWATCH",
                   "subtitle": "TACTICAL // PERIMETER DEFENSE",
                   "card_mod": {
                     "style": "ha-card { \n  border: 1px solid rgba(0,255,170,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,25,12,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00FFaa !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
@@ -2634,33 +2304,11 @@
                 },
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "\ud83d\udce1 INTEL FEED",
+                  "title": "📡 INTEL FEED",
                   "subtitle": "DATA // GLOBAL COMMS LINK",
                   "card_mod": {
                     "style": "ha-card { \n  border: 1px solid rgba(0,255,170,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,25,12,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00FFaa !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"
                   }
-                },
-                {
-                  "type": "custom:rss-accordion",
-                  "title": "News Aggregator",
-                  "entities": [
-                    "event.concord_ca_pages",
-                    "event.101_cookbooks",
-                    "event.backup_automatic_backup",
-                    "event.global_disaster_services",
-                    "event.nyt_opinion",
-                    "event.nyt_top_stories",
-                    "event.serious_eats_recipes",
-                    "event.us_top_news_and_analysis",
-                    "event.world_news",
-                    "sensor.sky_calendar_event",
-                    "sensor.moon_astro_calendar_event",
-                    "event.world_news"
-                  ],
-                  "max_items": 20,
-                  "max_items_per_entity": 20,
-                  "show_bookmarks": true,
-                  "open_behavior": "all"
                 }
               ]
             },
@@ -2668,7 +2316,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "\ud83d\udee0\ufe0f EXPANSION BAY",
+                  "title": "🛠️ EXPANSION BAY",
                   "subtitle": "SYSTEM // UNALLOCATED",
                   "card_mod": {
                     "style": "ha-card { \n  border: 1px solid rgba(0,180,255,0.35) !important; \n  background: linear-gradient(180deg, rgba(0,15,30,0.70), rgba(0,0,0,0.85)) !important;\n  border-radius: 24px !important; \n}\n.title { \n  color: #00B0FF !important; \n  font-family: monospace !important; \n  font-weight: bold;\n}\n"

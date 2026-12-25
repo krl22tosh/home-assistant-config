@@ -19,7 +19,7 @@
                 {
                   "type": "custom:button-card",
                   "name": "Make the house feel right",
-                  "label": "Everyday modes \u00b7 one tap on, one tap off",
+                  "label": "Everyday modes · one tap on, one tap off",
                   "icon": "mdi:home-switch",
                   "show_label": true,
                   "styles": {

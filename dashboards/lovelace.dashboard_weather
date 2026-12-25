@@ -49,11 +49,24 @@
                       }
                     },
                     {
-                      "type": "template",
-                      "entity": "sensor.my_ecobee_temperature",
-                      "icon": "mdi:thermometer",
-                      "icon_color": "cyan",
-                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.my_ecobee_temperature",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "chip": {
+                        "type": "template",
+                        "entity": "sensor.my_ecobee_temperature",
+                        "icon": "mdi:thermometer",
+                        "icon_color": "cyan",
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                      }
                     }
                   ]
                 }
@@ -98,11 +111,24 @@
                   "color": "cyan"
                 },
                 {
-                  "type": "tile",
-                  "entity": "sensor.my_ecobee_temperature",
-                  "name": "Bedroom",
-                  "icon": "mdi:bed",
-                  "color": "cyan"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.my_ecobee_temperature",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.my_ecobee_temperature",
+                    "name": "Bedroom",
+                    "icon": "mdi:bed",
+                    "color": "cyan"
+                  }
                 },
                 {
                   "type": "tile",
@@ -212,7 +238,7 @@
                 {
                   "type": "markdown",
                   "title": "NWS",
-                  "content": "{% set a = states('input_text.weather_active_alerts') %} {% if a in ['No active alerts', 'No data yet'] %} \ud83d\udfe2 {{ a }} {% else %} \ud83d\udd34 {{ a }} {% endif %}\nChecked: {{ state_attr('input_datetime.weather_nws_last_ok', 'timestamp') | int(0) | timestamp_custom('%b %-d, %-I:%M %p') }}"
+                  "content": "{% set a = states('input_text.weather_active_alerts') %} {% if a in ['No active alerts', 'No data yet'] %} 🟢 {{ a }} {% else %} 🔴 {{ a }} {% endif %}\nChecked: {{ state_attr('input_datetime.weather_nws_last_ok', 'timestamp') | int(0) | timestamp_custom('%b %-d, %-I:%M %p') }}"
                 },
                 {
                   "type": "markdown",
@@ -222,7 +248,7 @@
                 {
                   "type": "markdown",
                   "title": "GDACS Nearby",
-                  "content": "{% set ev = states.geo_location | selectattr('attributes.source', 'eq', 'gdacs') | list %}\n{% if ev | length == 0 %}\n\ud83d\udfe2 No active GDACS events nearby\n{% else %}\n{% for s in ev %}\n- **{{ s.attributes.get('event_type', 'Event') }}** ({{ s.attributes.get('alert_level', '?') }}), {{ s.state }} {{ s.attributes.get('unit_of_measurement', '') }} away: {{ s.attributes.get('title', s.name) }}\n{% endfor %}\n{% endif %}"
+                  "content": "{% set ev = states.geo_location | selectattr('attributes.source', 'eq', 'gdacs') | list %}\n{% if ev | length == 0 %}\n🟢 No active GDACS events nearby\n{% else %}\n{% for s in ev %}\n- **{{ s.attributes.get('event_type', 'Event') }}** ({{ s.attributes.get('alert_level', '?') }}), {{ s.state }} {{ s.attributes.get('unit_of_measurement', '') }} away: {{ s.attributes.get('title', s.name) }}\n{% endfor %}\n{% endif %}"
                 },
                 {
                   "type": "map",
@@ -258,7 +284,7 @@
                   ],
                   "card": {
                     "type": "markdown",
-                    "content": "\ud83d\udfe2 No active NWS alerts."
+                    "content": "🟢 No active NWS alerts."
                   }
                 },
                 {
@@ -359,7 +385,7 @@
               "cards": [
                 {
                   "type": "heading",
-                  "heading": "Recent Quakes (7d \u00b7 150 km \u00b7 M2.5+)",
+                  "heading": "Recent Quakes (7d · 150 km · M2.5+)",
                   "icon": "mdi:waveform"
                 },
                 {
@@ -373,7 +399,7 @@
                   ],
                   "card": {
                     "type": "markdown",
-                    "content": "\ud83d\udfe2 No M2.5+ quakes within 150 km in the last 7 days."
+                    "content": "🟢 No M2.5+ quakes within 150 km in the last 7 days."
                   }
                 },
                 {
@@ -392,7 +418,7 @@
                   ],
                   "card": {
                     "type": "markdown",
-                    "content": "{% set e = 'sensor.quake_1' %}\n### {{ states(e) }}\n\n**Mag:** {{ state_attr(e, 'mag') }}{% if state_attr(e, 'magType') %} ({{ state_attr(e, 'magType') }}){% endif %}\n\n**When:** {{ ((state_attr(e, 'time') | float(0)) / 1000) | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n\n**Place:** {{ state_attr(e, 'place') }}\n{% if state_attr(e, 'felt') %}\n\n**Felt:** {{ state_attr(e, 'felt') }}\n{% endif %}\n{% if state_attr(e, 'alert') %}\n\n**PAGER:** {{ state_attr(e, 'alert') }}\n{% endif %}\n{% if state_attr(e, 'tsunami') | int(0) == 1 %}\n\n\ud83c\udf0a **Tsunami flag set by NOAA**\n{% endif %}\n\n[USGS event]({{ state_attr(e, 'url') }})"
+                    "content": "{% set e = 'sensor.quake_1' %}\n### {{ states(e) }}\n\n**Mag:** {{ state_attr(e, 'mag') }}{% if state_attr(e, 'magType') %} ({{ state_attr(e, 'magType') }}){% endif %}\n\n**When:** {{ ((state_attr(e, 'time') | float(0)) / 1000) | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n\n**Place:** {{ state_attr(e, 'place') }}\n{% if state_attr(e, 'felt') %}\n\n**Felt:** {{ state_attr(e, 'felt') }}\n{% endif %}\n{% if state_attr(e, 'alert') %}\n\n**PAGER:** {{ state_attr(e, 'alert') }}\n{% endif %}\n{% if state_attr(e, 'tsunami') | int(0) == 1 %}\n\n🌊 **Tsunami flag set by NOAA**\n{% endif %}\n\n[USGS event]({{ state_attr(e, 'url') }})"
                   }
                 },
                 {
@@ -411,7 +437,7 @@
                   ],
                   "card": {
                     "type": "markdown",
-                    "content": "{% set e = 'sensor.quake_2' %}\n### {{ states(e) }}\n\n**Mag:** {{ state_attr(e, 'mag') }}{% if state_attr(e, 'magType') %} ({{ state_attr(e, 'magType') }}){% endif %}\n\n**When:** {{ ((state_attr(e, 'time') | float(0)) / 1000) | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n\n**Place:** {{ state_attr(e, 'place') }}\n{% if state_attr(e, 'felt') %}\n\n**Felt:** {{ state_attr(e, 'felt') }}\n{% endif %}\n{% if state_attr(e, 'alert') %}\n\n**PAGER:** {{ state_attr(e, 'alert') }}\n{% endif %}\n{% if state_attr(e, 'tsunami') | int(0) == 1 %}\n\n\ud83c\udf0a **Tsunami flag set by NOAA**\n{% endif %}\n\n[USGS event]({{ state_attr(e, 'url') }})"
+                    "content": "{% set e = 'sensor.quake_2' %}\n### {{ states(e) }}\n\n**Mag:** {{ state_attr(e, 'mag') }}{% if state_attr(e, 'magType') %} ({{ state_attr(e, 'magType') }}){% endif %}\n\n**When:** {{ ((state_attr(e, 'time') | float(0)) / 1000) | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n\n**Place:** {{ state_attr(e, 'place') }}\n{% if state_attr(e, 'felt') %}\n\n**Felt:** {{ state_attr(e, 'felt') }}\n{% endif %}\n{% if state_attr(e, 'alert') %}\n\n**PAGER:** {{ state_attr(e, 'alert') }}\n{% endif %}\n{% if state_attr(e, 'tsunami') | int(0) == 1 %}\n\n🌊 **Tsunami flag set by NOAA**\n{% endif %}\n\n[USGS event]({{ state_attr(e, 'url') }})"
                   }
                 },
                 {
@@ -430,7 +456,7 @@
                   ],
                   "card": {
                     "type": "markdown",
-                    "content": "{% set e = 'sensor.quake_3' %}\n### {{ states(e) }}\n\n**Mag:** {{ state_attr(e, 'mag') }}{% if state_attr(e, 'magType') %} ({{ state_attr(e, 'magType') }}){% endif %}\n\n**When:** {{ ((state_attr(e, 'time') | float(0)) / 1000) | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n\n**Place:** {{ state_attr(e, 'place') }}\n{% if state_attr(e, 'felt') %}\n\n**Felt:** {{ state_attr(e, 'felt') }}\n{% endif %}\n{% if state_attr(e, 'alert') %}\n\n**PAGER:** {{ state_attr(e, 'alert') }}\n{% endif %}\n{% if state_attr(e, 'tsunami') | int(0) == 1 %}\n\n\ud83c\udf0a **Tsunami flag set by NOAA**\n{% endif %}\n\n[USGS event]({{ state_attr(e, 'url') }})"
+                    "content": "{% set e = 'sensor.quake_3' %}\n### {{ states(e) }}\n\n**Mag:** {{ state_attr(e, 'mag') }}{% if state_attr(e, 'magType') %} ({{ state_attr(e, 'magType') }}){% endif %}\n\n**When:** {{ ((state_attr(e, 'time') | float(0)) / 1000) | timestamp_custom('%a %b %-d, %-I:%M %p') }}\n\n**Place:** {{ state_attr(e, 'place') }}\n{% if state_attr(e, 'felt') %}\n\n**Felt:** {{ state_attr(e, 'felt') }}\n{% endif %}\n{% if state_attr(e, 'alert') %}\n\n**PAGER:** {{ state_attr(e, 'alert') }}\n{% endif %}\n{% if state_attr(e, 'tsunami') | int(0) == 1 %}\n\n🌊 **Tsunami flag set by NOAA**\n{% endif %}\n\n[USGS event]({{ state_attr(e, 'url') }})"
                   }
                 }
               ]
@@ -578,11 +604,24 @@
                   "color": "teal"
                 },
                 {
-                  "type": "tile",
-                  "entity": "binary_sensor.openuv_protection_window",
-                  "name": "UV Shield",
-                  "icon": "mdi:shield-sun",
-                  "color": "blue"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "binary_sensor.openuv_protection_window",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "binary_sensor.openuv_protection_window",
+                    "name": "UV Shield",
+                    "icon": "mdi:shield-sun",
+                    "color": "blue"
+                  }
                 },
                 {
                   "type": "heading",

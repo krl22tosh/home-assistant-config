@@ -19,7 +19,7 @@
                 {
                   "type": "custom:button-card",
                   "name": "Doorbell & Packages",
-                  "label": "PACKAGE CONTROL CENTER  \u2022  LIVE STATUS  \u2022  ROUTINES",
+                  "label": "PACKAGE CONTROL CENTER  •  LIVE STATUS  •  ROUTINES",
                   "icon": "mdi:home-automation",
                   "show_name": true,
                   "show_label": true,
@@ -213,7 +213,7 @@
                 {
                   "type": "custom:mushroom-title-card",
                   "title": "Routines & Actions",
-                  "subtitle": "Enable, pause or run this package\u2019s automations"
+                  "subtitle": "Enable, pause or run this package’s automations"
                 },
                 {
                   "type": "grid",
@@ -244,10 +244,55 @@
                   "show_header_toggle": false,
                   "entities": [
                     "automation.doorbell_chime_follows_home_base",
-                    "automation.doorbell_enable_alexa_security_alerts_after_startup",
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "automation.doorbell_enable_alexa_security_alerts_after_startup",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "automation.doorbell_enable_alexa_security_alerts_after_startup"
+                      }
+                    },
                     "automation.doorbell_package_delivered",
-                    "automation.doorbell_package_waiting_when_you_get_home",
-                    "automation.doorbell_someone_rang"
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "automation.doorbell_package_waiting_when_you_get_home",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "automation.doorbell_package_waiting_when_you_get_home"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "automation.doorbell_someone_rang",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "automation.doorbell_someone_rang"
+                      }
+                    }
                   ]
                 }
               ]

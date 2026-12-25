@@ -49,11 +49,24 @@
                       }
                     },
                     {
-                      "type": "template",
-                      "entity": "sensor.my_ecobee_temperature",
-                      "icon": "mdi:thermometer",
-                      "icon_color": "cyan",
-                      "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.my_ecobee_temperature",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "chip": {
+                        "type": "template",
+                        "entity": "sensor.my_ecobee_temperature",
+                        "icon": "mdi:thermometer",
+                        "icon_color": "cyan",
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                      }
                     }
                   ]
                 }
@@ -93,10 +106,70 @@
                   "entities": [
                     "update.eufy_mega_security_update",
                     "update.eufy_mega_security",
-                    "button.backdoor_help_test_this_device",
-                    "button.bonus_room_help_test_this_device",
-                    "button.front_door_help_test_this_device",
-                    "button.living_room_help_test_this_device"
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "button.backdoor_help_test_this_device",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "button.backdoor_help_test_this_device"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "button.bonus_room_help_test_this_device",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "button.bonus_room_help_test_this_device"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "button.front_door_help_test_this_device",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "button.front_door_help_test_this_device"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "button.living_room_help_test_this_device",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "button.living_room_help_test_this_device"
+                      }
+                    }
                   ]
                 },
                 {
@@ -176,22 +249,172 @@
                     "switch.living_room_motion_detection_2",
                     "switch.door_bell_camera_enabled_2",
                     "switch.door_bell_motion_detection_2",
-                    "siren.backdoor_siren",
-                    "siren.bonus_room_siren",
-                    "siren.front_door_siren",
-                    "siren.living_room_siren",
-                    "siren.door_bell_siren"
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "siren.backdoor_siren",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "siren.backdoor_siren"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "siren.bonus_room_siren",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "siren.bonus_room_siren"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "siren.front_door_siren",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "siren.front_door_siren"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "siren.living_room_siren",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "siren.living_room_siren"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "siren.door_bell_siren",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "siren.door_bell_siren"
+                      }
+                    }
                   ]
                 },
                 {
                   "type": "entities",
                   "title": "Battery, Connection & Recognition",
                   "entities": [
-                    "sensor.backdoor_last_recognized_person",
-                    "sensor.bonus_room_last_recognized_person",
-                    "sensor.front_door_last_recognized_person",
-                    "sensor.living_room_last_recognized_person",
-                    "sensor.door_bell_last_recognized_person",
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.backdoor_last_recognized_person",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.backdoor_last_recognized_person"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.bonus_room_last_recognized_person",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.bonus_room_last_recognized_person"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.front_door_last_recognized_person",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.front_door_last_recognized_person"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.living_room_last_recognized_person",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.living_room_last_recognized_person"
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "sensor.door_bell_last_recognized_person",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "sensor.door_bell_last_recognized_person"
+                      }
+                    },
                     "sensor.backdoor_battery",
                     "sensor.backdoor_battery_health",
                     "sensor.backdoor_battery_temperature",
@@ -589,7 +812,22 @@
                     "automation.security_disarm_night_mode_at_wake_time",
                     "automation.security_alarm_triggered",
                     "automation.security_motion_or_door_while_nobody_is_home",
-                    "automation.security_outdoor_lights_on_door_motion_at_night",
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "automation.security_outdoor_lights_on_door_motion_at_night",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "automation.security_outdoor_lights_on_door_motion_at_night"
+                      }
+                    },
                     "automation.security_hallway_light_follows_hallway_motion",
                     "automation.security_vacation_random_lights",
                     "automation.security_vacation_lights_out",
@@ -597,11 +835,56 @@
                     "automation.central_notify_handle_phone_actions",
                     "automation.central_notify_keep_recorder_history_seven_days",
                     "automation.central_notify_quiet_hours_status",
-                    "automation.doorbell_someone_rang",
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "automation.doorbell_someone_rang",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "automation.doorbell_someone_rang"
+                      }
+                    },
                     "automation.doorbell_package_delivered",
-                    "automation.doorbell_package_waiting_when_you_get_home",
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "automation.doorbell_package_waiting_when_you_get_home",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "automation.doorbell_package_waiting_when_you_get_home"
+                      }
+                    },
                     "automation.doorbell_chime_follows_home_base",
-                    "automation.doorbell_enable_alexa_security_alerts_after_startup"
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "automation.doorbell_enable_alexa_security_alerts_after_startup",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "automation.doorbell_enable_alexa_security_alerts_after_startup"
+                      }
+                    }
                   ]
                 },
                 {

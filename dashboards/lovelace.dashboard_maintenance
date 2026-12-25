@@ -19,7 +19,7 @@
                 {
                   "type": "custom:button-card",
                   "name": "Home Maintenance",
-                  "label": "PACKAGE CONTROL CENTER  \u2022  LIVE STATUS  \u2022  ROUTINES",
+                  "label": "PACKAGE CONTROL CENTER  •  LIVE STATUS  •  ROUTINES",
                   "icon": "mdi:tools",
                   "show_name": true,
                   "show_label": true,
@@ -235,7 +235,7 @@
                 {
                   "type": "custom:mushroom-title-card",
                   "title": "Routines & Actions",
-                  "subtitle": "Enable, pause or run this package\u2019s automations"
+                  "subtitle": "Enable, pause or run this package’s automations"
                 },
                 {
                   "type": "grid",

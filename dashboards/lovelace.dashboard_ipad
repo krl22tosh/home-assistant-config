@@ -151,9 +151,22 @@
                   "icon": "mdi:thermometer"
                 },
                 {
-                  "type": "thermostat",
-                  "entity": "climate.my_ecobee",
-                  "name": "Home Thermostat"
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "climate.my_ecobee",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "thermostat",
+                    "entity": "climate.my_ecobee",
+                    "name": "Home Thermostat"
+                  }
                 },
                 {
                   "type": "weather-forecast",
@@ -226,8 +239,21 @@
                       "name": "Living Room Lamps"
                     },
                     {
-                      "entity": "light.tp_link_smart_dimmer_d16a",
-                      "name": "Living Room Ceiling"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "light.tp_link_smart_dimmer_d16a",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "row": {
+                        "entity": "light.tp_link_smart_dimmer_d16a",
+                        "name": "Living Room Ceiling"
+                      }
                     },
                     {
                       "entity": "light.kitchen_lights",
@@ -318,11 +344,24 @@
                       }
                     },
                     {
-                      "type": "tile",
-                      "entity": "vacuum.roborock_q5_pro",
-                      "name": "Roborock",
-                      "icon": "mdi:robot-vacuum",
-                      "color": "cyan"
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "vacuum.roborock_q5_pro",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "card": {
+                        "type": "tile",
+                        "entity": "vacuum.roborock_q5_pro",
+                        "name": "Roborock",
+                        "icon": "mdi:robot-vacuum",
+                        "color": "cyan"
+                      }
                     }
                   ]
                 },
@@ -451,11 +490,24 @@
                       }
                     },
                     {
-                      "type": "picture-entity",
-                      "entity": "camera.fishcam",
-                      "name": "Aquarium",
-                      "camera_view": "auto",
-                      "show_state": false
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "camera.fishcam",
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
+                        }
+                      ],
+                      "card": {
+                        "type": "picture-entity",
+                        "entity": "camera.fishcam",
+                        "name": "Aquarium",
+                        "camera_view": "auto",
+                        "show_state": false
+                      }
                     }
                   ]
                 }
@@ -468,7 +520,7 @@
                 {
                   "type": "markdown",
                   "title": "Home Status Summary",
-                  "content": "**Climate:** {{ states('sensor.my_ecobee_temperature') }}\u00b0F ({{ states('sensor.my_ecobee_humidity') }}% RH) \u00b7 HVAC {{ states('climate.my_ecobee') | upper }}\n**Media:** Shield {{ states('media_player.shield') | upper }} \u00b7 TV {{ states('media_player.55_crystal_uhd_4') | upper }}\n**Aquarium:** Glowrium {{ states('switch.glowrium') | upper }} \u00b7 Fluval {{ states('switch.tank_schedule') | upper }}\n**Updated:** {{ now().strftime('%-I:%M %p') }}"
+                  "content": "**Climate:** {{ states('sensor.my_ecobee_temperature') }}°F ({{ states('sensor.my_ecobee_humidity') }}% RH) · HVAC {{ states('climate.my_ecobee') | upper }}\n**Media:** Shield {{ states('media_player.shield') | upper }} · TV {{ states('media_player.55_crystal_uhd_4') | upper }}\n**Aquarium:** Glowrium {{ states('switch.glowrium') | upper }} · Fluval {{ states('switch.tank_schedule') | upper }}\n**Updated:** {{ now().strftime('%-I:%M %p') }}"
                 }
               ]
             }
