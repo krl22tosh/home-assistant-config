@@ -31,7 +31,7 @@
                 "binary_sensor.kflip7_is_charging",
                 "binary_sensor.kflip7_interactive",
                 "sensor.kflip7_battery_level",
-                "sensor.kflip7_ssid",
+                "sensor.kflip7_wi_fi_connection",
                 "device_tracker.kflip7"
               ]
             },
@@ -44,7 +44,7 @@
                 "binary_sensor.tflip7_is_charging",
                 "binary_sensor.tflip7_interactive",
                 "sensor.tflip7_battery_level",
-                "sensor.tflip7_ssid",
+                "sensor.tflip7_wi_fi_connection",
                 "device_tracker.tflip7"
               ]
             }
