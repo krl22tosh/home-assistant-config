@@ -7,9 +7,10 @@
 # light.entrance_light_2) glide through the day:
 #   daytime (sun high)            4000 K  (day setting)
 #   sunset glide                  4000 K -> 2700 K  (evening setting)
-#   18:00 -> 23:00                2700 K -> 2200 K  (night setting)
-#   late night and early morning  2200 K
-#   sunrise glide                 back up to the day setting
+#   19:30 -> 00:30                2700 K -> 2200 K  (night setting)
+#   sleep window 00:30 -> 10:00   2200 K held (household schedule:
+#                                 bed ~00:30-01:00, wake ~10:00)
+#   after 10:00                   sun glide back up to the day setting
 # Only the color TEMPERATURE changes, never the brightness. A lamp is left
 # alone when it is off, showing a color (franchise colors, alerts), during
 # movie lighting, while a scene holds the lights, or when its color
@@ -54,12 +55,14 @@ template:
           {% set day = states('input_number.circadian_day_kelvin') | float(4000) %}
           {% set eve = states('input_number.circadian_evening_kelvin') | float(2700) %}
           {% set night = states('input_number.circadian_night_kelvin') | float(2200) %}
-          {% if el >= 25 %}
+          {% if 0.5 <= h < 10 %}
+            {{ night | round(0) | int(0) }}
+          {% elif el >= 25 %}
             {{ day | round(0) | int(0) }}
           {% elif el > -4 %}
             {{ (eve + (day - eve) * ((el + 4) / 29)) | round(0) | int(0) }}
           {% elif h >= 12 %}
-            {% set p = [[(h - 18) / 5, 0] | max, 1] | min %}
+            {% set p = [[(h - 19.5) / 5, 0] | max, 1] | min %}
             {{ (eve + (night - eve) * p) | round(0) | int(0) }}
           {% else %}
             {{ night | round(0) | int(0) }}

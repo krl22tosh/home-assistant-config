@@ -93,18 +93,23 @@ input_boolean:
     icon: mdi:movie
 
 input_datetime:
+  # Household sleep schedule: bed ~00:30-01:00, wake ~10:00.
+  # initial: re-applies the schedule on every restart on purpose.
   home_auto_outdoor_off:
     name: Outdoor Lights Off At
     has_date: false
     has_time: true
+    initial: "00:45:00"
   home_auto_dim_after:
     name: Dim Lights After
     has_date: false
     has_time: true
+    initial: "23:30:00"
   home_auto_wake_time:
     name: Wake Time (ends Sleep Mode)
     has_date: false
     has_time: true
+    initial: "10:00:00"
 
 input_number:
   home_auto_override_minutes:
@@ -197,7 +202,7 @@ template:
           {% set t = now().strftime('%H:%M:%S') %}
           {% set d = states('input_datetime.home_auto_dim_after') %}
           {% set w = states('input_datetime.home_auto_wake_time') %}
-          {{ t >= d or t < w }}
+          {{ (d > w and (t >= d or t < w)) or (d <= w and d <= t < w) }}
 
   - sensor:
       - name: "Home Auto Target Brightness"
@@ -1330,8 +1335,8 @@ automation:
         for: "04:00:00"
     conditions:
       - condition: time
-        after: "09:00:00"
-        before: "22:00:00"
+        after: "10:00:00"
+        before: "23:30:00"
       - condition: state
         entity_id: input_boolean.home_auto_sleep_mode
         state: "off"
@@ -1514,8 +1519,8 @@ automation:
         for: "04:00:00"
     conditions:
       - condition: time
-        after: "09:00:00"
-        before: "22:00:00"
+        after: "10:00:00"
+        before: "23:30:00"
       - condition: state
         entity_id: input_boolean.home_auto_sleep_mode
         state: "off"

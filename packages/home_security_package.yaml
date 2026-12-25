@@ -388,8 +388,13 @@ automation:
   - condition: state
     entity_id: sun.sun
     state: below_horizon
-  - condition: time
-    before: '22:30:00'
+  # Vacation simulation follows the household schedule (bed ~00:30)
+  - condition: or
+    conditions:
+    - condition: time
+      after: '17:00:00'
+    - condition: time
+      before: '00:30:00'
   actions:
   - variables:
       pick: '{{ [''light.living_room_lights'', ''light.bedroom_light_main_light'',
@@ -413,7 +418,7 @@ automation:
   alias: Security - Vacation Lights Out
   triggers:
   - trigger: time
-    at: '22:45:00'
+    at: '00:45:00'
   conditions:
   - condition: state
     entity_id: input_boolean.home_vacation_mode

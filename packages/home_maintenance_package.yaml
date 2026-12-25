@@ -53,6 +53,7 @@ input_datetime:
     name: Daily Maintenance Digest Time
     has_date: false
     has_time: true
+    initial: "10:45:00"
 
 template:
   - sensor:
