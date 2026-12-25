@@ -281,9 +281,11 @@ script:
     mode: single
     sequence:
       - action: input_boolean.turn_off
+        continue_on_error: true
         target:
           entity_id: input_boolean.home_auto_living_movie
       - action: light.turn_off
+        continue_on_error: true
         target:
           entity_id:
             - light.living_room_lights
@@ -291,10 +293,15 @@ script:
             - light.bedroom_light_main_light
             - switch.heartlight
             - light.kitchen_lights
-            - light.kitchen_led
             - light.dinning_light_2
             - light.entrance_light_2
+      # ELK-BLEDOB strip can connect-timeout; isolate so it cannot kill the script
+      - action: light.turn_off
+        continue_on_error: true
+        target:
+          entity_id: light.kitchen_led
       - action: fan.turn_off
+        continue_on_error: true
         target:
           entity_id:
             - fan.bedroom_light_main_fan
@@ -310,6 +317,7 @@ script:
               command: "SLEEP"
             continue_on_error: true
       - action: media_player.turn_off
+        continue_on_error: true
         target:
           entity_id:
             - media_player.shield_2
@@ -321,6 +329,7 @@ script:
     mode: single
     sequence:
       - action: script.home_all_off
+        continue_on_error: true
       - action: input_boolean.turn_off
         target:
           entity_id: input_boolean.home_auto_bedroom_movie

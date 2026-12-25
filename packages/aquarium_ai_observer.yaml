@@ -28,6 +28,17 @@ script:
       - condition: state
         entity_id: input_boolean.aquarium_ai_observer_enabled
         state: "on"
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ states('camera.fishcam') in ['unknown', 'unavailable'] }}"
+            sequence:
+              - action: input_text.set_value
+                target:
+                  entity_id: input_text.aquarium_ai_observer_last_status
+                data:
+                  value: "Inspection skipped: camera.fishcam unavailable"
+              - stop: "Fishcam unavailable; skipping LLM Vision call."
       - action: input_text.set_value
         target:
           entity_id: input_text.aquarium_ai_observer_last_status

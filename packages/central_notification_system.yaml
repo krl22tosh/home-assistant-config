@@ -714,12 +714,12 @@ script:
       - choose:
           - conditions:
               - condition: template
-                value_template: "{{ is_state('input_boolean.central_notify_shield_enabled','on') and (states.notify | selectattr('entity_id', 'search', 'shield') | rejectattr('state', 'in', ['unknown', 'unavailable']) | list | count > 0) and ((notify_severity == 'info' and is_state('input_boolean.central_notify_info_to_shield','on')) or (notify_severity == 'normal' and is_state('input_boolean.central_notify_normal_to_shield','on')) or notify_severity in ['warning']) and (not quiet_now or notify_severity in ['warning', 'critical']) }}"
+                value_template: "{{ is_state('input_boolean.central_notify_shield_enabled','on') and states('notify.shieldtv_notify') not in ['unknown', 'unavailable'] and ((notify_severity == 'info' and is_state('input_boolean.central_notify_info_to_shield','on')) or (notify_severity == 'normal' and is_state('input_boolean.central_notify_normal_to_shield','on')) or notify_severity in ['warning']) and (not quiet_now or notify_severity in ['warning', 'critical']) }}"
             sequence:
               - action: notify.send_message
                 continue_on_error: true
                 target:
-                  entity_id: "{{ states.notify | rejectattr('state', 'in', ['unknown', 'unavailable']) | map(attribute='entity_id') | select('search', 'shield') | list | first }}"
+                  entity_id: notify.shieldtv_notify
                 data:
                   title: "{{ notify_title }}"
                   message: "{{ notify_message }}"
@@ -803,12 +803,12 @@ script:
                     - choose:
                         - conditions:
                             - condition: template
-                              value_template: "{{ repeat.index == 2 and is_state('input_boolean.central_notify_shield_enabled','on') and (states.notify | selectattr('entity_id', 'search', 'shield') | rejectattr('state', 'in', ['unknown', 'unavailable']) | list | count > 0) }}"
+                              value_template: "{{ repeat.index == 2 and is_state('input_boolean.central_notify_shield_enabled','on') and states('notify.shieldtv_notify') not in ['unknown', 'unavailable'] }}"
                           sequence:
                             - action: notify.send_message
                               continue_on_error: true
                               target:
-                                entity_id: "{{ states.notify | rejectattr('state', 'in', ['unknown', 'unavailable']) | map(attribute='entity_id') | select('search', 'shield') | list | first }}"
+                                entity_id: notify.shieldtv_notify
                               data:
                                 title: "{{ notify_title }}"
                                 message: "{{ notify_message }}"
@@ -883,10 +883,12 @@ script:
   central_notify_test_shield:
     alias: Central Notify Test Shield
     sequence:
+      - condition: template
+        value_template: "{{ states('notify.shieldtv_notify') not in ['unknown', 'unavailable'] }}"
       - action: notify.send_message
         continue_on_error: true
         target:
-          entity_id: "{{ states.notify | rejectattr('state', 'in', ['unknown', 'unavailable']) | map(attribute='entity_id') | select('search', 'shield') | list | first }}"
+          entity_id: notify.shieldtv_notify
         data:
           title: "Notification Test"
           message: "Central notification test to Shield."

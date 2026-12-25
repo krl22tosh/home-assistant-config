@@ -549,7 +549,7 @@ automation:
                   title: Aquarium water temperature high
                   notification_id: aquarium_water_temp_high
                   message: "Water sensor reads {{ states('sensor.aquarium_glowrium_water_temperature') }}. This is an alert only; no heater control is configured."
-  - id: fluval_source_recovery_sync
+  - id: aquarium_fluval_source_recovery_sync
     alias: Fluval Source Recovery Sync
     mode: single
     triggers:

@@ -431,11 +431,16 @@ automation:
     entity_id: binary_sensor.anyone_home_ble
     state: 'on'
   - condition: template
-    value_template: '{% set ts = as_timestamp(states(''sensor.raven_most_recent_walk''), 0) %}{% set hrs = states(''input_number.pets_raven_walk_overdue_hours'')
-      | float(8) %}{{ ts > 0 and ((now().timestamp() - ts) / 3600.0) >= hrs }}'
+    value_template: >-
+      {% set raw = states('sensor.raven_most_recent_walk') %}
+      {% set ts = as_timestamp(raw, 0) if raw not in ['unknown', 'unavailable', 'none', ''] else 0 %}
+      {% set hrs = states('input_number.pets_raven_walk_overdue_hours') | float(8) %}
+      {{ ts > 0 and ((now().timestamp() - ts) / 3600.0) >= hrs }}
   - condition: template
-    value_template: '{% set last = state_attr(''automation.pets_doorbell_visitor_raven_walk_nudge'', ''last_triggered'')
-      %}{{ last is none or (now().timestamp() - as_timestamp(last)) > 1800 }}'
+    value_template: >-
+      {% set last = state_attr('automation.pets_doorbell_visitor_raven_walk_nudge', 'last_triggered') %}
+      {% set last_ts = as_timestamp(last, 0) if last is not none else 0 %}
+      {{ last_ts == 0 or (now().timestamp() - last_ts) > 1800 }}
   actions:
   - action: script.central_notify
     data:
