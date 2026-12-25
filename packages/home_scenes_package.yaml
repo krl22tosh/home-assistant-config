@@ -310,5 +310,12 @@ automation:
   - condition: state
     entity_id: input_boolean.home_guest_mode
     state: 'off'
+  # Not "left" if a phone still says home or the household is asleep;
+  # a Bluetooth proxy going offline is unknown, not away.
+  - condition: template
+    value_template: "{{ not is_state('person.karl', 'home') and not is_state('person.tascha', 'home') }}"
+  - condition: state
+    entity_id: input_boolean.home_auto_sleep_mode
+    state: 'off'
   actions:
   - action: script.scene_leaving_checklist

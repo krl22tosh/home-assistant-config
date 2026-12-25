@@ -247,20 +247,31 @@ template:
             {{ (b - l) | round(0) if b is not none and l is not none else none }}
 
   - binary_sensor:
+      # Phone/person home wins over Bluetooth: if a BLE proxy goes offline
+      # but the phone still says home (person.* from GPS/Wi-Fi trackers),
+      # the house still counts that person as home. A dead proxy is
+      # "unknown", never "away" (2026-12-25 false nobody-home alert).
       - name: "Karl Phone Home"
         unique_id: karl_phone_home
         device_class: presence
-        state: "{{ states('sensor.karl_phone_room') not in ['away', 'unknown', 'unavailable'] }}"
+        state: >-
+          {{ is_state('person.karl', 'home')
+             or states('sensor.karl_phone_room') not in ['away', 'unknown', 'unavailable'] }}
 
       - name: "Tascha Phone Home"
         unique_id: tascha_phone_home
         device_class: presence
-        state: "{{ states('sensor.tascha_phone_room') not in ['away', 'unknown', 'unavailable'] }}"
+        state: >-
+          {{ is_state('person.tascha', 'home')
+             or states('sensor.tascha_phone_room') not in ['away', 'unknown', 'unavailable'] }}
 
       - name: "Anyone Home (BLE)"
         unique_id: anyone_home_ble
         device_class: presence
-        state: "{{ is_state('binary_sensor.karl_phone_home', 'on') or is_state('binary_sensor.tascha_phone_home', 'on') }}"
+        state: >-
+          {{ is_state('person.karl', 'home') or is_state('person.tascha', 'home')
+             or is_state('binary_sensor.karl_phone_home', 'on')
+             or is_state('binary_sensor.tascha_phone_home', 'on') }}
 
       # A phone that has been charging with its screen off for 30 minutes is
       # "parked" (on a nightstand or counter), not carried by a person, so it

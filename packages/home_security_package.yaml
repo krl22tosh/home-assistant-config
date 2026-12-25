@@ -88,6 +88,8 @@ automation:
   - condition: state
     entity_id: alarm_control_panel.home_base
     state: disarmed
+  - condition: template
+    value_template: "{{ not is_state('person.karl', 'home') and not is_state('person.tascha', 'home') }}"
   actions:
   - action: alarm_control_panel.alarm_arm_away
     target:
@@ -221,15 +223,27 @@ automation:
   - condition: state
     entity_id: input_boolean.home_guest_mode
     state: 'off'
+  # Never treat a dead Bluetooth proxy as "nobody home": if either phone
+  # still says home, or Sleep Mode is on, this is not an intruder alert.
+  - condition: state
+    entity_id: input_boolean.home_auto_sleep_mode
+    state: 'off'
+  - condition: template
+    value_template: "{{ not is_state('person.karl', 'home') and not is_state('person.tascha', 'home') }}"
   - condition: or
     conditions:
     - condition: state
       entity_id: alarm_control_panel.home_base
       state: armed_away
-    - condition: state
-      entity_id: binary_sensor.anyone_home_ble
-      state: 'off'
-      for: 00:03:00
+    - condition: and
+      conditions:
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: 'off'
+        for: 00:03:00
+      - condition: state
+        entity_id: binary_sensor.presence_proxies_healthy
+        state: 'on'
   - condition: template
     value_template: "{{ now().timestamp() - (state_attr('input_datetime.security_escalation_last',\
       \ 'timestamp') | float(0))\n   > states('input_number.security_escalation_cooldown_minutes')\
@@ -245,17 +259,40 @@ automation:
         }}'
       what: "{{ 'Front door opened while nobody is home' if trigger.id == 'front_door_open'\n\
         \   else 'Motion detected while nobody is home' }}"
-  - action: script.security_basic_alert
+  # Fire the snapshot/alert script asynchronously so a slow camera or
+  # notify path cannot delay the deterrent lights by minutes.
+  - action: script.turn_on
+    target:
+      entity_id: script.security_basic_alert
     data:
-      camera: '{{ cam }}'
-      what: '{{ what }}'
-      note: ' Check the cameras.'
-      severity: critical
-      tag: security_away_{{ cam }}
+      variables:
+        camera: '{{ cam }}'
+        what: '{{ what }}'
+        note: ' Check the cameras.'
+        severity: critical
+        tag: security_away_{{ cam }}
   - if:
     - condition: state
       entity_id: input_boolean.security_deterrent_lights
       state: 'on'
+    # Recheck right before blasting the lights: someone may have come
+    # home, Sleep Mode may be on, or a proxy may have died meanwhile.
+    - condition: state
+      entity_id: input_boolean.home_auto_sleep_mode
+      state: 'off'
+    - condition: template
+      value_template: "{{ not is_state('person.karl', 'home') and not is_state('person.tascha', 'home') }}"
+    - condition: state
+      entity_id: binary_sensor.anyone_home_ble
+      state: 'off'
+    - condition: or
+      conditions:
+      - condition: state
+        entity_id: alarm_control_panel.home_base
+        state: armed_away
+      - condition: state
+        entity_id: binary_sensor.presence_proxies_healthy
+        state: 'on'
     then:
     - action: light.turn_on
       target:
@@ -281,10 +318,9 @@ automation:
     event_type: timer.finished
     event_data:
       entity_id: timer.security_deterrent_lights
-  conditions:
-  - condition: state
-    entity_id: binary_sensor.anyone_home_ble
-    state: 'off'
+  # No presence condition: deterrent lights always go back off when the
+  # timer ends, even if someone came home meanwhile (2026-12-25 they
+  # stayed on at 100% because this required anyone_home_ble still off).
   actions:
   - action: light.turn_off
     target:
