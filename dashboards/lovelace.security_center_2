@@ -115,75 +115,120 @@
                   ]
                 },
                 {
+                  "type": "heading",
+                  "heading": "Live Cameras",
+                  "icon": "mdi:cctv"
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "camera.front_door_2",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "picture-entity",
+                    "entity": "camera.front_door_2",
+                    "name": "Front Door",
+                    "camera_view": "live",
+                    "show_name": true,
+                    "show_state": true
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "camera.door_bell_2",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "picture-entity",
+                    "entity": "camera.door_bell_2",
+                    "name": "Doorbell",
+                    "camera_view": "live",
+                    "show_name": true,
+                    "show_state": true
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "camera.backdoor_2",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "picture-entity",
+                    "entity": "camera.backdoor_2",
+                    "name": "Backdoor",
+                    "camera_view": "live",
+                    "show_name": true,
+                    "show_state": true
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "camera.living_room_2",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "picture-entity",
+                    "entity": "camera.living_room_2",
+                    "name": "Living Room",
+                    "camera_view": "live",
+                    "show_name": true,
+                    "show_state": true
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "camera.bonus_room_2",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "picture-entity",
+                    "entity": "camera.bonus_room_2",
+                    "name": "Bonus Room",
+                    "camera_view": "live",
+                    "show_name": true,
+                    "show_state": true
+                  }
+                },
+                {
                   "type": "entities",
-                  "title": "Live Cameras",
+                  "title": "Camera Status",
                   "show_header_toggle": false,
                   "entities": [
-                    {
-                      "type": "conditional",
-                      "conditions": [
-                        {
-                          "entity": "camera.front_door_2",
-                          "state_not": "unavailable"
-                        }
-                      ],
-                      "card": {
-                        "entity": "camera.front_door_2",
-                        "name": "Front Door"
-                      }
-                    },
-                    {
-                      "type": "conditional",
-                      "conditions": [
-                        {
-                          "entity": "camera.door_bell_2",
-                          "state_not": "unavailable"
-                        }
-                      ],
-                      "card": {
-                        "entity": "camera.door_bell_2",
-                        "name": "Doorbell"
-                      }
-                    },
-                    {
-                      "type": "conditional",
-                      "conditions": [
-                        {
-                          "entity": "camera.backdoor_2",
-                          "state_not": "unavailable"
-                        }
-                      ],
-                      "card": {
-                        "entity": "camera.backdoor_2",
-                        "name": "Backdoor"
-                      }
-                    },
-                    {
-                      "type": "conditional",
-                      "conditions": [
-                        {
-                          "entity": "camera.living_room_2",
-                          "state_not": "unavailable"
-                        }
-                      ],
-                      "card": {
-                        "entity": "camera.living_room_2",
-                        "name": "Living Rm"
-                      }
-                    },
-                    {
-                      "type": "conditional",
-                      "conditions": [
-                        {
-                          "entity": "camera.bonus_room_2",
-                          "state_not": "unavailable"
-                        }
-                      ],
-                      "card": {
-                        "entity": "camera.bonus_room_2",
-                        "name": "Bonus Rm"
-                      }
-                    },
                     {
                       "entity": "binary_sensor.front_door_connection",
                       "name": "Front Door Online"

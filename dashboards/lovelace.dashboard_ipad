@@ -413,8 +413,12 @@
                       "type": "conditional",
                       "conditions": [
                         {
+                          "condition": "state",
                           "entity": "camera.front_door_2",
-                          "state_not": "unavailable"
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
                         }
                       ],
                       "card": {
@@ -429,8 +433,12 @@
                       "type": "conditional",
                       "conditions": [
                         {
+                          "condition": "state",
                           "entity": "camera.door_bell_2",
-                          "state_not": "unavailable"
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
                         }
                       ],
                       "card": {
@@ -445,8 +453,12 @@
                       "type": "conditional",
                       "conditions": [
                         {
+                          "condition": "state",
                           "entity": "camera.living_room_2",
-                          "state_not": "unavailable"
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
                         }
                       ],
                       "card": {
@@ -461,8 +473,12 @@
                       "type": "conditional",
                       "conditions": [
                         {
+                          "condition": "state",
                           "entity": "camera.backdoor_2",
-                          "state_not": "unavailable"
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
                         }
                       ],
                       "card": {
@@ -477,8 +493,12 @@
                       "type": "conditional",
                       "conditions": [
                         {
+                          "condition": "state",
                           "entity": "camera.bonus_room_2",
-                          "state_not": "unavailable"
+                          "state_not": [
+                            "unavailable",
+                            "unknown"
+                          ]
                         }
                       ],
                       "card": {
