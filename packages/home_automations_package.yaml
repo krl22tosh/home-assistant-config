@@ -1010,6 +1010,14 @@ automation:
       - condition: state
         entity_id: input_boolean.home_auto_bedroom_movie
         state: "off"
+      # Karl's hard rule: bedroom lights never turn on 00:30-10:00
+      # (phone-alarm wake ramp is the only exception).
+      - condition: or
+        conditions:
+          - condition: time
+            after: "10:00:00"
+          - condition: time
+            before: "00:30:00"
     actions:
       - action: switch.turn_on
         target:
@@ -1142,6 +1150,14 @@ automation:
       - condition: state
         entity_id: input_boolean.home_auto_sleep_mode
         state: "off"
+      # Karl's hard rule: bedroom lights never turn on 00:30-10:00
+      # (phone-alarm wake ramp is the only exception).
+      - condition: or
+        conditions:
+          - condition: time
+            after: "10:00:00"
+          - condition: time
+            before: "00:30:00"
     actions:
       - action: light.turn_on
         target:
@@ -1185,6 +1201,9 @@ automation:
           - condition: state
             entity_id: binary_sensor.bedroom_occupied
             state: "on"
+          # Bedroom ramp only at/after 10:00; earlier wake needs phone alarm.
+          - condition: time
+            after: "09:59:00"
         then:
           - action: light.turn_on
             target:

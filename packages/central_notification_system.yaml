@@ -512,6 +512,11 @@ script:
         {% set start = states('input_datetime.central_notify_quiet_start') %}
         {% set end = states('input_datetime.central_notify_quiet_end') %}
         {{ enabled and ((start > end and (current >= start or current < end)) or (start <= end and start <= current < end)) }}
+      # Karl's hard rule (2026-12-24): no Alexa/TTS at all 00:30-10:00,
+      # regardless of quiet-hours toggle or severity. Critical alerts
+      # still go to phones (doorbell buzzing phones while asleep is fine).
+      sleep_window: "{{ '00:30:00' <= now().strftime('%H:%M:%S') < '10:00:00' }}"
+      alexa_blocked: "{{ quiet_now or sleep_window }}"
       voice_text: >-
         {% macro clip(text, n) -%}
           {%- if text | length <= n -%}{{ text }}{%- else -%}{{ text[:n].rsplit(' ', 1)[0] }}{%- endif -%}
@@ -720,7 +725,7 @@ script:
       - choose:
           - conditions:
               - condition: template
-                value_template: "{{ alexa_routine_enabled and alexa_targets | length > 0 and not quiet_now and notify_severity != 'critical' }}"
+                value_template: "{{ alexa_routine_enabled and alexa_targets | length > 0 and not alexa_blocked and notify_severity != 'critical' }}"
             sequence:
               - repeat:
                   for_each: "{{ alexa_targets }}"
@@ -809,7 +814,7 @@ script:
                     - choose:
                         - conditions:
                             - condition: template
-                              value_template: "{{ repeat.index == 3 and alexa_all | length > 0 }}"
+                              value_template: "{{ repeat.index == 3 and alexa_all | length > 0 and not alexa_blocked }}"
                           sequence:
                             - repeat:
                                 for_each: "{{ alexa_all }}"
@@ -826,7 +831,7 @@ script:
           entity_id: input_text.central_notify_last_status
         data:
           value: >-
-            {% if quiet_now and alexa_routine_enabled %}sent; routine Alexa speech suppressed by quiet hours
+            {% if alexa_blocked and alexa_routine_enabled %}sent; Alexa speech suppressed (quiet hours / sleep window, phones still notified)
             {% elif notify_severity == 'critical' and ack_required %}sent; critical escalation sequence completed or acknowledged
             {% else %}sent{% endif %}
 
