@@ -125,14 +125,12 @@ automation:
               entity_id: climate.my_ecobee
             data:
               hvac_mode: "off"
-            continue_on_error: true
           - action: climate.set_fan_mode
             continue_on_error: true
             target:
               entity_id: climate.my_ecobee
             data:
               fan_mode: auto
-            continue_on_error: true
       - if:
           - condition: state
             entity_id: input_boolean.power_save_block_diffuser
@@ -215,7 +213,6 @@ automation:
               entity_id: climate.my_ecobee
             data:
               hvac_mode: "{{ states('input_text.power_save_prev_hvac') }}"
-            continue_on_error: true
       - action: script.central_notify
         data:
           title: "Power saving mode is off"
@@ -317,7 +314,6 @@ automation:
               entity_id: climate.my_ecobee
             data:
               hvac_mode: "off"
-            continue_on_error: true
           - action: script.central_notify
             data:
               title: "Thermostat held off"
@@ -335,7 +331,6 @@ automation:
               entity_id: climate.my_ecobee
             data:
               fan_mode: auto
-            continue_on_error: true
 
   # ===== DIFFUSER STAYS OFF ===========================================
   - id: power_save_diffuser_enforce

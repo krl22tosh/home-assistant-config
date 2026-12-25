@@ -179,7 +179,6 @@ script:
         entity_id: climate.my_ecobee
       data:
         preset_mode: home
-      continue_on_error: true
     - action: script.turn_on
       target:
         entity_id: script.weather_morning_brief
@@ -253,7 +252,6 @@ script:
         entity_id: climate.my_ecobee
       data:
         preset_mode: home
-      continue_on_error: true
     - action: script.scene_apply
       data:
         hold: false
@@ -299,7 +297,6 @@ script:
         entity_id: climate.my_ecobee
       data:
         preset_mode: away
-      continue_on_error: true
     - action: script.scene_apply
       data:
         hold: false
@@ -697,7 +694,6 @@ script:
         entity_id: climate.my_ecobee
       data:
         preset_mode: away
-      continue_on_error: true
     - action: script.central_notify
       data:
         title: Vacation mode on

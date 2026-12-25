@@ -265,21 +265,22 @@ template:
       # A phone that has been charging with its screen off for 30 minutes is
       # "parked" (on a nightstand or counter), not carried by a person, so it
       # no longer keeps a room occupied. Needs the Companion app sensors
-      # binary_sensor.<phone>_is_charging and binary_sensor.<phone>_interactive;
+      # binary_sensor.<phone>_is_charging plus app-inactive/device-locked (Karl)
+      # / not-interactive fallback (Tascha, no app_inactive sensor);
       # if they don't exist these stay off and nothing changes.
       - name: "Karl Phone Parked"
         unique_id: karl_phone_parked
         delay_on: "00:30:00"
         state: >-
           {{ is_state('binary_sensor.kflip7_is_charging', 'on')
-             and is_state('binary_sensor.kflip7_interactive', 'off') }}
+             and (is_state('binary_sensor.kflip7_app_inactive', 'on') or is_state('binary_sensor.kflip7_device_locked', 'on')) }}
 
       - name: "Tascha Phone Parked"
         unique_id: tascha_phone_parked
         delay_on: "00:30:00"
         state: >-
           {{ is_state('binary_sensor.tflip7_is_charging', 'on')
-             and is_state('binary_sensor.tflip7_interactive', 'off') }}
+             and not is_state('binary_sensor.tflip7_interactive', 'on') }}
 
       # People = phones only (not parked ones). The tablet is not counted.
       - name: "Bedroom Occupied"
