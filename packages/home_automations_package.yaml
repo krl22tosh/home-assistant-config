@@ -560,13 +560,22 @@ script:
       - delay: "00:00:04"
       - action: script.tv_open_jellyfin
       # Wait for the Jellyfin session on the Shield to show up in HA.
+      # Jellyfin session entity has been renamed by duplicate registrations
+      # (media_player.shield is a restored orphan; live session is shield_6).
+      # Accept whichever Shield Jellyfin session entity is actually live.
       - wait_template: >-
-          {{ states('media_player.shield') not in ['unavailable', 'unknown'] }}
+          {{ ['media_player.shield_6', 'media_player.shield', 'media_player.shield_3']
+             | select('is_state', ['playing', 'paused', 'idle', 'on']) | list | count > 0 }}
         timeout: "00:00:40"
         continue_on_timeout: true
+      - variables:
+          jf_entity: >-
+            {{ (['media_player.shield_6', 'media_player.shield', 'media_player.shield_3']
+                | select('is_state', ['playing', 'paused', 'idle', 'on']) | list
+                | first) | default('', true) }}
       - if:
           - condition: template
-            value_template: "{{ states('media_player.shield') in ['unavailable', 'unknown'] }}"
+            value_template: "{{ jf_entity == '' }}"
         then:
           - action: script.central_notify
             data:
@@ -578,7 +587,7 @@ script:
       - delay: "00:00:03"
       - action: media_player.play_media
         target:
-          entity_id: media_player.shield
+          entity_id: "{{ jf_entity }}"
         data:
           media_content_type: channel
           media_content_id: "{{ item_id }}"
