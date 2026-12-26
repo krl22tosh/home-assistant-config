@@ -65,7 +65,7 @@
                         "entity": "sensor.my_ecobee_temperature",
                         "icon": "mdi:thermometer",
                         "icon_color": "cyan",
-                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
                       }
                     }
                   ]
@@ -335,7 +335,7 @@
                   "entities": [
                     {
                       "entity": "sensor.my_ecobee_temperature",
-                      "name": "Indoor °F",
+                      "name": "Indoor \u00b0F",
                       "color": "#26c6da"
                     },
                     {
@@ -1075,6 +1075,285 @@
                       "name": "Restore Tank Accent"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Aura Lights (TV Wall)",
+                  "heading_style": "title",
+                  "icon": "mdi:led-strip-variant"
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "light.aura_lights",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "light",
+                    "entity": "light.aura_lights",
+                    "name": "Aura lights — tap for full effect list"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "light.aura_lights",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "grid",
+                    "columns": 3,
+                    "square": false,
+                    "cards": [
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Christmas Jingle",
+                        "icon": "mdi:pine-tree",
+                        "color": "green",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Christmas-Jingle",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Aurora",
+                        "icon": "mdi:aurora",
+                        "color": "teal",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Aurora",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Rainbow",
+                        "icon": "mdi:rainbow",
+                        "color": "pink",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Rainbow",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Twinkle",
+                        "icon": "mdi:star-four-points",
+                        "color": "amber",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Twinkle",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Sunset",
+                        "icon": "mdi:weather-sunset",
+                        "color": "deep-orange",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Sunset",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Sea",
+                        "icon": "mdi:waves",
+                        "color": "blue",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Sea",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Forest",
+                        "icon": "mdi:forest",
+                        "color": "green",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Forest",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Fireflies",
+                        "icon": "mdi:bug",
+                        "color": "lime",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Fireflies",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Winter",
+                        "icon": "mdi:snowflake",
+                        "color": "light-blue",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Winter",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Halloween Spark",
+                        "icon": "mdi:ghost",
+                        "color": "orange",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Halloween-Spark",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Valentine Wave",
+                        "icon": "mdi:heart",
+                        "color": "red",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Valentine-Wave",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Lightning",
+                        "icon": "mdi:weather-lightning",
+                        "color": "indigo",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          },
+                          "data": {
+                            "effect": "Lightning",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.aura_lights",
+                        "name": "Aura Off",
+                        "icon": "mdi:power",
+                        "color": "grey",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_off",
+                          "target": {
+                            "entity_id": "light.aura_lights"
+                          }
+                        }
+                      }
+                    ]
+                  }
                 }
               ]
             }
