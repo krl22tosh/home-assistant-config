@@ -116,33 +116,33 @@ rest:
       - name: "NWS Alert Count"
         unique_id: nws_alert_count
         icon: mdi:alert-octagon
-        value_template: "{{ value_json.features | length }}"
+        value_template: "{% set f = (value_json | default({}, true)).features | default([]) %}{{ f | length }}"
       - name: "NWS Alert 1"
         unique_id: nws_alert_1
         icon: mdi:alert-octagon
         value_template: >-
-          {{ value_json.features[0].properties.event if value_json.features | length > 0 else 'No alert' }}
+          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[0].properties.event if f | length > 0 else 'No alert' }}
         json_attributes_path: "$.features[0].properties"
         json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
       - name: "NWS Alert 2"
         unique_id: nws_alert_2
         icon: mdi:alert-octagon
         value_template: >-
-          {{ value_json.features[1].properties.event if value_json.features | length > 1 else 'No alert' }}
+          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[1].properties.event if f | length > 1 else 'No alert' }}
         json_attributes_path: "$.features[1].properties"
         json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
       - name: "NWS Alert 3"
         unique_id: nws_alert_3
         icon: mdi:alert-octagon
         value_template: >-
-          {{ value_json.features[2].properties.event if value_json.features | length > 2 else 'No alert' }}
+          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[2].properties.event if f | length > 2 else 'No alert' }}
         json_attributes_path: "$.features[2].properties"
         json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
       - name: "NWS Alert 4"
         unique_id: nws_alert_4
         icon: mdi:alert-octagon
         value_template: >-
-          {{ value_json.features[3].properties.event if value_json.features | length > 3 else 'No alert' }}
+          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[3].properties.event if f | length > 3 else 'No alert' }}
         json_attributes_path: "$.features[3].properties"
         json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
 
@@ -159,26 +159,26 @@ rest:
       - name: "Quake Count"
         unique_id: quake_count
         icon: mdi:waveform
-        value_template: "{{ value_json.features | length }}"
+        value_template: "{% set f = (value_json | default({}, true)).features | default([]) %}{{ f | length }}"
       - name: "Quake 1"
         unique_id: quake_recent_1
         icon: mdi:waveform
         value_template: >-
-          {{ value_json.features[0].properties.title if value_json.features | length > 0 else 'No quake' }}
+          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[0].properties.title if f | length > 0 else 'No quake' }}
         json_attributes_path: "$.features[0].properties"
         json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
       - name: "Quake 2"
         unique_id: quake_recent_2
         icon: mdi:waveform
         value_template: >-
-          {{ value_json.features[1].properties.title if value_json.features | length > 1 else 'No quake' }}
+          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[1].properties.title if f | length > 1 else 'No quake' }}
         json_attributes_path: "$.features[1].properties"
         json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
       - name: "Quake 3"
         unique_id: quake_recent_3
         icon: mdi:waveform
         value_template: >-
-          {{ value_json.features[2].properties.title if value_json.features | length > 2 else 'No quake' }}
+          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[2].properties.title if f | length > 2 else 'No quake' }}
         json_attributes_path: "$.features[2].properties"
         json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
 
