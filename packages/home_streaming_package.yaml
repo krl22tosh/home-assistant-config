@@ -288,7 +288,7 @@ script:
         command: monkey -p org.jellyfin.androidtv -c android.intent.category.LEANBACK_LAUNCHER
           1
       continue_on_error: true
-    - wait_template: '{{ states(''media_player.shield'') not in [''unavailable'',
+    - wait_template: '{{ [''media_player.shield_6'', ''media_player.shield''] | select(''is_state'', [''playing'', ''paused'', ''idle'', ''on'']) | list | count > 0 or states(''media_player.shield'') not in [''unavailable'',
         ''unknown''] }}'
       timeout: 00:00:25
       continue_on_timeout: true
