@@ -65,7 +65,7 @@
                         "entity": "sensor.my_ecobee_temperature",
                         "icon": "mdi:thermometer",
                         "icon_color": "cyan",
-                        "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
                       }
                     }
                   ]
@@ -335,7 +335,7 @@
                   "entities": [
                     {
                       "entity": "sensor.my_ecobee_temperature",
-                      "name": "Indoor \u00b0F",
+                      "name": "Indoor °F",
                       "color": "#26c6da"
                     },
                     {
@@ -1762,6 +1762,318 @@
                       "name": "Stop Idle Sessions"
                     }
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SUB/WAVE",
+          "path": "subwave",
+          "icon": "mdi:radio-tower",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "SUB/WAVE Radio",
+                  "icon": "mdi:radio-tower"
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "media_player.sub_wave_station",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "media-control",
+                    "entity": "media_player.sub_wave_station"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.sub_wave_now_playing",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.sub_wave_now_playing",
+                    "name": "Now Playing",
+                    "icon": "mdi:music-note",
+                    "color": "purple"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.sub_wave_current_artist",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.sub_wave_current_artist",
+                    "name": "Artist",
+                    "icon": "mdi:account-music"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.sub_wave_current_dj",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.sub_wave_current_dj",
+                    "name": "On-Air DJ",
+                    "icon": "mdi:microphone"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.sub_wave_current_show",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.sub_wave_current_show",
+                    "name": "Current Show",
+                    "icon": "mdi:calendar-star"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.sub_wave_dominant_mood",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.sub_wave_dominant_mood",
+                    "name": "Mood",
+                    "icon": "mdi:emoticon-outline"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.sub_wave_listeners",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.sub_wave_listeners",
+                    "name": "Listeners",
+                    "icon": "mdi:account-group"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "sensor.sub_wave_queue_length",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "sensor.sub_wave_queue_length",
+                    "name": "Queue",
+                    "icon": "mdi:playlist-music"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "binary_sensor.sub_wave_on_air",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "binary_sensor.sub_wave_on_air",
+                    "name": "On Air",
+                    "icon": "mdi:access-point"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Controls",
+                  "icon": "mdi:remote"
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "button.sub_wave_skip_current_track",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "button.sub_wave_skip_current_track",
+                    "name": "Skip Track",
+                    "icon": "mdi:skip-next",
+                    "color": "red"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "button.sub_wave_like_current_track",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "button.sub_wave_like_current_track",
+                    "name": "Like Track",
+                    "icon": "mdi:heart",
+                    "color": "pink"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "select.sub_wave_show",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "entities",
+                    "title": "Show Selection",
+                    "entities": [
+                      {
+                        "entity": "select.sub_wave_show",
+                        "name": "Pin Show (until schedule changes)"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "select.sub_wave_dj",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "entities",
+                    "title": "DJ Selection",
+                    "entities": [
+                      {
+                        "entity": "select.sub_wave_dj",
+                        "name": "DJ Persona"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "text.sub_wave_song_request",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "entities",
+                    "title": "Song Request",
+                    "entities": [
+                      {
+                        "entity": "text.sub_wave_song_request",
+                        "name": "Request a song / vibe"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "Show/DJ/skip controls need station admin credentials set in the SUB/WAVE Radio integration options. A live show's own DJ takes precedence over the DJ selector."
                 }
               ]
             }
