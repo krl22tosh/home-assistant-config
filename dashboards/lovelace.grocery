@@ -20,6 +20,11 @@
                 "action": "navigate",
                 "navigation_path": "/grocery-app"
               }
+            },
+            {
+              "type": "markdown",
+              "title": "Household Board Groceries",
+              "content": "**To buy:** {{ states('input_text.muse_board_groceries') }}\n\n_Last sync: {{ states('input_text.muse_board_last_sync') }}_"
             }
           ]
         }
