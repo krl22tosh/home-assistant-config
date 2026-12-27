@@ -1,0 +1,78 @@
+# Aura RGBIC segment lights for HyperHDR (AiDot Pixels experiment, 2026-12-27).
+# Strand: light.aura_lights / ST6PL, 60 positions via aidot_pixels.paint.
+# Thirds: left 0-19, middle 20-39, right 40-59. Orientation TBC by Karl visual.
+# HyperHDR 5 zones: floor_lamp_2 (left), aura_left, aura_middle, aura_right,
+# floor_lamp_1 (right). Paint ack ~0.4-1.2s per call: throttle HyperHDR refresh.
+aidot_pixels:
+
+template:
+  - light:
+      - name: "Aura Left"
+        unique_id: aura_left_segment
+        default_entity_id: light.aura_left
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: aidot_pixels.paint
+            data:
+              entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
+              pixels: "0-19"
+              "off": true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - action: aidot_pixels.paint
+            data:
+              entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
+              pixels: "0-19"
+              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+      - name: "Aura Middle"
+        unique_id: aura_middle_segment
+        default_entity_id: light.aura_middle
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: aidot_pixels.paint
+            data:
+              entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
+              pixels: "20-39"
+              "off": true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - action: aidot_pixels.paint
+            data:
+              entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
+              pixels: "20-39"
+              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+      - name: "Aura Right"
+        unique_id: aura_right_segment
+        default_entity_id: light.aura_right
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: aidot_pixels.paint
+            data:
+              entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
+              pixels: "40-59"
+              "off": true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - action: aidot_pixels.paint
+            data:
+              entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
+              pixels: "40-59"
+              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
