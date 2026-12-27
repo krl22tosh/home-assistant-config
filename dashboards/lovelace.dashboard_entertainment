@@ -1431,6 +1431,27 @@
                 },
                 {
                   "type": "entities",
+                  "title": "HyperHDR TV Sync / Music",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.hyperhdr_tv_sync",
+                      "name": "TV Sync (Shield grabber)",
+                      "icon": "mdi:television-ambient-light"
+                    },
+                    {
+                      "entity": "input_boolean.aura_music_mode",
+                      "name": "Aura Music Mode (mic — not wired yet)",
+                      "icon": "mdi:microphone"
+                    }
+                  ],
+                  "footer": {
+                    "type": "markdown",
+                    "content": "TV Sync **off** pauses the Shield grabber so HyperHDR effects show; **on** resumes sync and clears the HA effect/color. Music mode and TV sync interlock (one turns the other off). Music toggle is state-only until the Aura mic (rhythmEnable) service is proven — it does not switch the mic yet."
+                  }
+                },
+                {
+                  "type": "entities",
                   "title": "HyperHDR Zones",
                   "show_header_toggle": false,
                   "entities": [

@@ -34,6 +34,14 @@ input_boolean:
   hyperhdr_entrance_enabled:
     name: "HyperHDR Entrance Ceiling"
     icon: mdi:television-ambient-light
+  hyperhdr_tv_sync:
+    name: "HyperHDR TV Sync"
+    icon: mdi:television-ambient-light
+    initial: true
+  aura_music_mode:
+    name: "Aura Music Mode (mic, not wired yet)"
+    icon: mdi:microphone
+    initial: false
 
 input_datetime:
   hyperhdr_porch_last_apply:
@@ -48,6 +56,26 @@ input_datetime:
     name: "HyperHDR Entrance last apply"
     has_date: true
     has_time: true
+
+rest_command:
+  hyperhdr_flatbufserver_off:
+    url: "http://192.168.1.128:8090/json-rpc"
+    method: post
+    content_type: "application/json"
+    timeout: 10
+    payload: '{"command":"componentstate","componentstate":{"component":"FLATBUFSERVER","state":false}}'
+  hyperhdr_flatbufserver_on:
+    url: "http://192.168.1.128:8090/json-rpc"
+    method: post
+    content_type: "application/json"
+    timeout: 10
+    payload: '{"command":"componentstate","componentstate":{"component":"FLATBUFSERVER","state":true}}'
+  hyperhdr_clear_grabber_priority:
+    url: "http://192.168.1.128:8090/json-rpc"
+    method: post
+    content_type: "application/json"
+    timeout: 10
+    payload: '{"command":"clear","priority":100}'
 
 template:
   - light:
@@ -330,6 +358,25 @@ script:
           brightness: "{{ brightness | default(255) | int }}"
           rgb_color: ["{{ r | default(255) | int }}", "{{ g | default(255) | int }}", "{{ b | default(255) | int }}"]
 
+  aura_music_mode_apply:
+    alias: "Aura music mode apply (TODO stub, mic not wired yet)"
+    mode: single
+    sequence:
+      # TODO: once a proven rhythmEnable set-attribute service exists
+      # (pending Karl app-capture), call it here guarded by service
+      # availability, e.g. condition template
+      # "{{ 'domain.service' in ... }}" / continue_on_error, passing
+      # states('input_boolean.aura_music_mode'). Until then: log only,
+      # never claim the mic switched.
+      - action: system_log.write
+        data:
+          level: warning
+          logger: hyperhdr_tv_sync
+          message: >-
+            Aura music mode is {{ states('input_boolean.aura_music_mode') }}
+            but the mic toggle is not wired yet (rhythmEnable service
+            unproven); state/interlock only.
+
 automation:
   - id: hyperhdr_zone_disabled_turn_off
     alias: "HyperHDR zone disabled: turn light off"
@@ -409,3 +456,71 @@ automation:
               - action: light.turn_off
                 target:
                   entity_id: light.aura_right
+
+  - id: hyperhdr_tv_sync_apply
+    alias: "HyperHDR TV sync: pause/resume Shield grabber"
+    mode: restart
+    trigger:
+      - platform: state
+        entity_id: input_boolean.hyperhdr_tv_sync
+        to: "off"
+        id: sync_off
+      - platform: state
+        entity_id: input_boolean.hyperhdr_tv_sync
+        to: "on"
+        id: sync_on
+      - platform: homeassistant
+        event: start
+        id: reconcile
+      - platform: time_pattern
+        minutes: "/10"
+        id: reconcile
+    action:
+      - choose:
+          - conditions: ["{{ trigger.id == 'sync_on' }}"]
+            sequence:
+              # Interlock: TV sync on -> mic/music mode off.
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.aura_music_mode
+              - action: rest_command.hyperhdr_flatbufserver_on
+                continue_on_error: true
+              # Clear HA color/effect priority so the grabber shows.
+              - action: button.press
+                target:
+                  entity_id: button.living_room_livingroom_hyper_clear_priority
+                continue_on_error: true
+          - conditions: ["{{ trigger.id == 'sync_off' or is_state('input_boolean.hyperhdr_tv_sync', 'off') }}"]
+            sequence:
+              # Pause grabber first so it cannot re-add priority 100,
+              # then clear its stale frame; effects can now show.
+              - action: rest_command.hyperhdr_flatbufserver_off
+                continue_on_error: true
+              - action: rest_command.hyperhdr_clear_grabber_priority
+                continue_on_error: true
+        # reconcile while sync is on: do nothing (never clear an effect
+        # Karl started, never fight the grabber).
+
+  - id: aura_music_mode_interlock
+    alias: "Aura music mode: interlock with TV sync (mic not wired yet)"
+    mode: restart
+    trigger:
+      - platform: state
+        entity_id: input_boolean.aura_music_mode
+        to: "on"
+        id: music_on
+      - platform: state
+        entity_id: input_boolean.aura_music_mode
+        to: "off"
+        id: music_off
+    action:
+      - if:
+          - condition: template
+            value_template: "{{ trigger.id == 'music_on' }}"
+        then:
+          # Interlock: mic/music on -> TV sync off (pauses grabber via
+          # the automation above).
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.hyperhdr_tv_sync
+      - action: script.aura_music_mode_apply
