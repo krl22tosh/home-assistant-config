@@ -1428,6 +1428,45 @@
                       }
                     ]
                   }
+                },
+                {
+                  "type": "entities",
+                  "title": "HyperHDR Zones",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.hyperhdr_porch_enabled",
+                      "name": "Porch (hallway)"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_floor_lamp_left_enabled",
+                      "name": "Floor Lamp Left"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_aura_left_enabled",
+                      "name": "Aura Left"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_aura_middle_enabled",
+                      "name": "Aura Middle"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_aura_right_enabled",
+                      "name": "Aura Right"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_floor_lamp_right_enabled",
+                      "name": "Floor Lamp Right"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_backdoor_enabled",
+                      "name": "Back Door (clock)"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_entrance_enabled",
+                      "name": "Entrance Ceiling"
+                    }
+                  ]
                 }
               ]
             }

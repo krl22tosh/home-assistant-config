@@ -12,7 +12,7 @@ template:
         unique_id: aura_left_segment
         default_entity_id: light.aura_left
         availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
-        state: "{{ is_state('light.aura_lights', 'on') }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_left_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
         level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
         rgb: "{{ (255, 255, 255) }}"
         turn_on:
@@ -26,6 +26,9 @@ template:
         set_level:
           - delay: 0
         set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_left_enabled
+            state: "on"
           - action: aidot_pixels.paint
             data:
               entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
@@ -35,7 +38,7 @@ template:
         unique_id: aura_middle_segment
         default_entity_id: light.aura_middle
         availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
-        state: "{{ is_state('light.aura_lights', 'on') }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_middle_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
         level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
         rgb: "{{ (255, 255, 255) }}"
         turn_on:
@@ -49,6 +52,9 @@ template:
         set_level:
           - delay: 0
         set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_middle_enabled
+            state: "on"
           - action: aidot_pixels.paint
             data:
               entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
@@ -58,7 +64,7 @@ template:
         unique_id: aura_right_segment
         default_entity_id: light.aura_right
         availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
-        state: "{{ is_state('light.aura_lights', 'on') }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_right_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
         level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
         rgb: "{{ (255, 255, 255) }}"
         turn_on:
@@ -72,6 +78,9 @@ template:
         set_level:
           - delay: 0
         set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_right_enabled
+            state: "on"
           - action: aidot_pixels.paint
             data:
               entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels

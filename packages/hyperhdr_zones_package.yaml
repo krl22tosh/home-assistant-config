@@ -1,0 +1,295 @@
+# HyperHDR per-zone enable toggles (Karl 2026-12-27: disable individual zones
+# e.g. backdoor/porch/entrance while the rest keep syncing).
+# HyperHDR drives the wrapper lights below (and aura segment templates);
+# a disabled zone ignores set_rgb/set_level/turn_on and is turned off.
+# Wrappers stay available while disabled so the HyperHDR HA driver does not
+# error/disable itself. Toggles restore state; turn all on after first deploy.
+
+input_boolean:
+  hyperhdr_porch_enabled:
+    name: "HyperHDR Porch (hallway)"
+    icon: mdi:television-ambient-light
+  hyperhdr_floor_lamp_left_enabled:
+    name: "HyperHDR Floor Lamp Left"
+    icon: mdi:television-ambient-light
+  hyperhdr_aura_left_enabled:
+    name: "HyperHDR Aura Left"
+    icon: mdi:television-ambient-light
+  hyperhdr_aura_middle_enabled:
+    name: "HyperHDR Aura Middle"
+    icon: mdi:television-ambient-light
+  hyperhdr_aura_right_enabled:
+    name: "HyperHDR Aura Right"
+    icon: mdi:television-ambient-light
+  hyperhdr_floor_lamp_right_enabled:
+    name: "HyperHDR Floor Lamp Right"
+    icon: mdi:television-ambient-light
+  hyperhdr_backdoor_enabled:
+    name: "HyperHDR Back Door (clock)"
+    icon: mdi:television-ambient-light
+  hyperhdr_entrance_enabled:
+    name: "HyperHDR Entrance Ceiling"
+    icon: mdi:television-ambient-light
+
+template:
+  - light:
+      - name: "HyperHDR Porch (hallway)"
+        unique_id: hyperhdr_porch_wrapper
+        default_entity_id: light.hyperhdr_porch
+        availability: "{{ states('light.porch_light_2') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_porch_enabled', 'on') and is_state('light.porch_light_2', 'on') }}"
+        level: "{{ state_attr('light.porch_light_2', 'brightness') | int(255) }}"
+        rgb: "{{ state_attr('light.porch_light_2', 'rgb_color') or (255, 255, 255) }}"
+        turn_on:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_porch_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.porch_light_2
+        turn_off:
+          - action: light.turn_off
+            target:
+              entity_id: light.porch_light_2
+        set_level:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_porch_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.porch_light_2
+            data:
+              brightness: "{{ brightness }}"
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_porch_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.porch_light_2
+            data:
+              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+      - name: "HyperHDR Floor Lamp Left"
+        unique_id: hyperhdr_floor_lamp_left_wrapper
+        default_entity_id: light.hyperhdr_floor_lamp_left
+        availability: "{{ states('light.floor_lamp_2_power') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_floor_lamp_left_enabled', 'on') and is_state('light.floor_lamp_2_power', 'on') }}"
+        level: "{{ state_attr('light.floor_lamp_2_power', 'brightness') | int(255) }}"
+        rgb: "{{ state_attr('light.floor_lamp_2_power', 'rgb_color') or (255, 255, 255) }}"
+        turn_on:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_floor_lamp_left_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.floor_lamp_2_power
+        turn_off:
+          - action: light.turn_off
+            target:
+              entity_id: light.floor_lamp_2_power
+        set_level:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_floor_lamp_left_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.floor_lamp_2_power
+            data:
+              brightness: "{{ brightness }}"
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_floor_lamp_left_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.floor_lamp_2_power
+            data:
+              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+      - name: "HyperHDR Floor Lamp Right"
+        unique_id: hyperhdr_floor_lamp_right_wrapper
+        default_entity_id: light.hyperhdr_floor_lamp_right
+        availability: "{{ states('light.floor_lamp_1_power') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_floor_lamp_right_enabled', 'on') and is_state('light.floor_lamp_1_power', 'on') }}"
+        level: "{{ state_attr('light.floor_lamp_1_power', 'brightness') | int(255) }}"
+        rgb: "{{ state_attr('light.floor_lamp_1_power', 'rgb_color') or (255, 255, 255) }}"
+        turn_on:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_floor_lamp_right_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.floor_lamp_1_power
+        turn_off:
+          - action: light.turn_off
+            target:
+              entity_id: light.floor_lamp_1_power
+        set_level:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_floor_lamp_right_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.floor_lamp_1_power
+            data:
+              brightness: "{{ brightness }}"
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_floor_lamp_right_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.floor_lamp_1_power
+            data:
+              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+      - name: "HyperHDR Back Door (clock)"
+        unique_id: hyperhdr_backdoor_wrapper
+        default_entity_id: light.hyperhdr_backdoor
+        availability: "{{ states('light.backdoor_light_2') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_backdoor_enabled', 'on') and is_state('light.backdoor_light_2', 'on') }}"
+        level: "{{ state_attr('light.backdoor_light_2', 'brightness') | int(255) }}"
+        rgb: "{{ state_attr('light.backdoor_light_2', 'rgb_color') or (255, 255, 255) }}"
+        turn_on:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_backdoor_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.backdoor_light_2
+        turn_off:
+          - action: light.turn_off
+            target:
+              entity_id: light.backdoor_light_2
+        set_level:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_backdoor_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.backdoor_light_2
+            data:
+              brightness: "{{ brightness }}"
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_backdoor_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.backdoor_light_2
+            data:
+              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+      - name: "HyperHDR Entrance Ceiling"
+        unique_id: hyperhdr_entrance_wrapper
+        default_entity_id: light.hyperhdr_entrance
+        availability: "{{ states('light.entrance_light_2') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_entrance_enabled', 'on') and is_state('light.entrance_light_2', 'on') }}"
+        level: "{{ state_attr('light.entrance_light_2', 'brightness') | int(255) }}"
+        rgb: "{{ state_attr('light.entrance_light_2', 'rgb_color') or (255, 255, 255) }}"
+        turn_on:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_entrance_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.entrance_light_2
+        turn_off:
+          - action: light.turn_off
+            target:
+              entity_id: light.entrance_light_2
+        set_level:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_entrance_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.entrance_light_2
+            data:
+              brightness: "{{ brightness }}"
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_entrance_enabled
+            state: "on"
+          - action: light.turn_on
+            target:
+              entity_id: light.entrance_light_2
+            data:
+              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+
+automation:
+  - id: hyperhdr_zone_disabled_turn_off
+    alias: "HyperHDR zone disabled: turn light off"
+    mode: parallel
+    trigger:
+      - platform: state
+        entity_id: input_boolean.hyperhdr_porch_enabled
+        to: "off"
+        id: porch
+      - platform: state
+        entity_id: input_boolean.hyperhdr_floor_lamp_left_enabled
+        to: "off"
+        id: floor_lamp_left
+      - platform: state
+        entity_id: input_boolean.hyperhdr_floor_lamp_right_enabled
+        to: "off"
+        id: floor_lamp_right
+      - platform: state
+        entity_id: input_boolean.hyperhdr_backdoor_enabled
+        to: "off"
+        id: backdoor
+      - platform: state
+        entity_id: input_boolean.hyperhdr_entrance_enabled
+        to: "off"
+        id: entrance
+      - platform: state
+        entity_id: input_boolean.hyperhdr_aura_left_enabled
+        to: "off"
+        id: aura_left
+      - platform: state
+        entity_id: input_boolean.hyperhdr_aura_middle_enabled
+        to: "off"
+        id: aura_middle
+      - platform: state
+        entity_id: input_boolean.hyperhdr_aura_right_enabled
+        to: "off"
+        id: aura_right
+    action:
+      - choose:
+          - conditions: ["{{ trigger.id == 'porch' }}"]
+            sequence:
+              - action: light.turn_off
+                target:
+                  entity_id: light.porch_light_2
+          - conditions: ["{{ trigger.id == 'floor_lamp_left' }}"]
+            sequence:
+              - action: light.turn_off
+                target:
+                  entity_id: light.floor_lamp_2_power
+          - conditions: ["{{ trigger.id == 'floor_lamp_right' }}"]
+            sequence:
+              - action: light.turn_off
+                target:
+                  entity_id: light.floor_lamp_1_power
+          - conditions: ["{{ trigger.id == 'backdoor' }}"]
+            sequence:
+              - action: light.turn_off
+                target:
+                  entity_id: light.backdoor_light_2
+          - conditions: ["{{ trigger.id == 'entrance' }}"]
+            sequence:
+              - action: light.turn_off
+                target:
+                  entity_id: light.entrance_light_2
+          - conditions: ["{{ trigger.id == 'aura_left' }}"]
+            sequence:
+              - action: light.turn_off
+                target:
+                  entity_id: light.aura_left
+          - conditions: ["{{ trigger.id == 'aura_middle' }}"]
+            sequence:
+              - action: light.turn_off
+                target:
+                  entity_id: light.aura_middle
+          - conditions: ["{{ trigger.id == 'aura_right' }}"]
+            sequence:
+              - action: light.turn_off
+                target:
+                  entity_id: light.aura_right
