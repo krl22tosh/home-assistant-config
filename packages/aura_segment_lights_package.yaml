@@ -3,7 +3,10 @@
 # but only positions 0-19 light physical bulbs (20 bulbs; 20-59 unused, Karl visual 2026-12-27).
 # Thirds, original orientation (Karl 2026-12-27: strand above couch opposite TV, so viewer-facing-TV left = facing-couch-wall right): aura_left 0-6, middle 7-13, aura_right 14-19.
 # HyperHDR 5 zones: floor_lamp_2 (left), aura_left, aura_middle, aura_right,
-# floor_lamp_1 (right). Paint ack ~0.4-1.2s per call: throttle HyperHDR refresh.
+# floor_lamp_1 (right). Paint ack ~0.4-1.2s per call, so set_rgb/turn_off fire
+# script.aura_segment_paint async (script.turn_on returns immediately) and the
+# integration's 75ms canvas debounce coalesces L/M/R into one canvas message.
+# Inline paint blocked HyperHDR's POST ~0.8s and wedged its HA driver (408).
 aidot_pixels:
 
 template:
@@ -18,22 +21,29 @@ template:
         turn_on:
           - delay: 0
         turn_off:
-          - action: aidot_pixels.paint
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
             data:
-              entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "0-6"
-              "off": true
+              variables:
+                pixels: "0-6"
+                paint_off: true
         set_level:
           - delay: 0
         set_rgb:
           - condition: state
             entity_id: input_boolean.hyperhdr_aura_left_enabled
             state: "on"
-          - action: aidot_pixels.paint
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
             data:
-              entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "0-6"
-              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+              variables:
+                pixels: "0-6"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
       - name: "Aura Middle"
         unique_id: aura_middle_segment
         default_entity_id: light.aura_middle
@@ -44,22 +54,29 @@ template:
         turn_on:
           - delay: 0
         turn_off:
-          - action: aidot_pixels.paint
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
             data:
-              entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "7-13"
-              "off": true
+              variables:
+                pixels: "7-13"
+                paint_off: true
         set_level:
           - delay: 0
         set_rgb:
           - condition: state
             entity_id: input_boolean.hyperhdr_aura_middle_enabled
             state: "on"
-          - action: aidot_pixels.paint
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
             data:
-              entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "7-13"
-              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+              variables:
+                pixels: "7-13"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
       - name: "Aura Right"
         unique_id: aura_right_segment
         default_entity_id: light.aura_right
@@ -70,19 +87,47 @@ template:
         turn_on:
           - delay: 0
         turn_off:
-          - action: aidot_pixels.paint
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
             data:
-              entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "14-19"
-              "off": true
+              variables:
+                pixels: "14-19"
+                paint_off: true
         set_level:
           - delay: 0
         set_rgb:
           - condition: state
             entity_id: input_boolean.hyperhdr_aura_right_enabled
             state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "14-19"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+
+script:
+  aura_segment_paint:
+    alias: "Aura Segment Paint (async)"
+    mode: parallel
+    max: 10
+    sequence:
+      - choose:
+          - conditions: "{{ paint_off | default(false) }}"
+            sequence:
+              - action: aidot_pixels.paint
+                data:
+                  entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
+                  pixels: "{{ pixels }}"
+                  "off": true
+        default:
           - action: aidot_pixels.paint
             data:
               entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "14-19"
+              pixels: "{{ pixels }}"
               rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
