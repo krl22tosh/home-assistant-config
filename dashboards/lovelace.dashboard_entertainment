@@ -1356,6 +1356,80 @@
                   }
                 }
               ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "HyperHDR — livingroom_hyper",
+                  "heading_style": "title",
+                  "icon": "mdi:television-ambient-light"
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "light.living_room_livingroom_hyper",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "light",
+                    "entity": "light.living_room_livingroom_hyper",
+                    "name": "livingroom_hyper — TV ambient sync"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "light.living_room_livingroom_hyper",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "grid",
+                    "columns": 2,
+                    "square": false,
+                    "cards": [
+                      {
+                        "type": "tile",
+                        "entity": "sensor.living_room_livingroom_hyper_average_color",
+                        "name": "Average Color",
+                        "icon": "mdi:palette"
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "sensor.living_room_livingroom_hyper_visible_priority",
+                        "name": "Visible Priority",
+                        "icon": "mdi:layers"
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "button.living_room_livingroom_hyper_clear_priority",
+                        "name": "Clear Priority",
+                        "icon": "mdi:layers-off",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "button.press",
+                          "target": {
+                            "entity_id": "button.living_room_livingroom_hyper_clear_priority"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
             }
           ]
         },
