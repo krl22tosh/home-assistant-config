@@ -1447,7 +1447,7 @@
                   ],
                   "footer": {
                     "type": "markdown",
-                    "content": "TV Sync **off** pauses the Shield grabber so HyperHDR effects show; **on** resumes sync and clears the HA effect/color. Music mode and TV sync interlock (one turns the other off). Music toggle is state-only until the Aura mic (rhythmEnable) service is proven — it does not switch the mic yet."
+                    "content": "TV Sync **off** pauses the Shield grabber so HyperHDR effects show; **on** resumes sync and clears the HA effect/color. Music mode and TV sync interlock (one turns the other off). Music toggle switches the Aura mic (rhythmEnable)."
                   }
                 },
                 {
