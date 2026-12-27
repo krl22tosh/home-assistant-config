@@ -8,6 +8,9 @@
 # transition ignored by Tuya (supported_features 0, state jumps instantly),
 # so set_rgb/set_level throttle to 1 apply per 1.5s via scripts below
 # (black/off immediate). Aura + floor lamps stay responsive.
+# Async forwarding (2026-12-27, same as Aura #38): every wrapper action
+# fires script.turn_on and returns immediately so HyperHDR's HA-driver
+# POST never waits on a bulb ack (408 timeouts disable the LED device).
 
 input_boolean:
   hyperhdr_porch_enabled:
@@ -34,14 +37,6 @@ input_boolean:
   hyperhdr_entrance_enabled:
     name: "HyperHDR Entrance Ceiling"
     icon: mdi:television-ambient-light
-  hyperhdr_tv_sync:
-    name: "HyperHDR TV Sync"
-    icon: mdi:television-ambient-light
-    initial: true
-  aura_music_mode:
-    name: "Aura Music Mode (mic, not wired yet)"
-    icon: mdi:microphone
-    initial: false
 
 input_datetime:
   hyperhdr_porch_last_apply:
@@ -57,26 +52,6 @@ input_datetime:
     has_date: true
     has_time: true
 
-rest_command:
-  hyperhdr_flatbufserver_off:
-    url: "http://192.168.1.128:8090/json-rpc"
-    method: post
-    content_type: "application/json"
-    timeout: 10
-    payload: '{"command":"componentstate","componentstate":{"component":"FLATBUFSERVER","state":false}}'
-  hyperhdr_flatbufserver_on:
-    url: "http://192.168.1.128:8090/json-rpc"
-    method: post
-    content_type: "application/json"
-    timeout: 10
-    payload: '{"command":"componentstate","componentstate":{"component":"FLATBUFSERVER","state":true}}'
-  hyperhdr_clear_grabber_priority:
-    url: "http://192.168.1.128:8090/json-rpc"
-    method: post
-    content_type: "application/json"
-    timeout: 10
-    payload: '{"command":"clear","priority":100}'
-
 template:
   - light:
       - name: "HyperHDR Porch (hallway)"
@@ -90,27 +65,31 @@ template:
           - condition: state
             entity_id: input_boolean.hyperhdr_porch_enabled
             state: "on"
-          - action: light.turn_on
+          - action: script.turn_on
             target:
-              entity_id: light.porch_light_2
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.porch_light_2
+                mode: "on"
         turn_off:
-          - action: light.turn_off
+          - action: script.turn_on
             target:
-              entity_id: light.porch_light_2
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.porch_light_2
+                mode: "off"
         set_level:
           - condition: state
             entity_id: input_boolean.hyperhdr_porch_enabled
             state: "on"
-          - action: script.hyperhdr_tuya_apply_porch
+          - action: script.turn_on
+            target:
+              entity_id: script.hyperhdr_tuya_apply_porch
             data:
               variables:
                 brightness: "{{ brightness }}"
-                r: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[0] }}"
-                g: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[1] }}"
-                b: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[2] }}"
-                r: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[0] }}"
-                g: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[1] }}"
-                b: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[2] }}"
                 r: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[0] }}"
                 g: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[1] }}"
                 b: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[2] }}"
@@ -118,14 +97,14 @@ template:
           - condition: state
             entity_id: input_boolean.hyperhdr_porch_enabled
             state: "on"
-          - action: script.hyperhdr_tuya_apply_porch
+          - action: script.turn_on
+            target:
+              entity_id: script.hyperhdr_tuya_apply_porch
             data:
               variables:
                 r: "{{ r }}"
                 g: "{{ g }}"
                 b: "{{ b }}"
-                brightness: "{{ state_attr('light.entrance_light_2', 'brightness') | int(255) }}"
-                brightness: "{{ state_attr('light.backdoor_light_2', 'brightness') | int(255) }}"
                 brightness: "{{ state_attr('light.porch_light_2', 'brightness') | int(255) }}"
       - name: "HyperHDR Floor Lamp Left"
         unique_id: hyperhdr_floor_lamp_left_wrapper
@@ -138,31 +117,47 @@ template:
           - condition: state
             entity_id: input_boolean.hyperhdr_floor_lamp_left_enabled
             state: "on"
-          - action: light.turn_on
+          - action: script.turn_on
             target:
-              entity_id: light.floor_lamp_2_power
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.floor_lamp_2_power
+                mode: "on"
         turn_off:
-          - action: light.turn_off
+          - action: script.turn_on
             target:
-              entity_id: light.floor_lamp_2_power
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.floor_lamp_2_power
+                mode: "off"
         set_level:
           - condition: state
             entity_id: input_boolean.hyperhdr_floor_lamp_left_enabled
             state: "on"
-          - action: light.turn_on
+          - action: script.turn_on
             target:
-              entity_id: light.floor_lamp_2_power
+              entity_id: script.hyperhdr_zone_forward
             data:
-              brightness: "{{ brightness }}"
+              variables:
+                target: light.floor_lamp_2_power
+                mode: level
+                brightness: "{{ brightness }}"
         set_rgb:
           - condition: state
             entity_id: input_boolean.hyperhdr_floor_lamp_left_enabled
             state: "on"
-          - action: light.turn_on
+          - action: script.turn_on
             target:
-              entity_id: light.floor_lamp_2_power
+              entity_id: script.hyperhdr_zone_forward
             data:
-              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+              variables:
+                target: light.floor_lamp_2_power
+                mode: rgb
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
       - name: "HyperHDR Floor Lamp Right"
         unique_id: hyperhdr_floor_lamp_right_wrapper
         default_entity_id: light.hyperhdr_floor_lamp_right
@@ -174,31 +169,47 @@ template:
           - condition: state
             entity_id: input_boolean.hyperhdr_floor_lamp_right_enabled
             state: "on"
-          - action: light.turn_on
+          - action: script.turn_on
             target:
-              entity_id: light.floor_lamp_1_power
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.floor_lamp_1_power
+                mode: "on"
         turn_off:
-          - action: light.turn_off
+          - action: script.turn_on
             target:
-              entity_id: light.floor_lamp_1_power
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.floor_lamp_1_power
+                mode: "off"
         set_level:
           - condition: state
             entity_id: input_boolean.hyperhdr_floor_lamp_right_enabled
             state: "on"
-          - action: light.turn_on
+          - action: script.turn_on
             target:
-              entity_id: light.floor_lamp_1_power
+              entity_id: script.hyperhdr_zone_forward
             data:
-              brightness: "{{ brightness }}"
+              variables:
+                target: light.floor_lamp_1_power
+                mode: level
+                brightness: "{{ brightness }}"
         set_rgb:
           - condition: state
             entity_id: input_boolean.hyperhdr_floor_lamp_right_enabled
             state: "on"
-          - action: light.turn_on
+          - action: script.turn_on
             target:
-              entity_id: light.floor_lamp_1_power
+              entity_id: script.hyperhdr_zone_forward
             data:
-              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+              variables:
+                target: light.floor_lamp_1_power
+                mode: rgb
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
       - name: "HyperHDR Back Door (clock)"
         unique_id: hyperhdr_backdoor_wrapper
         default_entity_id: light.hyperhdr_backdoor
@@ -210,43 +221,47 @@ template:
           - condition: state
             entity_id: input_boolean.hyperhdr_backdoor_enabled
             state: "on"
-          - action: light.turn_on
+          - action: script.turn_on
             target:
-              entity_id: light.backdoor_light_2
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.backdoor_light_2
+                mode: "on"
         turn_off:
-          - action: light.turn_off
+          - action: script.turn_on
             target:
-              entity_id: light.backdoor_light_2
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.backdoor_light_2
+                mode: "off"
         set_level:
           - condition: state
             entity_id: input_boolean.hyperhdr_backdoor_enabled
             state: "on"
-          - action: script.hyperhdr_tuya_apply_backdoor
+          - action: script.turn_on
+            target:
+              entity_id: script.hyperhdr_tuya_apply_backdoor
             data:
               variables:
                 brightness: "{{ brightness }}"
-                r: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[0] }}"
-                g: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[1] }}"
-                b: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[2] }}"
                 r: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[0] }}"
                 g: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[1] }}"
                 b: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[2] }}"
-                r: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[0] }}"
-                g: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[1] }}"
-                b: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[2] }}"
         set_rgb:
           - condition: state
             entity_id: input_boolean.hyperhdr_backdoor_enabled
             state: "on"
-          - action: script.hyperhdr_tuya_apply_backdoor
+          - action: script.turn_on
+            target:
+              entity_id: script.hyperhdr_tuya_apply_backdoor
             data:
               variables:
                 r: "{{ r }}"
                 g: "{{ g }}"
                 b: "{{ b }}"
-                brightness: "{{ state_attr('light.entrance_light_2', 'brightness') | int(255) }}"
                 brightness: "{{ state_attr('light.backdoor_light_2', 'brightness') | int(255) }}"
-                brightness: "{{ state_attr('light.porch_light_2', 'brightness') | int(255) }}"
       - name: "HyperHDR Entrance Ceiling"
         unique_id: hyperhdr_entrance_wrapper
         default_entity_id: light.hyperhdr_entrance
@@ -258,45 +273,79 @@ template:
           - condition: state
             entity_id: input_boolean.hyperhdr_entrance_enabled
             state: "on"
-          - action: light.turn_on
+          - action: script.turn_on
             target:
-              entity_id: light.entrance_light_2
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.entrance_light_2
+                mode: "on"
         turn_off:
-          - action: light.turn_off
+          - action: script.turn_on
             target:
-              entity_id: light.entrance_light_2
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.entrance_light_2
+                mode: "off"
         set_level:
           - condition: state
             entity_id: input_boolean.hyperhdr_entrance_enabled
             state: "on"
-          - action: script.hyperhdr_tuya_apply_entrance
+          - action: script.turn_on
+            target:
+              entity_id: script.hyperhdr_tuya_apply_entrance
             data:
               variables:
                 brightness: "{{ brightness }}"
                 r: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[0] }}"
                 g: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[1] }}"
                 b: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[2] }}"
-                r: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[0] }}"
-                g: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[1] }}"
-                b: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[2] }}"
-                r: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[0] }}"
-                g: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[1] }}"
-                b: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[2] }}"
         set_rgb:
           - condition: state
             entity_id: input_boolean.hyperhdr_entrance_enabled
             state: "on"
-          - action: script.hyperhdr_tuya_apply_entrance
+          - action: script.turn_on
+            target:
+              entity_id: script.hyperhdr_tuya_apply_entrance
             data:
               variables:
                 r: "{{ r }}"
                 g: "{{ g }}"
                 b: "{{ b }}"
                 brightness: "{{ state_attr('light.entrance_light_2', 'brightness') | int(255) }}"
-                brightness: "{{ state_attr('light.backdoor_light_2', 'brightness') | int(255) }}"
-                brightness: "{{ state_attr('light.porch_light_2', 'brightness') | int(255) }}"
+
 
 script:
+  hyperhdr_zone_forward:
+    alias: "HyperHDR zone forward (async, fire-and-forget)"
+    mode: parallel
+    max: 20
+    sequence:
+      - choose:
+          - conditions: ["{{ mode == 'off' }}"]
+            sequence:
+              - action: light.turn_off
+                target:
+                  entity_id: "{{ target }}"
+          - conditions: ["{{ mode == 'level' }}"]
+            sequence:
+              - action: light.turn_on
+                target:
+                  entity_id: "{{ target }}"
+                data:
+                  brightness: "{{ brightness | int }}"
+          - conditions: ["{{ mode == 'rgb' }}"]
+            sequence:
+              - action: light.turn_on
+                target:
+                  entity_id: "{{ target }}"
+                data:
+                  rgb_color: ["{{ r | int }}", "{{ g | int }}", "{{ b | int }}"]
+        default:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ target }}"
   hyperhdr_tuya_apply_porch:
     alias: "HyperHDR Tuya apply porch (throttled)"
     mode: single
@@ -357,25 +406,6 @@ script:
           transition: 1
           brightness: "{{ brightness | default(255) | int }}"
           rgb_color: ["{{ r | default(255) | int }}", "{{ g | default(255) | int }}", "{{ b | default(255) | int }}"]
-
-  aura_music_mode_apply:
-    alias: "Aura music mode apply (TODO stub, mic not wired yet)"
-    mode: single
-    sequence:
-      # TODO: once a proven rhythmEnable set-attribute service exists
-      # (pending Karl app-capture), call it here guarded by service
-      # availability, e.g. condition template
-      # "{{ 'domain.service' in ... }}" / continue_on_error, passing
-      # states('input_boolean.aura_music_mode'). Until then: log only,
-      # never claim the mic switched.
-      - action: system_log.write
-        data:
-          level: warning
-          logger: hyperhdr_tv_sync
-          message: >-
-            Aura music mode is {{ states('input_boolean.aura_music_mode') }}
-            but the mic toggle is not wired yet (rhythmEnable service
-            unproven); state/interlock only.
 
 automation:
   - id: hyperhdr_zone_disabled_turn_off
@@ -456,71 +486,3 @@ automation:
               - action: light.turn_off
                 target:
                   entity_id: light.aura_right
-
-  - id: hyperhdr_tv_sync_apply
-    alias: "HyperHDR TV sync: pause/resume Shield grabber"
-    mode: restart
-    trigger:
-      - platform: state
-        entity_id: input_boolean.hyperhdr_tv_sync
-        to: "off"
-        id: sync_off
-      - platform: state
-        entity_id: input_boolean.hyperhdr_tv_sync
-        to: "on"
-        id: sync_on
-      - platform: homeassistant
-        event: start
-        id: reconcile
-      - platform: time_pattern
-        minutes: "/10"
-        id: reconcile
-    action:
-      - choose:
-          - conditions: ["{{ trigger.id == 'sync_on' }}"]
-            sequence:
-              # Interlock: TV sync on -> mic/music mode off.
-              - action: input_boolean.turn_off
-                target:
-                  entity_id: input_boolean.aura_music_mode
-              - action: rest_command.hyperhdr_flatbufserver_on
-                continue_on_error: true
-              # Clear HA color/effect priority so the grabber shows.
-              - action: button.press
-                target:
-                  entity_id: button.living_room_livingroom_hyper_clear_priority
-                continue_on_error: true
-          - conditions: ["{{ trigger.id == 'sync_off' or is_state('input_boolean.hyperhdr_tv_sync', 'off') }}"]
-            sequence:
-              # Pause grabber first so it cannot re-add priority 100,
-              # then clear its stale frame; effects can now show.
-              - action: rest_command.hyperhdr_flatbufserver_off
-                continue_on_error: true
-              - action: rest_command.hyperhdr_clear_grabber_priority
-                continue_on_error: true
-        # reconcile while sync is on: do nothing (never clear an effect
-        # Karl started, never fight the grabber).
-
-  - id: aura_music_mode_interlock
-    alias: "Aura music mode: interlock with TV sync (mic not wired yet)"
-    mode: restart
-    trigger:
-      - platform: state
-        entity_id: input_boolean.aura_music_mode
-        to: "on"
-        id: music_on
-      - platform: state
-        entity_id: input_boolean.aura_music_mode
-        to: "off"
-        id: music_off
-    action:
-      - if:
-          - condition: template
-            value_template: "{{ trigger.id == 'music_on' }}"
-        then:
-          # Interlock: mic/music on -> TV sync off (pauses grabber via
-          # the automation above).
-          - action: input_boolean.turn_off
-            target:
-              entity_id: input_boolean.hyperhdr_tv_sync
-      - action: script.aura_music_mode_apply
