@@ -56,7 +56,14 @@ rest:
   - name: Jellyfin Live TV Channels
     unique_id: jellyfin_live_tv_channels_v1
     icon: mdi:television-classic
-    value_template: "{{ (value_json | default({}, true)).TotalRecordCount | default((value_json | default({}, true)).Items | default([]) | count) }}"
+    # Unknown (not 0) when the payload has no TotalRecordCount — e.g.
+    # 401 when the API key helper is empty. A fake 0 hid the wiped-key
+    # failure on 2026-12-26.
+    value_template: >-
+      {% set vj = value_json | default({}, true) %}
+      {% if vj.TotalRecordCount is defined %}{{ vj.TotalRecordCount }}
+      {% elif vj.Items is defined %}{{ vj.Items | count }}
+      {% else %}unknown{% endif %}
     # Slim channel list for the dashboard comes from the trigger-based
     # template sensor.jellyfin_channel_list (home_streaming_package.yaml);
     # json_attributes_template is not a valid rest option.

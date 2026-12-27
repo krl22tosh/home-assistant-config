@@ -7,7 +7,12 @@ input_text:
     name: Jellyfin API Key
     max: 100
     mode: password
-    initial: ''
+    # NO initial: — initial re-applies at every restart and wiped the
+    # key Karl entered (proven 2026-12-26: key length 0 live,
+    # LiveTv/Channels 401, channels sensor 0, while DirectCast status
+    # needs no auth and kept working). Without initial, the helper
+    # restores its previous value across restarts. Karl must re-enter
+    # the key once after this deploy; it then persists.
   directcast_last_event:
     name: DirectCastTV Last Event
     max: 255
