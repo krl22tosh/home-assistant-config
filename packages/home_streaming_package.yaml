@@ -36,66 +36,9 @@ input_datetime:
     name: Last DirectCastTV Alert
     has_date: true
     has_time: true
-rest:
-- resource_template: '{{ states(''input_text.jellyfin_server_url'') }}/DirectCastTV/status'
-  scan_interval: 30
-  timeout: 10
-  sensor:
-  - name: DirectCast Status
-    unique_id: directcast_status_v2
-    icon: mdi:television-classic
-    value_template: "{% if (value_json | default({}, true)).activeIptvRelays | default(0) | int(0) > 0 %}\n\
-      \  playing\n{% else %}\n  idle\n{% endif %}"
-    json_attributes:
-    - version
-    - zeroTranscodeMode
-    - singleActiveChannelOnly
-    - activeIptvRelays
-    - activeChannelId
-    - activeChannelName
-    - activeChannelNumber
-    - activeChannelType
-    - activeProgramTitle
-    - activeProgramSeries
-    - activeProgramGenre
-    - activeClientCount
-    - lastGuideRefreshUtc
-    - lastChronolistsSyncUtc
-    - lastError
-    - lastErrorUtc
-    # iptvSources / virtualChannels / activeSessions / activeRelays lists are
-    # intentionally NOT stored as attributes (recorder/state bloat every 30s;
-    # nothing in packages/dashboards reads them). Counts only:
-    json_attributes_template: >-
-      {% set vj = value_json | default({}, true) %}
-      {{ {'iptv_source_count': vj.iptvSources | default([]) | count,
-          'virtual_channel_count': vj.virtualChannels | default([]) | count,
-          'active_session_count': vj.activeSessions | default([]) | count,
-          'active_relay_count': vj.activeRelays | default([]) | count} | tojson }}
-- resource_template: "{{ states('input_text.jellyfin_server_url') }}/LiveTv/Channels?Limit=1000&EnableUserData=false"
-  scan_interval: 120
-  timeout: 20
-  headers:
-    Authorization: 'MediaBrowser Token="{{ states("input_text.jellyfin_api_key") | trim }}"'
-    X-Emby-Token: "{{ states('input_text.jellyfin_api_key') | trim }}"
-  sensor:
-  - name: Jellyfin Live TV Channels
-    unique_id: jellyfin_live_tv_channels_v1
-    icon: mdi:television-classic
-    value_template: "{{ (value_json | default({}, true)).TotalRecordCount | default((value_json | default({}, true)).Items | default([]) | count) }}"
-    # Slim channel list only (number/name/type). The full Items objects were
-    # stored wholesale in state+recorder; the entertainment dashboard table
-    # is the only consumer and needs just these three fields.
-    json_attributes_template: >-
-      {% set vj = value_json | default({}, true) %}
-      {% set ns = namespace(channels=[]) %}
-      {% for ch in vj.Items | default([]) %}
-        {% set ns.channels = ns.channels + [{'number': ch.Number | default('—'),
-          'name': ch.Name | default('Unnamed channel'),
-          'type': ch.ChannelType | default(ch.Type | default('Live TV'))}] %}
-      {% endfor %}
-      {{ {'channels': ns.channels,
-          'TotalRecordCount': vj.TotalRecordCount | default(ns.channels | count)} | tojson }}
+# REST sensors live in packages/rest_sensors_package.yaml — see note there.
+# json_attributes_template is NOT a valid rest option; it killed the
+# whole rest domain. Keep ALL rest: blocks in that one file.
 
 template:
 - binary_sensor:
@@ -117,6 +60,35 @@ template:
       \ %} {% set prog = state_attr('sensor.directcast_status', 'activeProgramTitle')\
       \ %} {% if ch %}\n  {{ ch ~ (' — ' ~ prog if prog else '') }}\n{% else %}\n\
       \  Nothing playing\n{% endif %}"
+- trigger:
+  - platform: time_pattern
+    minutes: "/2"
+  - platform: homeassistant
+    event: start
+  action:
+  - action: rest_command.jellyfin_live_tv_channels
+    response_variable: resp
+    continue_on_error: true
+  sensor:
+  - name: Jellyfin Channel List
+    unique_id: jellyfin_channel_list_v1
+    icon: mdi:television-guide
+    state: >-
+      {% if resp is defined and resp.status | default(0) == 200 %}
+        {{ (resp.content | from_json).TotalRecordCount | default(0) }}
+      {% else %}unknown{% endif %}
+    attributes:
+      channels: >-
+        {% set ns = namespace(channels=[]) %}
+        {% if resp is defined and resp.status | default(0) == 200 %}
+          {% set vj = resp.content | from_json %}
+          {% for ch in vj.Items | default([]) %}
+            {% set ns.channels = ns.channels + [{'number': ch.Number | default('—'),
+              'name': ch.Name | default('Unnamed channel'),
+              'type': ch.ChannelType | default(ch.Type | default('Live TV'))}] %}
+          {% endfor %}
+        {% endif %}
+        {{ ns.channels }}
 rest_command:
   jellyfin_list_tasks:
     url: '{{ states(''input_text.jellyfin_server_url'') }}/ScheduledTasks?isHidden=false'

@@ -1,0 +1,140 @@
+# All RESTful sensors for the house live in THIS package, on purpose.
+#
+# Proven root cause (live log 2026-12-26): "Setup failed for 'rest':
+# Invalid config ... 'json_attributes_template' is an invalid option for
+# 'rest'". That option does not exist in the RESTful integration schema
+# (it is an MQTT sensor option); one invalid sensor option kills setup
+# for the WHOLE rest domain — every REST sensor (DirectCast status,
+# Jellyfin Live TV channels, NWS alerts, quakes) sat restored/unavailable
+# while rest_command kept working (Jellyfin URL helper + API key returned
+# 200 via rest_command; Karl was watching Family Guy on the Shield).
+# Attributes here use only json_attributes / json_attributes_path.
+# Computed attributes (slim channel list) live in a trigger-based
+# template sensor in home_streaming_package.yaml instead.
+# Consolidating into one package also removes any package-merge risk
+# for the list-valued rest domain.
+#
+# RULE: never add a `rest:` block to any other package. Add new REST
+# sensors as items in the single list below. unique_ids are unchanged
+# from their original packages, so registry entities revive in place.
+rest:
+- resource_template: '{{ states(''input_text.jellyfin_server_url'') }}/DirectCastTV/status'
+  scan_interval: 30
+  timeout: 10
+  sensor:
+  - name: DirectCast Status
+    unique_id: directcast_status_v2
+    icon: mdi:television-classic
+    value_template: "{% if (value_json | default({}, true)).activeIptvRelays | default(0) | int(0) > 0 %}\n\
+      \  playing\n{% else %}\n  idle\n{% endif %}"
+    json_attributes:
+    - version
+    - zeroTranscodeMode
+    - singleActiveChannelOnly
+    - activeIptvRelays
+    - activeChannelId
+    - activeChannelName
+    - activeChannelNumber
+    - activeChannelType
+    - activeProgramTitle
+    - activeProgramSeries
+    - activeProgramGenre
+    - activeClientCount
+    - lastGuideRefreshUtc
+    - lastChronolistsSyncUtc
+    - lastError
+    - lastErrorUtc
+    # NOTE: no json_attributes_template here — invalid option for rest,
+    # kills the whole domain. Count attributes had no consumers.
+- resource_template: "{{ states('input_text.jellyfin_server_url') }}/LiveTv/Channels?Limit=1000&EnableUserData=false"
+  scan_interval: 120
+  timeout: 20
+  headers:
+    Authorization: 'MediaBrowser Token="{{ states("input_text.jellyfin_api_key") | trim }}"'
+    X-Emby-Token: "{{ states('input_text.jellyfin_api_key') | trim }}"
+  sensor:
+  - name: Jellyfin Live TV Channels
+    unique_id: jellyfin_live_tv_channels_v1
+    icon: mdi:television-classic
+    value_template: "{{ (value_json | default({}, true)).TotalRecordCount | default((value_json | default({}, true)).Items | default([]) | count) }}"
+    # Slim channel list for the dashboard comes from the trigger-based
+    # template sensor.jellyfin_channel_list (home_streaming_package.yaml);
+    # json_attributes_template is not a valid rest option.
+    json_attributes:
+    - TotalRecordCount
+- resource_template: >-
+    https://api.weather.gov/alerts/active?point={{ state_attr('zone.home', 'latitude') }},{{ state_attr('zone.home', 'longitude') }}&status=actual
+  scan_interval: 300
+  timeout: 20
+  headers:
+    user-agent: "HomeAssistant-HomeWeatherAlerts"
+    accept: "application/geo+json"
+  sensor:
+    - name: "NWS Alert Count"
+      unique_id: nws_alert_count
+      icon: mdi:alert-octagon
+      value_template: "{% set f = (value_json | default({}, true)).features | default([]) %}{{ f | length }}"
+    - name: "NWS Alert 1"
+      unique_id: nws_alert_1
+      icon: mdi:alert-octagon
+      value_template: >-
+        {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[0].properties.event if f | length > 0 else 'No alert' }}
+      json_attributes_path: "$.features[0].properties"
+      json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
+    - name: "NWS Alert 2"
+      unique_id: nws_alert_2
+      icon: mdi:alert-octagon
+      value_template: >-
+        {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[1].properties.event if f | length > 1 else 'No alert' }}
+      json_attributes_path: "$.features[1].properties"
+      json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
+    - name: "NWS Alert 3"
+      unique_id: nws_alert_3
+      icon: mdi:alert-octagon
+      value_template: >-
+        {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[2].properties.event if f | length > 2 else 'No alert' }}
+      json_attributes_path: "$.features[2].properties"
+      json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
+    - name: "NWS Alert 4"
+      unique_id: nws_alert_4
+      icon: mdi:alert-octagon
+      value_template: >-
+        {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[3].properties.event if f | length > 3 else 'No alert' }}
+      json_attributes_path: "$.features[3].properties"
+      json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
+
+# Recent earthquakes for the dashboard: last 7 days, M2.5+, within 150 km.
+# (Notifications still use the M3.0+ check in script.weather_poll_usgs.)
+#   sensor.quake_count, sensor.quake_1 ... sensor.quake_3 (newest first)
+- resource_template: >-
+    https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude={{ state_attr('zone.home', 'latitude') }}&longitude={{ state_attr('zone.home', 'longitude') }}&maxradiuskm=150&minmagnitude=2.5&orderby=time&limit=5&starttime={{ (utcnow() - timedelta(days=7)).strftime('%Y-%m-%dT%H:%M:%S') }}
+  scan_interval: 300
+  timeout: 20
+  headers:
+    user-agent: "HomeAssistant-HomeWeatherAlerts"
+  sensor:
+    - name: "Quake Count"
+      unique_id: quake_count
+      icon: mdi:waveform
+      value_template: "{% set f = (value_json | default({}, true)).features | default([]) %}{{ f | length }}"
+    - name: "Quake 1"
+      unique_id: quake_recent_1
+      icon: mdi:waveform
+      value_template: >-
+        {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[0].properties.title if f | length > 0 else 'No quake' }}
+      json_attributes_path: "$.features[0].properties"
+      json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
+    - name: "Quake 2"
+      unique_id: quake_recent_2
+      icon: mdi:waveform
+      value_template: >-
+        {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[1].properties.title if f | length > 1 else 'No quake' }}
+      json_attributes_path: "$.features[1].properties"
+      json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
+    - name: "Quake 3"
+      unique_id: quake_recent_3
+      icon: mdi:waveform
+      value_template: >-
+        {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[2].properties.title if f | length > 2 else 'No quake' }}
+      json_attributes_path: "$.features[2].properties"
+      json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]

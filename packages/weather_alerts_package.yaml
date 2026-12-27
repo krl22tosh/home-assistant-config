@@ -104,83 +104,8 @@ input_text:
 #   sensor.nws_alert_count, sensor.nws_alert_1 ... sensor.nws_alert_4
 # State = event name ("No alert" when the slot is empty).
 # ---------------------------------------------------------------------
-rest:
-  - resource_template: >-
-      https://api.weather.gov/alerts/active?point={{ state_attr('zone.home', 'latitude') }},{{ state_attr('zone.home', 'longitude') }}&status=actual
-    scan_interval: 300
-    timeout: 20
-    headers:
-      user-agent: "HomeAssistant-HomeWeatherAlerts"
-      accept: "application/geo+json"
-    sensor:
-      - name: "NWS Alert Count"
-        unique_id: nws_alert_count
-        icon: mdi:alert-octagon
-        value_template: "{% set f = (value_json | default({}, true)).features | default([]) %}{{ f | length }}"
-      - name: "NWS Alert 1"
-        unique_id: nws_alert_1
-        icon: mdi:alert-octagon
-        value_template: >-
-          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[0].properties.event if f | length > 0 else 'No alert' }}
-        json_attributes_path: "$.features[0].properties"
-        json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
-      - name: "NWS Alert 2"
-        unique_id: nws_alert_2
-        icon: mdi:alert-octagon
-        value_template: >-
-          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[1].properties.event if f | length > 1 else 'No alert' }}
-        json_attributes_path: "$.features[1].properties"
-        json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
-      - name: "NWS Alert 3"
-        unique_id: nws_alert_3
-        icon: mdi:alert-octagon
-        value_template: >-
-          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[2].properties.event if f | length > 2 else 'No alert' }}
-        json_attributes_path: "$.features[2].properties"
-        json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
-      - name: "NWS Alert 4"
-        unique_id: nws_alert_4
-        icon: mdi:alert-octagon
-        value_template: >-
-          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[3].properties.event if f | length > 3 else 'No alert' }}
-        json_attributes_path: "$.features[3].properties"
-        json_attributes: [event, headline, description, instruction, severity, urgency, certainty, areaDesc, effective, ends, expires, senderName, messageType]
-
-  # Recent earthquakes for the dashboard: last 7 days, M2.5+, within 150 km.
-  # (Notifications still use the M3.0+ check in script.weather_poll_usgs.)
-  #   sensor.quake_count, sensor.quake_1 ... sensor.quake_3 (newest first)
-  - resource_template: >-
-      https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude={{ state_attr('zone.home', 'latitude') }}&longitude={{ state_attr('zone.home', 'longitude') }}&maxradiuskm=150&minmagnitude=2.5&orderby=time&limit=5&starttime={{ (utcnow() - timedelta(days=7)).strftime('%Y-%m-%dT%H:%M:%S') }}
-    scan_interval: 300
-    timeout: 20
-    headers:
-      user-agent: "HomeAssistant-HomeWeatherAlerts"
-    sensor:
-      - name: "Quake Count"
-        unique_id: quake_count
-        icon: mdi:waveform
-        value_template: "{% set f = (value_json | default({}, true)).features | default([]) %}{{ f | length }}"
-      - name: "Quake 1"
-        unique_id: quake_recent_1
-        icon: mdi:waveform
-        value_template: >-
-          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[0].properties.title if f | length > 0 else 'No quake' }}
-        json_attributes_path: "$.features[0].properties"
-        json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
-      - name: "Quake 2"
-        unique_id: quake_recent_2
-        icon: mdi:waveform
-        value_template: >-
-          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[1].properties.title if f | length > 1 else 'No quake' }}
-        json_attributes_path: "$.features[1].properties"
-        json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
-      - name: "Quake 3"
-        unique_id: quake_recent_3
-        icon: mdi:waveform
-        value_template: >-
-          {% set f = (value_json | default({}, true)).features | default([]) %}{{ f[2].properties.title if f | length > 2 else 'No quake' }}
-        json_attributes_path: "$.features[2].properties"
-        json_attributes: [title, place, mag, magType, time, updated, url, felt, cdi, mmi, alert, tsunami, sig]
+# REST sensors (NWS/quakes) live in packages/rest_sensors_package.yaml.
+# Keep ALL rest: blocks in that one file.
 
 # ---------------------------------------------------------------------
 # REST COMMANDS (home coordinates from zone.home; set your home zone location)
