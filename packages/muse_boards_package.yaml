@@ -1,0 +1,76 @@
+# Muse shared boards <-> Home Assistant bridge (2026-12-26).
+#
+# Karl asked to connect the three Muse shared boards (Raven & Stormy log,
+# Household Board, Date Ideas) to Home Assistant, reusing the existing pet
+# package rather than reinventing pet tracking.
+#
+# How it works: the boards live in Muse (no public URL, nothing to iframe),
+# so Muse syncs them on a schedule (cron "boards-ha-sync", every 30 min):
+#   - HA pet events (pawsistant sensors fed by pets_package.yaml scripts:
+#     sensor.raven_most_recent_food / sensor.stormy_most_recent_food /
+#     sensor.raven_most_recent_walk) -> new entries in the Raven & Stormy
+#     log and the Household Board pet tab.
+#   - Board feeding/walk entries -> back into HA through the existing
+#     script.pets_log_feed_raven / pets_log_feed_stormi / pets_log_raven_walk
+#     scripts, so pawsistant stays the pet record and the existing meal/walk
+#     reminders keep working off real data.
+#   - Household groceries/chores and the headline date idea -> the input_text
+#     helpers below, shown on the Pets and Grocery dashboards.
+# Dedupe state lives Muse-side; stale pre-sync events are never imported.
+#
+# This package only adds display helpers and a date-night script. It sends
+# no notifications and touches no lights on its own, so sleep/quiet hours
+# (00:30-10:00) and presence rules are unaffected.
+
+input_text:
+  muse_board_groceries:
+    name: Muse Board - Groceries To Buy
+    icon: mdi:cart-variant
+    max: 255
+  muse_board_chores:
+    name: Muse Board - Chores Open
+    icon: mdi:broom
+    max: 255
+  muse_board_house:
+    name: Muse Board - House Items Open
+    icon: mdi:home-outline
+    max: 255
+  muse_board_date_next:
+    name: Muse Board - Date Night Headline
+    icon: mdi:heart-outline
+    max: 255
+  muse_board_last_sync:
+    name: Muse Boards - Last Sync
+    icon: mdi:sync
+    max: 255
+
+script:
+  muse_boards_movie_night:
+    alias: 'Muse Boards: Jellyfin Movie Night'
+    icon: mdi:movie-open
+    mode: single
+    description: >-
+      Date-night starter for the Jellyfin movie / TV binge ideas on the
+      Date Ideas board: turns on Jellyfin cinema mode and dims the living
+      room via the existing projector movie-night package. Dimming only
+      applies when the living-room lights are already on, bedroom lights
+      are never touched, and nothing here makes noise, so it is safe to
+      run in the evening. The projector still needs remote power first
+      (it cannot wake over the network).
+    sequence:
+      - if:
+          - condition: template
+            value_template: >-
+              {{ states('input_boolean.jellyfin_cinema_mode')
+                 not in ['unavailable', 'unknown'] }}
+        then:
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.jellyfin_cinema_mode
+      - if:
+          - condition: template
+            value_template: >-
+              {{ states('script.projector_dim_living_room')
+                 not in ['unavailable', 'unknown'] }}
+        then:
+          - action: script.projector_dim_living_room

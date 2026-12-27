@@ -269,6 +269,30 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Muse Boards (Karl + Tascha)",
+                  "heading_style": "title"
+                },
+                {
+                  "type": "markdown",
+                  "title": "Muse Shared Boards",
+                  "content": "**Groceries:** {{ states('input_text.muse_board_groceries') }}\n\n**Chores:** {{ states('input_text.muse_board_chores') }}\n\n**House:** {{ states('input_text.muse_board_house') }}\n\n**Date night:** {{ states('input_text.muse_board_date_next') }}\n\n_Last sync: {{ states('input_text.muse_board_last_sync') }}_"
+                },
+                {
+                  "type": "button",
+                  "name": "Jellyfin Movie Night",
+                  "icon": "mdi:movie-open",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.muse_boards_movie_night"
+                  }
+                }
+              ]
             }
           ]
         }
