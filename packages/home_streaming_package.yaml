@@ -80,13 +80,14 @@ template:
     icon: mdi:television-guide
     state: >-
       {% if resp is defined and resp.status | default(0) == 200 %}
-        {{ (resp.content | from_json).TotalRecordCount | default(0) }}
+        {% set vj = resp.content if resp.content is mapping else resp.content | from_json %}
+        {{ vj.TotalRecordCount | default(0) }}
       {% else %}unknown{% endif %}
     attributes:
       channels: >-
         {% set ns = namespace(channels=[]) %}
         {% if resp is defined and resp.status | default(0) == 200 %}
-          {% set vj = resp.content | from_json %}
+          {% set vj = resp.content if resp.content is mapping else resp.content | from_json %}
           {% for ch in vj.Items | default([]) %}
             {% set ns.channels = ns.channels + [{'number': ch.Number | default('—'),
               'name': ch.Name | default('Unnamed channel'),
