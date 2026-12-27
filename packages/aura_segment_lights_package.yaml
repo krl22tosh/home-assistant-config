@@ -1,6 +1,7 @@
 # Aura RGBIC segment lights for HyperHDR (AiDot Pixels experiment, 2026-12-27).
-# Strand: light.aura_lights / ST6PL, 60 positions via aidot_pixels.paint.
-# Thirds: left 0-19, middle 20-39, right 40-59. Orientation TBC by Karl visual.
+# Strand: light.aura_lights / ST6PL, 60-position colorSync canvas via aidot_pixels.paint,
+# but only positions 0-19 light physical bulbs (20 bulbs; 20-59 unused, Karl visual 2026-12-27).
+# Thirds: left 0-6, middle 7-13, right 14-19. Orientation TBC by Karl visual.
 # HyperHDR 5 zones: floor_lamp_2 (left), aura_left, aura_middle, aura_right,
 # floor_lamp_1 (right). Paint ack ~0.4-1.2s per call: throttle HyperHDR refresh.
 aidot_pixels:
@@ -20,7 +21,7 @@ template:
           - action: aidot_pixels.paint
             data:
               entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "0-19"
+              pixels: "0-6"
               "off": true
         set_level:
           - delay: 0
@@ -28,7 +29,7 @@ template:
           - action: aidot_pixels.paint
             data:
               entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "0-19"
+              pixels: "0-6"
               rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
       - name: "Aura Middle"
         unique_id: aura_middle_segment
@@ -43,7 +44,7 @@ template:
           - action: aidot_pixels.paint
             data:
               entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "20-39"
+              pixels: "7-13"
               "off": true
         set_level:
           - delay: 0
@@ -51,7 +52,7 @@ template:
           - action: aidot_pixels.paint
             data:
               entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "20-39"
+              pixels: "7-13"
               rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
       - name: "Aura Right"
         unique_id: aura_right_segment
@@ -66,7 +67,7 @@ template:
           - action: aidot_pixels.paint
             data:
               entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "40-59"
+              pixels: "14-19"
               "off": true
         set_level:
           - delay: 0
@@ -74,5 +75,5 @@ template:
           - action: aidot_pixels.paint
             data:
               entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
-              pixels: "40-59"
+              pixels: "14-19"
               rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
