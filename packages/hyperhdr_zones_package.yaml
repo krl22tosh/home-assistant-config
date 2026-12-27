@@ -4,6 +4,10 @@
 # a disabled zone ignores set_rgb/set_level/turn_on and is turned off.
 # Wrappers stay available while disabled so the HyperHDR HA driver does not
 # error/disable itself. Toggles restore state; turn all on after first deploy.
+# Tuya zones (porch/backdoor/entrance) abrupt/flashy (Karl 2026-12-27):
+# transition ignored by Tuya (supported_features 0, state jumps instantly),
+# so set_rgb/set_level throttle to 1 apply per 1.5s via scripts below
+# (black/off immediate). Aura + floor lamps stay responsive.
 
 input_boolean:
   hyperhdr_porch_enabled:
@@ -31,6 +35,20 @@ input_boolean:
     name: "HyperHDR Entrance Ceiling"
     icon: mdi:television-ambient-light
 
+input_datetime:
+  hyperhdr_porch_last_apply:
+    name: "HyperHDR Porch last apply"
+    has_date: true
+    has_time: true
+  hyperhdr_backdoor_last_apply:
+    name: "HyperHDR Back Door last apply"
+    has_date: true
+    has_time: true
+  hyperhdr_entrance_last_apply:
+    name: "HyperHDR Entrance last apply"
+    has_date: true
+    has_time: true
+
 template:
   - light:
       - name: "HyperHDR Porch (hallway)"
@@ -55,20 +73,32 @@ template:
           - condition: state
             entity_id: input_boolean.hyperhdr_porch_enabled
             state: "on"
-          - action: light.turn_on
-            target:
-              entity_id: light.porch_light_2
+          - action: script.hyperhdr_tuya_apply_porch
             data:
-              brightness: "{{ brightness }}"
+              variables:
+                brightness: "{{ brightness }}"
+                r: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[0] }}"
+                g: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[1] }}"
+                b: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[2] }}"
+                r: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[0] }}"
+                g: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[1] }}"
+                b: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[2] }}"
+                r: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[0] }}"
+                g: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[1] }}"
+                b: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[2] }}"
         set_rgb:
           - condition: state
             entity_id: input_boolean.hyperhdr_porch_enabled
             state: "on"
-          - action: light.turn_on
-            target:
-              entity_id: light.porch_light_2
+          - action: script.hyperhdr_tuya_apply_porch
             data:
-              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+              variables:
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+                brightness: "{{ state_attr('light.entrance_light_2', 'brightness') | int(255) }}"
+                brightness: "{{ state_attr('light.backdoor_light_2', 'brightness') | int(255) }}"
+                brightness: "{{ state_attr('light.porch_light_2', 'brightness') | int(255) }}"
       - name: "HyperHDR Floor Lamp Left"
         unique_id: hyperhdr_floor_lamp_left_wrapper
         default_entity_id: light.hyperhdr_floor_lamp_left
@@ -163,20 +193,32 @@ template:
           - condition: state
             entity_id: input_boolean.hyperhdr_backdoor_enabled
             state: "on"
-          - action: light.turn_on
-            target:
-              entity_id: light.backdoor_light_2
+          - action: script.hyperhdr_tuya_apply_backdoor
             data:
-              brightness: "{{ brightness }}"
+              variables:
+                brightness: "{{ brightness }}"
+                r: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[0] }}"
+                g: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[1] }}"
+                b: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[2] }}"
+                r: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[0] }}"
+                g: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[1] }}"
+                b: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[2] }}"
+                r: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[0] }}"
+                g: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[1] }}"
+                b: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[2] }}"
         set_rgb:
           - condition: state
             entity_id: input_boolean.hyperhdr_backdoor_enabled
             state: "on"
-          - action: light.turn_on
-            target:
-              entity_id: light.backdoor_light_2
+          - action: script.hyperhdr_tuya_apply_backdoor
             data:
-              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+              variables:
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+                brightness: "{{ state_attr('light.entrance_light_2', 'brightness') | int(255) }}"
+                brightness: "{{ state_attr('light.backdoor_light_2', 'brightness') | int(255) }}"
+                brightness: "{{ state_attr('light.porch_light_2', 'brightness') | int(255) }}"
       - name: "HyperHDR Entrance Ceiling"
         unique_id: hyperhdr_entrance_wrapper
         default_entity_id: light.hyperhdr_entrance
@@ -199,20 +241,94 @@ template:
           - condition: state
             entity_id: input_boolean.hyperhdr_entrance_enabled
             state: "on"
-          - action: light.turn_on
-            target:
-              entity_id: light.entrance_light_2
+          - action: script.hyperhdr_tuya_apply_entrance
             data:
-              brightness: "{{ brightness }}"
+              variables:
+                brightness: "{{ brightness }}"
+                r: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[0] }}"
+                g: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[1] }}"
+                b: "{{ (state_attr('light.entrance_light_2', 'rgb_color') or [255,255,255])[2] }}"
+                r: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[0] }}"
+                g: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[1] }}"
+                b: "{{ (state_attr('light.backdoor_light_2', 'rgb_color') or [255,255,255])[2] }}"
+                r: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[0] }}"
+                g: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[1] }}"
+                b: "{{ (state_attr('light.porch_light_2', 'rgb_color') or [255,255,255])[2] }}"
         set_rgb:
           - condition: state
             entity_id: input_boolean.hyperhdr_entrance_enabled
             state: "on"
-          - action: light.turn_on
-            target:
-              entity_id: light.entrance_light_2
+          - action: script.hyperhdr_tuya_apply_entrance
             data:
-              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+              variables:
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+                brightness: "{{ state_attr('light.entrance_light_2', 'brightness') | int(255) }}"
+                brightness: "{{ state_attr('light.backdoor_light_2', 'brightness') | int(255) }}"
+                brightness: "{{ state_attr('light.porch_light_2', 'brightness') | int(255) }}"
+
+script:
+  hyperhdr_tuya_apply_porch:
+    alias: "HyperHDR Tuya apply porch (throttled)"
+    mode: single
+    sequence:
+      - condition: template
+        value_template: >-
+          {{ (brightness | default(255) | int) == 0
+             or (now() - (states('input_datetime.hyperhdr_porch_last_apply') | as_datetime(now() - timedelta(days=1)))).total_seconds() >= 1.5 }}
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.hyperhdr_porch_last_apply
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - action: light.turn_on
+        target:
+          entity_id: light.porch_light_2
+        data:
+          transition: 1
+          brightness: "{{ brightness | default(255) | int }}"
+          rgb_color: ["{{ r | default(255) | int }}", "{{ g | default(255) | int }}", "{{ b | default(255) | int }}"]
+  hyperhdr_tuya_apply_backdoor:
+    alias: "HyperHDR Tuya apply backdoor (throttled)"
+    mode: single
+    sequence:
+      - condition: template
+        value_template: >-
+          {{ (brightness | default(255) | int) == 0
+             or (now() - (states('input_datetime.hyperhdr_backdoor_last_apply') | as_datetime(now() - timedelta(days=1)))).total_seconds() >= 1.5 }}
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.hyperhdr_backdoor_last_apply
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - action: light.turn_on
+        target:
+          entity_id: light.backdoor_light_2
+        data:
+          transition: 1
+          brightness: "{{ brightness | default(255) | int }}"
+          rgb_color: ["{{ r | default(255) | int }}", "{{ g | default(255) | int }}", "{{ b | default(255) | int }}"]
+  hyperhdr_tuya_apply_entrance:
+    alias: "HyperHDR Tuya apply entrance (throttled)"
+    mode: single
+    sequence:
+      - condition: template
+        value_template: >-
+          {{ (brightness | default(255) | int) == 0
+             or (now() - (states('input_datetime.hyperhdr_entrance_last_apply') | as_datetime(now() - timedelta(days=1)))).total_seconds() >= 1.5 }}
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.hyperhdr_entrance_last_apply
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - action: light.turn_on
+        target:
+          entity_id: light.entrance_light_2
+        data:
+          transition: 1
+          brightness: "{{ brightness | default(255) | int }}"
+          rgb_color: ["{{ r | default(255) | int }}", "{{ g | default(255) | int }}", "{{ b | default(255) | int }}"]
 
 automation:
   - id: hyperhdr_zone_disabled_turn_off
