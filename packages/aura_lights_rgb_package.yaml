@@ -1,0 +1,48 @@
+# Aura Lights RGB wrapper for HyperHDR.
+#
+# light.aura_lights (Linkind/AiDot strand above the couch) advertises
+# color_temp + rgbw, so HyperHDR's Home Assistant wizard filters it out
+# (it only lists plain rgb lights). Sending rgb_color to the strand works,
+# so this template light exposes rgb mode and forwards to the real strand.
+# HyperHDR drives: floor_lamp_2 (left), this wrapper (Aura, center),
+# floor_lamp_1 (right).
+template:
+  - light:
+      - name: "Aura Lights RGB"
+        unique_id: aura_lights_rgb
+        default_entity_id: light.aura_lights_rgb
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(0) }}"
+        rgb: >-
+          {% set c = state_attr('light.aura_lights', 'rgb_color') %}
+          {{ c if c else (255, 255, 255) }}
+        supports_transition: true
+        turn_on:
+          - action: light.turn_on
+            target:
+              entity_id: light.aura_lights
+            data:
+              brightness: "{{ brightness | default(state_attr('light.aura_lights', 'brightness') | int(255), true) }}"
+              transition: "{{ transition | default(0, true) }}"
+        turn_off:
+          - action: light.turn_off
+            target:
+              entity_id: light.aura_lights
+            data:
+              transition: "{{ transition | default(0, true) }}"
+        set_level:
+          - action: light.turn_on
+            target:
+              entity_id: light.aura_lights
+            data:
+              brightness: "{{ brightness }}"
+              transition: "{{ transition | default(0, true) }}"
+        set_rgb:
+          - action: light.turn_on
+            target:
+              entity_id: light.aura_lights
+            data:
+              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+              brightness: "{{ brightness | default(state_attr('light.aura_lights', 'brightness') | int(255), true) }}"
+              transition: "{{ transition | default(0, true) }}"
