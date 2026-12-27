@@ -1083,7 +1083,7 @@
               "cards": [
                 {
                   "type": "heading",
-                  "heading": "Aura Lights (TV Wall)",
+                  "heading": "Aura Lights",
                   "heading_style": "title",
                   "icon": "mdi:led-strip-variant"
                 },

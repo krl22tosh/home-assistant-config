@@ -514,7 +514,7 @@
                   "card": {
                     "type": "tile",
                     "entity": "light.aura_lights",
-                    "name": "Aura Lights (TV Wall)",
+                    "name": "Aura Lights",
                     "icon": "mdi:led-strip-variant",
                     "color": "purple",
                     "tap_action": {
@@ -3406,7 +3406,7 @@
               "cards": [
                 {
                   "type": "heading",
-                  "heading": "Aura Lights (TV Wall)",
+                  "heading": "Aura Lights",
                   "heading_style": "title",
                   "icon": "mdi:led-strip-variant"
                 },
