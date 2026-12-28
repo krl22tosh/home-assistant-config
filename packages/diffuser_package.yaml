@@ -1,4 +1,14 @@
 # Living-room diffuser (moved from bedroom; entity_ids keep bedroom_ prefix so dashboards/scenes keep working)
+#
+# LocalTuya DP map (Asakuki-style aroma diffuser, protocol 3.4) — verified live 2026-12-27:
+#   DP1  bool   mist switch          DP103 enum str off/small/big (mist strength)
+#   DP11 bool   light switch         DP108 RGBHSV 14-char colour (RRGGBB HHHH SS VV)
+#   DP12 int    water fault 0=ok 1=empty  (binary_sensor state_on="1" state_off="0")
+#   DP13 enum str timer "0"=off "1"=1h "2"=3h "3"=6h  (select, options 0;1;2;3)
+#   DP14 int    timer minutes left (read-only sensor)
+#   DP109 enum str work_mode white/colour/colourful1
+#   DP110 int   moodlighting 1=gradient 2=solid 3=nightlight (select; gradient overrides colour picker)
+#   DP111 int   bright_value 0-255   (light brightness_upper must be 255, not 1000)
 
 input_boolean:
   muthur_diffuser_master_control:
@@ -200,3 +210,44 @@ automation:
       - action: fan.turn_off
         target:
           entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+
+  # Water fault DP12 (0=ok, 1=empty) -> depletion fault, stop misting.
+  # Requires LocalTuya binary_sensor state_on="1"/state_off="0" (was True/False,
+  # which never matched the int DP, so this could never fire).
+  - id: bedroom_diffuser_water_fault
+    alias: "Living Room Diffuser: Water Empty Fault"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.oil_diffuser_diffuser_water_level
+        to: "on"
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.muthur_diffuser_depletion_fault
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.diffuser_last_event
+        data:
+          value: "Water empty {{ now().strftime('%Y-%m-%d %H:%M') }}: refill diffuser"
+      - action: fan.turn_off
+        target:
+          entity_id: fan.bedroom_diffuser_oil_diffuser_mist
+
+  - id: bedroom_diffuser_water_ok
+    alias: "Living Room Diffuser: Water Refilled"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.oil_diffuser_diffuser_water_level
+        to: "off"
+        from: "on"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.muthur_diffuser_depletion_fault
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.diffuser_last_event
+        data:
+          value: "Water refilled {{ now().strftime('%Y-%m-%d %H:%M') }}"
