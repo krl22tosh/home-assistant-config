@@ -24,6 +24,10 @@ script:
     alias: Scene - Movie Night
     mode: single
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: tv_sync
     - action: input_boolean.turn_on
       target:
         entity_id:
@@ -66,6 +70,11 @@ script:
     alias: Scene - Dinner
     mode: single
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: aura_effect
+        aura_effect: "Sunset"
     - action: input_boolean.turn_on
       target:
         entity_id: input_boolean.scene_hold
@@ -121,6 +130,10 @@ script:
     alias: Scene - Cleaning
     mode: single
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: off
     - action: input_boolean.turn_on
       target:
         entity_id: input_boolean.scene_hold
@@ -172,6 +185,10 @@ script:
       white, and lets the automatic lighting take over again.
     mode: single
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: tv_sync
     - if:
       - condition: or
         conditions:
@@ -215,6 +232,10 @@ script:
         description: true when run by hand, so an all-clear message is sent too
         default: false
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: off
     - variables:
         items: "{% set ns = namespace(l=[]) %} {% if is_state('binary_sensor.front_door_contact',\
           \ 'on') %}{% set ns.l = ns.l + ['the front door is open'] %}{% endif %}\

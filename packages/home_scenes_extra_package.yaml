@@ -137,6 +137,12 @@ script:
     description: Ends Sleep Mode, wakes the lights, thermostat back to schedule, speaks
       the weather brief. No hold.
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: aura_effect
+        aura_effect: "Sunrise"
+        respect_sleep: true
     - action: input_boolean.turn_off
       target:
         entity_id: input_boolean.home_auto_sleep_mode
@@ -191,6 +197,10 @@ script:
   scene_wind_down:
     alias: Scene - Wind Down (bedtime prep)
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: off
     - action: script.scene_apply
       data:
         settings:
@@ -278,6 +288,10 @@ script:
     description: Runs the leaving checklist, then turns everything off, arms the alarm
       Away and sets the ecobee to Away.
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: off
     - action: script.scene_leaving_checklist
       data:
         manual: false
@@ -307,6 +321,11 @@ script:
   scene_relax:
     alias: Scene - Relax
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: effect
+        effect: "Warm mood blobs"
     - action: script.scene_apply
       data:
         settings:
@@ -343,6 +362,10 @@ script:
   scene_reading:
     alias: Scene - Reading
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: off
     - action: script.scene_apply
       data:
         settings:
@@ -375,6 +398,11 @@ script:
   scene_focus:
     alias: Scene - Focus / Work
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: aura_effect
+        aura_effect: "Calm"
     - action: script.scene_apply
       data:
         settings:
@@ -412,6 +440,11 @@ script:
   scene_date_night:
     alias: Scene - Date Night
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: effect
+        effect: "Warm mood blobs"
     - action: script.scene_apply
       data:
         settings:
@@ -452,6 +485,10 @@ script:
     description: TV and Shield on, living room dimmed but bright enough to see the
       room.
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: tv_sync
     - action: script.scene_apply
       data:
         settings:
@@ -491,6 +528,11 @@ script:
       the time is up or you press Release.
     mode: restart
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: music
+        effect: "Music: stereo for LED strip (MULTI COLOR)"
     - action: input_boolean.turn_off
       target:
         entity_id: input_boolean.scene_effect_active
@@ -627,6 +669,10 @@ script:
   scene_guests:
     alias: Scene - Guests Are Here
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: tv_sync
     - action: input_boolean.turn_on
       target:
         entity_id: input_boolean.home_guest_mode
@@ -672,6 +718,10 @@ script:
     alias: Scene - Start Vacation
     description: Vacation Mode on, everything off, alarm armed Away, ecobee Away.
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: off
     - action: input_boolean.turn_on
       target:
         entity_id: input_boolean.home_vacation_mode
@@ -733,6 +783,10 @@ script:
     description: Alexas stay silent (alerts still reach phones) for the Quiet House
       time.
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: off
     - action: input_boolean.turn_on
       target:
         entity_id: input_boolean.scene_quiet
@@ -764,6 +818,10 @@ script:
   scene_nap:
     alias: Scene - Nap
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: off
     - action: script.scene_apply
       data:
         settings:
@@ -798,6 +856,10 @@ script:
   scene_bedroom_movie:
     alias: Scene - Bedroom Movie
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: off
     - action: input_boolean.turn_on
       target:
         entity_id: input_boolean.home_auto_bedroom_movie
@@ -848,6 +910,10 @@ script:
     description: Every indoor light off. The TV and everything else are left alone.
       No hold.
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: off
     - action: script.scene_apply
       data:
         hold: false
@@ -865,6 +931,11 @@ script:
   scene_outdoor_party:
     alias: Scene - Backyard Evening
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: music
+        effect: "Music: pulse waves for LED strip (MULTI COLOR)"
     - action: script.scene_apply
       data:
         settings:
@@ -916,6 +987,12 @@ script:
     description: Warm kitchen and soft living room, hallway, and clock light for morning
       coffee.
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: aura_effect
+        aura_effect: "Sunrise"
+        respect_sleep: true
     - action: script.scene_apply
       data:
         settings:
@@ -950,6 +1027,11 @@ script:
     alias: 'Mode: Dinner Party'
     description: Warm dining, kitchen accent, living room, hallway, and pendulum clock.
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: music
+        effect: "Music: stereo for LED strip (MULTI COLOR SLOW)"
     - action: script.scene_apply
       data:
         settings:
@@ -987,6 +1069,11 @@ script:
     description: Dims room ceiling/kitchen lights so the aquarium and clock stand
       out.
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: effect
+        effect: "Sea waves"
     - action: script.scene_apply
       data:
         settings:
@@ -1023,6 +1110,11 @@ script:
     description: Warm amber living room, hallway, and clock glow for rainy/stormy
       evenings.
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: effect
+        effect: "Sea waves"
     - action: script.scene_apply
       data:
         settings:
@@ -1062,6 +1154,11 @@ script:
     description: Ultra-dim warm path lighting for living room, hallway, and pendulum
       clock.
     sequence:
+    - action: script.hyperhdr_mode_apply
+      continue_on_error: true
+      data:
+        mode: effect
+        effect: "Candle"
     - action: script.scene_apply
       data:
         settings:

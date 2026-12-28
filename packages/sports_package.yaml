@@ -2,7 +2,9 @@
 #  SPORTS PACKAGE  -  /config/packages/sports.yaml
 #  TeamTracker (vasqued2/ha-teamtracker) -> central notify + floor lamps
 #  Events: game start, halftime, final.  NO score alerts, NO score flashes.
-#  Lights: light.living_room_lights only (3 Hue floor lamps), ignores TV.
+#  Lights: floor lamps + Aura segments; game start enables HyperHDR
+#  TV sync + Aura zones, win = HyperHDR Rainbow swirl celebrate then
+#  back to TV sync. Sleep window: no light celebration 00:30-10:00.
 # =====================================================================
 #  Needs in configuration.yaml:
 #    homeassistant:
@@ -70,6 +72,13 @@ script:
           scene_id: sports_lamp_restore
           snapshot_entities:
             - light.living_room_lights
+      - action: light.turn_on
+        continue_on_error: true
+        target:
+          entity_id: [light.aura_left, light.aura_middle, light.aura_right]
+        data:
+          rgb_color: "{{ rgb1 }}"
+          brightness: 255
       - choose:
           - conditions: "{{ celebrate }}"
             sequence:
@@ -105,6 +114,23 @@ script:
         target:
           entity_id: scene.sports_lamp_restore
 
+  sports_hyperhdr_celebrate:
+    alias: "Sports: HyperHDR win celebrate, then TV sync"
+    mode: restart
+    sequence:
+      - action: script.hyperhdr_mode_apply
+        continue_on_error: true
+        data:
+          mode: effect
+          effect: "Rainbow swirl"
+          respect_sleep: true
+      - delay: "00:00:30"
+      - action: script.hyperhdr_mode_apply
+        continue_on_error: true
+        data:
+          mode: tv_sync
+          respect_sleep: true
+
 automation:
   # ---------------------------- GAME START ----------------------------
   - id: sports_game_start
@@ -123,6 +149,18 @@ automation:
         from: "PRE"
         to: "IN"
     action:
+      - action: input_boolean.turn_on
+        continue_on_error: true
+        target:
+          entity_id:
+            - input_boolean.hyperhdr_aura_left_enabled
+            - input_boolean.hyperhdr_aura_middle_enabled
+            - input_boolean.hyperhdr_aura_right_enabled
+      - action: script.hyperhdr_mode_apply
+        continue_on_error: true
+        data:
+          mode: tv_sync
+          respect_sleep: true
       - action: script.sports_lamp_color
         data:
           team: "{{ trigger.entity_id }}"
@@ -164,6 +202,11 @@ automation:
           {{ now_ht and not was_ht }}
           {% endif %}
     action:
+      - action: script.hyperhdr_mode_apply
+        continue_on_error: true
+        data:
+          mode: tv_sync
+          respect_sleep: true
       - action: script.sports_lamp_color
         data:
           team: "{{ trigger.entity_id }}"
@@ -204,3 +247,7 @@ automation:
             data:
               team: "{{ trigger.entity_id }}"
               celebrate: true
+          - action: script.turn_on
+            continue_on_error: true
+            target:
+              entity_id: script.sports_hyperhdr_celebrate

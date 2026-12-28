@@ -1055,3 +1055,56 @@ automation:
                   entity_id: input_text.central_notify_last_status
                 data:
                   value: "quiet hours active: routine Alexa speech suppressed"
+
+  - id: central_notify_hyperhdr_wedge
+    alias: "Central Notify - HyperHDR/Aura driver unavailable"
+    description: >-
+      HyperHDR entity unavailable 5 min while TV sync on = likely driver
+      wedge (408 timeouts). Warning via central notify; quiet hours
+      00:30-10:00 suppress Alexa/phone per central routing (warning may
+      still phone per existing policy, never Alexa in sleep window).
+      6h cooldown via single mode + delay.
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: light.living_room_livingroom_hyper
+        to: "unavailable"
+        for: "00:05:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.hyperhdr_tv_sync
+        state: "on"
+    actions:
+      - action: script.central_notify
+        continue_on_error: true
+        data:
+          title: "HyperHDR TV sync down"
+          message: "livingroom_hyper unavailable 5 minutes while TV sync is on - driver may be wedged. Restart HyperHDR on the worker node if lights stopped responding."
+          category: system
+          severity: warning
+      - delay: "06:00:00"
+
+  - id: central_notify_hyperhdr_mode_change
+    alias: "Central Notify - HyperHDR/Aura mode change (info)"
+    description: >-
+      Info-only mode change log via central notify. Central quiet hours
+      suppress phone/Alexa 00:30-10:00 for info severity.
+    mode: queued
+    max: 5
+    triggers:
+      - trigger: state
+        entity_id:
+          - input_boolean.hyperhdr_tv_sync
+          - input_boolean.aura_music_mode
+        to: "on"
+    actions:
+      - action: script.central_notify
+        continue_on_error: true
+        data:
+          title: "Aura/HyperHDR mode"
+          message: >-
+            {{ 'TV sync on (music mode off)' if trigger.entity_id ==
+            'input_boolean.hyperhdr_tv_sync' else
+            'Aura music mode on (TV sync off; mic enable not wired yet)' }}
+          category: system
+          severity: info

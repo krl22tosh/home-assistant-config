@@ -446,6 +446,97 @@ script:
           entity_id: light.aura_lights
           enabled: "{{ is_state('input_boolean.aura_music_mode', 'on') }}"
 
+  hyperhdr_mode_apply:
+    alias: "HyperHDR/Aura mode apply (TV sync / effect / music / Aura / off)"
+    description: >-
+      Single entry point scenes/sports/routines use. mode: tv_sync |
+      effect (HyperHDR effect, TV sync off) | music (Aura mic toggle +
+      optional HyperHDR music effect; set_rhythm enable does not stick
+      yet, toggle/interlock only) | aura_effect (Aura built-in effect)
+      | off. Interlocks intact. respect_sleep=true skips non-off modes
+      00:30-10:00 (no Alexa/bedroom impact; Aura is living room).
+    mode: restart
+    fields:
+      mode: {default: tv_sync}
+      effect: {default: ""}
+      aura_effect: {default: ""}
+      respect_sleep: {default: false}
+    sequence:
+      - variables:
+          sleep_window: "{{ now().hour < 10 and (now().hour > 0 or now().minute >= 30) }}"
+      - if:
+          - condition: template
+            value_template: "{{ respect_sleep and sleep_window and mode != 'off' }}"
+        then:
+          - stop: "sleep window 00:30-10:00, non-off mode skipped"
+      - choose:
+          - conditions: ["{{ mode == 'tv_sync' }}"]
+            sequence:
+              - action: input_boolean.turn_off
+                target: {entity_id: input_boolean.aura_music_mode}
+              - action: input_boolean.turn_on
+                target: {entity_id: input_boolean.hyperhdr_tv_sync}
+              - action: light.turn_on
+                continue_on_error: true
+                target: {entity_id: light.living_room_livingroom_hyper}
+          - conditions: ["{{ mode == 'effect' }}"]
+            sequence:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id:
+                    - input_boolean.aura_music_mode
+                    - input_boolean.hyperhdr_tv_sync
+              - action: light.turn_on
+                continue_on_error: true
+                target: {entity_id: light.living_room_livingroom_hyper}
+                data:
+                  effect: "{{ effect | default('Rainbow swirl') }}"
+          - conditions: ["{{ mode == 'music' }}"]
+            sequence:
+              # Music on -> TV sync off via interlock automation.
+              # NOTE: aidot_pixels.set_rhythm enable does not stick yet;
+              # this wires toggle/interlock (+ HyperHDR music effect).
+              - action: input_boolean.turn_on
+                target: {entity_id: input_boolean.aura_music_mode}
+              - if:
+                  - condition: template
+                    value_template: "{{ effect | default('') != '' }}"
+                then:
+                  - action: light.turn_on
+                    continue_on_error: true
+                    target: {entity_id: light.living_room_livingroom_hyper}
+                    data:
+                      effect: "{{ effect }}"
+          - conditions: ["{{ mode == 'aura_effect' }}"]
+            sequence:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id:
+                    - input_boolean.aura_music_mode
+                    - input_boolean.hyperhdr_tv_sync
+              - action: light.turn_off
+                continue_on_error: true
+                target: {entity_id: light.living_room_livingroom_hyper}
+              - action: light.turn_on
+                continue_on_error: true
+                target: {entity_id: light.aura_lights}
+                data:
+                  effect: "{{ aura_effect | default('Aurora') }}"
+          - conditions: ["{{ mode == 'off' }}"]
+            sequence:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id:
+                    - input_boolean.aura_music_mode
+                    - input_boolean.hyperhdr_tv_sync
+              - action: light.turn_off
+                continue_on_error: true
+                target:
+                  entity_id:
+                    - light.living_room_livingroom_hyper
+                    - light.aura_lights
+
+
 automation:
   - id: hyperhdr_zone_disabled_turn_off
     alias: "HyperHDR zone disabled: turn light off"
