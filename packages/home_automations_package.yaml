@@ -280,6 +280,10 @@ script:
     description: "Lights (not outdoor), bedroom fan, Shield and TV off."
     mode: single
     sequence:
+      - action: script.hyperhdr_mode_apply
+        continue_on_error: true
+        data:
+          mode: off
       - action: input_boolean.turn_off
         continue_on_error: true
         target:
@@ -355,6 +359,11 @@ script:
     description: "Turns on the Shield and the Samsung TV, then selects the Shield input."
     mode: single
     sequence:
+      - action: script.hyperhdr_mode_apply
+        continue_on_error: true
+        data:
+          mode: tv_sync
+          respect_sleep: true
       - action: media_player.turn_on
         continue_on_error: true
         target:
@@ -377,6 +386,10 @@ script:
     alias: TV - Power Off
     mode: single
     sequence:
+      - action: script.hyperhdr_mode_apply
+        continue_on_error: true
+        data:
+          mode: off
       - if:
           - condition: template
             value_template: "{{ states('input_text.tv_adb_entity') not in ['', 'unknown', 'unavailable', 'none'] }}"
