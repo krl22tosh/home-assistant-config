@@ -9,6 +9,22 @@
 # Inline paint blocked HyperHDR's POST ~0.8s and wedged its HA driver (408).
 aidot_pixels:
 
+# 20 individual bulbs (Karl approved 2026-12-27, fallback to 3 segments if
+# lag/timeouts): aura_bulb_01..20 = positions 0..19, original orientation
+# (bulb_01 viewer-facing-TV left = position 0, bulb_20 right = position 19).
+# Same async paint script + 75ms canvas debounce: 20 set_rgb calls coalesce
+# into one colorSync canvas message. Gated by single
+# input_boolean.hyperhdr_aura_enabled plus the segment toggle for its third
+# (fallback control). HyperHDR 25-zone layout after merge/deploy:
+# porch h0-.08, floor_lamp_left .08-.18, aura_bulb_01..20 .18-.82
+# (each .032 wide, v.15-.85), floor_lamp_right .82-.92, backdoor .92-1,
+# entrance top-center h.25-.75 v0-.15.
+input_boolean:
+  hyperhdr_aura_enabled:
+    name: "HyperHDR Aura (all bulbs)"
+    icon: mdi:television-ambient-light
+    initial: true
+
 template:
   - light:
       - name: "Aura Left"
@@ -111,11 +127,732 @@ template:
                 g: "{{ g }}"
                 b: "{{ b }}"
 
+      - name: "Aura Bulb 01"
+        unique_id: aura_bulb_01
+        default_entity_id: light.aura_bulb_01
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_left_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "0"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_left_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "0"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 02"
+        unique_id: aura_bulb_02
+        default_entity_id: light.aura_bulb_02
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_left_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "1"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_left_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "1"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 03"
+        unique_id: aura_bulb_03
+        default_entity_id: light.aura_bulb_03
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_left_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "2"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_left_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "2"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 04"
+        unique_id: aura_bulb_04
+        default_entity_id: light.aura_bulb_04
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_left_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "3"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_left_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "3"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 05"
+        unique_id: aura_bulb_05
+        default_entity_id: light.aura_bulb_05
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_left_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "4"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_left_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "4"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 06"
+        unique_id: aura_bulb_06
+        default_entity_id: light.aura_bulb_06
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_left_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "5"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_left_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "5"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 07"
+        unique_id: aura_bulb_07
+        default_entity_id: light.aura_bulb_07
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_left_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "6"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_left_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "6"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 08"
+        unique_id: aura_bulb_08
+        default_entity_id: light.aura_bulb_08
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_middle_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "7"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_middle_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "7"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 09"
+        unique_id: aura_bulb_09
+        default_entity_id: light.aura_bulb_09
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_middle_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "8"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_middle_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "8"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 10"
+        unique_id: aura_bulb_10
+        default_entity_id: light.aura_bulb_10
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_middle_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "9"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_middle_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "9"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 11"
+        unique_id: aura_bulb_11
+        default_entity_id: light.aura_bulb_11
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_middle_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "10"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_middle_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "10"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 12"
+        unique_id: aura_bulb_12
+        default_entity_id: light.aura_bulb_12
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_middle_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "11"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_middle_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "11"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 13"
+        unique_id: aura_bulb_13
+        default_entity_id: light.aura_bulb_13
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_middle_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "12"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_middle_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "12"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 14"
+        unique_id: aura_bulb_14
+        default_entity_id: light.aura_bulb_14
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_middle_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "13"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_middle_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "13"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 15"
+        unique_id: aura_bulb_15
+        default_entity_id: light.aura_bulb_15
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_right_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "14"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_right_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "14"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 16"
+        unique_id: aura_bulb_16
+        default_entity_id: light.aura_bulb_16
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_right_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "15"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_right_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "15"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 17"
+        unique_id: aura_bulb_17
+        default_entity_id: light.aura_bulb_17
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_right_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "16"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_right_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "16"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 18"
+        unique_id: aura_bulb_18
+        default_entity_id: light.aura_bulb_18
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_right_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "17"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_right_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "17"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 19"
+        unique_id: aura_bulb_19
+        default_entity_id: light.aura_bulb_19
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_right_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "18"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_right_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "18"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+      - name: "Aura Bulb 20"
+        unique_id: aura_bulb_20
+        default_entity_id: light.aura_bulb_20
+        availability: "{{ states('light.aura_lights') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_aura_enabled', 'on') and is_state('input_boolean.hyperhdr_aura_right_enabled', 'on') and is_state('light.aura_lights', 'on') }}"
+        level: "{{ state_attr('light.aura_lights', 'brightness') | int(255) }}"
+        rgb: "{{ (255, 255, 255) }}"
+        turn_on:
+          - delay: 0
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "19"
+                paint_off: true
+        set_level:
+          - delay: 0
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_enabled
+            state: "on"
+          - condition: state
+            entity_id: input_boolean.hyperhdr_aura_right_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.aura_segment_paint
+            data:
+              variables:
+                pixels: "19"
+                paint_off: false
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+
 script:
   aura_segment_paint:
     alias: "Aura Segment Paint (async)"
     mode: parallel
-    max: 10
+    max: 25
     sequence:
       - choose:
           - conditions: "{{ paint_off | default(false) }}"
