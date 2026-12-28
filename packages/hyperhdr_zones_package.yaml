@@ -43,14 +43,15 @@ input_boolean:
     name: "HyperHDR Entrance Ceiling"
     icon: mdi:television-ambient-light
 
+  # No initial: on either toggle (Karl 2026-12-27 manual-off bug):
+  # initial:true re-enabled TV sync on EVERY HA restart, overriding
+  # Karl turning it off and blocking Aura use. Restore prior state.
   hyperhdr_tv_sync:
     name: "HyperHDR TV Sync"
     icon: mdi:television-ambient-light
-    initial: true
   aura_music_mode:
     name: "Aura Music Mode (mic, not wired yet)"
     icon: mdi:microphone
-    initial: false
 
 input_datetime:
   hyperhdr_porch_last_apply:
@@ -639,12 +640,15 @@ automation:
         entity_id: input_boolean.hyperhdr_tv_sync
         to: "on"
         id: sync_on
-      - platform: homeassistant
-        event: start
-        id: reconcile
-      - platform: time_pattern
-        minutes: "/10"
-        id: reconcile
+      # No reconcile triggers (Karl 2026-12-27): the 10-min/HA-start
+      # reconcile re-sent sourceselect priority 128 while sync was off,
+      # fighting manual off. Priority 128 does not exist unless an
+      # effect is running, so HyperHDR fell back to autoselect and the
+      # Shield grabber (priority 100) became visible again anyway.
+      # FLATBUFSERVER is not a componentstate component in HyperHDR
+      # v22 (verified live), so the grabber cannot be paused that way;
+      # LEDDEVICE off (light.living_room_livingroom_hyper off) is the
+      # real output gate, and nothing here re-enables it.
     action:
       - choose:
           - conditions: ["{{ trigger.id == 'sync_on' }}"]
@@ -655,21 +659,24 @@ automation:
                   entity_id: input_boolean.aura_music_mode
               - action: rest_command.hyperhdr_flatbufserver_on
                 continue_on_error: true
+              - action: light.turn_on
+                continue_on_error: true
+                target:
+                  entity_id: light.living_room_livingroom_hyper
               # Clear HA color/effect priority so the grabber shows.
               - action: button.press
                 target:
                   entity_id: button.living_room_livingroom_hyper_clear_priority
                 continue_on_error: true
-          - conditions: ["{{ trigger.id == 'sync_off' or is_state('input_boolean.hyperhdr_tv_sync', 'off') }}"]
+          - conditions: ["{{ trigger.id == 'sync_off' }}"]
             sequence:
-              # Pause grabber first so it cannot re-add priority 100,
-              # then clear its stale frame; effects can now show.
+              # Select effect priority only. Do NOT clear priority 100:
+              # proven live 22:30, clearing makes the Shield grabber
+              # re-register 21ms later and HyperHDR switches the LED
+              # device back ON ("New source available"), overriding
+              # Karl's manual off. sourceselect alone leaves LED off.
               - action: rest_command.hyperhdr_flatbufserver_off
                 continue_on_error: true
-              - action: rest_command.hyperhdr_clear_grabber_priority
-                continue_on_error: true
-        # reconcile while sync is on: do nothing (never clear an effect
-        # Karl started, never fight the grabber).
 
   - id: aura_music_mode_interlock
     alias: "Aura music mode: interlock with TV sync (mic not wired yet)"
@@ -694,3 +701,23 @@ automation:
             target:
               entity_id: input_boolean.hyperhdr_tv_sync
       - action: script.aura_music_mode_apply
+
+  - id: hyperhdr_manual_off_respect
+    alias: "HyperHDR manual off: respect it (TV sync off)"
+    mode: single
+    trigger:
+      # 2 min guard: 408 driver timeouts flap the entity off for a few
+      # seconds and HyperHDR auto-reconnects; that must not kill sync
+      # mid-movie. A manual off stays off, so 2 min means Karl meant it.
+      - platform: state
+        entity_id: light.living_room_livingroom_hyper
+        to: "off"
+        for: "00:02:00"
+    condition:
+      - condition: state
+        entity_id: input_boolean.hyperhdr_tv_sync
+        state: "on"
+    action:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.hyperhdr_tv_sync
