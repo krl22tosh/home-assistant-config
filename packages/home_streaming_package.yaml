@@ -67,7 +67,7 @@ template:
       \  Nothing playing\n{% endif %}"
 - trigger:
   - platform: time_pattern
-    minutes: "/2"
+    minutes: "/5"
   - platform: homeassistant
     event: start
   action:
@@ -89,8 +89,9 @@ template:
         {% if resp is defined and resp.status | default(0) == 200 %}
           {% set vj = resp.content if resp.content is mapping else resp.content | from_json %}
           {% for ch in vj.Items | default([]) %}
-            {% set ns.channels = ns.channels + [{'number': ch.Number | default('—'),
+            {% set ns.channels = ns.channels + [{'number': ch.ChannelNumber | default(ch.Number | default('—')),
               'name': ch.Name | default('Unnamed channel'),
+              'id': ch.Id | default(''),
               'type': ch.ChannelType | default(ch.Type | default('Live TV'))}] %}
           {% endfor %}
         {% endif %}
@@ -147,7 +148,7 @@ rest_command:
       Authorization: MediaBrowser Token="{{ states('input_text.jellyfin_api_key')
         | trim }}"
       X-Emby-Token: '{{ states(''input_text.jellyfin_api_key'') | trim }}'
-    timeout: 20
+    timeout: 60
   directcast_tune:
     url: '{{ states(''input_text.jellyfin_server_url'') | trim | regex_replace(''/+$'',
       '''') }}/DirectCastTV/tune'

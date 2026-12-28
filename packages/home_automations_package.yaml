@@ -530,17 +530,35 @@ script:
           text:
     sequence:
       - variables:
+          # Samsung curated 2026-12-28: 38 keep channels renumbered 100-137
+          # (AccuWeather 100, Kitchen Nightmares 101, MeatEater 111,
+          # Hell's Kitchen 115, Pawn Stars 116, Dog Whisperer 125,
+          # Dinos 24/7 127, History 365 133). Item IDs below are fallback
+          # only; live lookup by number from sensor.jellyfin_channel_list
+          # wins, since Jellyfin item IDs change when channels are rebuilt.
           channels:
-            "9": {name: "South Park", id: "164b262a90c0ee4190465a9e1695d47a"}
-            "13": {name: "Star Wars", id: "41fb5d2964bc8bdb1ad90b239923cdcd"}
-            "15": {name: "Funny Movies", id: "b934e9698bc98ef38ca288ea3f70dbcd"}
-            "21": {name: "Prime Time Cartoons", id: "dac290bf9586f152d819fcc8ad4e4f11"}
-            "101": {name: "Weather", id: "92689bc7fea16714661f0399146a9183"}
-            "129": {name: "Dinos", id: "46af6e7f4293ddcaee83ee67c9ed0412"}
-            "138": {name: "News", id: "ee0ecd1788b17a8a3048ea8f85b3dd20"}
-            "141": {name: "Pawn Stars", id: "4475861bb4aff76f4e26a80c0e7d9e94"}
-          item_id: "{{ channels.get(channel | string, {}).get('id', '') }}"
-          ch_name: "{{ channels.get(channel | string, {}).get('name', 'channel ' ~ channel) }}"
+            "9": {name: "South Park", id: "f072eb6019d73f6d5776da3193250e3f"}
+            "13": {name: "Star Wars", id: "f002c208708d7da8f08f3e589a8f97ac"}
+            "15": {name: "Comedy Movies", id: "67329621ba4d82dd6688001c91a103d0"}
+            "21": {name: "Prime Animation", id: "346100e481425f3e1e92409a6174efb2"}
+            "100": {name: "AccuWeather NOW", id: "e9160859a5a4223e7747a86d65cf7fe0"}
+            "101": {name: "Kitchen Nightmares", id: "84d3aefe4f259b933b9dba5a1124e7bd"}
+            "111": {name: "MeatEater", id: "3b7ff4fe8045bd19d1d97a5c7d1d7b89"}
+            "115": {name: "Hell's Kitchen", id: "5f8c2760eb3dc5e865ca6b5337bf1766"}
+            "116": {name: "Pawn Stars", id: "4ef9275466520f477fc517a4dd9efd9b"}
+            "125": {name: "Dog Whisperer", id: "fd64b6f1b3dfe6e14ac0ccde3256bd07"}
+            "127": {name: "Dinos 24/7", id: "352a8fe0820c9017193e40800493644e"}
+            "133": {name: "History 365", id: "80d04eb0d9767015f0ea6b354301b8d6"}
+          live_match: >-
+            {{ (state_attr('sensor.jellyfin_channel_list', 'channels') or [])
+               | selectattr('number', 'eq', channel | string) | list | first
+               | default({}, true) }}
+          item_id: >-
+            {{ live_match.get('id') or
+               channels.get(channel | string, {}).get('id', '') }}
+          ch_name: >-
+            {{ live_match.get('name') or
+               channels.get(channel | string, {}).get('name', 'channel ' ~ channel) }}
       # Heads-up (does not stop the tune) if a live-TV server looks down
       - if:
           - condition: template
@@ -616,25 +634,25 @@ script:
           entity_id: media_player.hy300pro_3
 
   tv_channel_cartoons:
-    alias: TV - Prime Time Cartoons (21)
+    alias: TV - Prime Animation (21)
     sequence:
       - action: script.tv_tune_channel
         data:
           channel: "21"
 
   tv_channel_weather:
-    alias: TV - Weather (101)
+    alias: TV - AccuWeather (100)
     sequence:
       - action: script.tv_tune_channel
         data:
-          channel: "101"
+          channel: "100"
 
   tv_channel_news:
-    alias: TV - News (138)
+    alias: TV - History 365 (133)
     sequence:
       - action: script.tv_tune_channel
         data:
-          channel: "138"
+          channel: "133"
 
   tv_channel_south_park:
     alias: TV - South Park (9)
@@ -651,25 +669,53 @@ script:
           channel: "13"
 
   tv_channel_funny_movies:
-    alias: TV - Funny Movies (15)
+    alias: TV - Comedy Movies (15)
     sequence:
       - action: script.tv_tune_channel
         data:
           channel: "15"
 
   tv_channel_dinos:
-    alias: TV - Dinos (129)
+    alias: TV - Dinos 24/7 (127)
     sequence:
       - action: script.tv_tune_channel
         data:
-          channel: "129"
+          channel: "127"
 
   tv_channel_pawn_stars:
-    alias: TV - Pawn Stars (141)
+    alias: TV - Pawn Stars (116)
     sequence:
       - action: script.tv_tune_channel
         data:
-          channel: "141"
+          channel: "116"
+
+  tv_channel_kitchen_nightmares:
+    alias: TV - Kitchen Nightmares (101)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "101"
+
+  tv_channel_meateater:
+    alias: TV - MeatEater (111)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "111"
+
+  tv_channel_hells_kitchen:
+    alias: TV - Hell's Kitchen (115)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "115"
+
+  tv_channel_dog_whisperer:
+    alias: TV - Dog Whisperer (125)
+    sequence:
+      - action: script.tv_tune_channel
+        data:
+          channel: "125"
 
 # ---------------------------------------------------------------------
 # AUTOMATIONS

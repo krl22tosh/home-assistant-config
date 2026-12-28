@@ -778,7 +778,7 @@
                     },
                     {
                       "type": "custom:mushroom-template-card",
-                      "primary": "Weather (101)",
+                      "primary": "AccuWeather (100)",
                       "icon": "mdi:weather-partly-cloudy",
                       "icon_color": "purple",
                       "tap_action": {
@@ -791,7 +791,7 @@
                     },
                     {
                       "type": "custom:mushroom-template-card",
-                      "primary": "News (138)",
+                      "primary": "History 365 (133)",
                       "icon": "mdi:newspaper",
                       "icon_color": "purple",
                       "tap_action": {
@@ -843,7 +843,7 @@
                     },
                     {
                       "type": "custom:mushroom-template-card",
-                      "primary": "Dinos (129)",
+                      "primary": "Dinos 24/7 (127)",
                       "icon": "mdi:dinosaur",
                       "icon_color": "purple",
                       "tap_action": {
@@ -856,7 +856,7 @@
                     },
                     {
                       "type": "custom:mushroom-template-card",
-                      "primary": "Pawn Stars (141)",
+                      "primary": "Pawn Stars (116)",
                       "icon": "mdi:gold",
                       "icon_color": "purple",
                       "tap_action": {
