@@ -8,6 +8,11 @@
 # transition ignored by Tuya (supported_features 0, state jumps instantly),
 # so set_rgb/set_level throttle to 1 apply per 1.5s via scripts below
 # (black/off immediate). Aura + floor lamps stay responsive.
+# Hue floor lamps not smooth (Karl 2026-12-27): supported_features 44
+# (transition bit set), but forwarding sent no transition and updates land
+# ~0.4-0.5/s per lamp, so colors snap. Floor-lamp set_rgb/set_level now
+# pass transition 0.8s (black/brightness-0 stays immediate); Hue fades
+# physically while HA state reports the target. Aura/Tuya unchanged.
 # Async forwarding (2026-12-27, same as Aura #38): every wrapper action
 # fires script.turn_on and returns immediately so HyperHDR's HA-driver
 # POST never waits on a bulb ack (408 timeouts disable the LED device).
@@ -172,6 +177,7 @@ template:
               variables:
                 target: light.floor_lamp_2_power
                 mode: level
+                transition: 0.8
                 brightness: "{{ brightness }}"
         set_rgb:
           - condition: state
@@ -184,6 +190,7 @@ template:
               variables:
                 target: light.floor_lamp_2_power
                 mode: rgb
+                transition: 0.8
                 r: "{{ r }}"
                 g: "{{ g }}"
                 b: "{{ b }}"
@@ -224,6 +231,7 @@ template:
               variables:
                 target: light.floor_lamp_1_power
                 mode: level
+                transition: 0.8
                 brightness: "{{ brightness }}"
         set_rgb:
           - condition: state
@@ -236,6 +244,7 @@ template:
               variables:
                 target: light.floor_lamp_1_power
                 mode: rgb
+                transition: 0.8
                 r: "{{ r }}"
                 g: "{{ g }}"
                 b: "{{ b }}"
@@ -364,6 +373,7 @@ script:
                   entity_id: "{{ target }}"
                 data:
                   brightness: "{{ brightness | int }}"
+                  transition: "{{ 0 if (brightness | int) == 0 else (transition | default(0) | float) }}"
           - conditions: ["{{ mode == 'rgb' }}"]
             sequence:
               - action: light.turn_on
@@ -371,6 +381,7 @@ script:
                   entity_id: "{{ target }}"
                 data:
                   rgb_color: ["{{ r | int }}", "{{ g | int }}", "{{ b | int }}"]
+                  transition: "{{ transition | default(0) | float }}"
         default:
           - action: light.turn_on
             target:
