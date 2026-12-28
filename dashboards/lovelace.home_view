@@ -149,7 +149,7 @@
                         "entity": "sensor.my_ecobee_temperature",
                         "icon": "mdi:thermometer",
                         "icon_color": "cyan",
-                        "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
                       }
                     }
                   ]
@@ -464,6 +464,41 @@
                   "entity": "fan.bedroom_diffuser_oil_diffuser_mist",
                   "name": "Diffuser (living room)",
                   "icon": "mdi:air-humidifier",
+                  "color": "cyan"
+                },
+                {
+                  "type": "tile",
+                  "entity": "select.diffuser_oil_diffuser_timer_mode",
+                  "name": "Diffuser Timer",
+                  "icon": "mdi:timer-outline",
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "select.diffuser_oil_diffuser_mood",
+                  "name": "Diffuser Mood",
+                  "icon": "mdi:palette",
+                  "color": "purple"
+                },
+                {
+                  "type": "tile",
+                  "entity": "light.bedroom_diffuser_bed_diffuser_light",
+                  "name": "Diffuser Light",
+                  "icon": "mdi:lightbulb",
+                  "color": "amber"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.oil_diffuser_diffuser_water_level",
+                  "name": "Diffuser Water Empty",
+                  "icon": "mdi:water-alert",
+                  "color": "blue"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.oil_diffuser_diffuser_time_left",
+                  "name": "Diffuser Time Left",
+                  "icon": "mdi:timer-sand",
                   "color": "cyan"
                 },
                 {
@@ -1360,7 +1395,7 @@
                   "entities": [
                     {
                       "entity": "sensor.my_ecobee_temperature",
-                      "name": "Indoor \u00b0F",
+                      "name": "Indoor °F",
                       "color": "#26c6da"
                     },
                     {
@@ -2165,7 +2200,7 @@
                         "entity": "sensor.my_ecobee_temperature",
                         "icon": "mdi:thermometer",
                         "icon_color": "cyan",
-                        "content": "{{ states('sensor.my_ecobee_temperature') }}\u00b0F"
+                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
                       }
                     }
                   ]
