@@ -1054,6 +1054,41 @@
                           "name": "Timer Remaining",
                           "icon": "mdi:timer-sand",
                           "color": "amber"
+                        },
+                        {
+                          "type": "tile",
+                          "entity": "select.diffuser_oil_diffuser_timer_mode",
+                          "name": "Diffuser Timer",
+                          "icon": "mdi:timer-outline",
+                          "color": "amber"
+                        },
+                        {
+                          "type": "tile",
+                          "entity": "select.diffuser_oil_diffuser_mood",
+                          "name": "Diffuser Mood",
+                          "icon": "mdi:palette",
+                          "color": "purple"
+                        },
+                        {
+                          "type": "tile",
+                          "entity": "light.bedroom_diffuser_bed_diffuser_light",
+                          "name": "Diffuser Light",
+                          "icon": "mdi:lightbulb",
+                          "color": "amber"
+                        },
+                        {
+                          "type": "tile",
+                          "entity": "binary_sensor.oil_diffuser_diffuser_water_level",
+                          "name": "Diffuser Water Empty",
+                          "icon": "mdi:water-alert",
+                          "color": "blue"
+                        },
+                        {
+                          "type": "tile",
+                          "entity": "sensor.oil_diffuser_diffuser_time_left",
+                          "name": "Diffuser Time Left",
+                          "icon": "mdi:timer-sand",
+                          "color": "cyan"
                         }
                       ]
                     },
