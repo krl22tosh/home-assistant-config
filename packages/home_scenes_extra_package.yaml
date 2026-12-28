@@ -179,12 +179,12 @@ script:
             - 220
             - 160
           switch.heartlight: 'on'
-    - action: climate.set_preset_mode
+    - action: select.select_option
       continue_on_error: true
       target:
-        entity_id: climate.my_ecobee
+        entity_id: select.my_ecobee_current_mode
       data:
-        preset_mode: home
+        option: home
     - action: script.turn_on
       target:
         entity_id: script.weather_morning_brief
@@ -256,12 +256,12 @@ script:
         target:
           entity_id: alarm_control_panel.home_base
         continue_on_error: true
-    - action: climate.set_preset_mode
+    - action: select.select_option
       continue_on_error: true
       target:
-        entity_id: climate.my_ecobee
+        entity_id: select.my_ecobee_current_mode
       data:
-        preset_mode: home
+        option: home
     - action: script.scene_apply
       data:
         hold: false
@@ -305,12 +305,12 @@ script:
         target:
           entity_id: alarm_control_panel.home_base
         continue_on_error: true
-    - action: climate.set_preset_mode
+    - action: select.select_option
       continue_on_error: true
       target:
-        entity_id: climate.my_ecobee
+        entity_id: select.my_ecobee_current_mode
       data:
-        preset_mode: away
+        option: away
     - action: script.scene_apply
       data:
         hold: false
@@ -738,12 +738,12 @@ script:
         target:
           entity_id: alarm_control_panel.home_base
         continue_on_error: true
-    - action: climate.set_preset_mode
+    - action: select.select_option
       continue_on_error: true
       target:
-        entity_id: climate.my_ecobee
+        entity_id: select.my_ecobee_current_mode
       data:
-        preset_mode: away
+        option: away
     - action: script.central_notify
       data:
         title: Vacation mode on

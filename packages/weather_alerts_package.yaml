@@ -727,7 +727,7 @@ automation:
         state: "on"
       - condition: template
         value_template: >-
-          {% set inside = states('sensor.my_ecobee_temperature') | float(0) %}
+          {% set inside = states('sensor.my_ecobee_current_temperature') | float(0) %}
           {% set outside = state_attr('weather.kccr', 'temperature') | float(999) %}
           {{ inside >= states('input_number.home_auto_fan_on_temp') | float(76) - 2
              and outside <= inside - 5
@@ -738,7 +738,7 @@ automation:
           title: "Open some windows?"
           message: >-
             It is {{ state_attr('weather.kccr', 'temperature') | round(0) | int(0) }} degrees outside and
-            {{ states('sensor.my_ecobee_temperature') | float(0) | round(0) | int(0) }} inside.
+            {{ states('sensor.my_ecobee_current_temperature') | float(0) | round(0) | int(0) }} inside.
             Opening windows would cool the house.
           category: weather
           severity: info

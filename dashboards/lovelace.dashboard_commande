@@ -53,7 +53,7 @@
                       "conditions": [
                         {
                           "condition": "state",
-                          "entity": "sensor.my_ecobee_temperature",
+                          "entity": "sensor.my_ecobee_current_temperature",
                           "state_not": [
                             "unavailable",
                             "unknown"
@@ -62,10 +62,10 @@
                       ],
                       "chip": {
                         "type": "template",
-                        "entity": "sensor.my_ecobee_temperature",
+                        "entity": "sensor.my_ecobee_current_temperature",
                         "icon": "mdi:thermometer",
                         "icon_color": "cyan",
-                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                        "content": "{{ states('sensor.my_ecobee_current_temperature') }}°F"
                       }
                     }
                   ]
@@ -566,7 +566,7 @@
                   "name": "Home Climate & TV Activity (24h)",
                   "entities": [
                     {
-                      "entity": "sensor.my_ecobee_temperature",
+                      "entity": "sensor.my_ecobee_current_temperature",
                       "name": "Indoor °F",
                       "color": "#26c6da"
                     },
