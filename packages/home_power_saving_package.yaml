@@ -112,23 +112,23 @@ automation:
             entity_id: input_boolean.power_save_block_hvac
             state: "on"
           - condition: template
-            value_template: "{{ states('climate.my_ecobee') not in ['off', 'unavailable', 'unknown'] }}"
+            value_template: "{{ states('climate.my_ecobee_2') not in ['off', 'unavailable', 'unknown'] }}"
         then:
           - action: input_text.set_value
             target:
               entity_id: input_text.power_save_prev_hvac
             data:
-              value: "{{ states('climate.my_ecobee') }}"
+              value: "{{ states('climate.my_ecobee_2') }}"
           - action: climate.set_hvac_mode
             continue_on_error: true
             target:
-              entity_id: climate.my_ecobee
+              entity_id: climate.my_ecobee_2
             data:
               hvac_mode: "off"
           - action: climate.set_fan_mode
             continue_on_error: true
             target:
-              entity_id: climate.my_ecobee
+              entity_id: climate.my_ecobee_2
             data:
               fan_mode: auto
       - if:
@@ -205,12 +205,12 @@ automation:
           - condition: template
             value_template: >-
               {{ states('input_text.power_save_prev_hvac') not in ['', 'unknown', 'unavailable', 'off']
-                 and states('climate.my_ecobee') == 'off' }}
+                 and states('climate.my_ecobee_2') == 'off' }}
         then:
           - action: climate.set_hvac_mode
             continue_on_error: true
             target:
-              entity_id: climate.my_ecobee
+              entity_id: climate.my_ecobee_2
             data:
               hvac_mode: "{{ states('input_text.power_save_prev_hvac') }}"
       - action: script.central_notify
@@ -283,14 +283,14 @@ automation:
     alias: Power Saving - Keep The Thermostat Off
     triggers:
       - trigger: state
-        entity_id: climate.my_ecobee
+        entity_id: climate.my_ecobee_2
         not_to:
           - "off"
           - unavailable
           - unknown
       - trigger: state
         id: fan
-        entity_id: climate.my_ecobee
+        entity_id: climate.my_ecobee_2
         attribute: fan_mode
         to: "on"
       - trigger: homeassistant
@@ -306,12 +306,12 @@ automation:
       - delay: "00:00:20"
       - if:
           - condition: template
-            value_template: "{{ states('climate.my_ecobee') not in ['off', 'unavailable', 'unknown'] }}"
+            value_template: "{{ states('climate.my_ecobee_2') not in ['off', 'unavailable', 'unknown'] }}"
         then:
           - action: climate.set_hvac_mode
             continue_on_error: true
             target:
-              entity_id: climate.my_ecobee
+              entity_id: climate.my_ecobee_2
             data:
               hvac_mode: "off"
           - action: script.central_notify
@@ -323,12 +323,12 @@ automation:
               ai_rewrite: false
       - if:
           - condition: template
-            value_template: "{{ state_attr('climate.my_ecobee', 'fan_mode') == 'on' }}"
+            value_template: "{{ state_attr('climate.my_ecobee_2', 'fan_mode') == 'on' }}"
         then:
           - action: climate.set_fan_mode
             continue_on_error: true
             target:
-              entity_id: climate.my_ecobee
+              entity_id: climate.my_ecobee_2
             data:
               fan_mode: auto
 
@@ -498,7 +498,7 @@ automation:
     triggers:
       - trigger: template
         value_template: >-
-          {% set t = states('sensor.my_ecobee_temperature') | float(0) %}
+          {% set t = states('sensor.my_ecobee_current_temperature') | float(0) %}
           {{ t > 0 and (t < states('input_number.power_save_min_temp') | float(50)
                         or t > states('input_number.power_save_max_temp') | float(95)) }}
         for: "00:10:00"
@@ -518,7 +518,7 @@ automation:
         data:
           title: "Power saving: the house is getting extreme"
           message: >-
-            The bedroom sensor reads {{ states('sensor.my_ecobee_temperature') | float(0) | round(0) | int(0) }} degrees
+            The bedroom sensor reads {{ states('sensor.my_ecobee_current_temperature') | float(0) | round(0) | int(0) }} degrees
             and the thermostat is held off by Power Saving Mode. Turn Power Saving off if you want heating or cooling back.
           category: general
           severity: warning

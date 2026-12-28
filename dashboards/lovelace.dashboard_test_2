@@ -368,7 +368,7 @@
                   "name": "Indoor Temp",
                   "entities": [
                     {
-                      "entity": "climate.my_ecobee",
+                      "entity": "climate.my_ecobee_2",
                       "attribute": "current_temperature",
                       "name": "Ecobee"
                     }
@@ -690,7 +690,7 @@
                   "conditions": [
                     {
                       "condition": "state",
-                      "entity": "climate.my_ecobee",
+                      "entity": "climate.my_ecobee_2",
                       "state_not": [
                         "unavailable",
                         "unknown"
@@ -699,7 +699,7 @@
                   ],
                   "card": {
                     "type": "custom:mushroom-climate-card",
-                    "entity": "climate.my_ecobee",
+                    "entity": "climate.my_ecobee_2",
                     "name": "Thermostat",
                     "show_temperature_control": true,
                     "hvac_modes": [
@@ -716,7 +716,7 @@
                   "name": "24h Temp",
                   "entities": [
                     {
-                      "entity": "climate.my_ecobee",
+                      "entity": "climate.my_ecobee_2",
                       "attribute": "current_temperature",
                       "name": "Inside"
                     }

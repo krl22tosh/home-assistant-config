@@ -27,7 +27,7 @@
               "show_name": true,
               "show_state": true,
               "show_icon": true,
-              "entity": "sensor.my_ecobee_temperature",
+              "entity": "sensor.my_ecobee_current_temperature",
               "name": "eco temp",
               "show_entity_picture": false
             },
@@ -44,7 +44,7 @@
               "show_name": true,
               "show_state": true,
               "show_icon": true,
-              "entity": "sensor.my_ecobee_humidity",
+              "entity": "sensor.my_ecobee_current_humidity",
               "name": "eco humidity"
             },
             {
@@ -123,7 +123,7 @@
                       "conditions": [
                         {
                           "condition": "state",
-                          "entity": "sensor.my_ecobee_temperature",
+                          "entity": "sensor.my_ecobee_current_temperature",
                           "state_not": [
                             "unavailable",
                             "unknown"
@@ -132,10 +132,10 @@
                       ],
                       "chip": {
                         "type": "template",
-                        "entity": "sensor.my_ecobee_temperature",
+                        "entity": "sensor.my_ecobee_current_temperature",
                         "icon": "mdi:thermometer",
                         "icon_color": "cyan",
-                        "content": "{{ states('sensor.my_ecobee_temperature') }}°F"
+                        "content": "{{ states('sensor.my_ecobee_current_temperature') }}°F"
                       }
                     }
                   ]
@@ -692,7 +692,7 @@
                     },
                     {
                       "type": "custom:button-card",
-                      "entity": "climate.my_ecobee",
+                      "entity": "climate.my_ecobee_2",
                       "name": "hvac",
                       "icon": "mdi:thermometer-alert",
                       "aspect_ratio": "1/1",

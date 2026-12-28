@@ -22,7 +22,7 @@
             },
             {
               "type": "entity",
-              "entity": "sensor.my_ecobee_temperature",
+              "entity": "sensor.my_ecobee_current_temperature",
               "name": "Indoor",
               "show_name": true,
               "show_state": true,
@@ -30,7 +30,7 @@
             },
             {
               "type": "entity",
-              "entity": "sensor.my_ecobee_humidity",
+              "entity": "sensor.my_ecobee_current_humidity",
               "name": "Humidity",
               "show_name": true,
               "show_state": true,
@@ -155,7 +155,7 @@
                   "conditions": [
                     {
                       "condition": "state",
-                      "entity": "climate.my_ecobee",
+                      "entity": "climate.my_ecobee_2",
                       "state_not": [
                         "unavailable",
                         "unknown"
@@ -164,7 +164,7 @@
                   ],
                   "card": {
                     "type": "thermostat",
-                    "entity": "climate.my_ecobee",
+                    "entity": "climate.my_ecobee_2",
                     "name": "Home Thermostat"
                   }
                 },
@@ -540,7 +540,7 @@
                 {
                   "type": "markdown",
                   "title": "Home Status Summary",
-                  "content": "**Climate:** {{ states('sensor.my_ecobee_temperature') }}°F ({{ states('sensor.my_ecobee_humidity') }}% RH) · HVAC {{ states('climate.my_ecobee') | upper }}\n**Media:** Shield {{ states('media_player.shield') | upper }} · TV {{ states('media_player.55_crystal_uhd_4') | upper }}\n**Aquarium:** Glowrium {{ states('switch.glowrium') | upper }} · Fluval {{ states('switch.tank_schedule') | upper }}\n**Updated:** {{ now().strftime('%-I:%M %p') }}"
+                  "content": "**Climate:** {{ states('sensor.my_ecobee_current_temperature') }}°F ({{ states('sensor.my_ecobee_current_humidity') }}% RH) · HVAC {{ states('climate.my_ecobee_2') | upper }}\n**Media:** Shield {{ states('media_player.shield') | upper }} · TV {{ states('media_player.55_crystal_uhd_4') | upper }}\n**Aquarium:** Glowrium {{ states('switch.glowrium') | upper }} · Fluval {{ states('switch.tank_schedule') | upper }}\n**Updated:** {{ now().strftime('%-I:%M %p') }}"
                 }
               ]
             }

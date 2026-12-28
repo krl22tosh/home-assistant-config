@@ -16,7 +16,7 @@
 #     remote.shield_3          = Android TV Remote (launch apps)
 #     media_player.55_crystal_uhd_4 = Samsung via SmartThings (power, input)
 #   - The Shield is on the TV's hdmi1 input (change in script.tv_power_on)
-#   - sensor.my_ecobee_temperature is in your HA unit (F)
+#   - sensor.my_ecobee_current_temperature is in your HA unit (F)
 #
 # Helpers use "initial" so toggles reset to their defaults on restart.
 # Change the defaults here if you want different ones.
@@ -1126,7 +1126,7 @@ automation:
     alias: Home Auto - Bedroom Fan On When Warm And Occupied
     triggers:
       - trigger: numeric_state
-        entity_id: sensor.my_ecobee_temperature
+        entity_id: sensor.my_ecobee_current_temperature
         above: input_number.home_auto_fan_on_temp
       - trigger: state
         entity_id: binary_sensor.bedroom_occupied
@@ -1142,7 +1142,7 @@ automation:
         entity_id: binary_sensor.bedroom_occupied
         state: "on"
       - condition: numeric_state
-        entity_id: sensor.my_ecobee_temperature
+        entity_id: sensor.my_ecobee_current_temperature
         above: input_number.home_auto_fan_on_temp
     actions:
       - action: fan.turn_on
@@ -1155,7 +1155,7 @@ automation:
       - trigger: template
         id: cool
         value_template: >-
-          {{ states('sensor.my_ecobee_temperature') | float(999)
+          {{ states('sensor.my_ecobee_current_temperature') | float(999)
              < states('input_number.home_auto_fan_on_temp') | float(76) - 2 }}
       - trigger: state
         id: empty
@@ -1727,7 +1727,7 @@ automation:
           agent_id: conversation.llama3_2_3b
           text: >-
             Write a crisp 2-sentence morning home briefing for Karl and Tascha.
-            Weather: {{ states('weather.forecast_home') }}, Indoor: {{ states('sensor.my_ecobee_temperature') }}F.
+            Weather: {{ states('weather.forecast_home') }}, Indoor: {{ states('sensor.my_ecobee_current_temperature') }}F.
             Raven fed: {{ states('sensor.raven_most_recent_food') }}, walked: {{ states('sensor.raven_most_recent_walk') }}.
             Stormi fed: {{ states('sensor.stormy_most_recent_food') }}.
             Low batteries: {{ states('sensor.maintenance_low_batteries') }}.
@@ -1740,6 +1740,6 @@ automation:
           message: >-
             {{ ai_brief.response.speech.plain.speech
                if ai_brief is defined and ai_brief.response is defined
-               else 'Good morning! Indoor ' ~ states('sensor.my_ecobee_temperature') ~ 'F, weather ' ~ states('weather.forecast_home') ~ '.' }}
+               else 'Good morning! Indoor ' ~ states('sensor.my_ecobee_current_temperature') ~ 'F, weather ' ~ states('weather.forecast_home') ~ '.' }}
           category: general
           severity: normal

@@ -177,7 +177,7 @@
                   "name": "Indoor Temperature (24h)",
                   "entities": [
                     {
-                      "entity": "sensor.my_ecobee_temperature",
+                      "entity": "sensor.my_ecobee_current_temperature",
                       "name": "Bedroom (Ecobee)"
                     },
                     {
@@ -220,7 +220,7 @@
                   "name": "Indoor Humidity (24h)",
                   "entities": [
                     {
-                      "entity": "sensor.my_ecobee_humidity",
+                      "entity": "sensor.my_ecobee_current_humidity",
                       "name": "Humidity %",
                       "color": "#26c6da"
                     }
