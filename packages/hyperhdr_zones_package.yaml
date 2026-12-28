@@ -670,12 +670,12 @@ automation:
                 continue_on_error: true
           - conditions: ["{{ trigger.id == 'sync_off' }}"]
             sequence:
-              # Clear the grabber's stale frame so an effect can show.
-              # Do NOT sourceselect a nonexistent priority and do NOT
-              # touch the LED device: if Karl turned HyperHDR off
-              # manually it stays off until he explicitly turns TV
-              # sync / an effect / a scene back on.
-              - action: rest_command.hyperhdr_clear_grabber_priority
+              # Select effect priority only. Do NOT clear priority 100:
+              # proven live 22:30, clearing makes the Shield grabber
+              # re-register 21ms later and HyperHDR switches the LED
+              # device back ON ("New source available"), overriding
+              # Karl's manual off. sourceselect alone leaves LED off.
+              - action: rest_command.hyperhdr_flatbufserver_off
                 continue_on_error: true
 
   - id: aura_music_mode_interlock
