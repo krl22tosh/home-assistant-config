@@ -1,0 +1,50 @@
+# Per-view MUTHUR visual themes
+
+muthur_main:
+  primary-color: '#00ffb3'
+  accent-color: '#00ffb3'
+  lovelace-background: radial-gradient(circle at 15% 10%, rgba(0,255,170,.18), transparent 30%), radial-gradient(circle at 85% 85%, rgba(0,130,255,.16),
+    transparent 38%), linear-gradient(145deg,#030706,#071713 48%,#010202)
+  card-mod-theme: muthur_main
+muthur_climate:
+  primary-color: '#ff9f43'
+  accent-color: '#ff9f43'
+  lovelace-background: radial-gradient(circle at 75% 10%, rgba(255,159,67,.20), transparent 32%), radial-gradient(circle at 15% 85%, rgba(255,60,80,.13),
+    transparent 38%), linear-gradient(145deg,#100805,#1b1009 50%,#020202)
+  card-mod-theme: muthur_climate
+muthur_security:
+  primary-color: '#ffb000'
+  accent-color: '#ffb000'
+  lovelace-background: radial-gradient(circle at 50% 5%, rgba(255,176,0,.20), transparent 28%), radial-gradient(circle at 10% 90%, rgba(255,40,40,.12),
+    transparent 38%), linear-gradient(145deg,#0c0902,#171207 52%,#020202)
+  card-mod-theme: muthur_security
+muthur_bio-asset_raven:
+  primary-color: '#39ff7a'
+  accent-color: '#39ff7a'
+  lovelace-background: radial-gradient(circle at 20% 15%, rgba(57,255,122,.18), transparent 32%), radial-gradient(circle at 80% 80%, rgba(0,180,255,.12),
+    transparent 40%), linear-gradient(145deg,#020b06,#07180e 52%,#010202)
+  card-mod-theme: muthur_bio-asset_raven
+muthur_server_weyland-yutani_server_matrix:
+  primary-color: '#55aaff'
+  accent-color: '#55aaff'
+  lovelace-background: radial-gradient(circle at 20% 10%, rgba(85,170,255,.20), transparent 32%), radial-gradient(circle at 85% 75%, rgba(140,80,255,.15),
+    transparent 40%), linear-gradient(145deg,#030711,#091325 50%,#010204)
+  card-mod-theme: muthur_server_weyland-yutani_server_matrix
+muthur_system_telemetry:
+  primary-color: '#36d9ff'
+  accent-color: '#36d9ff'
+  lovelace-background: radial-gradient(circle at 70% 10%, rgba(54,217,255,.20), transparent 30%), radial-gradient(circle at 15% 80%, rgba(0,255,170,.12),
+    transparent 38%), linear-gradient(145deg,#02070b,#07171d 50%,#010203)
+  card-mod-theme: muthur_system_telemetry
+muthur_server_scripts:
+  primary-color: '#b36cff'
+  accent-color: '#b36cff'
+  lovelace-background: radial-gradient(circle at 30% 10%, rgba(179,108,255,.20), transparent 32%), radial-gradient(circle at 80% 85%, rgba(255,90,170,.12),
+    transparent 40%), linear-gradient(145deg,#07030d,#13091b 50%,#010104)
+  card-mod-theme: muthur_server_scripts
+muthur_test:
+  primary-color: '#ff4d6d'
+  accent-color: '#ff4d6d'
+  lovelace-background: radial-gradient(circle at 50% 10%, rgba(255,77,109,.20), transparent 30%), radial-gradient(circle at 10% 85%, rgba(255,170,0,.12),
+    transparent 40%), linear-gradient(145deg,#0d0306,#19080d 50%,#020102)
+  card-mod-theme: muthur_test

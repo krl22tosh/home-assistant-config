@@ -1,0 +1,507 @@
+# =====================================================================
+# WEATHER & ALERTS DASHBOARD (separate from the presence dashboard)
+# Install: Settings > Dashboards > Add dashboard (name it "Weather")
+#          > open it > pencil > three dots > Raw configuration editor
+#          > paste this file.
+# Needs: weather_alerts_package.yaml, central_notification_system.yaml
+# Built-in cards only (no HACS). Needs HA 2024.8+ (sections view).
+#
+# Full NWS alert text comes from sensor.nws_alert_1..4 (REST sensors in
+# weather_alerts_package.yaml, refreshed every 5 minutes).
+# =====================================================================
+
+title: Weather & Alerts
+views:
+  # ===================================================================
+  # 1. WEATHER NOW
+  # ===================================================================
+  - title: Weather
+    path: weather
+    icon: mdi:weather-partly-cloudy
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Now and next
+            icon: mdi:weather-partly-cloudy
+          - type: weather-forecast
+            entity: weather.kccr
+            forecast_type: twice_daily
+            show_current: true
+            show_forecast: true
+          - type: weather-forecast
+            entity: weather.kccr
+            forecast_type: hourly
+            show_current: false
+            show_forecast: true
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Conditions
+            icon: mdi:thermometer
+          - type: tile
+            entity: sensor.weathersense_feels_like_temperature
+            name: Feels like
+          - type: tile
+            entity: sensor.my_ecobee_temperature
+            name: Bedroom temp
+            icon: mdi:bed
+          - type: tile
+            entity: sensor.living_room_lv_ble_proxy_living_room_temperature
+            name: Living room temp
+            icon: mdi:sofa
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: weather.kccr
+                type: attribute
+                attribute: humidity
+                name: Humidity
+                suffix: "%"
+                icon: mdi:water-percent
+              - entity: weather.kccr
+                type: attribute
+                attribute: wind_speed
+                name: Wind
+                suffix: mph
+                icon: mdi:weather-windy
+              - entity: weather.kccr
+                type: attribute
+                attribute: pressure
+                name: Pressure
+                suffix: inHg
+                icon: mdi:gauge
+              - entity: weather.kccr
+                type: attribute
+                attribute: visibility
+                name: Visibility
+                suffix: mi
+                icon: mdi:eye
+
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Temperatures (24 h)
+            icon: mdi:chart-line
+          - type: history-graph
+            hours_to_show: 24
+            entities:
+              - entity: sensor.weathersense_feels_like_temperature
+                name: Outside (feels like)
+              - entity: sensor.my_ecobee_temperature
+                name: Bedroom
+              - entity: sensor.living_room_lv_ble_proxy_living_room_temperature
+                name: Living room
+
+  # ===================================================================
+  # 2. ALERTS
+  # ===================================================================
+  - title: Alerts
+    path: alerts
+    icon: mdi:alert-octagon
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Active alerts
+            icon: mdi:alert-octagon
+          - type: markdown
+            title: NWS (latest check)
+            content: >-
+              {% set a = states('input_text.weather_active_alerts') %}
+              {% if a in ['No active alerts', 'No data yet'] %}
+              🟢 {{ a }}
+              {% else %}
+              🔴 {{ a }}
+              {% endif %}
+
+              Checked: {{ state_attr('input_datetime.weather_nws_last_ok', 'timestamp') | int(0) | timestamp_custom('%b %-d, %-I:%M %p') }}
+          - type: markdown
+            title: Latest earthquake alert
+            content: >-
+              {{ states('input_text.weather_last_quake') }}
+
+              Checked: {{ state_attr('input_datetime.weather_usgs_last_ok', 'timestamp') | int(0) | timestamp_custom('%b %-d, %-I:%M %p') }}
+          - type: markdown
+            title: GDACS disasters nearby
+            content: |-
+              {% set ev = states.geo_location | selectattr('attributes.source', 'eq', 'gdacs') | list %}
+              {% if ev | length == 0 %}
+              🟢 No active GDACS events in your area
+              {% else %}
+              {% for s in ev %}
+              - **{{ s.attributes.get('event_type', 'Event') }}** ({{ s.attributes.get('alert_level', '?') }}), {{ s.state }} {{ s.attributes.get('unit_of_measurement', '') }} away: {{ s.attributes.get('title', s.name) }}
+              {% endfor %}
+              {% endif %}
+          - type: map
+            geo_location_sources:
+              - gdacs
+            entities:
+              - zone.home
+            default_zoom: 5
+            hours_to_show: 0
+            aspect_ratio: "16:9"
+
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Alert details (full text)
+            icon: mdi:text-box-search
+          - type: conditional
+            conditions:
+              - condition: state
+                entity: sensor.nws_alert_count
+                state: "0"
+            card:
+              type: markdown
+              content: "🟢 No active NWS alerts for your location."
+          - type: conditional
+            conditions:
+              - condition: state_not
+                entity: sensor.nws_alert_1
+                state_not: "No alert"
+              - condition: state_not
+                entity: sensor.nws_alert_1
+                state_not: unavailable
+            card:
+              type: markdown
+              content: |-
+                {% set e = 'sensor.nws_alert_1' %}
+                ### {{ states(e) }}{% if state_attr(e, 'severity') %} ({{ state_attr(e, 'severity') }}){% endif %}
+
+                **{{ state_attr(e, 'headline') }}**
+
+                **Area:** {{ state_attr(e, 'areaDesc') }}
+                {% set until = state_attr(e, 'ends') or state_attr(e, 'expires') %}
+                {% if until %}
+                **Until:** {{ until | as_timestamp | timestamp_custom('%a %b %-d, %-I:%M %p') }}
+                {% endif %}
+
+                {{ state_attr(e, 'description') }}
+                {% if state_attr(e, 'instruction') %}
+
+                **What to do:** {{ state_attr(e, 'instruction') }}
+                {% endif %}
+                {% if state_attr(e, 'senderName') %}
+
+                *{{ state_attr(e, 'senderName') }}*
+                {% endif %}
+          - type: conditional
+            conditions:
+              - condition: state_not
+                entity: sensor.nws_alert_2
+                state_not: "No alert"
+              - condition: state_not
+                entity: sensor.nws_alert_2
+                state_not: unavailable
+            card:
+              type: markdown
+              content: |-
+                {% set e = 'sensor.nws_alert_2' %}
+                ### {{ states(e) }}{% if state_attr(e, 'severity') %} ({{ state_attr(e, 'severity') }}){% endif %}
+
+                **{{ state_attr(e, 'headline') }}**
+
+                **Area:** {{ state_attr(e, 'areaDesc') }}
+                {% set until = state_attr(e, 'ends') or state_attr(e, 'expires') %}
+                {% if until %}
+                **Until:** {{ until | as_timestamp | timestamp_custom('%a %b %-d, %-I:%M %p') }}
+                {% endif %}
+
+                {{ state_attr(e, 'description') }}
+                {% if state_attr(e, 'instruction') %}
+
+                **What to do:** {{ state_attr(e, 'instruction') }}
+                {% endif %}
+                {% if state_attr(e, 'senderName') %}
+
+                *{{ state_attr(e, 'senderName') }}*
+                {% endif %}
+          - type: conditional
+            conditions:
+              - condition: state_not
+                entity: sensor.nws_alert_3
+                state_not: "No alert"
+              - condition: state_not
+                entity: sensor.nws_alert_3
+                state_not: unavailable
+            card:
+              type: markdown
+              content: |-
+                {% set e = 'sensor.nws_alert_3' %}
+                ### {{ states(e) }}{% if state_attr(e, 'severity') %} ({{ state_attr(e, 'severity') }}){% endif %}
+
+                **{{ state_attr(e, 'headline') }}**
+
+                **Area:** {{ state_attr(e, 'areaDesc') }}
+                {% set until = state_attr(e, 'ends') or state_attr(e, 'expires') %}
+                {% if until %}
+                **Until:** {{ until | as_timestamp | timestamp_custom('%a %b %-d, %-I:%M %p') }}
+                {% endif %}
+
+                {{ state_attr(e, 'description') }}
+                {% if state_attr(e, 'instruction') %}
+
+                **What to do:** {{ state_attr(e, 'instruction') }}
+                {% endif %}
+                {% if state_attr(e, 'senderName') %}
+
+                *{{ state_attr(e, 'senderName') }}*
+                {% endif %}
+          - type: conditional
+            conditions:
+              - condition: state_not
+                entity: sensor.nws_alert_4
+                state_not: "No alert"
+              - condition: state_not
+                entity: sensor.nws_alert_4
+                state_not: unavailable
+            card:
+              type: markdown
+              content: |-
+                {% set e = 'sensor.nws_alert_4' %}
+                ### {{ states(e) }}{% if state_attr(e, 'severity') %} ({{ state_attr(e, 'severity') }}){% endif %}
+
+                **{{ state_attr(e, 'headline') }}**
+
+                **Area:** {{ state_attr(e, 'areaDesc') }}
+                {% set until = state_attr(e, 'ends') or state_attr(e, 'expires') %}
+                {% if until %}
+                **Until:** {{ until | as_timestamp | timestamp_custom('%a %b %-d, %-I:%M %p') }}
+                {% endif %}
+
+                {{ state_attr(e, 'description') }}
+                {% if state_attr(e, 'instruction') %}
+
+                **What to do:** {{ state_attr(e, 'instruction') }}
+                {% endif %}
+                {% if state_attr(e, 'senderName') %}
+
+                *{{ state_attr(e, 'senderName') }}*
+                {% endif %}
+          - type: conditional
+            conditions:
+              - condition: numeric_state
+                entity: sensor.nws_alert_count
+                above: 4
+            card:
+              type: markdown
+              content: "More than four alerts are active. The rest are in the notification history below."
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Last weather notification
+            icon: mdi:bell-alert
+          - type: conditional
+            conditions:
+              - condition: state
+                entity: input_text.central_notify_last_category
+                state: weather
+            card:
+              type: markdown
+              content: >-
+                **{{ states('input_text.central_notify_last_title') }}**
+                ({{ states('input_text.central_notify_last_severity') }})
+
+                {{ states('input_text.central_notify_last_message') }}
+          - type: conditional
+            conditions:
+              - condition: state_not
+                entity: input_text.central_notify_last_category
+                state_not: weather
+            card:
+              type: markdown
+              content: >-
+                The most recent notification was not a weather alert.
+                See the history below.
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: input_text.central_notify_last_status
+                name: Delivery status
+              - entity: counter.central_notify_events
+                name: Notifications sent
+          - type: button
+            name: Send test weather alert
+            icon: mdi:bell-ring
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.weather_test_alert
+
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Recent notification history
+            icon: mdi:history
+          - type: markdown
+            content: |-
+              {% for line in states('input_text.central_notify_recent_history').split(' | ') %}
+              - {{ line }}
+              {% endfor %}
+
+  # ===================================================================
+  # 3. AIR & SKY
+  # ===================================================================
+  - title: Air & Sky
+    path: sky
+    icon: mdi:telescope
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Pollen
+            icon: mdi:flower-pollen
+          - type: tile
+            entity: sensor.kleenex_pollen_radar_concord_trees_level
+            name: Trees
+            icon: mdi:tree
+          - type: tile
+            entity: sensor.kleenex_pollen_radar_concord_grass_level
+            name: Grass
+            icon: mdi:grass
+          - type: tile
+            entity: sensor.kleenex_pollen_radar_concord_weeds_level
+            name: Weeds
+            icon: mdi:flower-pollen
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Night sky
+            icon: mdi:telescope
+          - type: tile
+            entity: binary_sensor.aurora_visibility_visibility_alert
+            name: Aurora
+            icon: mdi:weather-night
+          - type: tile
+            entity: sensor.iss
+            name: ISS position
+            icon: mdi:satellite-variant
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: weather.astroweather_home
+                type: attribute
+                attribute: condition_plain
+                name: Observing conditions
+              - entity: weather.astroweather_home
+                type: attribute
+                attribute: condition_percentage
+                name: Conditions score
+                suffix: "%"
+              - entity: weather.astroweather_home
+                type: attribute
+                attribute: cloudcover_percentage
+                name: Cloud cover
+                suffix: "%"
+              - entity: weather.astroweather_home
+                type: attribute
+                attribute: seeing_percentage
+                name: Seeing
+                suffix: "%"
+              - entity: weather.astroweather_home
+                type: attribute
+                attribute: transparency_percentage
+                name: Transparency
+                suffix: "%"
+              - entity: weather.astroweather_home
+                type: attribute
+                attribute: moon_phase
+                name: Moon illumination
+                suffix: "%"
+              - entity: weather.astroweather_home
+                type: attribute
+                attribute: deepsky_forecast_today_desc
+                name: Tonight
+              - entity: weather.astroweather_home
+                type: attribute
+                attribute: deepsky_forecast_tomorrow_desc
+                name: Tomorrow night
+
+  # ===================================================================
+  # 4. WEATHER CONTROLS
+  # ===================================================================
+  - title: Controls
+    path: controls
+    icon: mdi:tune
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Actions
+            icon: mdi:flash
+          - type: button
+            name: Speak weather brief
+            icon: mdi:account-voice
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.weather_morning_brief
+          - type: button
+            name: Check NWS alerts now
+            icon: mdi:alert-octagon
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.weather_poll_nws
+          - type: button
+            name: Check earthquakes now
+            icon: mdi:waveform
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.weather_poll_usgs
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Alert switches
+            icon: mdi:toggle-switch
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - input_boolean.weather_alerts_master
+              - input_boolean.weather_nws
+              - input_boolean.weather_quakes
+              - input_boolean.weather_brief
+              - input_boolean.weather_conditions
+              - input_boolean.weather_pollen
+              - input_boolean.weather_sky
+              - input_boolean.weather_iss
+              - input_boolean.weather_comfort
+              - input_boolean.weather_gdacs
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Echo, TV and timing
+            icon: mdi:account-voice
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - input_datetime.weather_brief_time
+              - input_boolean.central_notify_alexa_weather_normal
+              - input_boolean.central_notify_alexa_weather_warning
+              - input_boolean.central_notify_alexa_weather_info
+              - input_boolean.home_auto_weather_tv
+              - input_boolean.central_notify_quiet_hours_enabled
+              - input_datetime.central_notify_quiet_start
+              - input_datetime.central_notify_quiet_end

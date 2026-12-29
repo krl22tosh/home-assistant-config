@@ -1,0 +1,99 @@
+blueprint:
+  name: Fluval 24/7 Solar Engine
+  description: A complete solar cycle with 6 modes, cloud cover, and storms.
+  domain: automation
+  input:
+    fluval_red:
+      name: Red Channel
+      selector: { entity: { domain: number } }
+    fluval_green:
+      name: Green Channel
+      selector: { entity: { domain: number } }
+    fluval_blue:
+      name: Blue Channel
+      selector: { entity: { domain: number } }
+    fluval_white:
+      name: White Channel
+      selector: { entity: { domain: number } }
+    led_switch:
+      name: LED Power Switch
+      selector: { entity: { domain: switch } }
+    mode_selector:
+      name: Mode Dropdown
+      selector: { entity: { domain: input_select } }
+    storm_sensor:
+      name: Storm Binary Sensor
+      selector: { entity: { domain: binary_sensor } }
+
+trigger:
+  - platform: time_pattern
+    seconds: "/30"
+  - platform: state
+    entity_id: !input mode_selector
+
+action:
+  - choose:
+      # MIDNIGHT OFF
+      - conditions:
+          - condition: time
+            after: "23:59:45"
+            before: "00:00:15"
+        sequence:
+          - service: switch.turn_off
+            target:
+              entity_id: !input led_switch
+
+      # POWER ON
+      - conditions:
+          - condition: sun
+            after: sunrise
+          - condition: state
+            entity_id: !input led_switch
+            state: "off"
+        sequence:
+          - service: switch.turn_on
+            target:
+              entity_id: !input led_switch
+
+      # STORM
+      - conditions:
+          - condition: state
+            entity_id: !input storm_sensor
+            state: "on"
+        sequence:
+          - service: number.set_value
+            target:
+              entity_id: [!input fluval_red, !input fluval_green]
+            data: { value: 10 }
+          - repeat:
+              count: "{{ range(4, 10) | random }}"
+              sequence:
+                - service: number.set_value
+                  target:
+                    entity_id: [!input fluval_white, !input fluval_blue]
+                  data: { value: 1000 }
+                - delay: "00:00:00.2"
+                - service: number.set_value
+                  target:
+                    entity_id: [!input fluval_white, !input fluval_blue]
+                  data: { value: 30 }
+                - delay: "00:00:{{ range(1, 3) | random }}"
+
+    # DEFAULT SOLAR RAMP
+    default:
+      - service: number.set_value
+        target: { entity_id: !input fluval_red }
+        data: { value: "{{ states('sensor.aquarium_red_intensity') | float(0) }}" }
+      - delay: "00:00:01"
+      - service: number.set_value
+        target: { entity_id: !input fluval_green }
+        data: { value: "{{ states('sensor.aquarium_daylight_intensity') | float(0) }}" }
+      - delay: "00:00:01"
+      - service: number.set_value
+        target: { entity_id: !input fluval_white }
+        data: { value: "{{ states('sensor.aquarium_daylight_intensity') | float(0) }}" }
+      - delay: "00:00:01"
+      - service: number.set_value
+        target: { entity_id: !input fluval_blue }
+        data: { value: "{{ states('sensor.aquarium_moonlight_intensity') | float(0) }}" }
+mode: restart

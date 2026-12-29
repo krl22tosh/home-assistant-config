@@ -1,4 +1,4 @@
-# Secrets & environment
+# Secrets & credentials — never commit
 .env
 .env.*
 *.env
@@ -7,6 +7,10 @@ secrets.yaml
 *.key
 *.p12
 *.pfx
+*credentials*
+*cookie*
+auth
+http.auth
 
 # OS & editor files
 .DS_Store
@@ -17,11 +21,13 @@ Thumbs.db
 .vscode/
 .idea/
 *.bak
+*.bak-*
 
 # Logs & temp
 *.log
 *.tmp
 tmp/
+
 # Python bytecode
 __pycache__/
 *.py[cod]
@@ -30,7 +36,7 @@ __pycache__/
 .venv/
 venv/
 
-# Home Assistant runtime
+# Home Assistant runtime (sanitized exports live in backup/ + dashboards/)
 .storage/
 home-assistant_v2.db*
 home-assistant.log*

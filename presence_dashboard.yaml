@@ -1,0 +1,507 @@
+# =====================================================================
+# PRESENCE & ROOM CONTROL DASHBOARD
+# Install: Settings > Dashboards > Add dashboard > open it > pencil >
+#          three dots > Raw configuration editor > paste this file.
+# Uses only built-in cards (no HACS needed). Needs HA 2024.8+ (sections).
+#
+# Room controls use your real entity IDs. The Automations tab needs
+# home_automations_package.yaml and central_notification_system.yaml.
+# All entity IDs match your real install.
+# =====================================================================
+
+title: Home
+views:
+  # ===================================================================
+  # 1. WHO'S WHERE
+  # ===================================================================
+  - title: Presence
+    path: presence
+    icon: mdi:account-multiple
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Who's where
+            icon: mdi:map-marker-account
+          - type: tile
+            entity: sensor.karl_phone_room
+            name: Karl
+            icon: mdi:account
+            vertical: true
+          - type: tile
+            entity: sensor.tascha_phone_room
+            name: Tascha
+            icon: mdi:account
+            vertical: true
+          - type: tile
+            entity: sensor.tab_fe_room
+            name: Tab FE
+            icon: mdi:tablet
+            vertical: true
+
+          - type: heading
+            heading: Closest proxy
+            icon: mdi:bluetooth-connect
+          - type: tile
+            entity: sensor.karl_phone_closest_proxy
+            name: Karl
+            vertical: true
+          - type: tile
+            entity: sensor.tascha_phone_closest_proxy
+            name: Tascha
+            vertical: true
+          - type: tile
+            entity: sensor.tab_fe_closest_proxy
+            name: Tab FE
+            vertical: true
+
+          - type: heading
+            heading: Karl's phone Wi-Fi
+            icon: mdi:wifi
+          - type: tile
+            entity: sensor.kflip7_wi_fi_connection
+            name: Connection
+            icon: mdi:wifi
+          - type: tile
+            entity: sensor.kflip7_wi_fi_signal_strength
+            name: Signal
+            icon: mdi:wifi-strength-3
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Rooms
+            icon: mdi:home
+          - type: tile
+            entity: binary_sensor.bedroom_occupied
+            name: Bedroom
+            icon: mdi:bed
+          - type: tile
+            entity: binary_sensor.living_room_occupied
+            name: Living room
+            icon: mdi:sofa
+          - type: tile
+            entity: binary_sensor.anyone_home_ble
+            name: Anyone home
+            icon: mdi:home-account
+          - type: tile
+            entity: binary_sensor.presence_proxies_healthy
+            name: Proxies healthy
+            icon: mdi:shield-check
+
+          - type: markdown
+            title: Summary
+            content: >-
+              **Karl:** {{ states('sensor.karl_phone_room') }}
+              ({{ states('sensor.karl_phone_closest_proxy') }})
+
+              **Tascha:** {{ states('sensor.tascha_phone_room') }}
+              ({{ states('sensor.tascha_phone_closest_proxy') }})
+
+              **Tab FE:** {{ states('sensor.tab_fe_room') }}
+              ({{ states('sensor.tab_fe_closest_proxy') }})
+
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Signal strength (last 6 h)
+            icon: mdi:chart-line
+          - type: history-graph
+            hours_to_show: 6
+            title: Karl's phone
+            entities:
+              - entity: sensor.bedroom_bluetooth_proxy_2_room_karl_phone_rssi
+                name: Bedroom proxy
+              - entity: sensor.living_room_lv_ble_proxy_room_karl_phone_rssi
+                name: Living room proxy
+          - type: history-graph
+            hours_to_show: 6
+            title: Tascha's phone
+            entities:
+              - entity: sensor.bedroom_bluetooth_proxy_2_room_tascha_phone_rssi
+                name: Bedroom proxy
+              - entity: sensor.living_room_lv_ble_proxy_room_tascha_phone_rssi
+                name: Living room proxy
+          - type: history-graph
+            hours_to_show: 6
+            title: Tab FE
+            entities:
+              - entity: sensor.bedroom_bluetooth_proxy_2_room_tab_fe_rssi
+                name: Bedroom proxy
+              - entity: sensor.living_room_lv_ble_proxy_room_tab_fe_rssi
+                name: Living room proxy
+
+  # ===================================================================
+  # 2. ROOM CONTROLS
+  # ===================================================================
+  - title: Rooms
+    path: rooms
+    icon: mdi:home-automation
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Living room
+            icon: mdi:sofa
+          - type: tile
+            entity: binary_sensor.living_room_occupied
+            name: Occupied
+          - type: tile
+            entity: light.living_room_lights
+            name: Floor lamps (Hue)
+            features:
+              - type: light-brightness
+              - type: light-color-temp
+          - type: tile
+            entity: light.tp_link_smart_dimmer_d16a
+            name: Ceiling light
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: media_player.55_crystal_uhd_4
+            name: TV
+          - type: tile
+            entity: media_player.shield_2
+            name: Shield
+          - type: tile
+            entity: sensor.home_auto_watch_mode
+            name: Lighting mode
+            icon: mdi:movie-open
+          - type: tile
+            entity: sensor.home_auto_watch_theme
+            name: Franchise color
+            icon: mdi:palette
+          - type: conditional
+            conditions:
+              - condition: state
+                entity: media_player.shield
+                state: playing
+            card:
+              type: media-control
+              entity: media_player.shield
+          - type: tile
+            entity: media_player.echo_plus
+            name: Echo Plus
+            features:
+              - type: media-player-volume-slider
+          - type: tile
+            entity: sensor.living_room_lv_ble_proxy_living_room_temperature
+            name: Temperature
+            icon: mdi:thermometer
+          - type: history-graph
+            hours_to_show: 24
+            title: Living room temperature (24 h)
+            entities:
+              - entity: sensor.living_room_lv_ble_proxy_living_room_temperature
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bedroom
+            icon: mdi:bed
+          - type: tile
+            entity: binary_sensor.bedroom_occupied
+            name: Occupied
+          - type: tile
+            entity: light.bedroom_light_main_light
+            name: Main light
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: fan.bedroom_light_main_fan
+            name: Fan
+            features:
+              - type: fan-speed
+          - type: tile
+            entity: sensor.my_ecobee_temperature
+            name: Temperature
+            icon: mdi:thermometer
+          - type: tile
+            entity: input_boolean.home_auto_bedroom_movie
+            name: Movie / projector mode
+          - type: tile
+            entity: input_boolean.home_auto_sleep_mode
+            name: Sleep mode
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kitchen and outdoor
+            icon: mdi:outdoor-lamp
+          - type: tile
+            entity: light.kitchen_lights
+            name: Kitchen lights
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.outdoor_lights
+            name: Outdoor lights
+
+  # ===================================================================
+  # 2b. AUTOMATIONS & QUICK ACTIONS
+  # ===================================================================
+  - title: Automations
+    path: automations
+    icon: mdi:robot
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Quick actions
+            icon: mdi:flash
+          - type: button
+            name: Goodnight
+            icon: mdi:weather-night
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.home_goodnight
+          - type: button
+            name: Everything off
+            icon: mdi:power
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.home_all_off
+              confirmation:
+                text: Turn off lights, fan, Shield and TV?
+          - type: button
+            name: TV on
+            icon: mdi:television
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.tv_power_on
+          - type: button
+            name: TV off
+            icon: mdi:television-off
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.tv_power_off
+          - type: heading
+            heading: Live TV
+            icon: mdi:television-classic
+          - type: button
+            name: Cartoons (21)
+            icon: mdi:animation-play
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.tv_channel_cartoons
+          - type: button
+            name: Weather (101)
+            icon: mdi:weather-partly-cloudy
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.tv_channel_weather
+          - type: button
+            name: News (138)
+            icon: mdi:newspaper
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.tv_channel_news
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Automation switches
+            icon: mdi:toggle-switch
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - input_boolean.home_auto_enabled
+              - input_boolean.home_auto_living_lights
+              - input_boolean.home_auto_movie_dim
+              - input_boolean.home_auto_ambient_on
+              - input_boolean.home_auto_theme_colors
+              - input_boolean.home_auto_bedroom_lights
+              - input_boolean.home_auto_bedroom_fan
+              - input_boolean.home_auto_tv_off
+              - input_boolean.home_auto_outdoor_lights
+              - input_boolean.home_auto_everyone_left
+              - input_boolean.home_auto_left_lights
+              - input_boolean.home_auto_overcast_lights
+              - input_boolean.home_auto_weather_tv
+              - input_boolean.home_auto_wake_ramp
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Settings
+            icon: mdi:tune
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - input_datetime.home_auto_outdoor_off
+              - input_datetime.home_auto_dim_after
+              - input_datetime.home_auto_wake_time
+              - input_number.home_auto_bright_pct
+              - input_number.home_auto_dim_pct
+              - input_number.home_auto_movie_lamp_pct
+              - input_number.home_auto_tv_lamp_pct
+              - input_number.home_auto_live_lamp_pct
+              - input_number.home_auto_fan_on_temp
+              - input_number.home_auto_light_off_minutes
+              - input_number.home_auto_bedroom_off_minutes
+              - input_number.home_auto_tv_off_minutes
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Notifications
+            icon: mdi:bell
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - input_boolean.central_notify_enabled
+              - input_boolean.central_notify_quiet_hours_enabled
+              - input_datetime.central_notify_quiet_start
+              - input_datetime.central_notify_quiet_end
+              - input_text.central_notify_last_title
+              - input_text.central_notify_last_message
+              - input_text.central_notify_last_status
+              - input_text.central_notify_recent_history
+          - type: button
+            name: Send test notification
+            icon: mdi:bell-ring
+            tap_action:
+              action: perform-action
+              perform_action: script.turn_on
+              target:
+                entity_id: script.central_notify_test_all
+
+  # ===================================================================
+  # 3. PROXY HEALTH & MAINTENANCE
+  # ===================================================================
+  - title: Proxies
+    path: proxies
+    icon: mdi:bluetooth-settings
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bedroom proxy
+            icon: mdi:bluetooth
+          - type: tile
+            entity: binary_sensor.bedroom_bluetooth_proxy_2_room_node_online
+            name: Online
+          - type: gauge
+            entity: sensor.bedroom_bluetooth_proxy_2_wi_fi_signal_percent
+            name: Wi-Fi signal
+            min: 0
+            max: 100
+            severity:
+              green: 60
+              yellow: 35
+              red: 0
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: sensor.bedroom_bluetooth_proxy_2_uptime
+                name: Uptime
+              - entity: sensor.bedroom_bluetooth_proxy_2_ip_address
+                name: IP address
+              - entity: sensor.bedroom_bluetooth_proxy_2_connected_ssid
+                name: Wi-Fi network
+              - entity: sensor.bedroom_bluetooth_proxy_2_bssid
+                name: Access point (BSSID)
+              - entity: sensor.bedroom_bluetooth_proxy_2_free_heap
+                name: Free heap
+              - entity: sensor.bedroom_bluetooth_proxy_2_loop_time
+                name: Loop time
+              - entity: sensor.bedroom_bluetooth_proxy_2_reset_reason
+                name: Last reset reason
+              - entity: sensor.bedroom_bluetooth_proxy_2_esphome_version
+                name: ESPHome version
+          - type: horizontal-stack
+            cards:
+              - type: button
+                entity: button.bedroom_bluetooth_proxy_2_restart
+                name: Restart
+                icon: mdi:restart
+                tap_action:
+                  action: toggle
+                  confirmation:
+                    text: Restart the bedroom proxy?
+              - type: button
+                entity: button.bedroom_bluetooth_proxy_2_restart_safe_mode
+                name: Safe mode
+                icon: mdi:shield-alert
+                tap_action:
+                  action: toggle
+                  confirmation:
+                    text: Restart the bedroom proxy in safe mode?
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Living room proxy
+            icon: mdi:bluetooth
+          - type: tile
+            entity: binary_sensor.living_room_lv_ble_proxy_room_node_online
+            name: Online
+          - type: gauge
+            entity: sensor.living_room_lv_ble_proxy_wi_fi_signal_percent
+            name: Wi-Fi signal
+            min: 0
+            max: 100
+            severity:
+              green: 60
+              yellow: 35
+              red: 0
+          - type: entities
+            show_header_toggle: false
+            entities:
+              - entity: sensor.living_room_lv_ble_proxy_uptime
+                name: Uptime
+              - entity: sensor.living_room_lv_ble_proxy_ip_address
+                name: IP address
+              - entity: sensor.living_room_lv_ble_proxy_connected_ssid
+                name: Wi-Fi network
+              - entity: sensor.living_room_lv_ble_proxy_bssid
+                name: Access point (BSSID)
+              - entity: sensor.living_room_lv_ble_proxy_free_heap
+                name: Free heap
+              - entity: sensor.living_room_lv_ble_proxy_loop_time
+                name: Loop time
+              - entity: sensor.living_room_lv_ble_proxy_reset_reason
+                name: Last reset reason
+              - entity: sensor.living_room_lv_ble_proxy_esphome_version
+                name: ESPHome version
+          - type: horizontal-stack
+            cards:
+              - type: button
+                entity: button.living_room_lv_ble_proxy_restart
+                name: Restart
+                icon: mdi:restart
+                tap_action:
+                  action: toggle
+                  confirmation:
+                    text: Restart the living room proxy?
+              - type: button
+                entity: button.living_room_lv_ble_proxy_restart_safe_mode
+                name: Safe mode
+                icon: mdi:shield-alert
+                tap_action:
+                  action: toggle
+                  confirmation:
+                    text: Restart the living room proxy in safe mode?

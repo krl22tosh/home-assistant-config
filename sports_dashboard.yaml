@@ -1,0 +1,35 @@
+# Sports dashboard view - paste under `views:` in a YAML dashboard,
+# or add as a manual card stack in the UI raw editor.
+# Needs HACS frontend: ha-teamtracker-card (vasqued2/ha-teamtracker-card)
+title: Sports
+path: sports
+icon: mdi:scoreboard
+cards:
+  - type: markdown
+      title: Live now
+          content: >
+                {% set live = state_attr('sensor.sports_live_count','live') or [] %}
+                      {% if live | count == 0 %}No games live right now.
+                            {% else %}{% for e in live %}
+                                  **{{ state_attr(e,'team_long_name') }}** {{ state_attr(e,'team_score') }}
+                                        - {{ state_attr(e,'opponent_long_name') }} {{ state_attr(e,'opponent_score') }}
+                                              ({{ state_attr(e,'quarter') }} {{ state_attr(e,'clock') }})
+                                                    {% endfor %}{% endif %}
+
+                                                      - type: vertical-stack
+                                                          cards:
+                                                                - type: custom:teamtracker-card
+                                                                        entity: sensor.warriors
+                                                                              - type: custom:teamtracker-card
+                                                                                      entity: sensor.celtic
+                                                                                            - type: custom:teamtracker-card
+                                                                                                    entity: sensor.knicks
+                                                                                                          - type: custom:teamtracker-card
+                                                                                                                  entity: sensor.nets
+                                                                                                                        - type: custom:teamtracker-card
+                                                                                                                                entity: sensor.49ers
+                                                                                                                                      - type: custom:teamtracker-card
+                                                                                                                                              entity: sensor.sf_giants
+                                                                                                                                                    - type: custom:teamtracker-card
+                                                                                                                                                            entity: sensor.germany
+                                                                                                                                                            

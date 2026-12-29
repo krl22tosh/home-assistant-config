@@ -1,0 +1,60 @@
+# ==========================================================================================
+#  ___  ___ _   _ _____ _   _ _   _ ____      ____  _____ ____ _   _ ____  ___ _______    __
+#  |  \/  || | | |_  _| |   | | | |  | | _ \    / ___|| ____/ ___| | | | _ \|_ _|_  _ \ \  / /
+#  | |\/| || | | | | | | |_| | | | | |_) |   \___ \|  _| | |   | | | | |_) || |  | |  \ \/ / 
+#  | |  | || |_| | | | |  _  | |_| |  _ <     ___) | |___| |___| |_| |  _ < | |  | |   \  /  
+#  |_|  |_| \___/  |_| |_| |_|\___/|_| \_\   |____/|_____|\____|\___/|_| \_\___| |_|    \_/   
+# ==========================================================================================
+# SYSTEM COMPONENT:  NODE ALPHA MONITOR-DOCKER REGISTRY
+# FILE LOCATION:     /config/docker/server.yaml
+# VERSION:           2026.11.03-HA_CORE
+# PURPOSE:           Defines the tracking scope for Main Server container telemetry with maximum telemetry vectors.
+# CORE FEATURES:     Full-spectrum metric telemetry, sub-wave routing, and granular state vectors.
+# ==========================================================================================
+
+- name: server
+  url: http://192.168.1.182:2375
+  scan_interval: 10
+  
+  # --------------------------------------------------------------------------------------
+  # TELEMETRY MATRICES: Defines hardware and state vectors queried from the Docker socket
+  # --------------------------------------------------------------------------------------
+  monitored_conditions:
+    - state
+    - status
+    - health
+    - cpu_percentage
+    - memory_percentage
+    - network_total_up
+    - network_total_down
+
+  # --------------------------------------------------------------------------------------
+  # VESSEL CONTAINERS: Explicit definition of all 26 operational modules on Node Alpha
+  # --------------------------------------------------------------------------------------
+  containers:
+    - dispatcharr                  # 01
+    - dockerproxy                  # 02
+    - dockge                       # 03
+    - ersatztv                     # 04
+    - flaresolverr                 # 05
+    - freshrss                     # 06
+    - glances                      # 07
+    - hermes-agent                 # 08
+    - linearr                      # 09
+    - mcp-docker                   # 10
+    - mcp-filesystem               # 11
+    - mcp-git                      # 12
+    - muthur-homelab-controller-test # 13
+    - muthur_media_matrix          # 14
+    - muthur_navidrome_engine      # 15
+    - nextcloud                    # 16
+    - openclaw-gateway             # 17
+    - portainer                    # 18
+    - samsung-tvplus-for-channels  # 19
+    - searxng                      # 20
+    - server_crowdsec              # 21
+    - standalone-ollama            # 22
+    - telemetry_duckdns            # 23
+    - watchtower                   # 24
+    - wg-easy                      # 25
+    - wud                          # 26
