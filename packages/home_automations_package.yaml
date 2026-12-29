@@ -537,18 +537,18 @@ script:
           # only; live lookup by number from sensor.jellyfin_channel_list
           # wins, since Jellyfin item IDs change when channels are rebuilt.
           channels:
-            "9": {name: "South Park", id: "f072eb6019d73f6d5776da3193250e3f"}
-            "13": {name: "Star Wars", id: "f002c208708d7da8f08f3e589a8f97ac"}
-            "15": {name: "Comedy Movies", id: "67329621ba4d82dd6688001c91a103d0"}
-            "21": {name: "Prime Animation", id: "346100e481425f3e1e92409a6174efb2"}
-            "100": {name: "AccuWeather NOW", id: "e9160859a5a4223e7747a86d65cf7fe0"}
-            "101": {name: "Kitchen Nightmares", id: "84d3aefe4f259b933b9dba5a1124e7bd"}
-            "111": {name: "MeatEater", id: "3b7ff4fe8045bd19d1d97a5c7d1d7b89"}
-            "115": {name: "Hell's Kitchen", id: "5f8c2760eb3dc5e865ca6b5337bf1766"}
-            "116": {name: "Pawn Stars", id: "4ef9275466520f477fc517a4dd9efd9b"}
-            "125": {name: "Dog Whisperer", id: "fd64b6f1b3dfe6e14ac0ccde3256bd07"}
-            "127": {name: "Dinos 24/7", id: "352a8fe0820c9017193e40800493644e"}
-            "133": {name: "History 365", id: "80d04eb0d9767015f0ea6b354301b8d6"}
+            "9": {name: "South Park", id: "REDACTED_HEX"}
+            "13": {name: "Star Wars", id: "REDACTED_HEX"}
+            "15": {name: "Comedy Movies", id: "REDACTED_HEX"}
+            "21": {name: "Prime Animation", id: "REDACTED_HEX"}
+            "100": {name: "AccuWeather NOW", id: "REDACTED_HEX"}
+            "101": {name: "Kitchen Nightmares", id: "REDACTED_HEX"}
+            "111": {name: "MeatEater", id: "REDACTED_HEX"}
+            "115": {name: "Hell's Kitchen", id: "REDACTED_HEX"}
+            "116": {name: "Pawn Stars", id: "REDACTED_HEX"}
+            "125": {name: "Dog Whisperer", id: "REDACTED_HEX"}
+            "127": {name: "Dinos 24/7", id: "REDACTED_HEX"}
+            "133": {name: "History 365", id: "REDACTED_HEX"}
           live_match: >-
             {{ (state_attr('sensor.jellyfin_channel_list', 'channels') or [])
                | selectattr('number', 'eq', channel | string) | list | first
