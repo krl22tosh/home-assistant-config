@@ -1,5 +1,5 @@
 {
- "exported": "2026-12-28",
+ "exported": "2026-12-29",
  "areas": [
   {
    "id": "bedroom",
@@ -7,23 +7,8 @@
    "aliases": []
   },
   {
-   "id": "climate",
-   "name": "climate",
-   "aliases": []
-  },
-  {
    "id": "din8ng_room",
-   "name": "Dining room",
-   "aliases": []
-  },
-  {
-   "id": "hass_cards",
-   "name": "hass cards",
-   "aliases": []
-  },
-  {
-   "id": "home",
-   "name": "home",
+   "name": "Dining Room",
    "aliases": []
   },
   {
@@ -33,7 +18,7 @@
   },
   {
    "id": "laundry_room",
-   "name": "laundry room",
+   "name": "Laundry Room",
    "aliases": []
   },
   {
@@ -42,68 +27,13 @@
    "aliases": []
   },
   {
-   "id": "media",
-   "name": "media",
-   "aliases": []
-  },
-  {
-   "id": "miscellaneous",
-   "name": "Miscellaneous",
-   "aliases": []
-  },
-  {
-   "id": "office",
-   "name": "office",
-   "aliases": []
-  },
-  {
-   "id": "on_the_go",
-   "name": "On the go",
-   "aliases": []
-  },
-  {
    "id": "outside",
-   "name": "outside",
+   "name": "Outside",
    "aliases": []
   },
   {
-   "id": "server",
-   "name": "server",
-   "aliases": []
-  },
-  {
-   "id": "system",
-   "name": "system",
-   "aliases": []
-  },
-  {
-   "id": "travel",
-   "name": "travel",
-   "aliases": []
-  },
-  {
-   "id": "weather",
-   "name": "weather",
-   "aliases": []
-  },
-  {
-   "id": "mobile_device",
-   "name": "mobile/device",
-   "aliases": []
-  },
-  {
-   "id": "news",
-   "name": "News",
-   "aliases": []
-  },
-  {
-   "id": "pets",
-   "name": "pets",
-   "aliases": []
-  },
-  {
-   "id": "aquarium",
-   "name": "aquarium",
+   "id": "guest_room",
+   "name": "Guest Room",
    "aliases": []
   }
  ],
@@ -187,6 +117,34 @@
   {
    "id": "fish",
    "name": "Fish"
+  },
+  {
+   "id": "aquarium",
+   "name": "Aquarium"
+  },
+  {
+   "id": "guest_room",
+   "name": "Guest Room"
+  },
+  {
+   "id": "mobile_device",
+   "name": "Mobile Device"
+  },
+  {
+   "id": "news",
+   "name": "News"
+  },
+  {
+   "id": "on_the_go",
+   "name": "On The Go"
+  },
+  {
+   "id": "pets",
+   "name": "Pets"
+  },
+  {
+   "id": "travel",
+   "name": "Travel"
   }
  ],
  "categories": {
@@ -229,336 +187,329 @@
    "name": "Sun",
    "manufacturer": null,
    "model": null,
-   "area": "climate",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "hci0 (AA:BB:CC:DD:EE:FF)",
    "manufacturer": "Raspberry Pi Trading Ltd",
    "model": "bcm43438-bt",
-   "area": "system",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Home Assistant Core",
    "manufacturer": "Home Assistant",
    "model": "Home Assistant Core",
-   "area": "system",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Home Assistant Supervisor",
    "manufacturer": "Home Assistant",
    "model": "Home Assistant Supervisor",
-   "area": "system",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Home Assistant Host",
    "manufacturer": "Home Assistant",
    "model": "Home Assistant Host",
-   "area": "system",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Home Assistant Operating System",
    "manufacturer": "Home Assistant",
    "model": "Home Assistant Operating System",
-   "area": "system",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Backup",
    "manufacturer": "Home Assistant",
    "model": "Home Assistant Backup",
-   "area": "system",
+   "area": null,
    "disabled_by": null
-  },
-  {
-   "name": "SHIELD",
-   "manufacturer": "NVIDIA",
-   "model": "SHIELD Android TV",
-   "area": "Living Room",
-   "disabled_by": "user"
   },
   {
    "name": "MU-TH-UR 6000",
    "manufacturer": "Met.no",
    "model": "Forecast",
-   "area": "weather",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "MQTT Explorer",
    "manufacturer": "Adam Outler's addons",
    "model": "Home Assistant App",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "RPi Temp Monitor",
    "manufacturer": "Adam Outler's addons",
    "model": "Home Assistant App",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Advanced SSH & Web Terminal",
    "manufacturer": "Home Assistant Community Apps",
    "model": "Home Assistant App",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Get HACS",
    "manufacturer": "Home Assistant Community Store",
    "model": "Home Assistant App",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "button-card",
    "manufacturer": "custom-cards",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Mushroom",
    "manufacturer": "piitaya",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "apexcharts-card",
    "manufacturer": "RomRider",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Mini Media Player",
    "manufacturer": "kalkih",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Stack In Card",
    "manufacturer": "custom-cards",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "mini-graph-card",
    "manufacturer": "kalkih",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Simple Thermostat",
    "manufacturer": "nervetattoo",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Battery State Card / Entity Row",
    "manufacturer": "maxwroc",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Weather Radar Card",
    "manufacturer": "jpettitt",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Vertical Stack In Card",
    "manufacturer": "ofekashery",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Horizon Card",
    "manufacturer": "rejuvenate",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Flightradar24",
    "manufacturer": "AlexandrErohin",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Adaptive Lighting",
    "manufacturer": "basnijholt, RubenKelevra, th3w1zard1, protyposis",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Alexa Media Player",
    "manufacturer": "alandtse, keatontaylor",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Vacuum Card",
    "manufacturer": "denysdovhan",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Arlo Camera Support",
    "manufacturer": "twrecked",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Comfortable Environment Card",
    "manufacturer": "argaar",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "lovelace-hass-aarlo",
    "manufacturer": "twrecked",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Advanced Camera Card",
    "manufacturer": "dermotduffy",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "LLM Vision",
    "manufacturer": "valentinfrlch, TheRealFalseReality",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Calendar Card Pro",
    "manufacturer": "alexpfau",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Scheduler component",
    "manufacturer": "nielsfaber",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Mail and Packages",
    "manufacturer": "moralmunky, firstof9",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Mushroom Dashboard Strategy",
    "manufacturer": "DigiLive",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Monitor Docker",
    "manufacturer": "ualex73",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Ultra Vehicle Card",
    "manufacturer": "WJDDesigns",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Custom brand icons",
    "manufacturer": "elax46",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Week planner card",
    "manufacturer": "FamousWolf",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Lovelace Home Feed Card",
    "manufacturer": "gadgetchnnel",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Uconnect",
    "manufacturer": "blind-oracle",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Samba share",
    "manufacturer": "Official apps",
    "model": "Home Assistant App",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Roborock Q5 Pro",
    "manufacturer": "Roborock",
    "model": "roborock.vacuum.a72",
-   "area": "home",
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Roborock Q5 Pro Dock",
    "manufacturer": "Roborock",
    "model": "roborock.vacuum.a72 Dock",
-   "area": "home",
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "elkbledom",
    "manufacturer": "dave-code-ruiz",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Adaptive Lighting: adaptive home",
    "manufacturer": null,
    "model": null,
-   "area": "home",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -572,7 +523,7 @@
    "name": "Everywhere",
    "manufacturer": "Amazon",
    "model": "Speaker Group",
-   "area": "home",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -607,28 +558,21 @@
    "name": "Mosquitto broker",
    "manufacturer": "Official apps",
    "model": "Home Assistant App",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Local Tuya",
    "manufacturer": "rospogrigio, postlund",
    "model": "integration",
-   "area": "hass cards",
-   "disabled_by": null
-  },
-  {
-   "name": "tv led",
-   "manufacturer": "Hyperion",
-   "model": "Hyperion-NG",
-   "area": "Living Room",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Passive BLE monitor integration",
    "manufacturer": "Ernst79, myhomeiot",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -649,175 +593,168 @@
    "name": "tosk\u2019s iPad",
    "manufacturer": "Apple",
    "model": "iPad6,8",
-   "area": "On the go",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Google AI Conversation",
    "manufacturer": "Google",
    "model": "gemini-3.1-flash-lite",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Google AI TTS",
    "manufacturer": "Google",
    "model": "gemini-3.8-flash-tts",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "File editor",
    "manufacturer": "Official apps",
    "model": "Home Assistant App",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "BLE ADV Ceiling Fan / Lamps",
    "manufacturer": "NicoIIT",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Wake on LAN AA:BB:CC:DD:EE:FF",
    "manufacturer": null,
    "model": null,
-   "area": "media",
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Hass Hue Icons",
    "manufacturer": "arallsopp",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "simpleicons",
    "manufacturer": "vigonotion",
    "model": "integration",
-   "area": "hass cards",
-   "disabled_by": null
-  },
-  {
-   "name": "hue effects",
-   "manufacturer": "Hyperion",
-   "model": "Hyperion-NG",
-   "area": "Living Room",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Xiaomi Vacuum Map Card",
    "manufacturer": "PiotrMachowski",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Scheduler Card",
    "manufacturer": "nielsfaber",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "AI Automation Suggester",
    "manufacturer": "ITSpecialist111",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Upcoming Media Card",
    "manufacturer": "custom-cards",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Logbook Card",
    "manufacturer": "royto",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "37.980502569564656, -122.03475952148439",
    "manufacturer": "GDACS",
    "model": null,
-   "area": "weather",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Nintendo Switch",
    "manufacturer": "miguelangellv",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "ESPHome Device Builder",
    "manufacturer": "ESPHome",
    "model": "Home Assistant App",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Summary Card",
    "manufacturer": "cataseven",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Nintendo Switch Parental Controls",
    "manufacturer": "pantherale0",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "UI Lovelace Minimalist",
    "manufacturer": "stokkie90, wilbiev",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Dwains Dashboard",
    "manufacturer": "dwainscheeren",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Power Flow Card Plus",
    "manufacturer": "flixlix",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Spook \ud83d\udc7b Your homie",
    "manufacturer": "frenck",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Public Transport Departures",
    "manufacturer": "alex-jung",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Network Scanner",
    "manufacturer": "parvez",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -831,14 +768,14 @@
    "name": "Google AI Task",
    "manufacturer": "Google",
    "model": "gemini-3.1-flash-lite",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Google AI STT",
    "manufacturer": "Google",
    "model": "gemini-3.1-flash-lite",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -856,157 +793,143 @@
    "disabled_by": null
   },
   {
-   "name": "living samdlna",
-   "manufacturer": "Samsung",
-   "model": "UN55DU7200FXZA",
-   "area": "Living Room",
-   "disabled_by": null
-  },
-  {
    "name": "Kitchen tv",
    "manufacturer": "Samsung",
    "model": null,
-   "area": "Dining room",
+   "area": "Dining Room",
    "disabled_by": null
   },
   {
    "name": "DashCast",
    "manufacturer": "AlexxIT",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Matter Server",
    "manufacturer": "Official apps",
    "model": "Home Assistant App",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Meteogram Card",
    "manufacturer": "DTekNO",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "AstroWeather Card",
    "manufacturer": "mawinkler",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "AstroWeather",
    "manufacturer": "mawinkler",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Better Thermostat",
    "manufacturer": "kartoffeltoby",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Car Wash",
    "manufacturer": "Limych",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Room Summary Card",
    "manufacturer": "homeassistant-extras",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Vehicle Info Card",
    "manufacturer": "ngocjohn",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "NWS SPC Outlook",
    "manufacturer": "sedward5",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Messages Store",
    "manufacturer": "FernandoZueet",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "SamsungTV Smart",
    "manufacturer": "jaruba, ollo69, screwdgeh",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Auto Backup",
    "manufacturer": "jcwillox",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Google Maps Card",
    "manufacturer": "cataseven",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Stellantis Vehicles",
    "manufacturer": "andreadegiovine",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Simple Plant Card",
    "manufacturer": "ndesgranges",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Bubble Card",
    "manufacturer": "Clooos",
    "model": "plugin",
-   "area": "hass cards",
-   "disabled_by": null
-  },
-  {
-   "name": "tascha's flip6",
-   "manufacturer": "samsung",
-   "model": "SM-F741U",
-   "area": "On the go",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "tascha Watch6 ",
    "manufacturer": "samsung",
    "model": "SM-R965U",
-   "area": "On the go",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Hue Bridge",
    "manufacturer": "Signify Netherlands B.V.",
    "model": "Hue Bridge",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -1083,28 +1006,14 @@
    "name": "porch light",
    "manufacturer": "Tuya",
    "model": "Merkury BW904 Smart Bulb",
-   "area": "outside",
-   "disabled_by": "config_entry"
-  },
-  {
-   "name": "porch light",
-   "manufacturer": "Tuya",
-   "model": "Merkury BW904 Smart Bulb",
-   "area": "outside",
+   "area": "Outside",
    "disabled_by": null
   },
   {
    "name": "backdoor light",
    "manufacturer": "Tuya",
    "model": "Merkury BW904 Smart Bulb",
-   "area": "outside",
-   "disabled_by": "config_entry"
-  },
-  {
-   "name": "backdoor light",
-   "manufacturer": "Tuya",
-   "model": "Merkury BW904 Smart Bulb",
-   "area": "outside",
+   "area": "Outside",
    "disabled_by": null
   },
   {
@@ -1112,21 +1021,7 @@
    "manufacturer": "Tuya",
    "model": "Merkury BW904 Smart Bulb",
    "area": "Kitchen",
-   "disabled_by": "config_entry"
-  },
-  {
-   "name": "entrance light",
-   "manufacturer": "Tuya",
-   "model": "Merkury BW904 Smart Bulb",
-   "area": "Kitchen",
    "disabled_by": null
-  },
-  {
-   "name": "Dinning light",
-   "manufacturer": "Tuya",
-   "model": "Merkury BW904 Smart Bulb",
-   "area": "Dining room",
-   "disabled_by": "config_entry"
   },
   {
    "name": "kitchen lamp",
@@ -1139,21 +1034,21 @@
    "name": "YOUR_EMAIL",
    "manufacturer": "Google, Inc.",
    "model": null,
-   "area": "office",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Star Wars inspired Dark-mode theme",
    "manufacturer": "Stormrage-DJ",
    "model": "theme",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Sd8e87f5f5de890ecC 561E",
    "manufacturer": null,
    "model": null,
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -1167,49 +1062,49 @@
    "name": "Music Assistant Player Card",
    "manufacturer": "droans",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Plant Diary",
    "manufacturer": "xplanes",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Plant Diary Card",
    "manufacturer": "xplanes",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Samsung Soundbar",
    "manufacturer": "samuelspagl",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Frosted Glass Theme",
    "manufacturer": "wessamlauf",
    "model": "theme",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Home Generative Agent",
    "manufacturer": "goruck",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "HA WeatherSense",
    "manufacturer": "smkrv",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -1220,59 +1115,52 @@
    "disabled_by": null
   },
   {
-   "name": "wall taablet",
-   "manufacturer": "samsung",
-   "model": "SM-T900",
-   "area": "Living Room",
-   "disabled_by": null
-  },
-  {
    "name": "Nintendo Wishlist",
    "manufacturer": "boralyl",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Media player template",
    "manufacturer": "Sennevds",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Maxi Media Player",
    "manufacturer": "punxaphil",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Yet Another Media Player",
    "manufacturer": "jianyu-li",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "surveillance-card",
    "manufacturer": "custom-cards",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Sonarr Upcoming Media",
    "manufacturer": "maykar",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Simple Vacuum Card",
    "manufacturer": "benct",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -1286,91 +1174,84 @@
    "name": "kflip7",
    "manufacturer": "samsung",
    "model": "SM-F766U",
-   "area": "mobile/device",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "tabFE",
    "manufacturer": "samsung",
    "model": "SM-X528U",
-   "area": "mobile/device",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Tflip7",
    "manufacturer": "samsung",
    "model": "SM-F766U",
-   "area": "mobile/device",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Slider Button Card",
    "manufacturer": "custom-cards",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Metrology - Metro + Fluent + Windows Themes - by mmak.es",
    "manufacturer": "Madelena",
    "model": "theme",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "iOS Dark Mode Theme",
    "manufacturer": "basnijholt",
    "model": "theme",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Material You Theme - A Fully Featured Implementation of Material Design 3",
    "manufacturer": "Nerwyn",
    "model": "theme",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "themable-grid",
    "manufacturer": "nervetattoo",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Catppuccin Theme",
    "manufacturer": "catppuccin",
    "model": "theme",
-   "area": "system",
-   "disabled_by": null
-  },
-  {
-   "name": "karls Watch Ultra",
-   "manufacturer": "samsung",
-   "model": "SM-L705U",
-   "area": "mobile/device",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "visionOS & iOS 27 Liquid Glass Theme",
    "manufacturer": "Nezz",
    "model": "theme",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Advanced Digital Clock",
    "manufacturer": "sierramike",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "plex",
    "manufacturer": "Plex",
    "model": "Plex Media Server",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -1398,7 +1279,7 @@
    "name": "Team Tracker",
    "manufacturer": "vasqued2",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -1412,175 +1293,168 @@
    "name": "RSS Accordion",
    "manufacturer": "timmaurice",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "qBittorrent MkII",
    "manufacturer": "andystewart999",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "JJ's Birthday Card",
    "manufacturer": "jansendejong",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Weyland-Yutani Theme",
    "manufacturer": "loryanstrant",
    "model": "theme",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Atomic Calendar Revive",
    "manufacturer": "totaldebug",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Clock Weather Card",
    "manufacturer": "pkissling",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Hourly Weather Card",
    "manufacturer": "decompil3d",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "TvOverlay - SHIELD Android TV",
    "manufacturer": "TabDeveloper",
    "model": "SHIELD Android TV",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Maint",
    "manufacturer": "chrisdoherty4",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Timeline Card",
    "manufacturer": "weedpump",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Plex (Plex for Android (TV) - HY300Pro)",
    "manufacturer": "Android",
    "model": "Plex for Android (TV)",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Uptime Kuma",
    "manufacturer": "Home Assistant Community Apps",
    "model": "Home Assistant App",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "NetAlertX Full Access",
    "manufacturer": "HA Add-ons by alexbelgium",
    "model": "Home Assistant App",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Server",
    "manufacturer": "Uptime Kuma",
    "model": null,
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Jellyfin",
    "manufacturer": "Uptime Kuma",
    "model": null,
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Wiregaurd",
    "manufacturer": "Uptime Kuma",
    "model": null,
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Plex",
    "manufacturer": "Uptime Kuma",
    "model": null,
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Home assistant ",
    "manufacturer": "Uptime Kuma",
    "model": null,
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Living ipcam ",
    "manufacturer": "Uptime Kuma",
    "model": null,
-   "area": "server",
-   "disabled_by": null
-  },
-  {
-   "name": "Hyperion",
-   "manufacturer": "Uptime Kuma",
-   "model": null,
-   "area": "server",
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Uptime-kuma",
    "manufacturer": "Uptime Kuma",
    "model": null,
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Uptime Card",
    "manufacturer": "dylandoamaral",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "frontdoor doods",
    "manufacturer": "Generic",
    "model": null,
-   "area": "outside",
+   "area": "Outside",
    "disabled_by": null
   },
   {
    "name": "backdoor doods",
    "manufacturer": "Generic",
    "model": null,
-   "area": "outside",
+   "area": "Outside",
    "disabled_by": null
   },
   {
    "name": "living doods",
    "manufacturer": "Generic",
    "model": null,
-   "area": "outside",
+   "area": "Outside",
    "disabled_by": null
   },
   {
@@ -1594,56 +1468,56 @@
    "name": "Spatial Lights Card",
    "manufacturer": "Mihonarium",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Ookla Speedtest",
    "manufacturer": "soulripper13",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "US NWS Alert Card",
    "manufacturer": "sxdjt",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Xtend Tuya",
    "manufacturer": "azerty9971",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Speedtest",
    "manufacturer": "Ookla",
    "model": "Speedtest CLI",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Media Viewer Card",
    "manufacturer": "markaggar",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Gotify Notifications",
    "manufacturer": "1RandomDev",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Ollama Vision",
    "manufacturer": "remimikalsen",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -1657,42 +1531,42 @@
    "name": "Mealie",
    "manufacturer": null,
    "model": null,
-   "area": "home",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Astrowet",
    "manufacturer": "AstroWeather",
    "model": null,
-   "area": "climate",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "ISS",
    "manufacturer": null,
    "model": null,
-   "area": "climate",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Moon",
    "manufacturer": null,
    "model": null,
-   "area": "weather",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Aurora visibility",
    "manufacturer": "NOAA",
    "model": "Aurora Visibility Sensor",
-   "area": "climate",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Season",
    "manufacturer": null,
    "model": null,
-   "area": "weather",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -1706,119 +1580,119 @@
    "name": "Team Tracker Card",
    "manufacturer": "vasqued2",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Next Rocket Launch",
    "manufacturer": "Verbalinsurection",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Weather Forecast Card",
    "manufacturer": "troinine",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Pi-hole Card",
    "manufacturer": "homeassistant-extras",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "MealPlan Card",
    "manufacturer": "FredrikM97",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Mealie Card",
    "manufacturer": "domodom30",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Universal Remote Card",
    "manufacturer": "Nerwyn",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Supernotify",
    "manufacturer": "jeyrb",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Arpspoof",
    "manufacturer": "HA Add-ons by alexbelgium",
    "model": "Home Assistant App",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Spotify Connect",
    "manufacturer": "Home Assistant Community Apps",
    "model": "Home Assistant App",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Music Assistant (BETA)",
    "manufacturer": "Music Assistant",
    "model": "Home Assistant App",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Simple Timer",
    "manufacturer": "ArikShemesh",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Simple Timer Card",
    "manufacturer": "eyalgal",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Home Inventory",
    "manufacturer": "SnipsC0",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Docker Card",
    "manufacturer": "vineetchoudhary",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Selfh.st icons",
    "manufacturer": "micash545",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "HA Scheduler",
    "manufacturer": "Smiley73",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -1839,14 +1713,14 @@
    "name": "switch 2",
    "manufacturer": "Ping",
    "model": null,
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "switch 1",
    "manufacturer": "Ping",
    "model": null,
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -1857,94 +1731,80 @@
    "disabled_by": "config_entry"
   },
   {
-   "name": "Hasslights",
-   "manufacturer": "Hyperion",
-   "model": "Hyperion-NG",
-   "area": null,
-   "disabled_by": null
-  },
-  {
    "name": "WallPanel",
    "manufacturer": "j-a-n",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Flightradar Flight Card",
    "manufacturer": "plckr",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Lunar Phase Card",
    "manufacturer": "ngocjohn",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "NOAA Space Weather",
    "manufacturer": "tcarwash",
    "model": "integration",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "samlltab",
    "manufacturer": "samsung",
    "model": "SAMSUNG-SM-T337A",
-   "area": "mobile/device",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "LLM Vision Card",
    "manufacturer": "valentinfrlch",
    "model": "plugin",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "area-card-plus",
    "manufacturer": "xBourner",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Dynamic Weather Card",
    "manufacturer": "teuchezh",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "status-card",
    "manufacturer": "xBourner",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Todo Swipe Card",
    "manufacturer": "nutteloost",
    "model": "plugin",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Feedparser",
    "manufacturer": "iantrich, ogajduse",
    "model": "integration",
-   "area": "system",
-   "disabled_by": null
-  },
-  {
-   "name": "Chromecast",
-   "manufacturer": "Google Inc.",
-   "model": "Chromecast",
-   "area": "Kitchen",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -1986,63 +1846,63 @@
    "name": "OpenUV",
    "manufacturer": null,
    "model": null,
-   "area": "climate",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Concord, CA - Pages",
    "manufacturer": null,
    "model": null,
-   "area": "News",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "NYT > Opinion",
    "manufacturer": null,
    "model": null,
-   "area": "News",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "World News",
    "manufacturer": null,
    "model": null,
-   "area": "News",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "NYT > Top Stories",
    "manufacturer": null,
    "model": null,
-   "area": "News",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "US Top News and Analysis",
    "manufacturer": null,
    "model": null,
-   "area": "News",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "101 Cookbooks",
    "manufacturer": null,
    "model": null,
-   "area": "News",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Serious Eats: Recipes",
    "manufacturer": null,
    "model": null,
-   "area": "News",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Global Disaster Services",
    "manufacturer": null,
    "model": null,
-   "area": "News",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -2060,17 +1920,10 @@
    "disabled_by": "user"
   },
   {
-   "name": "living room Diffuser",
-   "manufacturer": "Tuya",
-   "model": "BelleLife Diffuser",
-   "area": "Living Room",
-   "disabled_by": "user"
-  },
-  {
    "name": "Plex (Plex for Android (TV) - SHIELD Android TV)",
    "manufacturer": "Plex",
    "model": "Plex for Android (TV)",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -2105,7 +1958,7 @@
    "name": "Shield cast",
    "manufacturer": "NVIDIA",
    "model": "SHIELD Android TV",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -2133,7 +1986,7 @@
    "name": "Voice clock ",
    "manufacturer": "Custom",
    "model": "Digital Pendulum",
-   "area": "home",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -2168,7 +2021,7 @@
    "name": "Shield music assistant",
    "manufacturer": "NVIDIA",
    "model": "SHIELD Android TV",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -2182,21 +2035,21 @@
    "name": "NWS: 37.980502569564656, -122.03475952148439",
    "manufacturer": "National Weather Service",
    "model": null,
-   "area": "weather",
+   "area": null,
    "disabled_by": null
   },
   {
-   "name": "[TV] Samsung 7 Series (50)",
-   "manufacturer": "Samsung Electronics",
-   "model": "UN50NU7100",
-   "area": null,
+   "name": "Samsung 7 Series (50)",
+   "manufacturer": "Samsung",
+   "model": "UNU7100",
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Chromecast",
    "manufacturer": "Google Inc.",
    "model": "Chromecast",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -2228,13 +2081,6 @@
    "disabled_by": null
   },
   {
-   "name": "SHIELDDASH",
-   "manufacturer": "NVIDIA",
-   "model": "SHIELD Android TV",
-   "area": null,
-   "disabled_by": null
-  },
-  {
    "name": "Groups Visualizer",
    "manufacturer": "leonidostrovski",
    "model": "plugin",
@@ -2259,7 +2105,7 @@
    "name": "Linus dashboard",
    "manufacturer": "Thank-you-Linus",
    "model": "integration",
-   "area": "hass cards",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -2343,14 +2189,14 @@
    "name": "WeatherSense",
    "manufacturer": "HA WeatherSense",
    "model": null,
-   "area": "climate",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Payday",
    "manufacturer": "UnoSite",
    "model": "Payday Tracker",
-   "area": "home",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -2378,7 +2224,7 @@
    "name": "Karl weather Tracker",
    "manufacturer": "Dynamic Weather",
    "model": "Location Tracker",
-   "area": "On the go",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -2392,7 +2238,7 @@
    "name": "H.A.C.A",
    "manufacturer": "Community",
    "model": "Config Auditor",
-   "area": "system",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -2462,14 +2308,14 @@
    "name": "sammyKodi",
    "manufacturer": "AirPlay",
    "model": "Xbmc,1",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "sammyKodi",
    "manufacturer": "AirPlay",
    "model": "Kodi,1",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -2483,7 +2329,7 @@
    "name": "Aquarium AI",
    "manufacturer": "TheRealFalseReality",
    "model": "integration",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -2564,80 +2410,17 @@
    "disabled_by": null
   },
   {
-   "name": "back purple",
-   "manufacturer": "tuya",
-   "model": "Tuya Scene",
-   "area": null,
-   "disabled_by": "config_entry"
-  },
-  {
-   "name": "back orange",
-   "manufacturer": "tuya",
-   "model": "Tuya Scene",
-   "area": null,
-   "disabled_by": "config_entry"
-  },
-  {
-   "name": "back white",
-   "manufacturer": "tuya",
-   "model": "Tuya Scene",
-   "area": null,
-   "disabled_by": "config_entry"
-  },
-  {
-   "name": "back pink",
-   "manufacturer": "tuya",
-   "model": "Tuya Scene",
-   "area": null,
-   "disabled_by": "config_entry"
-  },
-  {
-   "name": "back yellow",
-   "manufacturer": "tuya",
-   "model": "Tuya Scene",
-   "area": null,
-   "disabled_by": "config_entry"
-  },
-  {
-   "name": "back green",
-   "manufacturer": "tuya",
-   "model": "Tuya Scene",
-   "area": null,
-   "disabled_by": "config_entry"
-  },
-  {
-   "name": "back blue",
-   "manufacturer": "tuya",
-   "model": "Tuya Scene",
-   "area": null,
-   "disabled_by": "config_entry"
-  },
-  {
-   "name": "back red",
-   "manufacturer": "tuya",
-   "model": "Tuya Scene",
-   "area": null,
-   "disabled_by": "config_entry"
-  },
-  {
-   "name": "bed diffuser on",
-   "manufacturer": "tuya",
-   "model": "Tuya Scene",
-   "area": null,
-   "disabled_by": "user"
-  },
-  {
    "name": "aquarium atmosphere",
    "manufacturer": "Tuya",
    "model": "ColorCast LED (eb6b0f2933b78bb7dfddfm)",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Diffuser",
    "manufacturer": "Tuya",
    "model": " (eb690b43553790a312v1fl)",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -2784,7 +2567,7 @@
    "name": "Platys tank",
    "manufacturer": "TP-Link",
    "model": "HS105",
-   "area": "Dining room",
+   "area": "Dining Room",
    "disabled_by": null
   },
   {
@@ -2854,21 +2637,21 @@
    "name": "192.168.1.182",
    "manufacturer": "CrowdSec",
    "model": "LAPI",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "192.168.1.170",
    "manufacturer": "CrowdSec",
    "model": "LAPI",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "tascha weather tracker ",
    "manufacturer": "Dynamic Weather",
    "model": "Location Tracker",
-   "area": "outside",
+   "area": "Outside",
    "disabled_by": null
   },
   {
@@ -2882,14 +2665,14 @@
    "name": "Radarr",
    "manufacturer": "Radarr",
    "model": null,
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Sonarr",
    "manufacturer": "Sonarr",
    "model": null,
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -2917,14 +2700,14 @@
    "name": "55\" Crystal UHD",
    "manufacturer": "Unknown manufacturer",
    "model": "DU7000",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "glowrium switch",
    "manufacturer": "TP-Link",
    "model": "P105",
-   "area": "aquarium",
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -2935,297 +2718,59 @@
    "disabled_by": null
   },
   {
-   "name": "My ecobee",
-   "manufacturer": "ecobee",
-   "model": "nikeSmart-thermostat",
-   "area": "home",
-   "disabled_by": null
-  },
-  {
-   "name": "bedroom diffuser",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": "Bedroom",
-   "disabled_by": null
-  },
-  {
-   "name": "diffuser on",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "Floor lamp 1",
-   "manufacturer": "Signify Netherlands B.V.",
-   "model": "Hue color lamp",
-   "area": "home",
-   "disabled_by": "user"
-  },
-  {
    "name": "dodge keys",
    "manufacturer": null,
    "model": null,
-   "area": "On the go",
-   "disabled_by": null
-  },
-  {
-   "name": "kitchen lamp",
-   "manufacturer": "TP-Link",
-   "model": "P105",
-   "area": "Kitchen",
-   "disabled_by": null
-  },
-  {
-   "name": "outdoor lights off",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": "outside",
-   "disabled_by": null
-  },
-  {
-   "name": "back purple",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
    "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "back pink",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "back red",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "outdoor lights on",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": "outside",
-   "disabled_by": null
-  },
-  {
-   "name": "back blue",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "plant light 1",
-   "manufacturer": "TP-Link",
-   "model": "P105",
-   "area": null,
-   "disabled_by": "user"
-  },
-  {
-   "name": "Office light",
-   "manufacturer": "TP-LINK",
-   "model": "HS220(US)",
-   "area": "Dining room",
    "disabled_by": null
   },
   {
    "name": "Washer",
    "manufacturer": "Samsung Electronics",
    "model": "AWM-US-M64-25-WD80",
-   "area": "laundry room",
-   "disabled_by": null
-  },
-  {
-   "name": "outdoor lights off",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": "outside",
-   "disabled_by": null
-  },
-  {
-   "name": "big fan 2",
-   "manufacturer": "TP-LINK",
-   "model": "HS105(US)",
-   "area": "Dining room",
-   "disabled_by": null
-  },
-  {
-   "name": "bed diffuser on",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "back green",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "outdoor lights on",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": "outside",
-   "disabled_by": null
-  },
-  {
-   "name": "back orange",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "Floor lamp 3",
-   "manufacturer": "Signify Netherlands B.V.",
-   "model": "Hue color lamp",
-   "area": "home",
-   "disabled_by": "user"
-  },
-  {
-   "name": "Floor lamp 2",
-   "manufacturer": "Signify Netherlands B.V.",
-   "model": "Hue color lamp",
-   "area": "home",
-   "disabled_by": "user"
-  },
-  {
-   "name": "floor lamp 4",
-   "manufacturer": "Signify Netherlands B.V.",
-   "model": "Hue color lamp",
-   "area": "home",
-   "disabled_by": "user"
-  },
-  {
-   "name": "kitchen fan",
-   "manufacturer": "TP-Link",
-   "model": "P105",
-   "area": "Kitchen",
+   "area": "Laundry Room",
    "disabled_by": null
   },
   {
    "name": "Hub - Bespoke Washer",
    "manufacturer": null,
    "model": "SAMSUNG_WASHER_DRYER_TIZEN_OPEN",
-   "area": "laundry room",
-   "disabled_by": null
-  },
-  {
-   "name": "living room samsung",
-   "manufacturer": "Samsung Electronics",
-   "model": "UN55DU7200FXZA",
-   "area": "Living Room",
-   "disabled_by": null
-  },
-  {
-   "name": "bed diff light",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "livingroom airfresh",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": "Living Room",
-   "disabled_by": null
-  },
-  {
-   "name": "candle light",
-   "manufacturer": "Signify Netherlands B.V.",
-   "model": "Hue ambiance candle",
-   "area": "home",
-   "disabled_by": "user"
-  },
-  {
-   "name": "big fan 1",
-   "manufacturer": "TP-LINK",
-   "model": "HS103(US)",
-   "area": null,
-   "disabled_by": "user"
-  },
-  {
-   "name": "back white",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "Bar light",
-   "manufacturer": "Signify Netherlands B.V.",
-   "model": "Hue lightstrip plus",
-   "area": "Living Room",
-   "disabled_by": null
-  },
-  {
-   "name": "TP-Link P105(US)",
-   "manufacturer": "TP-Link",
-   "model": "P105",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "livingroom airfresh",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": null,
-   "disabled_by": "user"
-  },
-  {
-   "name": "back yellow",
-   "manufacturer": "Tuya Inc.",
-   "model": "Scene",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "Light Sensor - 55\" Crystal UHD",
-   "manufacturer": "Samsung Electronics",
-   "model": "UN55DU7200FXZA",
-   "area": "Living Room",
+   "area": "Laundry Room",
    "disabled_by": null
   },
   {
    "name": "San Francisco Bay",
    "manufacturer": "Sea Temperatures",
    "model": "Sea Temperature Monitor",
-   "area": "weather",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Shieldtv notify ",
    "manufacturer": "dream apps",
    "model": "Notifications",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Raspberry Pi",
    "manufacturer": "Raspberry Pi",
    "model": null,
-   "area": null,
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Raspberry Pi 4",
    "manufacturer": "Raspberry Pi",
    "model": "4",
-   "area": null,
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "192.168.1.182",
    "manufacturer": "Glances",
    "model": null,
-   "area": null,
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -3260,7 +2805,7 @@
    "name": "Ollama Vision moondream2 ollama",
    "manufacturer": "@remimikalsen (https://github.com/remimikalsen)",
    "model": "Ollama Vision: moondream2",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -3288,7 +2833,7 @@
    "name": "worker",
    "manufacturer": "Glances",
    "model": null,
-   "area": null,
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -3309,14 +2854,14 @@
    "name": "karls razor",
    "manufacturer": "Philips",
    "model": "Philips QP4530",
-   "area": "home",
+   "area": "Bedroom",
    "disabled_by": null
   },
   {
    "name": "karls razor Connection",
    "manufacturer": "Home Assistant",
    "model": null,
-   "area": "home",
+   "area": "Bedroom",
    "disabled_by": null
   },
   {
@@ -3386,27 +2931,20 @@
    "name": "Kleenex Pollen Radar (concord )",
    "manufacturer": "Kleenex / Scottex",
    "model": "Pollen radar",
-   "area": "climate",
+   "area": null,
    "disabled_by": null
   },
   {
    "name": "Roborock Q5 Pro agent",
    "manufacturer": null,
    "model": null,
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Debug flight recorder agent",
    "manufacturer": null,
    "model": null,
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "Echo Plus  livingroom @ 85b1ecde-sendspin-bt-bridge",
-   "manufacturer": "Amazon",
-   "model": "Echo Plus-3E9",
    "area": null,
    "disabled_by": null
   },
@@ -3418,24 +2956,10 @@
    "disabled_by": null
   },
   {
-   "name": "Chrome",
-   "manufacturer": "Jellyfin",
-   "model": "Jellyfin Web",
-   "area": null,
-   "disabled_by": null
-  },
-  {
    "name": "SHIELD",
    "manufacturer": "Jellyfin",
    "model": "Jellyfin for Android TV",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "HY300Pro",
-   "manufacturer": "Jellyfin",
-   "model": "Jellyfin Android TV",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -3449,7 +2973,7 @@
    "name": "SFO",
    "manufacturer": "Federal Aviation Administration",
    "model": null,
-   "area": "travel",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -3477,42 +3001,42 @@
    "name": "WUD @ WUD",
    "manufacturer": "What's Up Docker",
    "model": "Controller",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "WUD \u2013 agent-zero",
    "manufacturer": "What's Up Docker",
    "model": "Docker Compose Project",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "WUD \u2013 muthur-expansion-tier",
    "manufacturer": "What's Up Docker",
    "model": "Docker Compose Project",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "WUD \u2013 beets",
    "manufacturer": "What's Up Docker",
    "model": "Docker Compose Project",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "WUD \u2013 bookstack",
    "manufacturer": "What's Up Docker",
    "model": "Docker Compose Project",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "WUD \u2013 jobemail",
    "manufacturer": "What's Up Docker",
    "model": "Docker Compose Project",
-   "area": "server",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -3596,7 +3120,7 @@
    "name": "WUD \u2013 freshrss",
    "manufacturer": "What's Up Docker",
    "model": "Docker Compose Project",
-   "area": null,
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -3834,14 +3358,14 @@
    "name": "Raspberry Pi Speaker",
    "manufacturer": "Unknown Manufacturer",
    "model": "Debian GNU/Linux 13 (trixie)",
-   "area": null,
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "raven",
    "manufacturer": "Pawsistant",
    "model": "Dog",
-   "area": "pets",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -3862,13 +3386,6 @@
    "name": "WUD \u2013 plutotv",
    "manufacturer": "What's Up Docker",
    "model": "Docker Compose Project",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "karl's+Z+Flip7",
-   "manufacturer": "Jellyfin",
-   "model": "Jellyfin for Android",
    "area": null,
    "disabled_by": null
   },
@@ -3945,22 +3462,8 @@
   {
    "name": "HY300Pro",
    "manufacturer": "Jellyfin",
-   "model": "Jellyfin Android TV",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "HY300Pro",
-   "manufacturer": "Jellyfin",
    "model": "Jellyfin for Android TV",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "Tascha+&+Karl++S10+FE",
-   "manufacturer": "Jellyfin",
-   "model": "Jellyfin for Android",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -4002,28 +3505,28 @@
    "name": "NVIDIA SHIELD Android TV",
    "manufacturer": "Jellyfin",
    "model": "Moonfin for Android TV",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Fluval Aquarium LED",
    "manufacturer": "MrMooreUK",
    "model": "integration",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "fluval",
    "manufacturer": "Fluval",
    "model": "Aquasky 1200mm",
-   "area": "aquarium",
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Echo Plus  livingroom @ 85b1ecde-sendspin-bt-bridge",
    "manufacturer": "Amazon",
    "model": "Echo Plus-3E9",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -4097,17 +3600,10 @@
    "disabled_by": null
   },
   {
-   "name": "Tascha+&+Karl++S10+FE",
-   "manufacturer": "Jellyfin",
-   "model": "Jellyfin for Android",
-   "area": null,
-   "disabled_by": null
-  },
-  {
    "name": "HY300Pro",
    "manufacturer": "Jellyfin",
    "model": "Jellyfin Android TV",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -4128,28 +3624,28 @@
    "name": "55\" Crystal UHD",
    "manufacturer": "Music Assistant",
    "model": "Dashboard display",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "SHIELD",
    "manufacturer": "Music Assistant",
    "model": "Dashboard display",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Chromecast",
    "manufacturer": "Music Assistant",
    "model": "Dashboard display",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Canon MF460 II Series",
    "manufacturer": "Canon",
    "model": "MF460 II Series UFR II",
-   "area": "office",
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
@@ -4177,7 +3673,7 @@
    "name": "Tank Lighting",
    "manufacturer": "Tank Lighting",
    "model": null,
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -4205,49 +3701,49 @@
    "name": "backdoor",
    "manufacturer": "Eufy",
    "model": "T8110",
-   "area": null,
+   "area": "Outside",
    "disabled_by": null
   },
   {
-   "name": "Bonus Room",
+   "name": "Kitchen Camera",
    "manufacturer": "Eufy",
    "model": "T8110",
-   "area": null,
+   "area": "Kitchen",
    "disabled_by": null
   },
   {
    "name": "Front Door",
    "manufacturer": "Eufy",
    "model": "T8110",
-   "area": null,
+   "area": "Outside",
    "disabled_by": null
   },
   {
    "name": "Living Room",
    "manufacturer": "Eufy",
    "model": "T8110",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "door bell",
    "manufacturer": "Eufy",
    "model": "T8214",
-   "area": null,
+   "area": "Outside",
    "disabled_by": null
   },
   {
    "name": "Front Door",
    "manufacturer": "Eufy",
    "model": "T8900",
-   "area": null,
+   "area": "Outside",
    "disabled_by": null
   },
   {
    "name": "Hallway",
    "manufacturer": "Eufy",
    "model": "T8910",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -4261,14 +3757,7 @@
    "name": "Aquarium Glowrium",
    "manufacturer": "Glowrium",
    "model": "A2",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "WUD \u2013 starfall_descent_protocol_v220",
-   "manufacturer": "What's Up Docker",
-   "model": "Docker Compose Project",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -4303,13 +3792,6 @@
    "name": "Tascha & Karl  S10 FE",
    "manufacturer": "Jellyfin",
    "model": "Jellyfin for Android",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "WUD \u2013 starfall_descent_protocol_v2_7_6",
-   "manufacturer": "What's Up Docker",
-   "model": "Docker Compose Project",
    "area": null,
    "disabled_by": null
   },
@@ -4384,107 +3866,23 @@
    "disabled_by": null
   },
   {
-   "name": "Network Scanner",
-   "manufacturer": "Nmap",
-   "model": "192.168.1.0/300",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "Led",
-   "manufacturer": "Tuya Inc.",
-   "model": "YX-1925",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "living room Diffuser",
-   "manufacturer": "Tuya Inc.",
-   "model": "YX-1925",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "WUD \u2013 starfall_descent_protocol_v4_2_0",
-   "manufacturer": "What's Up Docker",
-   "model": "Docker Compose Project",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "WUD \u2013 starfall_descent_protocol_v5_2_0",
-   "manufacturer": "What's Up Docker",
-   "model": "Docker Compose Project",
-   "area": null,
-   "disabled_by": null
-  },
-  {
    "name": "FreshRSS",
    "manufacturer": "FreshRSS",
    "model": "Google Reader API",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "WUD \u2013 starfall_descent_protocol_v5_5_0",
-   "manufacturer": "What's Up Docker",
-   "model": "Docker Compose Project",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "WUD \u2013 starfall_descent_protocol_v5_7_0",
-   "manufacturer": "What's Up Docker",
-   "model": "Docker Compose Project",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "WUD \u2013 starfall_descent_protocol_v6_0_0",
-   "manufacturer": "What's Up Docker",
-   "model": "Docker Compose Project",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "WUD \u2013 starfall_descent_protocol_v6_1_0",
-   "manufacturer": "What's Up Docker",
-   "model": "Docker Compose Project",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "WUD \u2013 starfall_descent_protocol_v6_3_0",
-   "manufacturer": "What's Up Docker",
-   "model": "Docker Compose Project",
-   "area": null,
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "STARFALL Game Server",
    "manufacturer": "STARFALL",
    "model": "Descent Protocol",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "WUD \u2013 starfall_descent_protocol_v8_0_0",
-   "manufacturer": "What's Up Docker",
-   "model": "Docker Compose Project",
-   "area": null,
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Chrome",
    "manufacturer": "Jellyfin",
    "model": "Jellyfin Web",
-   "area": null,
-   "disabled_by": null
-  },
-  {
-   "name": "WUD \u2013 starfall_descent_protocol_v10_8_0",
-   "manufacturer": "What's Up Docker",
-   "model": "Docker Compose Project",
    "area": null,
    "disabled_by": null
   },
@@ -4534,35 +3932,35 @@
    "name": "Muse Bridge",
    "manufacturer": "krl22tosh",
    "model": "integration",
-   "area": null,
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Muse Bridge (Home)",
    "manufacturer": "krl22tosh",
    "model": "Muse Bridge",
-   "area": null,
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Aquarium Lighting V2",
    "manufacturer": "krl22tosh",
    "model": "integration",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "FreshRSS",
    "manufacturer": "krl22tosh",
    "model": "integration",
-   "area": null,
+   "area": "Guest Room",
    "disabled_by": null
   },
   {
    "name": "Glowrium A2",
    "manufacturer": "krl22tosh",
    "model": "integration",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -4597,14 +3995,14 @@
    "name": "Android TV 192.168.1.138",
    "manufacturer": "askey",
    "model": "HY300Pro (Android TV)",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
    "name": "Aura lights",
    "manufacturer": "LK",
    "model": "light.A002016",
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -4618,7 +4016,7 @@
    "name": "ST6PL Aura Smart Outdoor String Light_1 Pixels",
    "manufacturer": "AiDot Pixels",
    "model": "LK.light.A002016 (60 positions)",
-   "area": null,
+   "area": "Outside",
    "disabled_by": null
   },
   {
@@ -4632,13 +4030,27 @@
    "name": "Dinning light",
    "manufacturer": "Tuya",
    "model": "Merkury BW904 Smart Bulb",
-   "area": "Dining room",
+   "area": "Dining Room",
    "disabled_by": null
   },
   {
    "name": "My ecobee",
    "manufacturer": "ecobee Inc.",
    "model": "ecobee3 lite",
+   "area": "Living Room",
+   "disabled_by": null
+  },
+  {
+   "name": "Hyperion",
+   "manufacturer": "Uptime Kuma",
+   "model": null,
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "Echo Plus  livingroom @ 85b1ecde-sendspin-bt-bridge",
+   "manufacturer": "Amazon",
+   "model": "Echo Plus-3E9",
    "area": null,
    "disabled_by": null
   },
@@ -4702,8 +4114,15 @@
    "name": "bed diffuser on",
    "manufacturer": "tuya",
    "model": "Tuya Scene",
-   "area": null,
+   "area": "Bedroom",
    "disabled_by": "user"
+  },
+  {
+   "name": "Network Scanner",
+   "manufacturer": "Nmap",
+   "model": "192.168.1.0/300",
+   "area": null,
+   "disabled_by": null
   }
  ],
  "entities": [
@@ -6366,66 +5785,66 @@
   {
    "entity_id": "switch.tv_led_component_all",
    "platform": "hyperion",
-   "device": "tv led",
+   "device": null,
    "area": null,
    "disabled_by": "user",
-   "hidden_by": null
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.tv_led_component_smoothing",
    "platform": "hyperion",
-   "device": "tv led",
+   "device": null,
    "area": null,
    "disabled_by": "user",
-   "hidden_by": null
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.tv_led_component_blackbar_detection",
    "platform": "hyperion",
-   "device": "tv led",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.tv_led_component_forwarder",
    "platform": "hyperion",
-   "device": "tv led",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.tv_led_component_boblight_server",
    "platform": "hyperion",
-   "device": "tv led",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.tv_led_component_platform_capture",
    "platform": "hyperion",
-   "device": "tv led",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.tv_led_component_usb_capture",
    "platform": "hyperion",
-   "device": "tv led",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.tv_led_component_audio_capture",
    "platform": "hyperion",
-   "device": "tv led",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "update.passive_ble_monitor_integration_update",
@@ -6614,66 +6033,66 @@
   {
    "entity_id": "switch.hue_effects_component_all",
    "platform": "hyperion",
-   "device": "hue effects",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hue_effects_component_smoothing",
    "platform": "hyperion",
-   "device": "hue effects",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hue_effects_component_blackbar_detection",
    "platform": "hyperion",
-   "device": "hue effects",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hue_effects_component_forwarder",
    "platform": "hyperion",
-   "device": "hue effects",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hue_effects_component_boblight_server",
    "platform": "hyperion",
-   "device": "hue effects",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hue_effects_component_platform_capture",
    "platform": "hyperion",
-   "device": "hue effects",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hue_effects_component_usb_capture",
    "platform": "hyperion",
-   "device": "hue effects",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hue_effects_component_audio_capture",
    "platform": "hyperion",
-   "device": "hue effects",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "update.xiaomi_vacuum_map_card_update",
@@ -7358,1002 +6777,1002 @@
   {
    "entity_id": "device_tracker.tascha_fold",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_detected_activity",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_sleep_confidence",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_sleep_segment",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_android_auto",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_os_version",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_security_patch",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_current_version",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_app_rx_gb",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_app_tx_gb",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_app_memory",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_app_inactive",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_app_standby_bucket",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_app_importance",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_ringer_mode",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_audio_mode",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_headphones",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_mic_muted",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_speakerphone",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_music_active",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_volume_level_alarm",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_volume_level_call",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_volume_level_music",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_volume_level_ringer",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_volume_level_notification",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_volume_level_system",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_volume_level_dtmf",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_volume_level_accessibility",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_battery_level",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_battery_state",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_is_charging",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_charger_type",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_battery_health",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_battery_temperature",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_battery_power",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_remaining_charge_time",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_battery_cycle_count",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_bluetooth_connection",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_bluetooth_state",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_ble_transmitter",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_beacon_monitor",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_car_battery",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_car_name",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_car_charging_status",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_car_ev_connector_type",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_car_fuel",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_car_fuel_type",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_car_odometer",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_car_speed",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_car_range_remaining",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_screen_brightness",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_screen_off_timeout",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_screen_orientation",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_screen_rotation",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_do_not_disturb_sensor",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_accent_color",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_work_profile",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_geocoded_location",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_active_calories_burned",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_blood_glucose",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_body_fat",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_diastolic_blood_pressure",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_daily_distance",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_daily_elevation_gained",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_daily_floors",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_heart_rate",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_heart_rate_variability",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_oxygen_saturation",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_respiratory_rate",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_resting_heart_rate",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_sleep_duration",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_daily_steps",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_systolic_blood_pressure",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_total_calories_burned",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_vo2_max",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_weight",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_device_locked",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_device_secure",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_keyguard_locked",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_keyguard_secure",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_last_used_app",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_last_reboot",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_last_update_trigger",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_light_sensor",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_high_accuracy_mode",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_high_accuracy_update_interval",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_mobile_data",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_mobile_data_roaming",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_wi_fi_connection",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_wi_fi_bssid",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_wi_fi_ip_address",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_wi_fi_link_speed",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_wi_fi_state",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_wi_fi_frequency",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_wi_fi_signal_strength",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_public_ip_address",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_hotspot_state",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_network_type",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_ipv6_addresses",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_nfc_state",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_next_alarm",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_last_notification",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_last_removed_notification",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_active_notification_count",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_media_session",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_phone_state",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_sim_1",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_sim_2",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_signal_strength_sim_1",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_signal_strength_sim_2",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_data_network_type_sim_1",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_data_network_type_sim_2",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_interactive",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_doze_mode",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.tascha_fold_power_save",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_pressure_sensor",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_proximity_sensor",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_steps_sensor",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_internal_storage",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_external_storage",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_current_time_zone",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_mobile_rx_gb",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_mobile_tx_gb",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_total_rx_gb",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.tascha_fold_total_tx_gb",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "device_tracker.tascha_watch6",
@@ -10246,10 +9665,10 @@
   {
    "entity_id": "device_tracker.sm_t900",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "update.nintendo_wishlist_update",
@@ -13446,738 +12865,738 @@
   {
    "entity_id": "device_tracker.karls_watch_ultra",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_os_version",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_security_patch",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_current_version",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_app_rx_gb",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_app_tx_gb",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_app_memory",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_app_inactive",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_app_standby_bucket",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_app_importance",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_ringer_mode",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_audio_mode",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_headphones",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_mic_muted",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_speakerphone",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_music_active",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_volume_level_alarm",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_volume_level_call",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_volume_level_music",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_volume_level_ringer",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_volume_level_notification",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_volume_level_system",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_volume_level_dtmf",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_volume_level_accessibility",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_battery_level",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_battery_state",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_is_charging",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_charger_type",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_battery_health",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_battery_temperature",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_battery_power",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_remaining_charge_time",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_battery_cycle_count",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_bedtime_mode",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_bluetooth_connection",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_bluetooth_state",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_ble_transmitter",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_beacon_monitor",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_screen_brightness",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_screen_off_timeout",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_screen_orientation",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_screen_rotation",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_do_not_disturb_sensor",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_activity_state",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_daily_floors",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_daily_distance",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_daily_calories",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_daily_steps",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_heart_rate",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_device_locked",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_device_secure",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_keyguard_locked",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_keyguard_secure",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_last_reboot",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_last_update_trigger",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_light_sensor",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_mobile_data",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_mobile_data_roaming",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_wi_fi_connection",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_wi_fi_bssid",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_wi_fi_ip_address",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_wi_fi_link_speed",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_wi_fi_state",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_wi_fi_frequency",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_wi_fi_signal_strength",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_public_ip_address",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_network_type",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_ipv6_addresses",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_next_alarm",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_nfc_state",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_on_body_sensor",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_phone_state",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_sim_1",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_sim_2",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_signal_strength_sim_1",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_signal_strength_sim_2",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_data_network_type_sim_1",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_data_network_type_sim_2",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_interactive",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_doze_mode",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_power_save",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_pressure_sensor",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_steps_sensor",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_internal_storage",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_external_storage",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_theater_mode",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_current_time_zone",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_total_rx_gb",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_total_tx_gb",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.karls_watch_ultra_wet_mode",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_mobile_rx_gb",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.karls_watch_ultra_mobile_tx_gb",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "update.visionos_ios_26_liquid_glass_theme_update",
@@ -14734,546 +14153,546 @@
   {
    "entity_id": "sensor.walltab_detected_activity",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_sleep_confidence",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_sleep_segment",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_os_version",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_current_version",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_app_rx_gb",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_app_tx_gb",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_app_memory",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_app_importance",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_ringer_mode",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_audio_mode",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_headphones",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_mic_muted",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_speakerphone",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_music_active",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_volume_level_alarm",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_volume_level_call",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_volume_level_music",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_volume_level_ringer",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_volume_level_notification",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_volume_level_system",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_volume_level_dtmf",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_battery_level",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_battery_state",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_is_charging",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_charger_type",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_battery_health",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_battery_temperature",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_battery_power",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_bluetooth_connection",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_bluetooth_state",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_ble_transmitter",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_beacon_monitor",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_screen_brightness",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_screen_off_timeout",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_screen_orientation",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_screen_rotation",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_work_profile",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_geocoded_location",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_device_locked",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_keyguard_locked",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_keyguard_secure",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_last_reboot",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_last_update_trigger",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_light_sensor",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_high_accuracy_mode",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_high_accuracy_update_interval",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_wi_fi_connection",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_wi_fi_bssid",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_wi_fi_ip_address",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_wi_fi_link_speed",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_wi_fi_state",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_wi_fi_frequency",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_wi_fi_signal_strength",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_public_ip_address",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_hotspot_state",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_next_alarm",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_last_notification",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_last_removed_notification",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_active_notification_count",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_media_session",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_interactive",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "binary_sensor.walltab_power_save",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_internal_storage",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_external_storage",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_current_time_zone",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_total_rx_gb",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.walltab_total_tx_gb",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.speedtest_download",
@@ -17286,74 +16705,74 @@
   {
    "entity_id": "switch.hasslights_component_all",
    "platform": "hyperion",
-   "device": "Hasslights",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hasslights_component_smoothing",
    "platform": "hyperion",
-   "device": "Hasslights",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hasslights_component_blackbar_detection",
    "platform": "hyperion",
-   "device": "Hasslights",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hasslights_component_forwarder",
    "platform": "hyperion",
-   "device": "Hasslights",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hasslights_component_boblight_server",
    "platform": "hyperion",
-   "device": "Hasslights",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hasslights_component_platform_capture",
    "platform": "hyperion",
-   "device": "Hasslights",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hasslights_component_led_device",
    "platform": "hyperion",
-   "device": "Hasslights",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hasslights_component_usb_capture",
    "platform": "hyperion",
-   "device": "Hasslights",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.hasslights_component_audio_capture",
    "platform": "hyperion",
-   "device": "Hasslights",
+   "device": null,
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "update.wallpanel_update",
@@ -18744,8 +18163,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": "integration",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.is_it_payday_pre_release",
@@ -19103,7 +18522,7 @@
    "entity_id": "light.outdoor_lights",
    "platform": "group",
    "device": null,
-   "area": "outside",
+   "area": "Outside",
    "disabled_by": null,
    "hidden_by": null
   },
@@ -19878,10 +19297,10 @@
   {
    "entity_id": "device_tracker.shielddash",
    "platform": "mobile_app",
-   "device": "SHIELDDASH",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "zone.tascha_wrok",
@@ -21294,10 +20713,10 @@
   {
    "entity_id": "notify.tascha_s_flip6",
    "platform": "mobile_app",
-   "device": "tascha's flip6",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "notify.tascha_watch6",
@@ -21334,18 +20753,18 @@
   {
    "entity_id": "notify.karls_watch_ultra",
    "platform": "mobile_app",
-   "device": "karls Watch Ultra",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "notify.wall_taablet",
    "platform": "mobile_app",
-   "device": "wall taablet",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "notify.samlltab",
@@ -21366,10 +20785,10 @@
   {
    "entity_id": "notify.shielddash",
    "platform": "mobile_app",
-   "device": "SHIELDDASH",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "automation.aquarium_os_reset_daily_fish_tracker",
@@ -21864,8 +21283,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.home_assistant_status",
@@ -21888,8 +21307,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.home_assistant_monitor_type",
@@ -21912,8 +21331,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.home_assistant_monitored_hostname",
@@ -21936,8 +21355,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.home_assistant_monitored_port",
@@ -21960,8 +21379,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.home_assistant_uptime_1_day",
@@ -21984,8 +21403,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.home_assistant_uptime_30_days",
@@ -22008,8 +21427,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.home_assistant_uptime_365_days",
@@ -22032,8 +21451,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.home_assistant_response_time_o_1_day",
@@ -22056,8 +21475,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.home_assistant_response_time_o_30_days",
@@ -22080,8 +21499,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.home_assistant_response_time_o_365_days",
@@ -22104,8 +21523,8 @@
    "platform": "uptime_kuma",
    "device": "Hyperion",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "button.shield_favorite_current_song",
@@ -22142,7 +21561,7 @@
   {
    "entity_id": "button.samsung_7_series_50_favorite_current_song",
    "platform": "music_assistant",
-   "device": "[TV] Samsung 7 Series (50)",
+   "device": "Samsung 7 Series (50)",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -22150,7 +21569,7 @@
   {
    "entity_id": "media_player.samsung_7_series_50",
    "platform": "music_assistant",
-   "device": "[TV] Samsung 7 Series (50)",
+   "device": "Samsung 7 Series (50)",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -23742,74 +23161,74 @@
   {
    "entity_id": "climate.my_ecobee",
    "platform": "smartthings",
-   "device": "My ecobee",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "light.floor_lamp_1_2",
    "platform": "smartthings",
-   "device": "Floor lamp 1",
+   "device": null,
    "area": null,
-   "disabled_by": "device",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "light.tp_link_smart_dimmer_d16a",
    "platform": "smartthings",
-   "device": "Office light",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "light.floor_lamp_3_2",
    "platform": "smartthings",
-   "device": "Floor lamp 3",
+   "device": null,
    "area": null,
-   "disabled_by": "device",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "light.floor_lamp_2_2",
    "platform": "smartthings",
-   "device": "Floor lamp 2",
+   "device": null,
    "area": null,
-   "disabled_by": "device",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "light.floor_lamp_4_2",
    "platform": "smartthings",
-   "device": "floor lamp 4",
+   "device": null,
    "area": null,
-   "disabled_by": "device",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "light.candle_light_2",
    "platform": "smartthings",
-   "device": "candle light",
+   "device": null,
    "area": null,
-   "disabled_by": "device",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "light.bar_light_2",
    "platform": "smartthings",
-   "device": "Bar light",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "media_player.55_crystal_uhd_4",
    "platform": "smartthings",
-   "device": "living room samsung",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "select.washer",
@@ -23862,18 +23281,18 @@
   {
    "entity_id": "sensor.my_ecobee_humidity",
    "platform": "smartthings",
-   "device": "My ecobee",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.my_ecobee_temperature",
    "platform": "smartthings",
-   "device": "My ecobee",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.washer_energy",
@@ -23950,74 +23369,74 @@
   {
    "entity_id": "sensor.light_sensor_55_crystal_uhd_illuminance",
    "platform": "smartthings",
-   "device": "Light Sensor - 55\" Crystal UHD",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.light_sensor_55_crystal_uhd_brightness_intensity",
    "platform": "smartthings",
-   "device": "Light Sensor - 55\" Crystal UHD",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.55_crystal_uhd_energy",
    "platform": "smartthings",
-   "device": "living room samsung",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.55_crystal_uhd_power",
    "platform": "smartthings",
-   "device": "living room samsung",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.55_crystal_uhd_energy_difference",
    "platform": "smartthings",
-   "device": "living room samsung",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.55_crystal_uhd_power_energy",
    "platform": "smartthings",
-   "device": "living room samsung",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.55_crystal_uhd_energy_saved",
    "platform": "smartthings",
-   "device": "living room samsung",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.55_crystal_uhd_tv_channel",
    "platform": "smartthings",
-   "device": "living room samsung",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.55_crystal_uhd_tv_channel_name",
    "platform": "smartthings",
-   "device": "living room samsung",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.washer_wrinkle_prevent",
@@ -24038,202 +23457,202 @@
   {
    "entity_id": "switch.bedroom_diffuser",
    "platform": "smartthings",
-   "device": "bedroom diffuser",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.diffuser_on",
    "platform": "smartthings",
-   "device": "diffuser on",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.kitchen_lamp_2",
    "platform": "smartthings",
-   "device": "kitchen lamp",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.outdoor_lights_off",
    "platform": "smartthings",
-   "device": "outdoor lights off",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.back_purple",
    "platform": "smartthings",
-   "device": "back purple",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.back_pink",
    "platform": "smartthings",
-   "device": "back pink",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.back_red",
    "platform": "smartthings",
-   "device": "back red",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.outdoor_lights_on_2",
    "platform": "smartthings",
-   "device": "outdoor lights on",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.back_blue",
    "platform": "smartthings",
-   "device": "back blue",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.tp_link_p105_us",
    "platform": "smartthings",
-   "device": "plant light 1",
+   "device": null,
    "area": null,
-   "disabled_by": "device",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.outdoor_lights_off_2",
    "platform": "smartthings",
-   "device": "outdoor lights off",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.tp_link_smart_plug_30f7",
    "platform": "smartthings",
-   "device": "big fan 2",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.bed_diffuser_on",
    "platform": "smartthings",
-   "device": "bed diffuser on",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.back_green",
    "platform": "smartthings",
-   "device": "back green",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.outdoor_lights_on",
    "platform": "smartthings",
-   "device": "outdoor lights on",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.back_orange",
    "platform": "smartthings",
-   "device": "back orange",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.kitchen_fan",
    "platform": "smartthings",
-   "device": "kitchen fan",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.light_sensor_55_crystal_uhd",
    "platform": "smartthings",
-   "device": "Light Sensor - 55\" Crystal UHD",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.bed_diff_light",
    "platform": "smartthings",
-   "device": "bed diff light",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.livingroom_airfresh",
    "platform": "smartthings",
-   "device": "livingroom airfresh",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.tp_link_smart_plug_0537",
    "platform": "smartthings",
-   "device": "big fan 1",
+   "device": null,
    "area": null,
-   "disabled_by": "device",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.back_white",
    "platform": "smartthings",
-   "device": "back white",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.glowrium",
    "platform": "smartthings",
-   "device": "TP-Link P105(US)",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.livingroom_airfresh_2",
    "platform": "smartthings",
-   "device": "livingroom airfresh",
+   "device": null,
    "area": null,
-   "disabled_by": "device",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.back_yellow",
    "platform": "smartthings",
-   "device": "back yellow",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.seatemperatures_san_francisco_bay_today",
@@ -26744,8 +26163,8 @@
    "platform": "automation",
    "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "update.ha_appliance_card_update",
@@ -27280,24 +26699,24 @@
    "platform": "music_assistant",
    "device": "Echo Plus  livingroom @ 85b1ecde-sendspin-bt-bridge",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "media_player.echo_plus_livingroom_85b1ecde_sendspin_bt_bridge",
    "platform": "music_assistant",
    "device": "Echo Plus  livingroom @ 85b1ecde-sendspin-bt-bridge",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "media_player.shield_cast",
    "platform": "cast",
-   "device": "SHIELD",
+   "device": null,
    "area": null,
-   "disabled_by": "device",
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.roborock_q5_pro_agent_active_job",
@@ -27336,8 +26755,8 @@
    "platform": "jellyfin",
    "device": "SHIELD",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.roborock_q5_pro_agent_mudroom_selected_for_cleaning",
@@ -28990,10 +28409,10 @@
   {
    "entity_id": "media_player.chromecast2492",
    "platform": "cast",
-   "device": "Chromecast",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "media_player.hy300pro_3",
@@ -29040,16 +28459,16 @@
    "platform": "script",
    "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "script.central_notify_test_phone_tflip7",
    "platform": "script",
    "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "script.central_notify_test_shield",
@@ -30054,10 +29473,10 @@
   {
    "entity_id": "media_player.tascha_karl_s10_fe",
    "platform": "jellyfin",
-   "device": "Tascha+&+Karl++S10+FE",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "update.searchable_select_row_update",
@@ -33096,8 +32515,8 @@
    "platform": "automation",
    "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "automation.security_hallway_night_path",
@@ -33728,8 +33147,8 @@
    "platform": "automation",
    "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "automation.streaming_dispatcharr_webhook",
@@ -33744,8 +33163,8 @@
    "platform": "automation",
    "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "automation.weather_uv_protection_window_started",
@@ -33888,8 +33307,8 @@
    "platform": "automation",
    "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "automation.doorbell_package_delivered",
@@ -33904,8 +33323,8 @@
    "platform": "automation",
    "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "automation.doorbell_chime_follows_home_base",
@@ -33920,8 +33339,8 @@
    "platform": "automation",
    "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.system_backup_last_successful_automatic_backup_size",
@@ -36222,7 +35641,7 @@
   {
    "entity_id": "button.bonus_room_help_test_this_device",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36254,7 +35673,7 @@
   {
    "entity_id": "camera.bonus_room_2",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36294,7 +35713,7 @@
   {
    "entity_id": "image.bonus_room_last_event_image",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36430,7 +35849,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_motion",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36438,7 +35857,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_person",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36446,7 +35865,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_stranger",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36454,7 +35873,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_pet",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36462,7 +35881,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_vehicle",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36470,7 +35889,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_dog",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36478,7 +35897,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_crying",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36486,7 +35905,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_sound",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36494,7 +35913,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_package_delivered",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36502,7 +35921,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_package_taken",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36510,7 +35929,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_package_stranded",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36518,7 +35937,7 @@
   {
    "entity_id": "binary_sensor.bonus_room_battery_charging",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36870,7 +36289,7 @@
   {
    "entity_id": "sensor.bonus_room_last_recognized_person",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36878,7 +36297,7 @@
   {
    "entity_id": "sensor.bonus_room_battery",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36886,7 +36305,7 @@
   {
    "entity_id": "sensor.bonus_room_battery_health",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -36894,7 +36313,7 @@
   {
    "entity_id": "sensor.bonus_room_battery_temperature_2",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -37046,7 +36465,7 @@
   {
    "entity_id": "select.bonus_room_night_vision",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -37086,7 +36505,7 @@
   {
    "entity_id": "switch.bonus_room_motion_detection_2",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -37126,7 +36545,7 @@
   {
    "entity_id": "siren.bonus_room_siren",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -40408,32 +39827,32 @@
    "platform": "network_scanner",
    "device": "Network Scanner",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.network_scanner_devices",
    "platform": "network_scanner",
    "device": "Network Scanner",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.network_scanner_inactive_devices",
    "platform": "network_scanner",
    "device": "Network Scanner",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.network_scanner_last_scan",
    "platform": "network_scanner",
    "device": "Network Scanner",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "button.network_scanner_scan_now_2",
@@ -40678,18 +40097,18 @@
   {
    "entity_id": "light.led",
    "platform": "smartthings",
-   "device": "Led",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.living_room_diffuser",
    "platform": "smartthings",
-   "device": "living room Diffuser",
+   "device": null,
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "timer.aquarium_feeding",
@@ -41430,7 +40849,7 @@
   {
    "entity_id": "switch.tv_samsung_7_series_50_crossfade",
    "platform": "music_assistant",
-   "device": "[TV] Samsung 7 Series (50)",
+   "device": "Samsung 7 Series (50)",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -41438,7 +40857,7 @@
   {
    "entity_id": "switch.tv_samsung_7_series_50_autoplay",
    "platform": "music_assistant",
-   "device": "[TV] Samsung 7 Series (50)",
+   "device": "Samsung 7 Series (50)",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -41512,16 +40931,16 @@
    "platform": "music_assistant",
    "device": "Echo Plus  livingroom @ 85b1ecde-sendspin-bt-bridge",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.echo_plus_livingroom_85b1ecde_sendspin_bt_bridge_autoplay",
    "platform": "music_assistant",
    "device": "Echo Plus  livingroom @ 85b1ecde-sendspin-bt-bridge",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "switch.raspberry_pi_speaker_crossfade",
@@ -41592,8 +41011,8 @@
    "platform": "network_scanner",
    "device": "Network Scanner",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "sensor.network_scanner_last_activity_2",
@@ -42654,7 +42073,7 @@
   {
    "entity_id": "sensor.bonus_room_signal_strength",
    "platform": "eufy_event_gateway",
-   "device": "Bonus Room",
+   "device": "Kitchen Camera",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -43824,64 +43243,64 @@
    "platform": "tuya",
    "device": "back purple",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "scene.back_orange",
    "platform": "tuya",
    "device": "back orange",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "scene.back_white",
    "platform": "tuya",
    "device": "back white",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "scene.back_pink",
    "platform": "tuya",
    "device": "back pink",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "scene.back_yellow",
    "platform": "tuya",
    "device": "back yellow",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "scene.back_green",
    "platform": "tuya",
    "device": "back green",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "scene.back_blue",
    "platform": "tuya",
    "device": "back blue",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "scene.back_red",
    "platform": "tuya",
    "device": "back red",
    "area": null,
-   "disabled_by": null,
-   "hidden_by": null
+   "disabled_by": "user",
+   "hidden_by": "user"
   },
   {
    "entity_id": "scene.bed_diffuser_on",
@@ -43889,6 +43308,38 @@
    "device": "bed diffuser on",
    "area": null,
    "disabled_by": "device",
+   "hidden_by": null
+  },
+  {
+   "entity_id": "media_player.karl_s_z_flip7_5",
+   "platform": "jellyfin",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "remote.karl_s_z_flip7",
+   "platform": "jellyfin",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "media_player.askey_hy300pro",
+   "platform": "jellyfin",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "remote.askey_hy300pro",
+   "platform": "jellyfin",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
    "hidden_by": null
   }
  ],
@@ -44138,69 +43589,6 @@
     "mode": "storage"
    },
    {
-    "id": "dashboard_restart",
-    "require_admin": true,
-    "show_in_sidebar": true,
-    "title": "Restart",
-    "url_path": "dashboard-restart",
-    "mode": "storage",
-    "icon": "mdi:restart"
-   },
-   {
-    "id": "home_scenes",
-    "require_admin": false,
-    "show_in_sidebar": false,
-    "title": "Home Scenes (merged into Home)",
-    "url_path": "home-scenes",
-    "mode": "storage",
-    "icon": "mdi:palette"
-   },
-   {
-    "id": "dashboard_routines",
-    "require_admin": false,
-    "show_in_sidebar": false,
-    "title": "Routines (merged into Home)",
-    "url_path": "dashboard-routines",
-    "mode": "storage",
-    "icon": "mdi:play-box-multiple"
-   },
-   {
-    "id": "dashboard_tank",
-    "require_admin": false,
-    "show_in_sidebar": false,
-    "title": "Tank (duplicate of Aquarium)",
-    "url_path": "dashboard-tank",
-    "mode": "storage",
-    "icon": "mdi:fish"
-   },
-   {
-    "id": "home_commande_center",
-    "require_admin": false,
-    "show_in_sidebar": false,
-    "title": "Command Center (duplicate)",
-    "url_path": "home-commande-center",
-    "mode": "storage",
-    "icon": "mdi:monitor-dashboard"
-   },
-   {
-    "id": "security_center",
-    "require_admin": false,
-    "show_in_sidebar": false,
-    "title": "Security Center (old)",
-    "url_path": "security-center",
-    "mode": "storage",
-    "icon": "mdi:shield-home"
-   },
-   {
-    "id": "dashboard_security",
-    "require_admin": false,
-    "show_in_sidebar": false,
-    "title": "Security (stub)",
-    "url_path": "dashboard-security",
-    "mode": "storage",
-    "icon": "mdi:shield"
-   },
-   {
     "id": "a_i_security",
     "require_admin": false,
     "show_in_sidebar": false,
@@ -44208,42 +43596,6 @@
     "url_path": "a-i-security",
     "mode": "storage",
     "icon": "mdi:cctv"
-   },
-   {
-    "id": "dashboard_ipad",
-    "require_admin": false,
-    "show_in_sidebar": false,
-    "title": "iPad Wall Panel",
-    "url_path": "dashboard-ipad",
-    "mode": "storage",
-    "icon": "mdi:tablet"
-   },
-   {
-    "id": "dashboard_test",
-    "require_admin": true,
-    "show_in_sidebar": false,
-    "title": "Restart (test)",
-    "url_path": "dashboard-test",
-    "mode": "storage",
-    "icon": "mdi:flask"
-   },
-   {
-    "id": "dashboard_test_2",
-    "require_admin": true,
-    "show_in_sidebar": false,
-    "title": "Daily (test copy)",
-    "url_path": "dashboard-test-2",
-    "mode": "storage",
-    "icon": "mdi:flask"
-   },
-   {
-    "id": "test_2",
-    "require_admin": true,
-    "show_in_sidebar": false,
-    "title": "Test 2",
-    "url_path": "test-2",
-    "mode": "storage",
-    "icon": "mdi:flask"
    },
    {
     "id": "grocery",
