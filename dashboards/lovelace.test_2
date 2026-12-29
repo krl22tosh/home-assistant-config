@@ -1022,7 +1022,7 @@
             {
               "strategy": {
                 "type": "device",
-                "device_id": "c8c55eba4b046803e8dd29b74d924bc3",
+                "device_id": "REDACTED_HEX",
                 "categories": [
                   "control",
                   "sensor"
