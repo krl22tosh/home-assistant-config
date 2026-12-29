@@ -1,0 +1,872 @@
+blueprint:
+  name: Advanced Auto-Updater
+  description: "Automatically installs updates based on your toggles. Smartly sequences
+    updates, survives HA restarts, retries failed downloads, and sends exactly ONE
+    final notification.\nVersion: 5.3.0\n### Changelog\n* 5.3.0: Removed per-update
+    backup (backup: true). Only one full backup\n  is created before the update run.
+    This fixes \"Backup is not supported\"\n  errors for HACS integrations like Afvalbeheer
+    and saves disk space.\n* 5.2.0: Added detailed failure reason logging to system_log
+    with level\n  error. Failed updates now log entity state, installed/latest version,
+    and\n  timeout info. Uses logger\n  homeassistant.components.automation.advanced_auto_updater
+    for easy\n  filtering.\n* 5.1.0: Added optional notify.send_message support for
+    modern\n  notification services (e.g. Telegram). Both legacy notify and\n  send_message
+    can be used simultaneously.\n* 5.0.2: Removed deprecated sensor.backup_manager_state.
+    Backup is now\n  treated as blocking (hassio.backup_full is synchronous).\n* 5.0.1:
+    Moved release URLs to the final notification to avoid the\n  255-character log
+    limit.\n* 5.0.0: Added optional pre-run backup, release notes in notifications,\n
+    \ and day-of-week filtering.\n* 4.1.1: Robustness fixes for state handling, log
+    truncation, and entity\n  filtering.\n* 4.1.0: Fixed install_timeout to use minutes
+    instead of a time-of-day\n  selector.\n* 4.0.0: Major robustness improvements
+    for resume handling and\n  notifications.\n* 3.0.0: Major refactor with all review
+    improvements applied."
+  domain: automation
+  source_url: https://gist.github.com/Artropos/0b8ada3459b10e4d3bbf259ea71c3ace
+  input:
+    run_time:
+      name: Scheduled time
+      description: Time at which updates should run daily.
+      default: 03:00:00
+      selector:
+        time: {}
+    allowed_days:
+      name: Update days
+      description: On which days of the week is the update run allowed to start?
+      default:
+      - mon
+      - tue
+      - wed
+      - thu
+      - fri
+      - sat
+      - sun
+      selector:
+        select:
+          options:
+          - label: Monday
+            value: mon
+          - label: Tuesday
+            value: tue
+          - label: Wednesday
+            value: wed
+          - label: Thursday
+            value: thu
+          - label: Friday
+            value: fri
+          - label: Saturday
+            value: sat
+          - label: Sunday
+            value: sun
+          multiple: true
+          mode: list
+          sort: false
+          custom_value: false
+    create_backup_before_run:
+      name: Create full backup before update run
+      description: Create a full Home Assistant backup before the first update is
+        installed.
+      default: true
+      selector:
+        boolean: {}
+    backup_timeout:
+      name: Backup timeout (minutes)
+      description: Maximum time in minutes to wait for the pre-run backup to complete.
+      default: 30
+      selector:
+        number:
+          min: 10.0
+          max: 120.0
+          step: 5.0
+          unit_of_measurement: minutes
+          mode: slider
+    notification_service:
+      name: Legacy notification service(s) (notify.* actions)
+      description: Enter one or more legacy notify services, separated by commas.
+      default: ''
+      selector:
+        text:
+          multiline: false
+          multiple: false
+    send_message_targets:
+      name: Modern notification service(s) (notify.send_message)
+      description: Select one or more notification service entities.
+      default: []
+      selector:
+        entity:
+          domain:
+          - notify
+          multiple: true
+          reorder: false
+    update_addons:
+      name: Update Add-ons
+      description: Automatically install Supervisor add-on updates.
+      default: true
+      selector:
+        boolean: {}
+    update_hacs:
+      name: Update HACS & Integrations
+      description: Automatically install HACS and custom integration updates.
+      default: true
+      selector:
+        boolean: {}
+    update_os:
+      name: Update OS & Supervisor
+      description: Automatically install Home Assistant OS and Supervisor updates.
+      default: true
+      selector:
+        boolean: {}
+    update_core:
+      name: Update Home Assistant Core
+      description: Automatically install Core updates.
+      default: false
+      selector:
+        boolean: {}
+    max_retries:
+      name: Maximum retries
+      description: Maximum number of retry attempts for failed updates before giving
+        up.
+      default: 3
+      selector:
+        number:
+          min: 1.0
+          max: 10.0
+          step: 1.0
+          mode: slider
+    install_timeout:
+      name: Install timeout (minutes)
+      description: Maximum time in minutes to wait for a single update to complete.
+      default: 30
+      selector:
+        number:
+          min: 5.0
+          max: 120.0
+          step: 5.0
+          unit_of_measurement: minutes
+          mode: slider
+    log_entity:
+      name: Update log helper
+      description: Select an input_text helper used to store the update log during
+        a run.
+      selector:
+        entity:
+          domain:
+          - input_text
+          multiple: false
+          reorder: false
+    stage_entity:
+      name: Stage helper
+      description: Select an input_text helper used to track the current update stage.
+      selector:
+        entity:
+          domain:
+          - input_text
+          multiple: false
+          reorder: false
+    run_active_helper:
+      name: Run active helper
+      description: Select an input_boolean that tracks whether an update run is currently
+        in progress.
+      selector:
+        entity:
+          domain:
+          - input_boolean
+          multiple: false
+          reorder: false
+    notification_sent_helper:
+      name: Notification sent helper
+      description: Select an input_boolean that tracks whether the final notification
+        has been sent.
+      selector:
+        entity:
+          domain:
+          - input_boolean
+          multiple: false
+          reorder: false
+mode: single
+max_exceeded: silent
+trigger:
+- platform: time
+  at: !input run_time
+  id: scheduled
+- platform: homeassistant
+  event: start
+  id: startup
+variables:
+  raw_notify_service: !input notification_service
+  notify_list: "{% set ns = namespace(items=[]) %} {% for item in raw_notify_service.split(',')
+    %}\n  {% set svc = item | trim %}\n  {% if svc != '' %}\n    {% set ns.items =
+    ns.items + [svc] %}\n  {% endif %}\n{% endfor %} {{ ns.items }}"
+  send_message_targets: !input send_message_targets
+  update_addons: !input update_addons
+  update_hacs: !input update_hacs
+  update_os: !input update_os
+  update_core: !input update_core
+  max_retries: !input max_retries
+  install_timeout: !input install_timeout
+  log_entity: !input log_entity
+  stage_entity: !input stage_entity
+  run_active_helper: !input run_active_helper
+  notification_sent_helper: !input notification_sent_helper
+  allowed_days: !input allowed_days
+  create_backup_before_run: !input create_backup_before_run
+  backup_timeout: !input backup_timeout
+condition:
+- condition: template
+  value_template: "{% set run_active = is_state(run_active_helper, 'on') %} {% set
+    notif_sent = is_state(notification_sent_helper, 'on') %} {% if trigger.id == 'scheduled'
+    %}\n  {% set day_ok = now().strftime('%a') | lower in allowed_days %}\n  {% if
+    not day_ok %}\n    false\n  {% else %}\n    {% set hacs_ids = integration_entities('hacs')
+    | select('match', '^update\\.') | list %}\n    {% set supervisor_updates = integration_entities('hassio')
+    | select('match', '^update\\.') | list %}\n    {% set excluded = [\n      'update.home_assistant_core_update',\n
+    \     'update.home_assistant_operating_system_update',\n      'update.home_assistant_supervisor_update'\n
+    \   ] %}\n    {% set addon_ids = supervisor_updates | reject('in', hacs_ids) |
+    reject('in', excluded) | list %}\n    {% set os_ids = [\n      'update.home_assistant_supervisor_update',\n
+    \     'update.home_assistant_operating_system_update'\n    ] %}\n    {% set core_ids
+    = ['update.home_assistant_core_update'] %}\n    {% set ns = namespace(pending=false)
+    %}\n    {% for e in states.update | selectattr('state', 'eq', 'on') | map(attribute='entity_id')
+    | list %}\n      {% if update_addons and e in addon_ids %}\n        {% set ns.pending
+    = true %}\n      {% elif update_hacs and e in hacs_ids %}\n        {% set ns.pending
+    = true %}\n      {% elif update_os and e in os_ids %}\n        {% set ns.pending
+    = true %}\n      {% elif update_core and e in core_ids %}\n        {% set ns.pending
+    = true %}\n      {% endif %}\n    {% endfor %}\n    {{ ns.pending and not run_active
+    }}\n  {% endif %}\n{% elif trigger.id == 'startup' %}\n  {{ run_active and not
+    notif_sent }}\n{% else %}\n  false\n{% endif %}"
+action:
+- if:
+  - condition: trigger
+    id: scheduled
+  then:
+  - action: input_text.set_value
+    data:
+      entity_id: !input log_entity
+      value: ''
+  - action: input_text.set_value
+    data:
+      entity_id: !input stage_entity
+      value: idle
+  - action: input_boolean.turn_on
+    data:
+      entity_id: !input run_active_helper
+  - action: input_boolean.turn_off
+    data:
+      entity_id: !input notification_sent_helper
+  - delay: 00:00:01
+- if:
+  - condition: trigger
+    id: startup
+  then:
+  - wait_template: "{{ states(log_entity) not in ['unknown', 'unavailable']\n   and
+      states(stage_entity) not in ['unknown', 'unavailable']\n   and states(run_active_helper)
+      not in ['unknown', 'unavailable']\n   and states(notification_sent_helper) not
+      in ['unknown', 'unavailable'] }}"
+    timeout: 00:10:00
+    continue_on_timeout: false
+  - delay: 00:02:00
+- variables:
+    hacs_entities: "{{ integration_entities('hacs')\n   | select('match', '^update\\.')\n
+      \  | list }}"
+    addon_entities: "{% set hacs_ids = integration_entities('hacs') | select('match',
+      '^update\\.') | list %} {% set excluded = [\n  'update.home_assistant_core_update',\n
+      \ 'update.home_assistant_operating_system_update',\n  'update.home_assistant_supervisor_update'\n]
+      %} {{ integration_entities('hassio')\n   | select('match', '^update\\.')\n   |
+      reject('in', hacs_ids)\n   | reject('in', excluded)\n   | list }}"
+    safe_log: '{% set log = states(log_entity) %} {{ '''' if log in [''unknown'',
+      ''unavailable'', ''none'', ''''] else log }}'
+    current_stage: '{% set s = states(stage_entity) %} {{ '''' if s in [''unknown'',
+      ''unavailable'', ''none'', ''''] else s }}'
+    current_selected_updates: "{% set ns = namespace(items=[]) %} {% set hacs_ids
+      = integration_entities('hacs') | select('match', '^update\\.') | list %} {%
+      set excluded = [\n  'update.home_assistant_core_update',\n  'update.home_assistant_operating_system_update',\n
+      \ 'update.home_assistant_supervisor_update'\n] %} {% set addon_ids = integration_entities('hassio')\n
+      \  | select('match', '^update\\.')\n   | reject('in', hacs_ids)\n   | reject('in',
+      excluded)\n   | list %}\n{% set os_ids = [\n  'update.home_assistant_supervisor_update',\n
+      \ 'update.home_assistant_operating_system_update'\n] %} {% set core_ids = ['update.home_assistant_core_update']
+      %} {% for e in states.update | selectattr('state', 'eq', 'on') | map(attribute='entity_id')
+      | list %}\n  {% if update_addons and e in addon_ids %}\n    {% set ns.items
+      = ns.items + [e] %}\n  {% elif update_hacs and e in hacs_ids %}\n    {% set
+      ns.items = ns.items + [e] %}\n  {% elif update_os and e in os_ids %}\n    {%
+      set ns.items = ns.items + [e] %}\n  {% elif update_core and e in core_ids %}\n
+      \   {% set ns.items = ns.items + [e] %}\n  {% endif %}\n{% endfor %} {{ ns.items
+      }}"
+- if:
+  - condition: template
+    value_template: "{{ is_state(run_active_helper, 'on')\n   and is_state(notification_sent_helper,
+      'on')\n   and current_stage in ['idle', ''] }}"
+  then:
+  - action: input_boolean.turn_off
+    data:
+      entity_id: !input run_active_helper
+  - action: input_boolean.turn_off
+    data:
+      entity_id: !input notification_sent_helper
+  - action: input_text.set_value
+    data:
+      entity_id: !input log_entity
+      value: ''
+  - action: input_text.set_value
+    data:
+      entity_id: !input stage_entity
+      value: idle
+  - action: system_log.write
+    data:
+      message: 'Auto-updater: Stuck run state detected and cleared (run_active=on,
+        notification_sent=on, stage=idle).'
+      level: warning
+  - stop: Stuck run state cleared.
+- if:
+  - condition: template
+    value_template: "{{ is_state(run_active_helper, 'on')\n   and is_state(notification_sent_helper,
+      'off')\n   and (current_selected_updates | count == 0)\n   and (safe_log | trim
+      == '')\n   and current_stage in ['idle', ''] }}"
+  then:
+  - action: input_boolean.turn_off
+    data:
+      entity_id: !input run_active_helper
+  - action: input_boolean.turn_off
+    data:
+      entity_id: !input notification_sent_helper
+  - action: input_text.set_value
+    data:
+      entity_id: !input log_entity
+      value: ''
+  - action: input_text.set_value
+    data:
+      entity_id: !input stage_entity
+      value: idle
+  - stop: Stale run state cleared. Nothing to resume.
+- if:
+  - condition: template
+    value_template: "{{ is_state(notification_sent_helper, 'on')\n   and is_state(run_active_helper,
+      'off')\n   and (current_selected_updates | count > 0) }}"
+  then:
+  - action: input_boolean.turn_off
+    data:
+      entity_id: !input notification_sent_helper
+- if:
+  - condition: template
+    value_template: "{{ (current_selected_updates | count == 0)\n   and not (\n     is_state(run_active_helper,
+      'on')\n     and is_state(notification_sent_helper, 'off')\n     and (safe_log
+      | trim != '' or current_stage not in ['idle', ''])\n   ) }}"
+  then:
+  - stop: No selected updates available and no valid run to resume.
+- if:
+  - condition: trigger
+    id: startup
+  - condition: template
+    value_template: '{{ current_stage == ''core_pending'' }}'
+  then:
+  - variables:
+      core_result: '{{ ''succeeded'' if is_state(''update.home_assistant_core_update'',
+        ''off'') else ''failed'' }}'
+  - if:
+    - condition: template
+      value_template: '{{ core_result == ''failed'' }}'
+    then:
+    - action: system_log.write
+      data:
+        level: error
+        logger: homeassistant.components.automation.advanced_auto_updater
+        message: 'Auto-updater FAILURE: HA Core update failed to complete after restart.
+          Installed: {{ state_attr(''update.home_assistant_core_update'', ''installed_version'')
+          }} Latest: {{ state_attr(''update.home_assistant_core_update'', ''latest_version'')
+          }}'
+  - action: input_text.set_value
+    data:
+      entity_id: !input log_entity
+      value: '{% set old = states(log_entity) %} {% set old_clean = '''' if old in
+        [''unknown'', ''unavailable'', ''none'', ''''] else old %} {% set icon = ''✅''
+        if is_state(''update.home_assistant_core_update'', ''off'') else ''❌'' %}
+        {% set ver = state_attr(''update.home_assistant_core_update'', ''installed_version'')
+        | default(''?'') %} {% set new_log = old_clean ~ ''\n'' ~ icon ~ '' HA Core
+        ('' ~ ver ~ '')'' %} {% set maxlen = state_attr(log_entity, ''max'') | int(255)
+        %} {{ new_log[-maxlen:] | regex_replace(''^\n+'', '''') }}'
+  - action: input_text.set_value
+    data:
+      entity_id: !input stage_entity
+      value: idle
+  - action: system_log.write
+    data:
+      message: 'Auto-updater RESUME: Core update {{ core_result }}.'
+      level: info
+  - delay: 00:00:01
+  - variables:
+      safe_log: '{% set log = states(log_entity) %} {{ '''' if log in [''unknown'',
+        ''unavailable'', ''none'', ''''] else log }}'
+      current_stage: idle
+- if:
+  - condition: trigger
+    id: startup
+  - condition: template
+    value_template: '{{ current_stage == ''os_pending'' }}'
+  then:
+  - variables:
+      os_result: '{{ ''succeeded'' if is_state(''update.home_assistant_operating_system_update'',
+        ''off'') else ''failed'' }}'
+  - if:
+    - condition: template
+      value_template: '{{ os_result == ''failed'' }}'
+    then:
+    - action: system_log.write
+      data:
+        level: error
+        logger: homeassistant.components.automation.advanced_auto_updater
+        message: 'Auto-updater FAILURE: HA OS update failed to complete after reboot.
+          Installed: {{ state_attr(''update.home_assistant_operating_system_update'',
+          ''installed_version'') }} Latest: {{ state_attr(''update.home_assistant_operating_system_update'',
+          ''latest_version'') }}'
+  - action: input_text.set_value
+    data:
+      entity_id: !input log_entity
+      value: '{% set old = states(log_entity) %} {% set old_clean = '''' if old in
+        [''unknown'', ''unavailable'', ''none'', ''''] else old %} {% set icon = ''✅''
+        if is_state(''update.home_assistant_operating_system_update'', ''off'') else
+        ''❌'' %} {% set ver = state_attr(''update.home_assistant_operating_system_update'',
+        ''installed_version'') | default(''?'') %} {% set new_log = old_clean ~ ''\n''
+        ~ icon ~ '' HA OS ('' ~ ver ~ '')'' %} {% set maxlen = state_attr(log_entity,
+        ''max'') | int(255) %} {{ new_log[-maxlen:] | regex_replace(''^\n+'', '''')
+        }}'
+  - action: input_text.set_value
+    data:
+      entity_id: !input stage_entity
+      value: idle
+  - action: system_log.write
+    data:
+      message: 'Auto-updater RESUME: OS update {{ os_result }}.'
+      level: info
+  - delay: 00:00:01
+  - variables:
+      safe_log: '{% set log = states(log_entity) %} {{ '''' if log in [''unknown'',
+        ''unavailable'', ''none'', ''''] else log }}'
+      current_stage: idle
+- if:
+  - condition: template
+    value_template: '{{ create_backup_before_run and trigger.id == ''scheduled'' }}'
+  then:
+  - action: input_text.set_value
+    data:
+      entity_id: !input stage_entity
+      value: backup
+  - action: system_log.write
+    data:
+      message: 'Auto-updater: Creating full backup before update run...'
+      level: info
+  - action: hassio.backup_full
+    data:
+      name: auto-updater-{{ now().strftime('%Y%m%d-%H%M') }}
+    continue_on_error: true
+  - delay: 00:00:10
+  - variables:
+      backup_success: true
+  - action: input_text.set_value
+    data:
+      entity_id: !input log_entity
+      value: "{% set cur = states(log_entity) %} {% set cur_clean = '' if cur in ['unknown',
+        'unavailable', 'none', ''] else cur %} {% set icon = '\U0001F4BE✅' if backup_success
+        else '\U0001F4BE❌' %} {% set new_log = cur_clean ~ '\\n' ~ icon ~ ' Backup'
+        %} {% set maxlen = state_attr(log_entity, 'max') | int(255) %} {{ new_log[-maxlen:]
+        | regex_replace('^\\n+', '') }}"
+  - action: system_log.write
+    data:
+      message: 'Auto-updater: Pre-run backup completed.'
+      level: info
+  - action: input_text.set_value
+    data:
+      entity_id: !input stage_entity
+      value: idle
+- if:
+  - condition: template
+    value_template: '{{ update_addons and trigger.id == ''scheduled'' }}'
+  then:
+  - repeat:
+      for_each: "{{ states.update\n   | selectattr('state', 'eq', 'on')\n   | selectattr('entity_id',
+        'in', addon_entities)\n   | map(attribute='entity_id')\n   | list }}"
+      sequence:
+      - alias: Logging start addon install
+        action: system_log.write
+        data:
+          message: 'Auto-updater: Installing add-on {{ state_attr(repeat.item, ''friendly_name'')
+            | default(repeat.item) }} ({{ state_attr(repeat.item, ''installed_version'')
+            }} → {{ state_attr(repeat.item, ''latest_version'') }})'
+          level: info
+      - alias: Executing addon install
+        action: update.install
+        data:
+          entity_id: '{{ repeat.item }}'
+        continue_on_error: true
+      - delay: 00:01:00
+      - alias: Wait for addon install
+        wait_template: '{{ is_state(repeat.item, ''off'') }}'
+        timeout:
+          minutes: !input install_timeout
+        continue_on_timeout: true
+      - alias: Log failure to system if failed
+        if:
+        - condition: template
+          value_template: '{{ not is_state(repeat.item, ''off'') }}'
+        then:
+        - action: system_log.write
+          data:
+            level: error
+            logger: homeassistant.components.automation.advanced_auto_updater
+            message: 'Auto-updater FAILURE: Addon {{ state_attr(repeat.item, ''friendly_name'')
+              | default(repeat.item) }} failed. Reason: {{ ''Timeout'' if state_attr(repeat.item,
+              ''in_progress'') else ''Unknown error'' }}. State: {{ states(repeat.item)
+              }}'
+      - action: input_text.set_value
+        data:
+          entity_id: !input log_entity
+          value: '{% set cur = states(log_entity) %} {% set cur_clean = '''' if cur
+            in [''unknown'', ''unavailable'', ''none'', ''''] else cur %} {% set icon
+            = ''✅'' if is_state(repeat.item, ''off'') else ''❌'' %} {% set name =
+            state_attr(repeat.item, ''friendly_name'') | default(repeat.item) %} {%
+            set ver = state_attr(repeat.item, ''installed_version'') | default(''?'')
+            %} {% set new_log = cur_clean ~ ''\n'' ~ icon ~ '' '' ~ name ~ '' (''
+            ~ ver ~ '')'' %} {% set maxlen = state_attr(log_entity, ''max'') | int(255)
+            %} {{ new_log[-maxlen:] | regex_replace(''^\n+'', '''') }}'
+- if:
+  - condition: template
+    value_template: '{{ update_hacs and trigger.id == ''scheduled'' }}'
+  then:
+  - repeat:
+      for_each: "{{ states.update\n   | selectattr('state', 'eq', 'on')\n   | selectattr('entity_id',
+        'in', hacs_entities)\n   | map(attribute='entity_id')\n   | list }}"
+      sequence:
+      - action: system_log.write
+        data:
+          message: 'Auto-updater: Installing HACS component {{ state_attr(repeat.item,
+            ''friendly_name'') | default(repeat.item) }} ({{ state_attr(repeat.item,
+            ''installed_version'') }} → {{ state_attr(repeat.item, ''latest_version'')
+            }})'
+          level: info
+      - action: update.install
+        data:
+          entity_id: '{{ repeat.item }}'
+        continue_on_error: true
+      - delay: 00:01:00
+      - wait_template: '{{ is_state(repeat.item, ''off'') }}'
+        timeout:
+          minutes: !input install_timeout
+        continue_on_timeout: true
+      - if:
+        - condition: template
+          value_template: '{{ not is_state(repeat.item, ''off'') }}'
+        then:
+        - action: system_log.write
+          data:
+            level: error
+            logger: homeassistant.components.automation.advanced_auto_updater
+            message: 'Auto-updater FAILURE: HACS {{ state_attr(repeat.item, ''friendly_name'')
+              | default(repeat.item) }} failed. Reason: {{ ''Timeout'' if state_attr(repeat.item,
+              ''in_progress'') else ''Unknown error'' }}. State: {{ states(repeat.item)
+              }}'
+      - action: input_text.set_value
+        data:
+          entity_id: !input log_entity
+          value: '{% set cur = states(log_entity) %} {% set cur_clean = '''' if cur
+            in [''unknown'', ''unavailable'', ''none'', ''''] else cur %} {% set icon
+            = ''✅'' if is_state(repeat.item, ''off'') else ''❌'' %} {% set name =
+            state_attr(repeat.item, ''friendly_name'') | default(repeat.item) %} {%
+            set ver = state_attr(repeat.item, ''installed_version'') | default(''?'')
+            %} {% set new_log = cur_clean ~ ''\n'' ~ icon ~ '' '' ~ name ~ '' (''
+            ~ ver ~ '')'' %} {% set maxlen = state_attr(log_entity, ''max'') | int(255)
+            %} {{ new_log[-maxlen:] | regex_replace(''^\n+'', '''') }}'
+- if:
+  - condition: template
+    value_template: '{{ trigger.id == ''scheduled'' }}'
+  then:
+  - repeat:
+      count: !input max_retries
+      sequence:
+      - variables:
+          retry_attempt: '{{ repeat.index }}'
+          retry_targets: "{% set ns = namespace(items=[]) %} {% for e in states.update
+            | selectattr('state', 'eq', 'on') | map(attribute='entity_id') | list
+            %}\n  {% if update_addons and e in addon_entities %}\n    {% set ns.items
+            = ns.items + [e] %}\n  {% elif update_hacs and e in hacs_entities %}\n
+            \   {% set ns.items = ns.items + [e] %}\n  {% endif %}\n{% endfor %} {{
+            ns.items }}"
+      - if:
+        - condition: template
+          value_template: '{{ retry_targets | count > 0 }}'
+        then:
+        - action: system_log.write
+          data:
+            message: 'Auto-updater: Retry attempt {{ retry_attempt }} for {{ retry_targets
+              | count }} failed update(s): {{ retry_targets | join('', '') }}'
+            level: warning
+        - delay: 00:02:00
+        - repeat:
+            for_each: '{{ retry_targets }}'
+            sequence:
+            - action: update.install
+              data:
+                entity_id: '{{ repeat.item }}'
+              continue_on_error: true
+            - delay: 00:01:00
+            - wait_template: '{{ is_state(repeat.item, ''off'') }}'
+              timeout:
+                minutes: !input install_timeout
+              continue_on_timeout: true
+            - if:
+              - condition: template
+                value_template: '{{ not is_state(repeat.item, ''off'') }}'
+              then:
+              - action: system_log.write
+                data:
+                  level: error
+                  logger: homeassistant.components.automation.advanced_auto_updater
+                  message: 'Auto-updater FAILURE: Retry {{ retry_attempt }} for {{
+                    state_attr(repeat.item, ''friendly_name'') | default(repeat.item)
+                    }} failed.'
+            - action: input_text.set_value
+              data:
+                entity_id: !input log_entity
+                value: '{% set cur = states(log_entity) %} {% set cur_clean = ''''
+                  if cur in [''unknown'', ''unavailable'', ''none'', ''''] else cur
+                  %} {% set icon = ''✅'' if is_state(repeat.item, ''off'') else ''❌''
+                  %} {% set name = state_attr(repeat.item, ''friendly_name'') | default(repeat.item)
+                  %} {% set ver = state_attr(repeat.item, ''installed_version'') |
+                  default(''?'') %} {% set new_log = cur_clean ~ ''\n'' ~ icon ~ ''
+                  '' ~ name ~ '' ('' ~ ver ~ '') [R'' ~ retry_attempt ~ '']'' %} {%
+                  set maxlen = state_attr(log_entity, ''max'') | int(255) %} {{ new_log[-maxlen:]
+                  | regex_replace(''^\n+'', '''') }}'
+- if:
+  - condition: template
+    value_template: '{{ update_os and trigger.id == ''scheduled'' }}'
+  - condition: state
+    entity_id: update.home_assistant_supervisor_update
+    state: 'on'
+  then:
+  - action: system_log.write
+    data:
+      message: 'Auto-updater: Installing Supervisor update ({{ state_attr(''update.home_assistant_supervisor_update'',
+        ''installed_version'') }} → {{ state_attr(''update.home_assistant_supervisor_update'',
+        ''latest_version'') }})'
+      level: info
+  - action: update.install
+    data:
+      entity_id: update.home_assistant_supervisor_update
+    continue_on_error: true
+  - delay: 00:02:00
+  - wait_template: '{{ is_state(''update.home_assistant_supervisor_update'', ''off'')
+      }}'
+    timeout:
+      minutes: !input install_timeout
+    continue_on_timeout: true
+  - if:
+    - condition: template
+      value_template: '{{ not is_state(''update.home_assistant_supervisor_update'',
+        ''off'') }}'
+    then:
+    - action: system_log.write
+      data:
+        level: error
+        logger: homeassistant.components.automation.advanced_auto_updater
+        message: 'Auto-updater FAILURE: Supervisor update failed. Installed: {{ state_attr(''update.home_assistant_supervisor_update'',
+          ''installed_version'') }} Latest: {{ state_attr(''update.home_assistant_supervisor_update'',
+          ''latest_version'') }}'
+  - action: input_text.set_value
+    data:
+      entity_id: !input log_entity
+      value: '{% set cur = states(log_entity) %} {% set cur_clean = '''' if cur in
+        [''unknown'', ''unavailable'', ''none'', ''''] else cur %} {% set icon = ''✅''
+        if is_state(''update.home_assistant_supervisor_update'', ''off'') else ''❌''
+        %} {% set ver = state_attr(''update.home_assistant_supervisor_update'', ''installed_version'')
+        | default(''?'') %} {% set new_log = cur_clean ~ ''\n'' ~ icon ~ '' Supervisor
+        ('' ~ ver ~ '')'' %} {% set maxlen = state_attr(log_entity, ''max'') | int(255)
+        %} {{ new_log[-maxlen:] | regex_replace(''^\n+'', '''') }}'
+- if:
+  - condition: template
+    value_template: '{{ update_os and trigger.id == ''scheduled'' }}'
+  - condition: state
+    entity_id: update.home_assistant_operating_system_update
+    state: 'on'
+  then:
+  - action: input_boolean.turn_on
+    data:
+      entity_id: !input run_active_helper
+  - action: input_boolean.turn_off
+    data:
+      entity_id: !input notification_sent_helper
+  - action: input_text.set_value
+    data:
+      entity_id: !input stage_entity
+      value: os_pending
+  - delay: 00:00:02
+  - action: system_log.write
+    data:
+      message: 'Auto-updater: Installing OS update ({{ state_attr(''update.home_assistant_operating_system_update'',
+        ''installed_version'') }} → {{ state_attr(''update.home_assistant_operating_system_update'',
+        ''latest_version'') }}). System may reboot.'
+      level: info
+  - action: update.install
+    data:
+      entity_id: update.home_assistant_operating_system_update
+    continue_on_error: true
+  - delay: 00:05:00
+  - wait_template: '{{ is_state(''update.home_assistant_operating_system_update'',
+      ''off'') }}'
+    timeout:
+      minutes: !input install_timeout
+    continue_on_timeout: true
+  - if:
+    - condition: template
+      value_template: '{{ not is_state(''update.home_assistant_operating_system_update'',
+        ''off'') }}'
+    then:
+    - action: system_log.write
+      data:
+        level: error
+        logger: homeassistant.components.automation.advanced_auto_updater
+        message: 'Auto-updater FAILURE: OS update failed to confirm before potential
+          reboot. Check logs after reboot if applicable.'
+  - action: input_text.set_value
+    data:
+      entity_id: !input log_entity
+      value: '{% set cur = states(log_entity) %} {% set cur_clean = '''' if cur in
+        [''unknown'', ''unavailable'', ''none'', ''''] else cur %} {% set icon = ''✅''
+        if is_state(''update.home_assistant_operating_system_update'', ''off'') else
+        ''❌'' %} {% set ver = state_attr(''update.home_assistant_operating_system_update'',
+        ''installed_version'') | default(''?'') %} {% set new_log = cur_clean ~ ''\n''
+        ~ icon ~ '' HA OS ('' ~ ver ~ '')'' %} {% set maxlen = state_attr(log_entity,
+        ''max'') | int(255) %} {{ new_log[-maxlen:] | regex_replace(''^\n+'', '''')
+        }}'
+  - action: input_text.set_value
+    data:
+      entity_id: !input stage_entity
+      value: idle
+- if:
+  - condition: template
+    value_template: '{{ update_core and trigger.id == ''scheduled'' }}'
+  - condition: state
+    entity_id: update.home_assistant_core_update
+    state: 'on'
+  then:
+  - action: input_boolean.turn_on
+    data:
+      entity_id: !input run_active_helper
+  - action: input_boolean.turn_off
+    data:
+      entity_id: !input notification_sent_helper
+  - action: input_text.set_value
+    data:
+      entity_id: !input stage_entity
+      value: core_pending
+  - delay: 00:00:02
+  - action: system_log.write
+    data:
+      message: 'Auto-updater: Installing Core update ({{ state_attr(''update.home_assistant_core_update'',
+        ''installed_version'') }} → {{ state_attr(''update.home_assistant_core_update'',
+        ''latest_version'') }}). Home Assistant may restart.'
+      level: info
+  - action: update.install
+    data:
+      entity_id: update.home_assistant_core_update
+    continue_on_error: true
+  - delay: 00:05:00
+  - wait_template: '{{ is_state(''update.home_assistant_core_update'', ''off'') }}'
+    timeout:
+      minutes: !input install_timeout
+    continue_on_timeout: true
+  - if:
+    - condition: template
+      value_template: '{{ not is_state(''update.home_assistant_core_update'', ''off'')
+        }}'
+    then:
+    - action: system_log.write
+      data:
+        level: error
+        logger: homeassistant.components.automation.advanced_auto_updater
+        message: 'Auto-updater FAILURE: Core update failed to confirm before restart.'
+  - action: input_text.set_value
+    data:
+      entity_id: !input log_entity
+      value: '{% set cur = states(log_entity) %} {% set cur_clean = '''' if cur in
+        [''unknown'', ''unavailable'', ''none'', ''''] else cur %} {% set icon = ''✅''
+        if is_state(''update.home_assistant_core_update'', ''off'') else ''❌'' %}
+        {% set ver = state_attr(''update.home_assistant_core_update'', ''installed_version'')
+        | default(''?'') %} {% set new_log = cur_clean ~ ''\n'' ~ icon ~ '' HA Core
+        ('' ~ ver ~ '')'' %} {% set maxlen = state_attr(log_entity, ''max'') | int(255)
+        %} {{ new_log[-maxlen:] | regex_replace(''^\n+'', '''') }}'
+  - action: input_text.set_value
+    data:
+      entity_id: !input stage_entity
+      value: idle
+- variables:
+    remaining_selected_updates: "{% set ns = namespace(items=[]) %} {% for e in current_selected_updates
+      %}\n  {% if not is_state(e, 'off') %}\n    {% set ns.items = ns.items + [e]
+      %}\n  {% endif %}\n{% endfor %} {{ ns.items }}"
+    release_notes_block: "{% set all_updates = states.update | map(attribute='entity_id')
+      | list %} {% set ns = namespace(lines=[]) %} {% for e in all_updates %}\n  {%
+      set url = state_attr(e, 'release_url') | default('') %}\n  {% set name = state_attr(e,
+      'friendly_name') | default(e) %}\n  {% set ver = state_attr(e, 'installed_version')
+      | default('?') %}\n  {% set latest = state_attr(e, 'latest_version') | default('?')
+      %}\n  {% if url != '' and ver != latest %}\n    {% set ns.lines = ns.lines +
+      ['\U0001F517 ' ~ name ~ ': ' ~ url] %}\n  {% elif url != '' and is_state(e,
+      'off') %}\n    {% set ns.lines = ns.lines + ['\U0001F517 ' ~ name ~ ' (' ~ ver
+      ~ '): ' ~ url] %}\n  {% endif %}\n{% endfor %} {{ ns.lines | join('\\n') }}"
+    final_title: "{% if remaining_selected_updates | count == 0 %}\n  ✅ Updates completed\n{%
+      else %}\n  ⚠️ Updates partially completed\n{% endif %}"
+    final_message: "{% set log = states(log_entity) %} {% if remaining_selected_updates
+      | count == 0 %}\n  {% set log_text = log if log not in ['unknown', 'unavailable',
+      'none', '']\n     else 'All selected updates completed successfully.' %}\n  {%
+      if release_notes_block | trim != '' %}\n    {{ log_text ~ '\\n\\n\U0001F4CB
+      Release notes:\\n' ~ release_notes_block }}\n  {% else %}\n    {{ log_text }}\n
+      \ {% endif %}\n{% else %}\n  {% set ns = namespace(names=[]) %}\n  {% for e
+      in remaining_selected_updates %}\n    {% set name = state_attr(e, 'friendly_name')
+      | default(e) %}\n    {% set url = state_attr(e, 'release_url') | default('')
+      %}\n    {% set entry = name ~ (' → ' ~ url if url != '' else '') %}\n    {%
+      set ns.names = ns.names + [entry] %}\n  {% endfor %}\n  {% set log_text = log
+      if log not in ['unknown', 'unavailable', 'none', '']\n     else 'Some updates
+      could not be completed.' %}\n  {% set pending_text = '\\n\\n⏳ Still pending:\\n'
+      ~ (ns.names | join('\\n')) %}\n  {% if release_notes_block | trim != '' %}\n
+      \   {{ log_text ~ pending_text ~ '\\n\\n\U0001F4CB Release notes:\\n' ~ release_notes_block
+      }}\n  {% else %}\n    {{ log_text ~ pending_text }}\n  {% endif %}\n{% endif
+      %}"
+- if:
+  - condition: state
+    entity_id: !input notification_sent_helper
+    state: 'off'
+  then:
+  - if:
+    - condition: template
+      value_template: '{{ notify_list | count > 0 }}'
+    then:
+    - repeat:
+        for_each: '{{ notify_list }}'
+        sequence:
+        - action: '{{ repeat.item }}'
+          data:
+            title: '{{ final_title }}'
+            message: '{{ final_message }}'
+          continue_on_error: true
+  - if:
+    - condition: template
+      value_template: '{{ send_message_targets | count > 0 }}'
+    then:
+    - repeat:
+        for_each: '{{ send_message_targets }}'
+        sequence:
+        - action: notify.send_message
+          data:
+            entity_id: '{{ repeat.item }}'
+            message: '{{ final_title ~ ''\n\n'' ~ final_message }}'
+          continue_on_error: true
+  - action: input_boolean.turn_on
+    data:
+      entity_id: !input notification_sent_helper
+  - action: system_log.write
+    data:
+      message: 'Auto-updater: Final notification sent. Remaining updates: {{ remaining_selected_updates
+        | count }}. Log: {{ states(log_entity) }}'
+      level: info
+- action: input_boolean.turn_off
+  data:
+    entity_id: !input run_active_helper
+- action: input_text.set_value
+  data:
+    entity_id: !input stage_entity
+    value: idle
+- action: input_text.set_value
+  data:
+    entity_id: !input log_entity
+    value: ''

@@ -1,0 +1,993 @@
+{
+ "exported": "2026-12-28",
+ "count": 115,
+ "components": [
+  {
+   "domain": "aarlo",
+   "name": "Arlo Camera Support",
+   "version": "0.8.1.27",
+   "documentation": "https://github.com/twrecked/hass-aarlo/blob/master/README.md",
+   "requirements": [
+    "unidecode",
+    "pyaarlo==0.8.0.27",
+    "aiofiles"
+   ]
+  },
+  {
+   "domain": "activity_manager",
+   "name": "Activity Manager",
+   "version": "0.2.0",
+   "documentation": "https://github.com/pathofleastresistor/activity-manager/",
+   "requirements": []
+  },
+  {
+   "domain": "adaptive_lighting",
+   "name": "Adaptive Lighting",
+   "version": "1.35.1",
+   "documentation": "https://github.com/basnijholt/adaptive-lighting#readme",
+   "requirements": []
+  },
+  {
+   "domain": "ai_agent_ha",
+   "name": "AI Agent HA",
+   "version": "1.14.1",
+   "documentation": "https://github.com/sbenodiz/ai_agent_ha",
+   "requirements": [
+    "aiohttp>=3.8.0"
+   ]
+  },
+  {
+   "domain": "ai_automation_suggester",
+   "name": "AI Automation Suggester",
+   "version": "1.8.0",
+   "documentation": "https://github.com/ITSpecialist111/ai_automation_suggester",
+   "requirements": [
+    "anthropic>=0.8.0",
+    "litellm>=1.67.0",
+    "voluptuous>=0.13.1"
+   ]
+  },
+  {
+   "domain": "aidot_pixels",
+   "name": "AiDot Pixels",
+   "version": "0.2.1",
+   "documentation": "https://github.com/H17-Labs-LLC/ha-aidot-pixels",
+   "requirements": []
+  },
+  {
+   "domain": "album_slideshow",
+   "name": "Album Slideshow Camera",
+   "version": "1.20.1",
+   "documentation": "https://github.com/eyalgal/album_slideshow",
+   "requirements": [
+    "PyNaCl>=1.5.0"
+   ]
+  },
+  {
+   "domain": "alexa_media",
+   "name": "Alexa Media Player",
+   "version": "5.27.2",
+   "documentation": "https://github.com/alandtse/alexa_media_player/wiki",
+   "requirements": [
+    "alexapy==1.41.0",
+    "wrapt>=1.14.0",
+    "dictor>=0.1.12,<0.2"
+   ]
+  },
+  {
+   "domain": "aquarium_ai",
+   "name": "Aquarium AI",
+   "version": "1.2.1",
+   "documentation": "https://github.com/TheRealFalseReality/Aquarium-AI-Homeassistant",
+   "requirements": []
+  },
+  {
+   "domain": "aquarium_lighting_v2",
+   "name": "Aquarium Lighting",
+   "version": "3.3.21",
+   "documentation": "https://github.com/krl22tosh/aquarium-os",
+   "requirements": []
+  },
+  {
+   "domain": "astroweather",
+   "name": "AstroWeather",
+   "version": "0.84.0",
+   "documentation": "https://github.com/mawinkler/astroweather",
+   "requirements": [
+    "pyastroweatherio==0.82.0"
+   ]
+  },
+  {
+   "domain": "auto_backup",
+   "name": "Auto Backup",
+   "version": "1.9.2",
+   "documentation": "https://github.com/jcwillox/hass-auto-backup",
+   "requirements": []
+  },
+  {
+   "domain": "better_thermostat",
+   "name": "Better Thermostat",
+   "version": "2.0.1",
+   "documentation": "https://better-thermostat.org/",
+   "requirements": [
+    "numpy>=2"
+   ]
+  },
+  {
+   "domain": "ble_adv",
+   "name": "BLE ADV Ceiling Fan / Lamps",
+   "version": "v2.2.0",
+   "documentation": "https://github.com/NicoIIT/ha-ble-adv",
+   "requirements": [
+    "pycryptodome",
+    "btsocket"
+   ]
+  },
+  {
+   "domain": "ble_monitor",
+   "name": "Passive BLE monitor",
+   "version": "14.13.0",
+   "documentation": "https://github.com/custom-components/ble_monitor",
+   "requirements": [
+    "pycryptodomex==3.24.2",
+    "janus>=2.0.0",
+    "aioblescan>=0.2.14",
+    "btsocket>=0.3.0",
+    "pyric>=0.1.6.3"
+   ]
+  },
+  {
+   "domain": "blueprint_studio",
+   "name": "Blueprint Studio",
+   "version": "3.0.8",
+   "documentation": "https://github.com/ha-china/blueprint-studio",
+   "requirements": [
+    "paramiko==3.5.0"
+   ]
+  },
+  {
+   "domain": "blueprints_updater",
+   "name": "Blueprints Updater",
+   "version": "3.0.1",
+   "documentation": "https://github.com/luuquangvu/blueprints-updater",
+   "requirements": [
+    "h2>=3,<5"
+   ]
+  },
+  {
+   "domain": "bookstack_sync",
+   "name": "BookStack Sync",
+   "version": "0.31.3",
+   "documentation": "https://github.com/dibi73/ha-bookstack-sync",
+   "requirements": []
+  },
+  {
+   "domain": "browser_mod",
+   "name": "Browser mod",
+   "version": "3.6.0",
+   "documentation": "https://github.com/thomasloven/hass-browser_mod/blob/master/README.md",
+   "requirements": []
+  },
+  {
+   "domain": "car_wash",
+   "name": "Car Wash",
+   "version": "1.5.8",
+   "documentation": "https://github.com/Limych/ha-car_wash",
+   "requirements": [
+    "pip>=21.3.1"
+   ]
+  },
+  {
+   "domain": "card_builder",
+   "name": "Card Builder",
+   "version": "2.6.0",
+   "documentation": "https://github.com/studiobts/home-assistant-card-builder",
+   "requirements": []
+  },
+  {
+   "domain": "choreops",
+   "name": "ChoreOps",
+   "version": "1.6.0",
+   "documentation": "https://github.com/ccpk1/choreops/wiki",
+   "requirements": [
+    "python-dateutil>=2.9.0"
+   ]
+  },
+  {
+   "domain": "config_auditor",
+   "name": "Home Assistant Config Auditor (H.A.C.A)",
+   "version": "1.8.3",
+   "documentation": "https://github.com/JeanMarc-Labs/ha-config-auditor",
+   "requirements": [
+    "PyYAML>=6.0",
+    "fpdf2>=2.7.4",
+    "ruamel.yaml>=0.17.21"
+   ]
+  },
+  {
+   "domain": "crowdsec",
+   "name": "CrowdSec LAPI",
+   "version": "0.2.3",
+   "documentation": "https://github.com/brott8/ha-crowdsec",
+   "requirements": [
+    "maxminddb>=2.6.0"
+   ]
+  },
+  {
+   "domain": "custom_component_monitor",
+   "name": "Custom Component Monitor",
+   "version": "1.24.0",
+   "documentation": "https://github.com/loryanstrant/HA-CustomComponentMonitor",
+   "requirements": []
+  },
+  {
+   "domain": "dash_cast",
+   "name": "DashCast",
+   "version": "1.1.1",
+   "documentation": "https://github.com/AlexxIT/DashCast",
+   "requirements": []
+  },
+  {
+   "domain": "digital_pendulum",
+   "name": "Digital Pendulum",
+   "version": "3.2.4",
+   "documentation": "https://github.com/Dregi56/digital_pendulum",
+   "requirements": []
+  },
+  {
+   "domain": "dwains_dashboard",
+   "name": "Dwains Dashboard",
+   "version": "3.10.1",
+   "documentation": "https://dwainscheeren.github.io/dwains-lovelace-dashboard/",
+   "requirements": []
+  },
+  {
+   "domain": "dynamic_weather",
+   "name": "Dynamic Location Weather",
+   "version": "1.2.5",
+   "documentation": "https://github.com/AndreiOprisan123/dynamic-weather-ha",
+   "requirements": []
+  },
+  {
+   "domain": "earthquakelist",
+   "name": "Earthquake List",
+   "version": "1.6.3",
+   "documentation": "https://github.com/timmaurice/earthquakelist",
+   "requirements": []
+  },
+  {
+   "domain": "elkbledom",
+   "name": "ElkBLEDOM",
+   "version": "1.6.9",
+   "documentation": "https://github.com/dave-code-ruiz/elkbledom",
+   "requirements": [
+    "bleak-retry-connector>=3.5.0",
+    "bleak>=0.22.2"
+   ]
+  },
+  {
+   "domain": "eufy_event_gateway",
+   "name": "Eufy Mega Security",
+   "version": "0.1.330",
+   "documentation": "https://github.com/mscodemonkey/eufy-mega-security",
+   "requirements": []
+  },
+  {
+   "domain": "eufy_security",
+   "name": "Eufy Security",
+   "version": "8.2.5",
+   "documentation": "https://github.com/fuatakgun/eufy_security",
+   "requirements": [
+    "websocket-client==1.8.0",
+    "aiortsp==1.4.0"
+   ]
+  },
+  {
+   "domain": "eufy_vacuum",
+   "name": "Vacuum Agent",
+   "version": "2.7.1",
+   "documentation": "https://github.com/kingchddg901/Vacuum_Agent",
+   "requirements": [
+    "fonttools>=4.47.0",
+    "brotli>=1.1.0"
+   ]
+  },
+  {
+   "domain": "extended_openai_conversation",
+   "name": "Extended OpenAI Conversation",
+   "version": "2.0.3",
+   "documentation": "https://github.com/jekalmin/extended_openai_conversation",
+   "requirements": [
+    "openai>=3.10.0"
+   ]
+  },
+  {
+   "domain": "feedparser",
+   "name": "Feedparser",
+   "version": "1.5.0",
+   "documentation": "https://github.com/custom-components/feedparser/blob/master/README.md",
+   "requirements": [
+    "feedparser>=6.0.12",
+    "PySocks>=1.7.1",
+    "python-dateutil",
+    "requests-file"
+   ]
+  },
+  {
+   "domain": "flightradar24",
+   "name": "Flightradar24",
+   "version": "v2.10.0",
+   "documentation": "https://github.com/AlexandrErohin/home-assistant-flightradar24",
+   "requirements": [
+    "FlightRadarAPI==1.6.1",
+    "pycountry>=24.6.1"
+   ]
+  },
+  {
+   "domain": "fluvalble",
+   "name": "Fluval Aquarium LED",
+   "version": "0.0.19",
+   "documentation": "https://github.com/MrMooreUK/fluvalble",
+   "requirements": []
+  },
+  {
+   "domain": "freshrss",
+   "name": "FreshRSS",
+   "version": "1.1.1",
+   "documentation": "https://github.com/krl22tosh/ha-freshrss",
+   "requirements": []
+  },
+  {
+   "domain": "glowrium_a2",
+   "name": "Glowrium A2 Reef Light",
+   "version": "0.1.1",
+   "documentation": "https://github.com/krl22tosh/ha-glowrium-a2",
+   "requirements": []
+  },
+  {
+   "domain": "googlefindmy",
+   "name": "Google Find My Device",
+   "version": "1.13.0",
+   "documentation": "https://github.com/BSkando/GoogleFindMy-HA",
+   "requirements": [
+    "ecdsa>=0.19.2",
+    "gpsoauth>=2.0.0",
+    "http-ece>=1.2.1",
+    "grpclib>=0.4.7",
+    "protobuf>=6.31.1",
+    "pycryptodomex>=3.23.0",
+    "pyscrypt>=1.6.2"
+   ]
+  },
+  {
+   "domain": "gotify",
+   "name": "Gotify Notifications",
+   "version": "1.0.0",
+   "documentation": "https://github.com/1RandomDev/homeassistant-gotify",
+   "requirements": []
+  },
+  {
+   "domain": "goveelife",
+   "name": "Govee Life",
+   "version": "4.1.10",
+   "documentation": "https://github.com/disforw/goveelife",
+   "requirements": []
+  },
+  {
+   "domain": "grocery_learning",
+   "name": "Local List Assist",
+   "version": "0.39.0",
+   "documentation": "https://github.com/rynecoop/ha-grocery-learning",
+   "requirements": []
+  },
+  {
+   "domain": "ha_departures",
+   "name": "Public Transport Departures",
+   "version": "4.0.0",
+   "documentation": "https://github.com/alex-jung/ha-departures",
+   "requirements": []
+  },
+  {
+   "domain": "ha_portainer_link",
+   "name": "HA Portainer Link",
+   "version": "0.7.0",
+   "documentation": "https://github.com/rob0r7/ha_portainer_link",
+   "requirements": []
+  },
+  {
+   "domain": "ha_scheduler",
+   "name": "HA Scheduler",
+   "version": "0.5.3",
+   "documentation": "https://github.com/Smiley73/ha-scheduler",
+   "requirements": [
+    "holidays>=0.99",
+    "babel>=2.18.0"
+   ]
+  },
+  {
+   "domain": "home_generative_agent",
+   "name": "Home Generative Agent",
+   "version": "3.46.2",
+   "documentation": "https://github.com/goruck/home-generative-agent",
+   "requirements": [
+    "aiofiles>=25.1.0",
+    "langchain==1.2.12",
+    "langchain-core>=1.7.5,<2.0.0",
+    "langchain-openai>=1.6.7,<2",
+    "langchain-ollama>=0.3.10,<2",
+    "langgraph==1.1.2",
+    "langgraph-prebuilt==1.0.8",
+    "langgraph-checkpoint-postgres==3.0.4",
+    "ollama>=0.6.1,<0.7",
+    "psycopg==3.3.3",
+    "psycopg-binary==3.3.3",
+    "psycopg-pool==3.3.0",
+    "transformers==4.57.1",
+    "langchain-google-genai>=3.1.0,<4",
+    "langchain-anthropic>=1.7.10,<2",
+    "anthropic>=0.125.0,<3",
+    "sentence-stream>=1.3.0,<1.4",
+    "websockets>=15.0.1"
+   ]
+  },
+  {
+   "domain": "home_inventory",
+   "name": "Home Inventory",
+   "version": "3.1.0",
+   "documentation": "https://github.com/SnipsC0/Home-Inventory#readme",
+   "requirements": [
+    "pyzbar>=0.1.9"
+   ]
+  },
+  {
+   "domain": "home_tasks",
+   "name": "Home Tasks",
+   "version": "3.1.1",
+   "documentation": "https://github.com/L3t4l3s/home-tasks",
+   "requirements": []
+  },
+  {
+   "domain": "hyperhdr",
+   "name": "HyperHDR",
+   "version": "1.4.5",
+   "documentation": "https://github.com/Shaffer-Softworks/hyperhdr-ha#readme",
+   "requirements": [
+    "hyperhdr-py-sickkick==0.2.4"
+   ]
+  },
+  {
+   "domain": "input_multiselect",
+   "name": "Input Multiselect",
+   "version": "1.2.0",
+   "documentation": "https://github.com/portbusy/ha-input-multiselect",
+   "requirements": []
+  },
+  {
+   "domain": "isitpayday",
+   "name": "Is It Payday",
+   "version": "5.0.1",
+   "documentation": "https://github.com/UnoSite/IsItPayday",
+   "requirements": [
+    "holidays>=0.107"
+   ]
+  },
+  {
+   "domain": "jellyha",
+   "name": "JellyHA",
+   "version": "1.9.0",
+   "documentation": "https://github.com/zupancicmarko/jellyha",
+   "requirements": [
+    "pychromecast"
+   ]
+  },
+  {
+   "domain": "kleenex_pollenradar",
+   "name": "Kleenex Pollen Radar",
+   "version": "1.6.7",
+   "documentation": "https://github.com/MarcoGos/kleenex_pollenradar",
+   "requirements": [
+    "beautifulsoup4>=4.10.0"
+   ]
+  },
+  {
+   "domain": "lcards",
+   "name": "LCARdS",
+   "version": "2026.12.2",
+   "documentation": "https://lcards.unimatrix01.ca",
+   "requirements": []
+  },
+  {
+   "domain": "life_events",
+   "name": "Life Events",
+   "version": "2026.05.16.1",
+   "documentation": "https://github.com/calebgab/ha-life-events",
+   "requirements": []
+  },
+  {
+   "domain": "linus_dashboard",
+   "name": "Linus dashboard",
+   "version": "2.0.1",
+   "documentation": "https://github.com/Thank-you-Linus/Linus-Dashboard",
+   "requirements": []
+  },
+  {
+   "domain": "llmvision",
+   "name": "LLM Vision",
+   "version": "1.7.1",
+   "documentation": "https://llmvision.gitbook.io/getting-started/",
+   "requirements": [
+    "boto3>=1.37.1",
+    "aiosqlite>=0.21.0",
+    "aiofile>=3.9.0"
+   ]
+  },
+  {
+   "domain": "localai_monitor",
+   "name": "LocalAI Monitor",
+   "version": "1.5.0",
+   "documentation": "https://github.com/loryanstrant/HA-LocalAI-Monitor",
+   "requirements": []
+  },
+  {
+   "domain": "localthings",
+   "name": "LocalThings",
+   "version": "0.44.0",
+   "documentation": "https://github.com/mbillow/localthings",
+   "requirements": [
+    "cbor2>=5.4.6",
+    "smartthings-local>=0.1.30"
+   ]
+  },
+  {
+   "domain": "localtuya",
+   "name": "LocalTuya integration",
+   "version": "5.2.3",
+   "documentation": "https://github.com/rospogrigio/localtuya/",
+   "requirements": []
+  },
+  {
+   "domain": "mail_and_packages",
+   "name": "Mail and Packages",
+   "version": "0.6.12",
+   "documentation": "https://github.com/moralmunky/Home-Assistant-Mail-And-Packages",
+   "requirements": [
+    "beautifulsoup4",
+    "dateparser",
+    "aioimaplib"
+   ]
+  },
+  {
+   "domain": "maint",
+   "name": "Maint",
+   "version": "0.5.2",
+   "documentation": "https://github.com/chrisdoherty4/maint",
+   "requirements": []
+  },
+  {
+   "domain": "media_index",
+   "name": "Media Index",
+   "version": "1.9.1",
+   "documentation": "https://github.com/markaggar/ha-media-index",
+   "requirements": [
+    "aiosqlite>=0.19.0",
+    "watchdog>=3.0.0",
+    "piexif>=1.1.3",
+    "mutagen>=1.47.0",
+    "pymediainfo>=6.0.0",
+    "pillow-heif>=0.13.0"
+   ]
+  },
+  {
+   "domain": "media_player_template",
+   "name": "Media player template",
+   "version": "1.0.2",
+   "documentation": "https://github.com/Sennevds/media_player.template",
+   "requirements": []
+  },
+  {
+   "domain": "messages_store",
+   "name": "Messages Store",
+   "version": "1.4.0",
+   "documentation": "https://github.com/FernandoZueet/messages_store",
+   "requirements": []
+  },
+  {
+   "domain": "midas",
+   "name": "MIDAS (California Energy Prices)",
+   "version": "1.1.1",
+   "documentation": "https://github.com/MattDahEpic/ha-midas",
+   "requirements": [
+    "california-midasapi==2.1.1"
+   ]
+  },
+  {
+   "domain": "monitor_docker",
+   "name": "Monitor Docker",
+   "version": "1.20b3",
+   "documentation": "https://github.com/ualex73/monitor_docker",
+   "requirements": [
+    "aiodocker==0.25.0",
+    "python-dateutil==2.9.0.post0"
+   ]
+  },
+  {
+   "domain": "multi_user_scale_router",
+   "name": "Multi-User Scale Router",
+   "version": "0.2.4",
+   "documentation": "https://github.com/ronnnnnnnnnnnnn/multi_user_scale_router",
+   "requirements": [
+    "multi-user-scale-core==0.2.1"
+   ]
+  },
+  {
+   "domain": "muse_bridge",
+   "name": "Muse Bridge",
+   "version": "0.3.2",
+   "documentation": "https://github.com/krl22tosh/Ha_muse_bridge",
+   "requirements": []
+  },
+  {
+   "domain": "nba_center",
+   "name": "NBA Center HomeAssistant",
+   "version": "1.2.2",
+   "documentation": "https://github.com/cy-bertrand/nba-center-ha",
+   "requirements": []
+  },
+  {
+   "domain": "network_scanner",
+   "name": "Network Scanner",
+   "version": "3.10.0",
+   "documentation": "https://github.com/parvez/network_scanner",
+   "requirements": [
+    "python-nmap==0.7.1"
+   ]
+  },
+  {
+   "domain": "next_rocket_launch",
+   "name": "Next Rocket Launch",
+   "version": "1.0.7",
+   "documentation": "https://github.com/Verbalinsurection/next_rocket_launch",
+   "requirements": [
+    "ical>=8.2.0"
+   ]
+  },
+  {
+   "domain": "nintendo_parental",
+   "name": "Nintendo Switch Parental Controls",
+   "version": "2025.11.1",
+   "documentation": "https://github.com/pantherale0/ha-nintendoparentalcontrols",
+   "requirements": [
+    "pynintendoparental==1.1.3"
+   ]
+  },
+  {
+   "domain": "nintendo_switch",
+   "name": "Nintendo Switch",
+   "version": "0.0.0",
+   "documentation": "https://github.com/MiguelAngelLV/ha-nintendo-switch",
+   "requirements": [
+    "nso-api==0.9.16",
+    "beautifulsoup4>=4.0.1",
+    "itunes-app-scraper-dmi>=0.9.1"
+   ]
+  },
+  {
+   "domain": "nintendo_wishlist",
+   "name": "Nintendo Wishlist Component",
+   "version": "3.1.13",
+   "documentation": "https://github.com/custom-components/sensor.nintendo_wishlist",
+   "requirements": [
+    "algoliasearch==3.0.0"
+   ]
+  },
+  {
+   "domain": "noaa_space_weather",
+   "name": "NOAA Space Weather",
+   "version": "2.0.5",
+   "documentation": "https://github.com/tcarwash/home-assistant_noaa-space-weather",
+   "requirements": [
+    "swpclib>=4.2.0"
+   ]
+  },
+  {
+   "domain": "nws_spc_outlook",
+   "name": "NWS SPC Outlook",
+   "version": "1.3.1",
+   "documentation": "https://github.com/sedward5/nws_spc_outlook",
+   "requirements": [
+    "shapely"
+   ]
+  },
+  {
+   "domain": "ollama_vision",
+   "name": "Ollama Vision",
+   "version": "1.0.11",
+   "documentation": "https://github.com/remimikalsen/ollama_vision",
+   "requirements": []
+  },
+  {
+   "domain": "ookla_speedtest",
+   "name": "Ookla Speedtest",
+   "version": "3.1.6",
+   "documentation": "https://github.com/soulripper13/hass-speedtest-ookla",
+   "requirements": []
+  },
+  {
+   "domain": "pawsistant",
+   "name": "Pawsistant",
+   "version": "2.26.0",
+   "documentation": "https://github.com/prestomation/Pawsistant",
+   "requirements": []
+  },
+  {
+   "domain": "philips_shaver",
+   "name": "Philips Shaver",
+   "version": "0.38.2",
+   "documentation": "https://github.com/mtheli/philips_shaver",
+   "requirements": []
+  },
+  {
+   "domain": "plant_diary",
+   "name": "Plant Diary",
+   "version": "1.0.4",
+   "documentation": "https://github.com/xplanes/ha-plant-diary",
+   "requirements": []
+  },
+  {
+   "domain": "qbittorrent_mkii",
+   "name": "qBittorrent MkII",
+   "version": "1.6.0",
+   "documentation": "https://github.com/andystewart999/qBittorrent_mkii",
+   "requirements": [
+    "qbittorrent-api==2026.5.1"
+   ]
+  },
+  {
+   "domain": "quick_timer",
+   "name": "Quick Timer",
+   "version": "2.1.0",
+   "documentation": "https://github.com/jozefnad/homeassistant-quick_timer",
+   "requirements": []
+  },
+  {
+   "domain": "quizify",
+   "name": "Quizify",
+   "version": "1.33.0",
+   "documentation": "https://github.com/mholzi/quizify",
+   "requirements": []
+  },
+  {
+   "domain": "romm",
+   "name": "RomM (ROM Manager)",
+   "version": "1.0.1",
+   "documentation": "https://github.com/krl22tosh/ha-romm",
+   "requirements": []
+  },
+  {
+   "domain": "samsung_soundbar",
+   "name": "Samsung Soundbar",
+   "version": "0.4.1",
+   "documentation": "https://www.example.com",
+   "requirements": [
+    "pysmartthings"
+   ]
+  },
+  {
+   "domain": "samsungtv_smart",
+   "name": "SamsungTV Smart",
+   "version": "0.14.5",
+   "documentation": "https://github.com/ollo69/ha-samsungtv-smart",
+   "requirements": [
+    "websocket-client!=1.4.0,>=0.58.0",
+    "wakeonlan>=2.0.0",
+    "aiofiles>=0.8.0",
+    "casttube>=0.2.1"
+   ]
+  },
+  {
+   "domain": "scheduler",
+   "name": "Scheduler",
+   "version": "3.3.9",
+   "documentation": "https://github.com/nielsfaber/scheduler-component",
+   "requirements": []
+  },
+  {
+   "domain": "seatemperatures",
+   "name": "Sea Temperatures",
+   "version": "4.1.0",
+   "documentation": "https://github.com/timmaurice/sea-temperatures",
+   "requirements": []
+  },
+  {
+   "domain": "simple_timer",
+   "name": "Simple Timer",
+   "version": "1.9.0",
+   "documentation": "https://github.com/ArikShemesh/ha-simple-timer",
+   "requirements": []
+  },
+  {
+   "domain": "simpleicons",
+   "name": "Simple Icons",
+   "version": "v2.4.1",
+   "documentation": "https://github.com/vigonotion/hass-simpleicons",
+   "requirements": [
+    "simplepycons==1!15.3.0"
+   ]
+  },
+  {
+   "domain": "skylinewebcams",
+   "name": "SkylineWebcams",
+   "version": "2.6.3",
+   "documentation": "https://github.com/timmaurice/skyline-webcams",
+   "requirements": [
+    "beautifulsoup4>=4.13.3"
+   ]
+  },
+  {
+   "domain": "sonarr_upcoming_media",
+   "name": "Sonarr Upcoming Media",
+   "version": "0.4.8",
+   "documentation": "https://github.com/custom-components/sensor.sonarr_upcoming_media",
+   "requirements": []
+  },
+  {
+   "domain": "spook",
+   "name": "Spook",
+   "version": "6.1.0",
+   "documentation": "https://spook.boo",
+   "requirements": [
+    "skia-pathops==0.9.2"
+   ]
+  },
+  {
+   "domain": "ssh_docker",
+   "name": "SSH Docker",
+   "version": "1.2.0",
+   "documentation": "https://github.com/gensyn/ssh_docker",
+   "requirements": []
+  },
+  {
+   "domain": "starfall",
+   "name": "STARFALL Command Bridge",
+   "version": "1.10.1",
+   "documentation": "https://github.com/krl22tosh/starfall-ha-integration",
+   "requirements": []
+  },
+  {
+   "domain": "stellantis_vehicles",
+   "name": "Stellantis Vehicles",
+   "version": "2026.12.1",
+   "documentation": "https://github.com/andreadegiovine/homeassistant-stellantis-vehicles",
+   "requirements": [
+    "pycryptodome>=3.20",
+    "paho-mqtt>=1.3",
+    "py-uconnect==1.0.3"
+   ]
+  },
+  {
+   "domain": "subwave_radio",
+   "name": "SUB/WAVE Radio",
+   "version": "1.1.0",
+   "documentation": "https://github.com/krl22tosh/ha-subwave-radio",
+   "requirements": []
+  },
+  {
+   "domain": "sunset_predictor",
+   "name": "Sunset Predictor",
+   "version": "1.2.0",
+   "documentation": "https://github.com/mishasyrbu/ha-sunset-predictor",
+   "requirements": []
+  },
+  {
+   "domain": "supernotify",
+   "name": "Supernotify",
+   "version": "2.22.1",
+   "documentation": "https://supernotify.rhizomatics.org.uk/latest/configuration/",
+   "requirements": [
+    "beautifulsoup4>=4.13.3",
+    "aiofiles>=24.1.0"
+   ]
+  },
+  {
+   "domain": "tdarr",
+   "name": "Tdarr",
+   "version": "1.18",
+   "documentation": "https://github.com/itchannel/tdarr_ha",
+   "requirements": []
+  },
+  {
+   "domain": "teamtracker",
+   "name": "Team Tracker",
+   "version": "0.18.5",
+   "documentation": "https://github.com/vasqued2/ha-teamtracker",
+   "requirements": [
+    "arrow",
+    "aiofiles"
+   ]
+  },
+  {
+   "domain": "temperature_alarm",
+   "name": "Temperature Alarm",
+   "version": "V1.1.0",
+   "documentation": "https://github.com/smart-ishhome/temperature_alarm",
+   "requirements": []
+  },
+  {
+   "domain": "ticker",
+   "name": "Ticker",
+   "version": "1.8.2",
+   "documentation": "https://github.com/analytix-energy-solutions/ticker",
+   "requirements": []
+  },
+  {
+   "domain": "uconnect",
+   "name": "Uconnect",
+   "version": "1.1.3",
+   "documentation": "https://github.com/hass-uconnect/hass-uconnect",
+   "requirements": [
+    "py-uconnect==1.0.6",
+    "py-stellantis-ssdp==0.3.5"
+   ]
+  },
+  {
+   "domain": "ui_lovelace_minimalist",
+   "name": "UI Lovelace Minimalist",
+   "version": "v1.5.10",
+   "documentation": "https://ui-lovelace-minimalist.github.io/UI/",
+   "requirements": [
+    "aiofiles>=0.8.0"
+   ]
+  },
+  {
+   "domain": "universal_notifier",
+   "name": "Universal Notifier",
+   "version": "0.9.0",
+   "documentation": "https://github.com/jumping2000/universal_notifier",
+   "requirements": []
+  },
+  {
+   "domain": "waste_collection_schedule",
+   "name": "Waste Collection Schedule",
+   "version": "2.37.2",
+   "documentation": "https://github.com/mampfes/hacs_waste_collection_schedule#readme",
+   "requirements": [
+    "pdfminer.six",
+    "icalendar",
+    "icalevents>=0.2.1",
+    "beautifulsoup4",
+    "lxml",
+    "pycryptodome",
+    "pypdf",
+    "curl_cffi>=0.7.0"
+   ]
+  },
+  {
+   "domain": "weatheralerts",
+   "name": "Weather Alerts",
+   "version": "2026.5.3",
+   "documentation": "https://github.com/custom-components/weatheralerts",
+   "requirements": []
+  },
+  {
+   "domain": "weathersense",
+   "name": "WeatherSense",
+   "version": "1.3.3",
+   "documentation": "https://github.com/smkrv/ha-weathersense",
+   "requirements": []
+  },
+  {
+   "domain": "wud_monitor",
+   "name": "WUD Monitor",
+   "version": "2.6.6",
+   "documentation": "https://github.com/johro897/wud-monitor",
+   "requirements": []
+  },
+  {
+   "domain": "xtend_tuya",
+   "name": "Xtend Tuya",
+   "version": "4.5.5",
+   "documentation": "https://github.com/azerty9971/xtend_tuya",
+   "requirements": []
+  }
+ ]
+}
