@@ -1,0 +1,47 @@
+# ==========================================================================================
+#  ___  ___ _   _ _____ _   _ _   _ ____      ____  _____ ____ _   _ ____  ___ _______    __
+#  |  \/  || | | |_  _| |   | | | |  | | _ \    / ___|| ____/ ___| | | | _ \|_ _|_  _ \ \  / /
+#  | |\/| || | | | | | | |_| | | | | |_) |   \___ \|  _| | |   | | | | |_) || |  | |  \ \/ / 
+#  | |  | || |_| | | | |  _  | |_| |  _ <     ___) | |___| |___| |_| |  _ < | |  | |   \  /  
+#  |_|  |_| \___/  |_| |_| |_|\___/|_| \_\   |____/|_____|\____|\___/|_| \_\___| |_|    \_/   
+# ==========================================================================================
+# SYSTEM COMPONENT:  NODE BETA MONITOR-DOCKER REGISTRY
+# FILE LOCATION:     /config/docker/worker.yaml
+# VERSION:           2026.11.03-HA_CORE
+# PURPOSE:           Defines the tracking scope for Worker Node container telemetry with maximum telemetry vectors.
+# CORE FEATURES:     Full-spectrum metric telemetry, sub-wave routing, and granular state vectors.
+# ==========================================================================================
+
+- name: worker
+  url: http://192.168.1.128:2375
+  scan_interval: 10
+  
+  # --------------------------------------------------------------------------------------
+  # TELEMETRY MATRICES: Defines hardware and state vectors queried from the Docker socket
+  # --------------------------------------------------------------------------------------
+  monitored_conditions:
+    - state
+    - status
+    - health
+    - cpu_percentage
+    - memory_percentage
+    - network_total_up
+    - network_total_down
+
+  # --------------------------------------------------------------------------------------
+  # VESSEL CONTAINERS: Explicit definition of all 13 operational modules on Node Beta
+  # --------------------------------------------------------------------------------------
+  containers:
+    - ac-authserver                # 01
+    - ac-database                  # 02
+    - ac-worldserver               # 03
+    - anythingllm                  # 04
+    - dockge                       # 05
+    - gamenest-portal              # 06
+    - glances                      # 07
+    - litellm                      # 08
+    - litellm_db                   # 09
+    - muthur_socket_proxy_engine   # 10
+    - n8n                          # 11
+    - ollama                       # 12
+    - open_webui                   # 13

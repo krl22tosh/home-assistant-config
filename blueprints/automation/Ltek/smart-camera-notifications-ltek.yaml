@@ -1,0 +1,941 @@
+blueprint:
+  name: "\U0001F4F8 Smart Camera Notifications"
+  description: "**\U0001F4F8 Smart Camera Notifications**\n\nActionable Notifications
+    with Camera Snapshots and extensive customization options.\n\nAuthor: LTek\n\n\U0001F680
+    Version 2026.09.10.24\n\n**CHANGELOG**\n\n2026.09.10.24\n- Fix: notification throttle
+    now uses total_seconds() — delays spanning more than a day compare correctly (previously
+    .seconds only returned the seconds-of-day component)\n- Fix: iOS critical flag
+    on per-device notifications now sends 1/0 instead of a boolean string, so critical
+    alerts actually trigger\n\n2026.05.22.23d\n- major update to Notifications and
+    Actions. *possible breaking change: open each automation and update this section\n-
+    Enhanced Action Buttons: Each button can have both URI and Actions\n\n**FEATURES**\n\n\U0001F3AF
+    Conditional Triggering - Multiple trigger support using Home Assistant condition
+    blocks\n⚡ Snapshot Specific Actions - Additional actions for before and after
+    snapshots\n\U0001F4F1 Multi-Platform Notifications - Full support for Android,
+    iOS, and Android TV\n\U0001F514 Extensive Notification Options - Action buttons
+    with URI and/or HA actions, camera snapshots, custom sounds, colors, icons, etc\n✅
+    Archive System - Optional snapshot archiving with separate conditions and configurable
+    file paths\n\U0001F39B️ Advanced Controls - Custom actions before/after snapshot,
+    notification grouping\n\U0001F517 Enhanced Action Buttons - Each button can have
+    both URI and Actions\n\n\U0001F4D6 Community Discussion, Help, and Details...
+    https://community.home-assistant.io/t/smart-camera-notifications/989940\n\n**BUILT-IN
+    TEMPLATE VARIABLES:**\n\n**Time/Date Variables:**\n\n`{{ now() }}` — Current date
+    and time\n\n`{{ now().strftime(\"%H:%M\") }}` — Current time (14:30)\n\n`{{ now().strftime(\"%I:%M
+    %p\") }}` — Current time (02:30 PM)\n\n`{{ now().strftime(\"%A, %B %d\") }}` —
+    Day of week, Month Day (Tuesday, January 10)\n\n`{{ now().strftime(\"%Y-%m-%d\")
+    }}` — Date (2025-01-10)\n\n**Camera/Entity Variables:**\n\n`{{ camera }}` — Entity
+    ID of camera\n\n`{{ camera_name }}` — Friendly name of camera\n\n`{{ states[camera].name
+    }}` — Alternative way to get camera name\n\n`{{ states[camera].attributes.friendly_name
+    }}` — Camera friendly name\n\n`{{ states[camera].object_id }}` — Entity ID without
+    domain (e.g., \"front_door_camera\")\n\n**Trigger/Context Variables:**\n\n`{{
+    trigger.entity_id }}` — Which entity triggered\n\n`{{ trigger.to_state.state }}`
+    — New state of triggering entity\n\n`{{ trigger.from_state.state }}` — Previous
+    state\n\n`{{ trigger.to_state.attributes.friendly_name }}` — Friendly name of
+    triggering entity\n\n**EXAMPLE TEMPLATES:**\n\nTitle: `\U0001F4F8 {{ camera_name
+    }} {{ now().strftime(\"%H:%M\") }}`\n\nMessage: `Motion at {{ now().strftime(\"%I:%M
+    %p on %A\") }}`\n\nAdvanced: `{{ camera_name }} - {{ trigger.to_state.attributes.friendly_name
+    }} triggered at {{ now().strftime(\"%H:%M\") }}`\n"
+  domain: automation
+  source_url: https://gist.github.com/Ltek/f45e05a47c1e7e7e5bcaf0791e2f360d
+  input:
+    trigger_additional:
+      name: Triggers
+      description: 'Best to use Entity triggers — HA''s Target triggers are not all
+        working properly yet.
+
+
+        Use Conditions for fine-tuned control.
+
+        '
+      default: []
+      selector:
+        trigger: {}
+    use_conditions:
+      name: Use Conditions?
+      description: Adds condition blocks to fine-tune when the automation will (or
+        will not) run.
+      default: false
+      selector:
+        boolean: {}
+    custom_conditions:
+      name: Conditions
+      description: 'Only evaluated when Use Conditions is enabled.
+
+
+        Add any Home Assistant condition blocks here (including AND/OR logic if needed).
+
+        '
+      default: []
+      selector:
+        condition: {}
+    camera:
+      name: Camera
+      description: The camera which creates the snapshot
+      selector:
+        entity:
+          domain:
+          - camera
+          multiple: false
+          reorder: false
+    delay:
+      name: Snapshot Delay
+      description: Wait before creating camera snapshot, in seconds. (normally 0 to
+        2 seconds)
+      default: 0
+      selector:
+        number:
+          min: 0.0
+          max: 30.0
+          unit_of_measurement: seconds
+          mode: slider
+          step: 0.5
+    action_timing_section:
+      name: Snapshop Actions
+      description: Add additional actions before and after snapshots
+      icon: mdi:camera-enhance
+      collapsed: true
+      input:
+        additional_actions_before:
+          name: Actions Before Snapshot
+          description: example... turn on a light, lock doors
+          default: []
+          selector:
+            action: {}
+        additional_actions:
+          name: Actions After Snapshot
+          description: example... turn off light
+          default: []
+          selector:
+            action: {}
+    notification_section:
+      name: Notification Settings
+      description: Configure notification behavior and recipients
+      icon: mdi:bell
+      collapsed: true
+      input:
+        notify:
+          name: Send Notifications
+          description: Enable or disable notifications
+          default: true
+          selector:
+            boolean: {}
+        notify_device:
+          name: Device(s) to Notify
+          description: 'Device must run the official Home Assistant Companion app.
+
+
+            For Google TV devices, try [Notifications for Android TV](https://play.google.com/store/apps/details?id=de.cyberdream.androidtv.notifications.google&pcampaignid=web_share).
+
+
+            To notify multiple devices, create a [Notification Group](https://companion.home-assistant.io/docs/notifications/notifications-basic/#sending-notifications-to-multiple-devices)
+            and use the **Notify a Group or Android TV** field below instead.
+
+            '
+          default: false
+          selector:
+            device:
+              integration: mobile_app
+              multiple: true
+        notification_title:
+          name: Notification Title
+          description: Supports template variables — see blueprint description for
+            examples.
+          default: '{{ camera_name }} at {{ time }}'
+        notification_message:
+          name: Notification Message
+          description: Supports template variables — see blueprint description for
+            examples.
+          default: Motion detected at {{ camera_name }}
+        notification_click_url:
+          name: Notification Click URI
+          description: 'URI to open when tapping the notification body. Leave blank
+            to default to camera live view.
+
+
+            Examples:
+
+            `entityId:camera.your_camera` → Open Live Camera
+
+            `/dashboard-home/cameras` → Open a dashboard
+
+            `/lovelace` → Open Lovelace UI
+
+            '
+          default: ''
+        condition:
+          name: Notification Conditions
+          description: Optional conditions to check before sending notification
+          default: []
+          selector:
+            condition: {}
+        delay_send:
+          name: Delay the first Notification?
+          description: Wait before sending a notification. 0 to 30 seconds (0.5 increments)
+          default: 0
+          selector:
+            number:
+              min: 0.0
+              max: 30.0
+              unit_of_measurement: seconds
+              mode: slider
+              step: 0.5
+        delay_notification:
+          name: Delay additional Notifications?
+          description: 'Time delay between notifications -- all other automation actions
+            will still run.
+
+
+            When you want Actions to run with each trigger but don''t want to see
+            every notification.
+
+
+            (300 sec = 5 min, max 3600 sec = 1 hr)
+
+            '
+          default: 60
+          selector:
+            number:
+              min: 0.0
+              max: 3600.0
+              unit_of_measurement: seconds
+              mode: slider
+              step: 1.0
+        notification_group:
+          name: Notification Group Name
+          description: The group name that will determine if notifications are grouped
+            on your mobile device.
+          default: '{{ camera_name }} Snapshot'
+    action_buttons_section:
+      name: Action Buttons
+      description: 'Each button can:
+
+        - Open a URI / URL link
+
+        - Execute Home Assistant Actions
+
+
+        **URI Examples:**
+
+
+        `entityId:camera.your_camera` → Open Live Camera
+
+
+        `/dashboard-home/cameras` → Open a dashboard view (tab)
+
+
+        `https://example.com` → Open a website
+
+        '
+      icon: mdi:gesture-tap-button
+      collapsed: true
+      input:
+        include_action_buttons:
+          name: Enable Action Buttons
+          description: Select which action buttons to include
+          default: []
+          selector:
+            select:
+              options:
+              - label: Button 1
+                value: enable_action_button_1
+              - label: Button 2
+                value: enable_action_button_2
+              - label: Button 3
+                value: enable_action_button_3
+              multiple: true
+              custom_value: false
+              sort: false
+        action_timeout:
+          name: Action Button Timeout
+          description: Automation wait time for an Action button press. After this
+            time, Actions will no longer work if the buttons are pressed. URIs (links)
+            will still work, they are not Actions.
+          default:
+            hours: 0
+            minutes: 3
+            seconds: 0
+          selector:
+            duration:
+              enable_second: true
+        action_button_1_title:
+          name: Button 1 Title
+          description: Text displayed on button 1.
+          default: ''
+          selector:
+            text:
+              multiline: false
+              multiple: false
+        action_button_1_uri:
+          name: Button 1 URI (Optional)
+          description: URI or URL to open when button 1 is tapped. Leave blank if
+            only using actions.
+          default: ''
+          selector:
+            text:
+              multiline: false
+              multiple: false
+        action_button_1_action:
+          name: Button 1 HA Actions (Optional)
+          description: Home Assistant actions to execute when button 1 is pressed.
+            Leave blank if only using URI.
+          default: []
+          selector:
+            action: {}
+        action_button_2_title:
+          name: Button 2 Title
+          description: Text displayed on button 2.
+          default: ''
+          selector:
+            text:
+              multiline: false
+              multiple: false
+        action_button_2_uri:
+          name: Button 2 URI (Optional)
+          description: URI or URL to open when button 2 is tapped. Leave blank if
+            only using actions.
+          default: ''
+          selector:
+            text:
+              multiline: false
+              multiple: false
+        action_button_2_action:
+          name: Button 2 HA Actions (Optional)
+          description: Home Assistant actions to execute when button 2 is pressed.
+            Leave blank if only using URI.
+          default: []
+          selector:
+            action: {}
+        action_button_3_title:
+          name: Button 3 Title
+          description: Text displayed on button 3.
+          default: ''
+          selector:
+            text:
+              multiline: false
+              multiple: false
+        action_button_3_uri:
+          name: Button 3 URI (Optional)
+          description: URI or URL to open when button 3 is tapped. Leave blank if
+            only using actions.
+          default: ''
+          selector:
+            text:
+              multiline: false
+              multiple: false
+        action_button_3_action:
+          name: Button 3 HA Actions (Optional)
+          description: Home Assistant actions to execute when button 3 is pressed.
+            Leave blank if only using URI.
+          default: []
+          selector:
+            action: {}
+    android_section:
+      name: Android Options
+      description: These only work on Android
+      icon: mdi:android
+      collapsed: true
+      input:
+        notification_channel:
+          name: Notification Channel
+          description: 'Creates a named channel on your Android device, enabling custom
+            sounds, vibration patterns, and Do Not Disturb overrides.
+
+
+            Configured on the device at: Home Assistant App → Settings → Notifications.
+
+            '
+          default: '{{ camera_name }} Snapshot'
+        notification_sticky:
+          name: Sticky
+          description: When enabled, the notification persists after tapping and must
+            be swiped away manually.
+          default: true
+          selector:
+            boolean: {}
+        notify_group:
+          name: Notify a Group or Android TV
+          description: 'Overrides the individual device selector above. Enter the
+            group or TV name (e.g. `all_devices`).
+
+
+            ⚠️ Groups mixing mobile devices and TVs won''t show snapshots on the TV
+            unless Android TV mode is enabled — but that prevents phones from receiving
+            snapshots.
+
+
+            To notify multiple devices, create a [Notification Group](https://companion.home-assistant.io/docs/notifications/notifications-basic/#sending-notifications-to-multiple-devices).
+
+            '
+          default: ''
+        notification_color:
+          name: Notification Color
+          description: Sets the accent color of the notification on Android.
+          default: '#03a9f4'
+          selector:
+            select:
+              options:
+              - label: 'Steelblue - #03a9f4'
+                value: '#03a9f4'
+              - label: 'Red - #f44336'
+                value: '#f44336'
+              - label: 'Pink - #e91e63'
+                value: '#e91e63'
+              - label: 'Purple - #926bc7'
+                value: '#926bc7'
+              - label: 'Deep Purple - #6e41ab'
+                value: '#6e41ab'
+              - label: 'Indigo - #3f51b5'
+                value: '#3f51b5'
+              - label: 'Blue - #2196f3'
+                value: '#2196f3'
+              - label: 'Light Blue - #03a9f4'
+                value: '#03a9f4'
+              - label: 'Cyan - #00bcd4'
+                value: '#00bcd4'
+              - label: 'Teal - #009688'
+                value: '#009688'
+              - label: 'Green - #4caf50'
+                value: '#4caf50'
+              - label: 'Light Green - #8bc34a'
+                value: '#8bc34a'
+              - label: 'Lime - #cddc39'
+                value: '#cddc39'
+              - label: 'Yellow - #ffeb3b'
+                value: '#ffeb3b'
+              - label: 'Amber - #ffc107'
+                value: '#ffc107'
+              - label: 'Orange - #ff9800'
+                value: '#ff9800'
+              - label: 'Deep Orange - #ff5722'
+                value: '#ff5722'
+              - label: 'Brown - #795548'
+                value: '#795548'
+              - label: 'Light Grey - #bdbdbd'
+                value: '#bdbdbd'
+              - label: 'Grey - #9e9e9e'
+                value: '#9e9e9e'
+              - label: 'Dark Grey - #606060'
+                value: '#606060'
+              - label: 'Blue Grey - #607d8b'
+                value: '#607d8b'
+              - label: 'Black - #000000'
+                value: '#000000'
+              - label: White -#ffffff
+                value: '#ffffff'
+              custom_value: true
+              sort: false
+              multiple: false
+        notification_icon:
+          name: Notification Status Bar Icon
+          description: Icon shown in the Android status bar for this notification.
+          default: mdi:cctv
+          selector:
+            icon:
+              placeholder: mdi:cctv
+        notification_alert_once:
+          name: Alert Once
+          description: Only the first notification plays a sound — subsequent updates
+            for the same event are silent.
+          default: false
+          selector:
+            boolean: {}
+    tv_section:
+      name: Android TV Options
+      description: These are Android TV options
+      icon: mdi:youtube-tv
+      collapsed: true
+      input:
+        android_tv:
+          name: Android TV - LEGACY
+          description: Enable when sending to an Android TV device.
+          default: false
+          selector:
+            boolean: {}
+        tv_position:
+          name: TV Notification Position
+          description: Set the position of the notification on your TV
+          default: center
+          selector:
+            select:
+              mode: dropdown
+              options:
+              - bottom-right
+              - bottom-left
+              - top-right
+              - top-left
+              - center
+              sort: false
+              custom_value: false
+              multiple: false
+        tv_size:
+          name: TV Notification Size
+          description: Set the size of the notification on your TV.
+          default: large
+          selector:
+            select:
+              mode: dropdown
+              options:
+              - small
+              - medium
+              - large
+              - max
+              sort: false
+              custom_value: false
+              multiple: false
+        tv_duration:
+          name: TV Notification Duration
+          description: Duration Notifications will display on your TV. (seconds)
+          default: 10
+          selector:
+            number:
+              max: 300.0
+              min: 0.0
+              unit_of_measurement: seconds
+              step: 1.0
+              mode: slider
+        tv_transparency:
+          name: TV notification Transparency
+          description: Set the transparency of the notification on your TV.
+          default: 0%
+          selector:
+            select:
+              mode: dropdown
+              options:
+              - 0%
+              - 25%
+              - 50%
+              - 75%
+              - 100%
+              sort: false
+              custom_value: false
+              multiple: false
+        tv_interrupt:
+          name: TV Notification Interrupt
+          description: 'Makes the notification interactive — it can be dismissed or
+            expanded for more detail.
+
+
+            ⚠️ May interrupt playback depending on the running app (e.g. Netflix).
+
+            '
+          default: false
+          selector:
+            boolean: {}
+    ios_section:
+      name: iOS Options
+      description: These only work on iOS
+      icon: mdi:apple-ios
+      collapsed: true
+      input:
+        notification_sound:
+          name: Notification Sound - iOS Only
+          description: 'Sound file to play with the notification. Import a custom
+            file into Home Assistant, or use a [pre-installed sound](https://companion.home-assistant.io/docs/notifications/notification-sounds/#pre-installed-notification-sounds).
+
+
+            Example: `US-EN-Alexa-Motion-Detected-Generic.wav`
+
+            '
+          default: default
+          selector:
+            select:
+              mode: dropdown
+              options:
+              - label: Default
+                value: default
+              - label: None
+                value: none
+              - label: Alexa Motion Detected
+                value: US-EN-Alexa-Motion-Detected-Generic.wav
+              - label: Morgan Freeman Motion Detected
+                value: US-EN-Morgan-Freeman-Motion-Detected.wav
+              custom_value: true
+              sort: false
+              multiple: false
+        notification_volume:
+          name: Volume Sound - iOS Only
+          description: Notification sound volume (iOS only).
+          default: 1
+          selector:
+            number:
+              max: 1.0
+              min: 0.0
+              unit_of_measurement: '%'
+              step: 1.0
+              mode: slider
+        notification_critical:
+          name: Critical Notification - iOS Only
+          description: Bypasses silent and vibrate modes — notification will always
+            play a sound.
+          default: false
+          selector:
+            boolean: {}
+    storage_section:
+      name: File Storage Options
+      description: Configure where snapshots are saved
+      icon: mdi:folder-image
+      collapsed: true
+      input:
+        file_path:
+          name: File Path
+          description: 'Path where the latest snapshot is saved. Do **not** add `/local`
+            — the blueprint handles that automatically.
+
+
+            Default: `/media/snapshots/<camera_name>/last_motion.jpg`
+
+
+            If you have issues try: `/config/www/snapshots/{{ states[camera].object_id
+            }}/last_motion.jpg`
+
+            '
+          default: /media/snapshots/{{ states[camera].object_id }}/last_motion.jpg
+        save_archive_file:
+          name: Save Archive Files?
+          description: When enabled, each snapshot is also saved to the archive path
+            with a timestamp.
+          default: false
+          selector:
+            boolean: {}
+        conditionSave:
+          name: Conditions to Archive Snapshot
+          description: Optional conditions to evaluate before saving the archive snapshot.
+          default: []
+          selector:
+            condition: {}
+        archive_file_path:
+          name: Archive File Path
+          description: 'Path for archived snapshots. Do **not** add `/local` — handled
+            automatically.
+
+
+            Default: `/media/snapshots/<camera_name>/archive/`
+
+            '
+          default: /media/snapshots/{{ states[camera].object_id }}/archive/motion_{{
+            now().strftime("%Y%m%d-%H%M%S") }}.jpg
+    expert_section:
+      name: Expert Settings
+      description: Changes automation behavior - make sure you know what you are doing!
+      icon: mdi:tune
+      collapsed: true
+      input:
+        cooldown_time:
+          name: Global Cooldown
+          description: 'Wait time before automation is allowed to run again. No snapshot
+            or actions will run for this period of time.
+
+
+            Default is 30. Set to 0 to disable (not reccomended)
+
+
+            ⚠️ Execution Mode must be **Single** for Cooldown to work consistantly.
+
+
+            Common values: 30, 60, 120, 300 (5 min).
+
+            '
+          default: 30
+          selector:
+            number:
+              min: 0.0
+              max: 3600.0
+              unit_of_measurement: seconds
+              mode: slider
+              step: 5.0
+        mode_select:
+          name: Execution Mode Select
+          description: '**Single** — recommended for most use cases. New triggers
+            are dropped while the automation is running.
+
+
+            **Restart** — cancels the current run and starts fresh on each new trigger.
+
+
+            **Queued** — queues additional triggers to run after the current one finishes.
+
+
+            **Parallel** — allows multiple simultaneous runs.
+
+            '
+          default: single
+          selector:
+            select:
+              mode: dropdown
+              options:
+              - label: Single
+                value: single
+              - label: Restart
+                value: restart
+              - label: Queued
+                value: queued
+              - label: Parallel
+                value: parallel
+              multiple: false
+              custom_value: false
+              sort: false
+trigger: !input trigger_additional
+variables:
+  use_conditions: !input use_conditions
+  camera: !input camera
+  camera_name: '{{ states[camera].name }}'
+  notify_device: !input notify_device
+  time: '{{ now().strftime("%H:%M") }}'
+  date: '{{ now().strftime("%Y-%m-%d") }}'
+  notification_title: !input notification_title
+  notification_message: !input notification_message
+  file_path: !input file_path
+  archive_file_path: !input archive_file_path
+  delay: !input delay
+  delay_notification: !input delay_notification
+  snapshot_create_file_path: !input file_path
+  snapshot_access_file_path: '{{ snapshot_create_file_path | replace(''/config/www'',
+    ''/local'') | replace(''/media'', ''/media/local'') }}'
+  condition: !input condition
+  conditionSave: !input conditionSave
+  notification_click_url: !input notification_click_url
+  save_archive_file: !input save_archive_file
+  additional_actions: !input additional_actions
+  additional_actions_before: !input additional_actions_before
+  notify: !input notify
+  notify_group: !input notify_group
+  notify_group_target: '{{ notify_group | lower | regex_replace(''^notify\.'', '''')
+    | replace('' '',''_'') }}'
+  notification_channel: !input notification_channel
+  notification_group: !input notification_group
+  notification_sticky: !input notification_sticky
+  notification_color: !input notification_color
+  notification_critical: !input notification_critical
+  notification_alert_once: !input notification_alert_once
+  notification_icon: !input notification_icon
+  notification_sound: !input notification_sound
+  notification_volume: !input notification_volume
+  android_tv: !input android_tv
+  include_action_buttons: !input include_action_buttons
+  action_button_1_title: !input action_button_1_title
+  action_button_1_uri: !input action_button_1_uri
+  action_button_1_action: !input action_button_1_action
+  action_button_2_title: !input action_button_2_title
+  action_button_2_uri: !input action_button_2_uri
+  action_button_2_action: !input action_button_2_action
+  action_button_3_title: !input action_button_3_title
+  action_button_3_uri: !input action_button_3_uri
+  action_button_3_action: !input action_button_3_action
+  action_timeout: !input action_timeout
+  action_button_1_id: '{{ ''CAM_ACT1_'' ~ now().strftime(''%Y%m%d%H%M%S%f'') }}'
+  action_button_2_id: '{{ ''CAM_ACT2_'' ~ now().strftime(''%Y%m%d%H%M%S%f'') }}'
+  action_button_3_id: '{{ ''CAM_ACT3_'' ~ now().strftime(''%Y%m%d%H%M%S%f'') }}'
+  action_button_1_type: '{{ ''URI'' if action_button_1_uri != '''' else action_button_1_id
+    }}'
+  action_button_2_type: '{{ ''URI'' if action_button_2_uri != '''' else action_button_2_id
+    }}'
+  action_button_3_type: '{{ ''URI'' if action_button_3_uri != '''' else action_button_3_id
+    }}'
+  actions_list: "{% set actions = [] %} {% if 'enable_action_button_1' in include_action_buttons
+    and action_button_1_title != '' %}\n  {% set button = {'action': action_button_1_type,
+    'title': action_button_1_title} %}\n  {% if action_button_1_uri != '' %}\n    {%
+    set button = dict(button, **{'uri': action_button_1_uri}) %}\n  {% endif %}\n
+    \ {% set actions = actions + [button] %}\n{% endif %} {% if 'enable_action_button_2'
+    in include_action_buttons and action_button_2_title != '' %}\n  {% set button
+    = {'action': action_button_2_type, 'title': action_button_2_title} %}\n  {% if
+    action_button_2_uri != '' %}\n    {% set button = dict(button, **{'uri': action_button_2_uri})
+    %}\n  {% endif %}\n  {% set actions = actions + [button] %}\n{% endif %} {% if
+    'enable_action_button_3' in include_action_buttons and action_button_3_title !=
+    '' %}\n  {% set button = {'action': action_button_3_type, 'title': action_button_3_title}
+    %}\n  {% if action_button_3_uri != '' %}\n    {% set button = dict(button, **{'uri':
+    action_button_3_uri}) %}\n  {% endif %}\n  {% set actions = actions + [button]
+    %}\n{% endif %} {{ actions }}\n"
+  has_ha_actions: "{{ \n  ('enable_action_button_1' in include_action_buttons and
+    action_button_1_title != '' and action_button_1_uri == '') or\n  ('enable_action_button_2'
+    in include_action_buttons and action_button_2_title != '' and action_button_2_uri
+    == '') or\n  ('enable_action_button_3' in include_action_buttons and action_button_3_title
+    != '' and action_button_3_uri == '')\n}}\n"
+  tv_position: !input tv_position
+  tv_size: !input tv_size
+  tv_duration: !input tv_duration
+  tv_transparency: !input tv_transparency
+  tv_interrupt: !input tv_interrupt
+  mode_select: !input mode_select
+  delay_send: !input delay_send
+  cooldown_time: !input cooldown_time
+condition:
+- condition: or
+  conditions:
+  - condition: template
+    value_template: '{{ use_conditions == false }}'
+  - condition: and
+    conditions:
+    - condition: template
+      value_template: '{{ use_conditions == true }}'
+    - condition: !input custom_conditions
+action:
+- choose: []
+  default: !input additional_actions_before
+- delay: !input delay
+- service: camera.snapshot
+  entity_id: !input camera
+  data:
+    filename: !input file_path
+- delay: !input delay_send
+- if:
+  - condition: template
+    value_template: !input notify
+  then:
+  - if:
+    - condition: !input condition
+    then:
+    - if:
+      - condition: template
+        value_template: '{{ not this.attributes.last_triggered or (now() - this.attributes.last_triggered).total_seconds()
+          > delay_notification }}'
+      then:
+      - choose:
+        - conditions:
+          - condition: template
+            value_template: '{{ notify_group_target != "" and android_tv }}'
+          sequence:
+          - service: notify.{{ notify_group_target }}
+            data:
+              title: !input notification_title
+              message: !input notification_message
+              data:
+                channel: !input notification_channel
+                group: !input notification_group
+                color: !input notification_color
+                clickAction: '{{ notification_click_url if notification_click_url
+                  else "entityId:" ~ camera }}'
+                sticky: !input notification_sticky
+                notification_icon: !input notification_icon
+                ttl: 0
+                priority: high
+                image:
+                  path: '{{ snapshot_access_file_path }}'
+                fontsize: '{{tv_size}}'
+                position: '{{tv_position}}'
+                duration: '{{tv_duration}}'
+                transparency: '{{tv_transparency}}'
+                interrupt: '{{tv_interrupt}}'
+                timeout: 30
+                actions: '{{ actions_list }}'
+        - conditions:
+          - condition: template
+            value_template: '{{ notify_group_target != "" and not android_tv }}'
+          sequence:
+          - service: notify.{{ notify_group_target }}
+            data_template:
+              title: '{{ notification_title }}'
+              message: '{{ notification_message }}'
+              data:
+                channel: '{{ notification_channel }}'
+                group: '{{ notification_group }}'
+                color: '{{ notification_color }}'
+                image: '{{ snapshot_access_file_path }}'
+                clickAction: '{{ notification_click_url if notification_click_url
+                  else "entityId:" ~ camera }}'
+                sticky: '{{ notification_sticky }}'
+                alert_once: '{{ notification_alert_once }}'
+                notification_icon: '{{ notification_icon }}'
+                ttl: 0
+                priority: high
+                attachment:
+                  url: '{{ snapshot_access_file_path }}'
+                  content_type: JPEG
+                url: '{{ notification_click_url if notification_click_url else "entityId:"
+                  ~ camera }}'
+                push:
+                  sound:
+                    name: '{{ notification_sound }}'
+                    volume: '{{ notification_volume }}'
+                    critical: '{{ 1 if notification_critical else 0 }}'
+                actions: '{{ actions_list }}'
+        default:
+        - condition: template
+          value_template: '{{ notify_device != false }}'
+        - repeat:
+            for_each: !input notify_device
+            sequence:
+            - variables:
+                img_path: '{{ snapshot_access_file_path }}'
+            - service: notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify
+                }}
+              data_template:
+                title: '{{ notification_title }}'
+                message: '{{ notification_message }}'
+                data:
+                  image: '{{ img_path }}'
+                  attachment:
+                    url: '{{ img_path }}'
+                    content_type: JPEG
+                  channel: '{{ notification_channel }}'
+                  group: '{{ notification_group }}'
+                  color: '{{ notification_color }}'
+                  clickAction: '{{ notification_click_url if notification_click_url
+                    else "entityId:" ~ camera }}'
+                  sticky: '{{ notification_sticky }}'
+                  alert_once: '{{ notification_alert_once }}'
+                  notification_icon: '{{ notification_icon }}'
+                  ttl: 0
+                  priority: high
+                  url: '{{ notification_click_url if notification_click_url else "entityId:"
+                    ~ camera }}'
+                  push:
+                    sound:
+                      name: '{{ notification_sound }}'
+                      volume: '{{ notification_volume }}'
+                      critical: '{{ 1 if notification_critical else 0 }}'
+                  actions: '{{ actions_list }}'
+      - if:
+        - condition: template
+          value_template: '{{ has_ha_actions }}'
+        then:
+        - wait_for_trigger:
+          - platform: event
+            event_type: mobile_app_notification_action
+            event_data:
+              action: '{{ action_button_1_id }}'
+          - platform: event
+            event_type: mobile_app_notification_action
+            event_data:
+              action: '{{ action_button_2_id }}'
+          - platform: event
+            event_type: mobile_app_notification_action
+            event_data:
+              action: '{{ action_button_3_id }}'
+          timeout: '{{ action_timeout }}'
+          continue_on_timeout: true
+        - choose:
+          - conditions:
+            - condition: template
+              value_template: '{{ wait.trigger is not none and wait.trigger.event.data.action
+                == action_button_1_id }}'
+            sequence: !input action_button_1_action
+          - conditions:
+            - condition: template
+              value_template: '{{ wait.trigger is not none and wait.trigger.event.data.action
+                == action_button_2_id }}'
+            sequence: !input action_button_2_action
+          - conditions:
+            - condition: template
+              value_template: '{{ wait.trigger is not none and wait.trigger.event.data.action
+                == action_button_3_id }}'
+            sequence: !input action_button_3_action
+- if:
+  - condition: template
+    value_template: !input save_archive_file
+  then:
+  - if:
+    - condition: !input conditionSave
+    then:
+    - service: camera.snapshot
+      entity_id: !input camera
+      data:
+        filename: !input archive_file_path
+- choose: []
+  default: !input additional_actions
+- if:
+  - condition: template
+    value_template: '{{ cooldown_time > 0 }}'
+  then:
+  - delay:
+      seconds: '{{ cooldown_time }}'
+mode: !input mode_select

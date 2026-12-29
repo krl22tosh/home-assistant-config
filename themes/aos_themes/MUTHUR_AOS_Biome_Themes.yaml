@@ -1,0 +1,180 @@
+# MUTHUR-OS 2.0 — BIOME/ATMOSPHERE THEMES
+# 25 additional themes matching the option names already listed in
+# input_select/aos_select.yaml (atmosphere_biome, glowrium_biome, home_theme).
+# Same visual language as themes/aos_themes/MUTHUR_AOS_View_Themes.yaml:
+# glassmorphic card-mod cards, radial-gradient backgrounds, accent-color glow.
+
+aetherial_rift:
+  primary-color: '#c084fc'
+  accent-color: '#e9d5ff'
+  lovelace-background: 'radial-gradient(circle at 25% 15%, rgba(230,200,255,.22), transparent 30%), radial-gradient(circle at 80% 70%, rgba(150,90,255,.18), transparent 42%), linear-gradient(150deg, #0c071a 0%, #180b2e 50%, #030106 100%)'
+  card-mod-theme: aetherial_rift
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(10,4,20,.68);\n  box-shadow: 0 0 26px rgba(192,132,252,.22);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #c084fc66;\n}\n"
+
+cyberpunk_glow:
+  primary-color: '#ff2ec4'
+  accent-color: '#00f0ff'
+  lovelace-background: 'radial-gradient(circle at 15% 20%, rgba(255,46,196,.24), transparent 32%), radial-gradient(circle at 85% 75%, rgba(0,240,255,.20), transparent 38%), linear-gradient(150deg, #0a0212 0%, #150822 50%, #020104 100%)'
+  card-mod-theme: cyberpunk_glow
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,46,196,.18);\n  border-radius: 14px;\n  background: rgba(8,2,16,.70);\n  box-shadow: 0 0 28px rgba(255,46,196,.22), 0 0 14px rgba(0,240,255,.15);\n  backdrop-filter: blur(14px) saturate(140%);\n  -webkit-backdrop-filter: blur(14px) saturate(140%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #00f0ff88;\n}\n"
+
+neon_tokyo:
+  primary-color: '#ff4fa3'
+  accent-color: '#5ad1ff'
+  lovelace-background: 'radial-gradient(circle at 20% 10%, rgba(255,79,163,.20), transparent 30%), radial-gradient(circle at 80% 85%, rgba(90,209,255,.18), transparent 40%), linear-gradient(150deg, #0a0510 0%, #170a1e 50%, #030205 100%)'
+  card-mod-theme: neon_tokyo
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 16px;\n  background: rgba(10,5,16,.68);\n  box-shadow: 0 0 24px rgba(255,79,163,.20);\n  backdrop-filter: blur(14px) saturate(130%);\n  -webkit-backdrop-filter: blur(14px) saturate(130%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #5ad1ff66;\n}\n"
+
+nebula_horizon:
+  primary-color: '#a970ff'
+  accent-color: '#ff8fd6'
+  lovelace-background: 'radial-gradient(circle at 30% 20%, rgba(255,143,214,.18), transparent 30%), radial-gradient(circle at 70% 60%, rgba(140,90,255,.20), transparent 40%), linear-gradient(155deg, #08040f 0%, #140a26 55%, #030205 100%)'
+  card-mod-theme: nebula_horizon
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(6,3,14,.68);\n  box-shadow: 0 0 26px rgba(169,112,255,.20);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #a970ff66;\n}\n"
+
+black_hole_horizon:
+  primary-color: '#ff7a1a'
+  accent-color: '#ffb066'
+  lovelace-background: 'radial-gradient(circle at 50% 50%, rgba(0,0,0,.9), rgba(255,122,26,.16) 48%, transparent 60%), linear-gradient(150deg, #030201 0%, #0a0602 55%, #000000 100%)'
+  card-mod-theme: black_hole_horizon
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,122,26,.14);\n  border-radius: 18px;\n  background: rgba(2,1,1,.78);\n  box-shadow: 0 0 30px rgba(255,122,26,.16);\n  backdrop-filter: blur(14px) saturate(115%);\n  -webkit-backdrop-filter: blur(14px) saturate(115%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #ff7a1a66;\n}\n"
+
+bioluminescent_night:
+  primary-color: '#39ffb0'
+  accent-color: '#7fffd4'
+  lovelace-background: 'radial-gradient(circle at 20% 80%, rgba(57,255,176,.18), transparent 34%), radial-gradient(circle at 75% 20%, rgba(80,200,255,.14), transparent 36%), linear-gradient(155deg, #010a08 0%, #041613 55%, #000302 100%)'
+  card-mod-theme: bioluminescent_night
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(57,255,176,.14);\n  border-radius: 18px;\n  background: rgba(2,10,8,.70);\n  box-shadow: 0 0 24px rgba(57,255,176,.20);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #39ffb066;\n}\n"
+
+deep_sea_trench:
+  primary-color: '#1c6ea4'
+  accent-color: '#4dd0e1'
+  lovelace-background: 'radial-gradient(circle at 30% 10%, rgba(30,120,180,.16), transparent 30%), radial-gradient(circle at 80% 90%, rgba(0,60,90,.20), transparent 45%), linear-gradient(160deg, #010508 0%, #020e16 55%, #000103 100%)'
+  card-mod-theme: deep_sea_trench
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.07);\n  border-radius: 18px;\n  background: rgba(2,8,12,.74);\n  box-shadow: 0 0 22px rgba(28,110,164,.20);\n  backdrop-filter: blur(14px) saturate(120%);\n  -webkit-backdrop-filter: blur(14px) saturate(120%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #4dd0e166;\n}\n"
+
+the_abyss:
+  primary-color: '#3d2a6d'
+  accent-color: '#6a4fd6'
+  lovelace-background: 'radial-gradient(circle at 50% 100%, rgba(60,40,110,.20), transparent 45%), linear-gradient(180deg, #000000 0%, #05030b 60%, #000000 100%)'
+  card-mod-theme: the_abyss
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.06);\n  border-radius: 18px;\n  background: rgba(2,1,5,.82);\n  box-shadow: 0 0 20px rgba(106,79,214,.14);\n  backdrop-filter: blur(14px) saturate(110%);\n  -webkit-backdrop-filter: blur(14px) saturate(110%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #6a4fd666;\n}\n"
+
+aurora_borealis:
+  primary-color: '#3dffb8'
+  accent-color: '#9d6bff'
+  lovelace-background: 'radial-gradient(circle at 30% 5%, rgba(61,255,184,.20), transparent 32%), radial-gradient(circle at 70% 25%, rgba(157,107,255,.18), transparent 34%), linear-gradient(160deg, #020a0c 0%, #070a1a 55%, #000103 100%)'
+  card-mod-theme: aurora_borealis
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(3,9,12,.68);\n  box-shadow: 0 0 26px rgba(61,255,184,.18), 0 0 14px rgba(157,107,255,.14);\n  backdrop-filter: blur(14px) saturate(130%);\n  -webkit-backdrop-filter: blur(14px) saturate(130%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #3dffb866;\n}\n"
+
+aurora_reef:
+  primary-color: '#ff8fb1'
+  accent-color: '#3dd6c4'
+  lovelace-background: 'radial-gradient(circle at 25% 15%, rgba(255,143,177,.18), transparent 30%), radial-gradient(circle at 75% 75%, rgba(61,214,196,.20), transparent 38%), linear-gradient(150deg, #050a0c 0%, #0c1218 50%, #010203 100%)'
+  card-mod-theme: aurora_reef
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(4,10,12,.68);\n  box-shadow: 0 0 24px rgba(61,214,196,.20);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #ff8fb166;\n}\n"
+
+golden_hour:
+  primary-color: '#ffb347'
+  accent-color: '#ff7e5f'
+  lovelace-background: 'radial-gradient(circle at 20% 25%, rgba(255,179,71,.22), transparent 32%), radial-gradient(circle at 80% 70%, rgba(255,126,95,.18), transparent 40%), linear-gradient(150deg, #140d06 0%, #1e1310 50%, #050302 100%)'
+  card-mod-theme: golden_hour
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.10);\n  border-radius: 18px;\n  background: rgba(16,10,6,.66);\n  box-shadow: 0 0 24px rgba(255,179,71,.20);\n  backdrop-filter: blur(14px) saturate(130%);\n  -webkit-backdrop-filter: blur(14px) saturate(130%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #ffb34766;\n}\n"
+
+volcanic_vent:
+  primary-color: '#ff4b1f'
+  accent-color: '#ffb347'
+  lovelace-background: 'radial-gradient(circle at 30% 80%, rgba(255,75,31,.24), transparent 36%), radial-gradient(circle at 75% 20%, rgba(255,179,71,.14), transparent 30%), linear-gradient(160deg, #0e0402 0%, #170603 55%, #020101 100%)'
+  card-mod-theme: volcanic_vent
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,75,31,.16);\n  border-radius: 16px;\n  background: rgba(10,3,2,.72);\n  box-shadow: 0 0 28px rgba(255,75,31,.22);\n  backdrop-filter: blur(14px) saturate(130%);\n  -webkit-backdrop-filter: blur(14px) saturate(130%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #ff4b1f66;\n}\n"
+
+martian_dust_storm:
+  primary-color: '#c1502e'
+  accent-color: '#e08a4f'
+  lovelace-background: 'radial-gradient(circle at 40% 30%, rgba(193,80,46,.20), transparent 40%), radial-gradient(circle at 80% 80%, rgba(224,138,79,.14), transparent 42%), linear-gradient(150deg, #0f0704 0%, #1a0d08 50%, #050302 100%)'
+  card-mod-theme: martian_dust_storm
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.08);\n  border-radius: 16px;\n  background: rgba(12,7,5,.72);\n  box-shadow: 0 0 22px rgba(193,80,46,.20);\n  backdrop-filter: blur(14px) saturate(120%);\n  -webkit-backdrop-filter: blur(14px) saturate(120%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #c1502e66;\n}\n"
+
+venusian_greenhouse:
+  primary-color: '#d4c24a'
+  accent-color: '#a8e05f'
+  lovelace-background: 'radial-gradient(circle at 25% 20%, rgba(212,194,74,.18), transparent 34%), radial-gradient(circle at 75% 70%, rgba(168,224,95,.14), transparent 38%), linear-gradient(150deg, #0d0c04 0%, #171607 50%, #030302 100%)'
+  card-mod-theme: venusian_greenhouse
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.08);\n  border-radius: 16px;\n  background: rgba(10,10,4,.70);\n  box-shadow: 0 0 22px rgba(212,194,74,.18);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #d4c24a66;\n}\n"
+
+titan_methane_rain:
+  primary-color: '#e8a15c'
+  accent-color: '#8a6a4a'
+  lovelace-background: 'radial-gradient(circle at 30% 20%, rgba(232,161,92,.16), transparent 34%), radial-gradient(circle at 70% 80%, rgba(138,106,74,.16), transparent 40%), linear-gradient(155deg, #0c0804 0%, #171008 55%, #040302 100%)'
+  card-mod-theme: titan_methane_rain
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.08);\n  border-radius: 16px;\n  background: rgba(10,7,4,.72);\n  box-shadow: 0 0 20px rgba(232,161,92,.16);\n  backdrop-filter: blur(14px) saturate(115%);\n  -webkit-backdrop-filter: blur(14px) saturate(115%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #e8a15c66;\n}\n"
+
+pluto_cryo_plains:
+  primary-color: '#a9d6e5'
+  accent-color: '#e8f4f8'
+  lovelace-background: 'radial-gradient(circle at 30% 15%, rgba(169,214,229,.20), transparent 32%), radial-gradient(circle at 75% 80%, rgba(200,220,235,.12), transparent 40%), linear-gradient(160deg, #040608 0%, #0a1014 55%, #010203 100%)'
+  card-mod-theme: pluto_cryo_plains
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(169,214,229,.14);\n  border-radius: 18px;\n  background: rgba(4,8,10,.70);\n  box-shadow: 0 0 22px rgba(169,214,229,.18);\n  backdrop-filter: blur(14px) saturate(120%);\n  -webkit-backdrop-filter: blur(14px) saturate(120%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #a9d6e566;\n}\n"
+
+supernova_remnant:
+  primary-color: '#ff5e7e'
+  accent-color: '#5ecbff'
+  lovelace-background: 'radial-gradient(circle at 50% 30%, rgba(255,94,126,.22), transparent 30%), radial-gradient(circle at 20% 75%, rgba(94,203,255,.18), transparent 36%), radial-gradient(circle at 80% 80%, rgba(255,220,120,.14), transparent 30%), linear-gradient(155deg, #0a0308 0%, #150a10 55%, #020103 100%)'
+  card-mod-theme: supernova_remnant
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.10);\n  border-radius: 18px;\n  background: rgba(8,3,8,.66);\n  box-shadow: 0 0 30px rgba(255,94,126,.22), 0 0 16px rgba(94,203,255,.16);\n  backdrop-filter: blur(14px) saturate(135%);\n  -webkit-backdrop-filter: blur(14px) saturate(135%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #ff5e7e66;\n}\n"
+
+andromeda_core:
+  primary-color: '#5c7cff'
+  accent-color: '#ffd76a'
+  lovelace-background: 'radial-gradient(circle at 50% 50%, rgba(255,215,106,.16), transparent 26%), radial-gradient(circle at 50% 50%, rgba(92,124,255,.20), transparent 46%), linear-gradient(160deg, #040611 0%, #0a0e22 55%, #010103 100%)'
+  card-mod-theme: andromeda_core
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(4,6,14,.70);\n  box-shadow: 0 0 26px rgba(92,124,255,.20);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #5c7cff66;\n}\n"
+
+xeno_hive:
+  primary-color: '#8fd400'
+  accent-color: '#2e3d1a'
+  lovelace-background: 'radial-gradient(circle at 30% 70%, rgba(143,212,0,.16), transparent 36%), radial-gradient(circle at 75% 25%, rgba(50,60,20,.20), transparent 40%), linear-gradient(155deg, #060903 0%, #0d1206 55%, #020301 100%)'
+  card-mod-theme: xeno_hive
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(143,212,0,.14);\n  border-radius: 14px;\n  background: rgba(5,8,3,.74);\n  box-shadow: 0 0 22px rgba(143,212,0,.18);\n  backdrop-filter: blur(14px) saturate(120%);\n  -webkit-backdrop-filter: blur(14px) saturate(120%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #8fd40066;\n}\n"
+
+weyland_executive:
+  primary-color: '#cfd8dc'
+  accent-color: '#1a2a33'
+  lovelace-background: 'linear-gradient(160deg, #0d1113 0%, #14191c 55%, #050708 100%)'
+  card-mod-theme: weyland_executive
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(207,216,220,.14);\n  border-radius: 6px;\n  background: rgba(10,13,15,.80);\n  box-shadow: 0 0 16px rgba(207,216,220,.08);\n  backdrop-filter: blur(10px) saturate(105%);\n  -webkit-backdrop-filter: blur(10px) saturate(105%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #cfd8dc44;\n}\n"
+
+engineer_necropolis:
+  primary-color: '#5a6b5c'
+  accent-color: '#9db89f'
+  lovelace-background: 'radial-gradient(circle at 40% 20%, rgba(90,107,92,.16), transparent 38%), radial-gradient(circle at 75% 80%, rgba(157,184,159,.10), transparent 40%), linear-gradient(160deg, #060806 0%, #0d100d 55%, #020302 100%)'
+  card-mod-theme: engineer_necropolis
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(157,184,159,.12);\n  border-radius: 12px;\n  background: rgba(6,8,6,.76);\n  box-shadow: 0 0 20px rgba(90,107,92,.16);\n  backdrop-filter: blur(14px) saturate(110%);\n  -webkit-backdrop-filter: blur(14px) saturate(110%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #9db89f66;\n}\n"
+
+chiba_underworld:
+  primary-color: '#ff2b5e'
+  accent-color: '#2bb8ff'
+  lovelace-background: 'radial-gradient(circle at 20% 25%, rgba(255,43,94,.20), transparent 30%), radial-gradient(circle at 80% 75%, rgba(43,184,255,.18), transparent 36%), linear-gradient(155deg, #08040a 0%, #120a16 50%, #020103 100%)'
+  card-mod-theme: chiba_underworld
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,43,94,.14);\n  border-radius: 12px;\n  background: rgba(6,3,8,.74);\n  box-shadow: 0 0 26px rgba(255,43,94,.18), 0 0 14px rgba(43,184,255,.14);\n  backdrop-filter: blur(14px) saturate(130%);\n  -webkit-backdrop-filter: blur(14px) saturate(130%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #ff2b5e66;\n}\n"
+
+glitch_matrix:
+  primary-color: '#00ff41'
+  accent-color: '#003b0f'
+  lovelace-background: 'radial-gradient(circle at 50% 0%, rgba(0,255,65,.14), transparent 34%), linear-gradient(180deg, #000600 0%, #020a02 55%, #000000 100%)'
+  card-mod-theme: glitch_matrix
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(0,255,65,.20);\n  border-radius: 4px;\n  background: rgba(0,4,0,.80);\n  box-shadow: 0 0 20px rgba(0,255,65,.20);\n  backdrop-filter: blur(8px) saturate(120%);\n  -webkit-backdrop-filter: blur(8px) saturate(120%);\n  font-family: monospace;\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #00ff4188;\n}\n"
+
+mercury_terminator:
+  primary-color: '#ffdd88'
+  accent-color: '#2a2a3a'
+  lovelace-background: 'linear-gradient(90deg, #1a1608 0%, #302816 35%, #0a0a12 65%, #030308 100%)'
+  card-mod-theme: mercury_terminator
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,221,136,.12);\n  border-radius: 14px;\n  background: rgba(10,9,10,.72);\n  box-shadow: 0 0 22px rgba(255,221,136,.14);\n  backdrop-filter: blur(14px) saturate(115%);\n  -webkit-backdrop-filter: blur(14px) saturate(115%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #ffdd8866;\n}\n"
+
+twilight_zone:
+  primary-color: '#5c6bc0'
+  accent-color: '#ff8a65'
+  lovelace-background: 'radial-gradient(circle at 30% 20%, rgba(92,107,192,.18), transparent 34%), radial-gradient(circle at 75% 75%, rgba(255,138,101,.12), transparent 36%), linear-gradient(155deg, #05060e 0%, #0d1020 55%, #020204 100%)'
+  card-mod-theme: twilight_zone
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(5,6,12,.70);\n  box-shadow: 0 0 22px rgba(92,107,192,.18);\n  backdrop-filter: blur(14px) saturate(120%);\n  -webkit-backdrop-filter: blur(14px) saturate(120%);\n  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color: #5c6bc066;\n}\n"

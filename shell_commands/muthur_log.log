@@ -1,0 +1,2 @@
+{"data": "[MUTHUR_VOCALIZE_DISPATCH] Broadcast Executed | Payload: System reboot complete. MUTHUR online.", "node": "ALPHA", "process": "SYS.CORE", "severity": "INFO", "timestamp": "2026-10-21 16:03:04"}
+{"data": "Home Assistant has restarted.", "node": "ALPHA", "process": "SYS.CORE", "severity": "INFO", "timestamp": "2026-10-21 16:03:05"}

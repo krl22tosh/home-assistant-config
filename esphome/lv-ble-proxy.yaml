@@ -1,0 +1,51 @@
+# =====================================================================
+# lv-ble-proxy  (living room)  - ESP32 BLE proxy + Dallas temperature
+# Presence, Wi-Fi telemetry and diagnostics come from the shared package.
+# Do NOT add wifi_signal / uptime / wifi_info sensors here (the package has them).
+# Requires: /config/esphome/common/muthur_presence_package.yaml
+# =====================================================================
+
+substitutions:
+  name: lv-ble-proxy
+  friendly_name: lv_ble_proxy
+
+esphome:
+  name: ${name}
+  name_add_mac_suffix: false
+  friendly_name: ${friendly_name}
+  comment: "MUTHUR Living Room Node - Bluetooth Proxy, Presence & Temperature"
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: "REDACTED"
+
+ota:
+  - platform: esphome
+    password: "REDACTED"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  fast_connect: true
+
+packages:
+  presence: !include common/muthur_presence_package.yaml
+
+# 1-Wire Dallas probe (name kept so the existing entity ID doesn't change)
+one_wire:
+  - platform: gpio
+    pin: GPIO21
+
+sensor:
+  - platform: dallas_temp
+    name: "living room Temperature"
+    update_interval: 60s
+    icon: "mdi:thermometer"

@@ -1,0 +1,75 @@
+# MUTHUR-OS 2.0 — PER-VIEW VISUAL THEMES
+# Put this under your Home Assistant themes directory and include it with
+# frontend: themes: !include_dir_merge_named themes
+
+muthur_control:
+  primary-color: '#00d9ff'
+  accent-color: '#00d9ff'
+  lovelace-background: 'radial-gradient(circle at 20% 10%, rgba(0,220,255,.18), transparent 35%), radial-gradient(circle at 80% 80%, rgba(0,110,255,.16),
+    transparent 40%), linear-gradient(145deg, #050b12 0%, #071923 45%, #020509 100%)'
+  card-mod-theme: muthur_control
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(4,12,20,.68);\n  box-shadow:\
+    \ 0 0 24px rgba(0,217,255,.18);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n  transition:\
+    \ transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color:\
+    \ rgba(0,217,255,.28);\n}\n"
+muthur_storm:
+  primary-color: '#8f7cff'
+  accent-color: '#8f7cff'
+  lovelace-background: 'radial-gradient(circle at 70% 15%, rgba(120,90,255,.22), transparent 32%), radial-gradient(circle at 20% 75%, rgba(0,170,255,.16),
+    transparent 38%), linear-gradient(145deg, #080718 0%, #11102a 48%, #03040a 100%)'
+  card-mod-theme: muthur_storm
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(4,8,14,.70);\n  box-shadow:\
+    \ 0 0 24px rgba(143,124,255,.20);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n\
+    \  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color:\
+    \ #8f7cff66;\n}\n"
+muthur_lunar:
+  primary-color: '#b8c7ff'
+  accent-color: '#b8c7ff'
+  lovelace-background: 'radial-gradient(circle at 50% 8%, rgba(210,220,255,.18), transparent 22%), radial-gradient(circle at 80% 75%, rgba(80,110,255,.15),
+    transparent 40%), linear-gradient(160deg, #030511 0%, #0b1027 55%, #020308 100%)'
+  card-mod-theme: muthur_lunar
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(4,8,14,.70);\n  box-shadow:\
+    \ 0 0 24px rgba(184,199,255,.18);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n\
+    \  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color:\
+    \ #b8c7ff66;\n}\n"
+muthur_modes:
+  primary-color: '#ff9f43'
+  accent-color: '#ff9f43'
+  lovelace-background: 'radial-gradient(circle at 15% 20%, rgba(255,150,40,.16), transparent 30%), radial-gradient(circle at 85% 80%, rgba(255,60,120,.13),
+    transparent 35%), linear-gradient(145deg, #120b07 0%, #1b1019 48%, #050405 100%)'
+  card-mod-theme: muthur_modes
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(4,8,14,.70);\n  box-shadow:\
+    \ 0 0 24px rgba(255,159,67,.18);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n \
+    \ transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color:\
+    \ #ff9f4366;\n}\n"
+muthur_maintenance:
+  primary-color: '#36e0ad'
+  accent-color: '#36e0ad'
+  lovelace-background: 'radial-gradient(circle at 30% 15%, rgba(0,255,170,.13), transparent 34%), radial-gradient(circle at 85% 80%, rgba(0,180,120,.12),
+    transparent 38%), linear-gradient(145deg, #04100d 0%, #071c18 50%, #020605 100%)'
+  card-mod-theme: muthur_maintenance
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(4,8,14,.70);\n  box-shadow:\
+    \ 0 0 24px rgba(54,224,173,.17);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n \
+    \ transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color:\
+    \ #36e0ad66;\n}\n"
+muthur_space:
+  primary-color: '#ffb84d'
+  accent-color: '#ffb84d'
+  lovelace-background: 'radial-gradient(circle at 20% 20%, rgba(255,80,40,.14), transparent 26%), radial-gradient(circle at 75% 30%, rgba(255,210,70,.13),
+    transparent 25%), radial-gradient(circle at 55% 80%, rgba(90,120,255,.18), transparent 42%), linear-gradient(150deg, #0b0804 0%, #10121e 55%,
+    #020203 100%)'
+  card-mod-theme: muthur_space
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(4,8,14,.70);\n  box-shadow:\
+    \ 0 0 26px rgba(255,184,77,.18);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n \
+    \ transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color:\
+    \ #ffb84d66;\n}\n"
+muthur_guide:
+  primary-color: '#66e6ff'
+  accent-color: '#66e6ff'
+  lovelace-background: 'radial-gradient(circle at 50% 0%, rgba(0,220,255,.13), transparent 30%), radial-gradient(circle at 10% 90%, rgba(150,80,255,.14),
+    transparent 38%), linear-gradient(145deg, #080a10 0%, #111323 50%, #030407 100%)'
+  card-mod-theme: muthur_guide
+  card-mod-card: "\nha-card {\n  border: 1px solid rgba(255,255,255,.09);\n  border-radius: 18px;\n  background: rgba(4,8,14,.70);\n  box-shadow:\
+    \ 0 0 24px rgba(102,230,255,.16);\n  backdrop-filter: blur(14px) saturate(125%);\n  -webkit-backdrop-filter: blur(14px) saturate(125%);\n\
+    \  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n}\nha-card:hover {\n  transform: translateY(-1px);\n  border-color:\
+    \ #66e6ff66;\n}\n"

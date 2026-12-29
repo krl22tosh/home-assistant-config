@@ -1,0 +1,743 @@
+blueprint:
+  name: SirYasko's aquarium & terrarium lighting control v4.1.0
+  description: 'Automates aquarium and terrarium lighting with advanced scheduling
+    and smooth transitions for brightness and color (temperature, RGB, RGBW, HS, or
+    XY).
+
+    Configure start, peak, and end times with individual brightness and color settings
+    for each phase.
+
+    The blueprint calculates and applies gradual changes throughout the day, simulating
+    natural sunrise, daylight, and sunset effects to closely follow the natural rhythm
+    of daylight.
+
+
+    **Like what I do? Fuel my work with a coffee!**
+
+
+    [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/siryasko)
+
+    '
+  source_url: https://github.com/SirYasko/HA-Blueprints/blob/main/aquarium.yaml
+  domain: automation
+  author: SirYasko
+  homeassistant:
+    min_version: 2024.6.0
+  input:
+    section_debug:
+      name: '## Debugging and error detection'
+      icon: mdi:bug-outline
+      description: "Sends debug notifications for troubleshooting and device compatibility
+        checks (helpful for error detection and debugging). \n**Note:** Disable when
+        not needed.\n"
+      collapsed: true
+      input:
+        i__debug_f:
+          name: Send debug notifications to HA
+          description: Disabled by default
+          default: false
+          selector:
+            boolean: {}
+    section_entity_config:
+      name: '## Light configuration'
+      icon: mdi:lightbulb-on-outline
+      collapsed: false
+      input:
+        i__entity_id:
+          name: (Required) Light source
+          description: 'Select the light source you want to control. It can be a single
+            light or a group of lights.
+
+            If you select a group of lights, the automation will apply the same settings
+            to all lights in the group.
+
+            '
+          selector:
+            entity:
+              multiple: false
+              filter:
+              - domain:
+                - light
+              reorder: false
+        i__brightness_mode:
+          name: Brightness mode
+          description: 'Select the brightness mode for the light source.
+
+            **Note:** If the light source does not support the selected brightness
+            mode, it will be ignored or not work properly.
+
+            '
+          default: mode_brightness_pct
+          selector:
+            select:
+              multiple: false
+              mode: dropdown
+              options:
+              - value: mode_brightness_pct
+                label: Brightness %
+              - value: mode_brightness_255
+                label: Brightness (0–255)
+              - value: mode_disabled
+                label: Disabled (do not set brightness)
+              custom_value: false
+              sort: false
+        i__color_mode:
+          name: Color change mode
+          description: 'Select the color change mode for the light source.
+
+            **Note:** If the light source does not support the selected change mode,
+            it will be ignored or not work properly.
+
+            '
+          default: mode_color_temp
+          selector:
+            select:
+              multiple: false
+              mode: dropdown
+              options:
+              - value: mode_color_temp
+                label: Color temperature
+              - value: mode_hs
+                label: Hue & Saturation
+              - value: mode_rgb_
+                label: RGB
+              - value: mode_rgbw
+                label: RGBW
+              - value: mode_xy
+                label: XY (CIE 1931 chromaticity)
+              - value: mode_disabled
+                label: Disabled (do not set color)
+              custom_value: false
+              sort: false
+    section_schedule:
+      name: '## Schedule'
+      icon: mdi:calendar-clock
+      description: Select the days of the week when the automation should be active.
+        If no days are selected, the automation will not run.
+      collapsed: false
+      input:
+        i__days_of_week:
+          name: Days of the week
+          description: Select the days of the week when the automation should be active.
+          default:
+          - monday
+          - tuesday
+          - wednesday
+          - thursday
+          - friday
+          - saturday
+          - sunday
+          selector:
+            select:
+              multiple: true
+              options:
+              - value: monday
+                label: Monday
+              - value: tuesday
+                label: Tuesday
+              - value: wednesday
+                label: Wednesday
+              - value: thursday
+                label: Thursday
+              - value: friday
+                label: Friday
+              - value: saturday
+                label: Saturday
+              - value: sunday
+                label: Sunday
+              custom_value: false
+              sort: false
+        i__days_of_week_helper:
+          name: (Optional) Days of the week helper
+          description: 'Overrides ''Days of the week'' with the values from the helper.
+
+            If set, the automation will use the days from the helper instead of the
+            ''Days of the week'' from the input.
+
+            **Note:** The helper must be a input_text type with coma separated values.
+
+            **Supported values:** monday, tuesday, wednesday, thursday, friday, saturday,
+            sunday.
+
+            To create a new Text helper:
+
+            - expand the dropdown and choose ''Create a new Text helper'' (if available)
+            or click [link](https://my.home-assistant.io/redirect/helpers/) or go
+            to Settings -> Devices & Services -> Helpers
+
+            - add new text helper (name: any, icon: any, min length: 0, max length:
+            255, mode: text, pattern regex: empty)
+
+            '
+          default: ''
+          selector:
+            entity:
+              domain:
+              - input_text
+              multiple: false
+              reorder: false
+    section_start_config:
+      name: '## Start parameters'
+      icon: mdi:clock-start
+      description: ''
+      collapsed: false
+      input:
+        i__start_time:
+          name: Start time
+          default: 08:00:00
+          description: 'Time when the automation should start.
+
+            The automation will not run if the current time is before this time.
+
+            '
+          selector:
+            time: {}
+        i__start_time_helper:
+          name: (Optional) Start time helper
+          description: 'Overrides ''Start time'' with the value from the helper.
+
+            If set, the automation will use the time from the helper instead of the
+            ''Start time'' input.
+
+            **Note:** The helper must have only time (no date) and must be in 24-hour
+            format.
+
+            '
+          default: ''
+          selector:
+            entity:
+              domain:
+              - input_datetime
+              multiple: false
+              reorder: false
+        i__start_brightness_percent:
+          name: Brightness (1–100%)
+          description: 'Number indicating brightness at the start of time.
+
+            1% = minimum brightness / 100% = maximum brightness.
+
+            '
+          default: 1
+          selector:
+            number:
+              min: 1.0
+              max: 100.0
+              step: 1.0
+              mode: slider
+        i__start_color_temp_kelvin:
+          name: Color temperature (kelvins)
+          description: "Number indicating color temperature in kelvins at the start
+            of time.\nHigher color temperature [K] = colder white / Lower color temperature
+            [K] = warmer white. \n**Default:** 2700K (warm white)\n**Note:** Works
+            only if the change mode is set to: Color temperature and it may vary depending
+            on the type of light. If you're unsure, enable debug mode and check the
+            min_color_temp_kelvin and max_color_temp_kelvin values. Incorrect or out-of-range
+            values may be ignored by the device, which may make it seem like the blueprint
+            is not working properly.\n"
+          default: 2700
+          selector:
+            color_temp:
+              unit: kelvin
+              min: 1200
+              max: 9000
+        i__start_color_rgb:
+          name: Color (RGB)
+          description: 'Color to set at the start of time.
+
+            **Note:** Works only if the change mode is set to: RGB / RGBW / Hue &
+            Saturation.
+
+            '
+          default:
+          - 255
+          - 86
+          - 0
+          selector:
+            color_rgb: {}
+    section_peak_config:
+      name: '## Peak parameters'
+      icon: mdi:sun-clock-outline
+      description: The peak time is the period when the light settings remain unchanged.
+      collapsed: false
+      input:
+        i__peak_time_beg:
+          name: Peak time start
+          default: '12:00:00'
+          description: Time when the peak period begins.
+          selector:
+            time: {}
+        i__peak_time_beg_helper:
+          name: (Optional) Peak time start helper
+          description: 'Overrides ''Peak time start'' with the value from the helper.
+
+            If set, the automation will use the time from the helper instead of the
+            ''Peak time start'' input.
+
+            **Note:** The helper must have only time (no date) and must be in 24-hour
+            format.
+
+            '
+          default: ''
+          selector:
+            entity:
+              domain:
+              - input_datetime
+              multiple: false
+              reorder: false
+        i__peak_time_end:
+          name: Peak time end
+          default: '14:00:00'
+          description: Time when the peak period ends.
+          selector:
+            time: {}
+        i__peak_time_end_helper:
+          name: (Optional) Peak time end helper
+          description: 'Overrides ''Peak time end'' with the value from the helper.
+
+            If set, the automation will use the time from the helper instead of the
+            ''Peak time end'' input.
+
+            **Note:** The helper must have only time (no date) and must be in 24-hour
+            format.
+
+            '
+          default: ''
+          selector:
+            entity:
+              domain:
+              - input_datetime
+              multiple: false
+              reorder: false
+        i__peak_brightness_percent:
+          name: Brightness (1–100%)
+          description: 'Number indicating brightness at the peak of time.
+
+            1% = minimum brightness / 100% = maximum brightness.
+
+            '
+          default: 100
+          selector:
+            number:
+              min: 1.0
+              max: 100.0
+              step: 1.0
+              mode: slider
+        i__peak_brightness_percent_helper:
+          name: (Optional) Peak time brightness percent helper
+          description: 'Overrides ''Peak time brightness (1–100%)'' with the value
+            from the helper.
+
+            If set, the automation will use the value from the helper instead of the
+            ''Peak time brightness (1–100%)'' input.
+
+            **Note:** The helper must have type counter with min value 1 and max value
+            100.
+
+            '
+          default: ''
+          selector:
+            entity:
+              domain:
+              - counter
+              multiple: false
+              reorder: false
+        i__peak_color_temp_kelvin:
+          name: Color temperature (kelvins)
+          description: 'Number indicating color temperature in kelvins at the peak
+            of time.
+
+            Higher color temperature [K] = colder white / Lower color temperature
+            [K] = warmer white.
+
+            **Default:** 6500K (cool white)
+
+            **Note:** Works only if the change mode is set to: Color temperature and
+            it may vary depending on the type of light. If you''re unsure, enable
+            debug mode and check the min_color_temp_kelvin and max_color_temp_kelvin
+            values. Incorrect or out-of-range values may be ignored by the device,
+            which may make it seem like the blueprint is not working properly.
+
+            '
+          default: 6500
+          selector:
+            color_temp:
+              unit: kelvin
+              min: 1200
+              max: 9000
+        i__peak_color_rgb:
+          name: Color (RGB)
+          description: 'Color to set at the peak of time.
+
+            **Note:** Works only if the change mode is set to: RGB / RGBW / Hue &
+            Saturation.
+
+            '
+          default:
+          - 255
+          - 255
+          - 255
+          selector:
+            color_rgb: {}
+    section_end_config:
+      name: '## End parameters'
+      icon: mdi:clock-end
+      description: ''
+      collapsed: false
+      input:
+        i__end_time:
+          name: End time
+          default: '22:00:00'
+          description: 'Time when the automation should end.
+
+            The automation will not run if the current time is after this time.
+
+            '
+          selector:
+            time: {}
+        i__end_time_helper:
+          name: (Optional) End time helper
+          description: 'Overrides ''End time'' with the value from the helper.
+
+            If set, the automation will use the time from the helper instead of the
+            ''End time'' input.
+
+            **Note:** The helper must have only time (no date) and must be in 24-hour
+            format.
+
+            '
+          default: ''
+          selector:
+            entity:
+              domain:
+              - input_datetime
+              multiple: false
+              reorder: false
+        i__end_brightness_percent:
+          name: Brightness (1–100%)
+          description: 'Number indicating brightness at the end of time.
+
+            1% = minimum brightness / 100% = maximum brightness.
+
+            '
+          default: 1
+          selector:
+            number:
+              min: 1.0
+              max: 100.0
+              step: 1.0
+              mode: slider
+        i__end_color_temp_kelvin:
+          name: Color temperature (kelvins)
+          description: 'Number indicating color temperature in kelvins at the end
+            of time.
+
+            Higher color temperature [K] = colder white / Lower color temperature
+            [K] = warmer white.
+
+            **Default:** 2700K (warm white)
+
+            **Note:** Works only if the change mode is set to: Color temperature and
+            it may vary depending on the type of light. If you''re unsure, enable
+            debug mode and check the min_color_temp_kelvin and max_color_temp_kelvin
+            values. Incorrect or out-of-range values may be ignored by the device,
+            which may make it seem like the blueprint is not working properly.
+
+            '
+          default: 2700
+          selector:
+            color_temp:
+              unit: kelvin
+              min: 1200
+              max: 9000
+        i__end_color_rgb:
+          name: Color (RGB)
+          description: 'Color to set at the end of time.
+
+            **Note:** Works only if the change mode is set to: RGB / RGBW / Hue &
+            Saturation.
+
+            '
+          default:
+          - 255
+          - 86
+          - 0
+          selector:
+            color_rgb: {}
+    section_other_config:
+      name: '## Other parameters'
+      icon: mdi:tune
+      description: ''
+      collapsed: true
+      input:
+        i__transition_time:
+          name: Transition time (seconds)
+          description: 'Number indicating the transition time in seconds.
+
+            This is the time it takes for the light to change its parameters (brightness,
+            color temperature, color) from one value to another.
+
+            **Default:** 5 seconds
+
+            **Note:** If you set this value to 0, the parameter is not sent to the
+            light.
+
+            '
+          default: 5
+          selector:
+            number:
+              min: 0.0
+              max: 59.0
+              step: 0.1
+              unit_of_measurement: seconds
+              mode: slider
+mode: restart
+max_exceeded: silent
+trigger:
+- platform: time_pattern
+  seconds: '0'
+variables:
+  v__debug_f: !input i__debug_f
+  v__entity_id: !input i__entity_id
+  v__brightness_mode: !input i__brightness_mode
+  v__color_mode: !input i__color_mode
+  v__days_of_week_input: !input i__days_of_week
+  v__days_of_week_helper: !input i__days_of_week_helper
+  v__days_of_week: "{% if v__days_of_week_helper | string != \"\" and v__days_of_week_helper
+    != none %}\n  {% set val = states(v__days_of_week_helper) %}\n  {% if val %}\n
+    \   {{ val.split(',') | map('trim') | map('lower') | list }}\n  {% else %}\n    []\n
+    \ {% endif %}\n{% else %}\n  {{ v__days_of_week_input | map('lower') | list}}\n{%
+    endif %} "
+  v__start_time_helper: !input i__start_time_helper
+  v__start_time_input: !input i__start_time
+  v__start_time: "{% if v__start_time_helper | string != \"\" and v__start_time_helper
+    != none %}\n  {% set val = states(v__start_time_helper) %}\n  {% set has_date
+    = state_attr(v__start_time_helper, 'has_date') %}\n  {% if has_date %}\n    {{
+    strptime(val, '%Y-%m-%d %H:%M:%S').strftime('%H:%M:%S') }}\n  {% else %}\n    {{
+    val }}\n  {% endif %}\n{% else %}\n  {{ v__start_time_input }}\n{% endif %}"
+  v__start_brightness_percent: !input i__start_brightness_percent
+  v__start_color_temp_kelvin: !input i__start_color_temp_kelvin
+  v__start_color_rgb: !input i__start_color_rgb
+  v__peak_time_beg_helper: !input i__peak_time_beg_helper
+  v__peak_time_beg_input: !input i__peak_time_beg
+  v__peak_time_beg: "{% if v__peak_time_beg_helper | string != \"\" and v__peak_time_beg_helper
+    != none %}\n  {% set val = states(v__peak_time_beg_helper) %}\n  {% set has_date
+    = state_attr(v__peak_time_beg_helper, 'has_date') %}\n  {% if has_date %}\n    {{
+    strptime(val, '%Y-%m-%d %H:%M:%S').strftime('%H:%M:%S') }}\n  {% else %}\n    {{
+    val }}\n  {% endif %}\n{% else %}\n  {{ v__peak_time_beg_input }}\n{% endif %}"
+  v__peak_time_end_helper: !input i__peak_time_end_helper
+  v__peak_time_end_input: !input i__peak_time_end
+  v__peak_time_end: "{% if v__peak_time_end_helper | string != \"\" and v__peak_time_end_helper
+    != none %}\n  {% set val = states(v__peak_time_end_helper) %}\n  {% set has_date
+    = state_attr(v__peak_time_end_helper, 'has_date') %}\n  {% if has_date %}\n    {{
+    strptime(val, '%Y-%m-%d %H:%M:%S').strftime('%H:%M:%S') }}\n  {% else %}\n    {{
+    val }}\n  {% endif %}\n{% else %}\n  {{ v__peak_time_end_input }}\n{% endif %}"
+  v__peak_brightness_percent_input: !input i__peak_brightness_percent
+  v__peak_brightness_percent_helper: !input i__peak_brightness_percent_helper
+  v__peak_brightness_percent: "{% if v__peak_brightness_percent_helper | string !=
+    \"\" and v__peak_brightness_percent_helper != none %}\n  {{ states(v__peak_brightness_percent_helper)
+    | int(0) }}\n{% else %}\n  {{ v__peak_brightness_percent_input | int(100) }}\n{%
+    endif %}"
+  v__peak_color_temp_kelvin: !input i__peak_color_temp_kelvin
+  v__peak_color_rgb: !input i__peak_color_rgb
+  v__end_time_helper: !input i__end_time_helper
+  v__end_time_input: !input i__end_time
+  v__end_time: "{% if v__end_time_helper | string != \"\" and v__end_time_helper !=
+    none %}\n  {% set val = states(v__end_time_helper) %}\n  {% set has_date = state_attr(v__end_time_helper,
+    'has_date') %}\n  {% if has_date %}\n    {{ strptime(val, '%Y-%m-%d %H:%M:%S').strftime('%H:%M:%S')
+    }}\n  {% else %}\n    {{ val }}\n  {% endif %}\n{% else %}\n  {{ v__end_time_input
+    }}\n{% endif %}"
+  v__end_brightness_percent: !input i__end_brightness_percent
+  v__end_color_temp_kelvin: !input i__end_color_temp_kelvin
+  v__end_color_rgb: !input i__end_color_rgb
+  v__transition_time: !input i__transition_time
+  v__light_info: '{{ expand(v__entity_id) | map(attribute=''attributes'') | list }}'
+  v__light_current_state_on: "{% set entity_id = v__entity_id if v__entity_id is defined
+    else None %} {% if entity_id %}\n  {{ is_state(entity_id, 'on') }}\n{% else %}\n
+    \ false\n{% endif %}\n"
+  v__light_current_state_brightness: '{{ state_attr(v__entity_id, ''brightness'')
+    | tojson }}'
+  v__light_current_state_color_temp_kelvin: '{{ state_attr(v__entity_id, ''color_temp_kelvin'')
+    | tojson }}'
+  v__light_current_state_min_color_temp_kelvin: '{{ state_attr(v__entity_id, ''min_color_temp_kelvin'')
+    | tojson }}'
+  v__light_current_state_max_color_temp_kelvin: '{{ state_attr(v__entity_id, ''max_color_temp_kelvin'')
+    | tojson }}'
+  v__light_current_state_color_mode: '{{ state_attr(v__entity_id, ''color_mode'')
+    | tojson }}'
+  v__light_current_state_supported_color_modes: '{{ state_attr(v__entity_id, ''supported_color_modes'')
+    | tojson }}'
+  v__day_of_week: '{{ now().strftime(''%A'') | lower }}'
+  v__is_active_day: '{{ v__day_of_week in v__days_of_week }}'
+  v__now: '{{ now() | as_datetime }}'
+  v__s_raw: '{{ today_at(v__start_time) | as_datetime }}'
+  v__pb_raw: '{{ today_at(v__peak_time_beg) | as_datetime }}'
+  v__pe_raw: '{{ today_at(v__peak_time_end) | as_datetime }}'
+  v__e_raw: '{{ today_at(v__end_time) | as_datetime }}'
+  v__s: '{{ v__s_raw | as_datetime }}'
+  v__pb: '{{ v__pb_raw | as_datetime if v__pb_raw | as_datetime >= v__s_raw | as_datetime
+    else (v__pb_raw | as_datetime + timedelta(days=1)) }}'
+  v__pe: '{{ v__pe_raw | as_datetime if v__pe_raw | as_datetime >= v__pb_raw | as_datetime
+    else (v__pe_raw | as_datetime + timedelta(days=1)) }}'
+  v__e: '{{ v__e_raw | as_datetime if v__e_raw | as_datetime > v__s_raw | as_datetime
+    else (v__e_raw | as_datetime + timedelta(days=1)) }}'
+  v__total_minutes: '{{ ((v__e | as_datetime - v__s | as_datetime).total_seconds()
+    / 60) | int }}'
+  v__minutes_since_start: "{% if v__now | as_datetime < v__s | as_datetime and (v__s
+    | as_datetime - v__now | as_datetime).total_seconds() > 12 * 3600 %}\n  {% set
+    v__s_adj = v__s | as_datetime - timedelta(days=1) %}\n{% else %}\n  {% set v__s_adj
+    = v__s | as_datetime %}\n{% endif %} {{ ((v__now | as_datetime - v__s_adj | as_datetime).total_seconds()
+    / 60) | int }}\n"
+  v__peak_beg_minutes: '{{ ((v__pb | as_datetime - v__s | as_datetime ).total_seconds()
+    / 60) | int }}'
+  v__peak_end_minutes: '{{ ((v__pe | as_datetime - v__s | as_datetime ).total_seconds()
+    / 60) | int }}'
+  v__brightness_linear_start_peak: '{% set x = v__minutes_since_start / v__peak_beg_minutes
+    %} {% set x = [0, [x, 1]|min]|max %} {{ v__start_brightness_percent + (v__peak_brightness_percent
+    - v__start_brightness_percent) * x }}
+
+    '
+  v__brightness_linear_peak_end: '{% set x = (v__minutes_since_start - v__peak_end_minutes)
+    / (v__total_minutes - v__peak_end_minutes) %} {% set x = [0, [x, 1]|min]|max %}
+    {{ v__peak_brightness_percent + (v__end_brightness_percent - v__peak_brightness_percent)
+    * x }}
+
+    '
+  v__color_temp_linear_start_peak: '{% set x = v__minutes_since_start / v__peak_beg_minutes
+    %} {% set x = [0, [x, 1]|min]|max %} {{ (v__start_color_temp_kelvin + (v__peak_color_temp_kelvin
+    - v__start_color_temp_kelvin) * x) | round(0) | int }}
+
+    '
+  v__color_temp_linear_peak_end: '{% set x = (v__minutes_since_start - v__peak_end_minutes)
+    / (v__total_minutes - v__peak_end_minutes) %} {% set x = [0, [x, 1]|min]|max %}
+    {{ (v__peak_color_temp_kelvin + (v__end_color_temp_kelvin - v__peak_color_temp_kelvin)
+    * x) | round(0) | int }}
+
+    '
+  v__color_rgb_linear_start_peak: '{% set x = v__minutes_since_start / v__peak_beg_minutes
+    %} {% set x = [0, [x, 1]|min]|max %} {% set start_rgb = v__start_color_rgb %}
+    {% set peak_rgb = v__peak_color_rgb %} {% set r = (start_rgb[0] + (peak_rgb[0]
+    - start_rgb[0]) * x) | round(0) | int %} {% set g = (start_rgb[1] + (peak_rgb[1]
+    - start_rgb[1]) * x) | round(0) | int %} {% set b = (start_rgb[2] + (peak_rgb[2]
+    - start_rgb[2]) * x) | round(0) | int %} [{{ r }}, {{ g }}, {{ b }}]
+
+    '
+  v__color_rgb_linear_peak_end: '{% set x = (v__minutes_since_start - v__peak_end_minutes)
+    / (v__total_minutes - v__peak_end_minutes) %} {% set x = [0, [x, 1]|min]|max %}
+    {% set peak_rgb = v__peak_color_rgb %} {% set end_rgb = v__end_color_rgb %} {%
+    set r = (peak_rgb[0] + (end_rgb[0] - peak_rgb[0]) * x) | round(0) | int %} {%
+    set g = (peak_rgb[1] + (end_rgb[1] - peak_rgb[1]) * x) | round(0) | int %} {%
+    set b = (peak_rgb[2] + (end_rgb[2] - peak_rgb[2]) * x) | round(0) | int %} [{{
+    r }}, {{ g }}, {{ b }}]
+
+    '
+  v__brightness_percent: "{% if v__now < v__s or v__now >= v__e %}\n  {{ v__end_brightness_percent
+    }}\n{% elif v__minutes_since_start <= v__peak_beg_minutes %}\n  {{ v__brightness_linear_start_peak
+    }}\n{% elif v__minutes_since_start <= v__peak_end_minutes %}\n  {{ v__peak_brightness_percent
+    }}\n{% else %}\n  {{ v__brightness_linear_peak_end }}\n{% endif %}\n"
+  v__brightness: '{% set percent = [1, [v__brightness_percent, 100]|min]|max %} {{
+    (percent * 2.55) | round(0) | int }}
+
+    '
+  v__color_temp_kelvin: "{% if v__now < v__s or v__now >= v__e %}\n  {{ v__end_color_temp_kelvin
+    }}\n{% elif v__minutes_since_start <= v__peak_beg_minutes %}\n  {{ v__color_temp_linear_start_peak
+    }}\n{% elif v__minutes_since_start <= v__peak_end_minutes %}\n  {{ v__peak_color_temp_kelvin
+    }}\n{% else %}\n  {{ v__color_temp_linear_peak_end }}\n{% endif %}\n"
+  v__color_rgb: "{% if v__now < v__s or v__now >= v__e %}\n  {{ v__end_color_rgb }}\n{%
+    elif v__minutes_since_start <= v__peak_beg_minutes %}\n  {{ v__color_rgb_linear_start_peak
+    }}\n{% elif v__minutes_since_start <= v__peak_end_minutes %}\n  {{ v__peak_color_rgb
+    }}\n{% else %}\n  {{ v__color_rgb_linear_peak_end }}\n{% endif %}\n"
+  v__color_rgbw: '{% set rgb = v__color_rgb %} {% set w = [rgb[0], rgb[1], rgb[2]]|min
+    %} [{{ rgb[0]-w }}, {{ rgb[1]-w }}, {{ rgb[2]-w }}, {{ w }}]
+
+    '
+  v__color_hs: "{% set rgb = v__color_rgb %} {% set r = rgb[0] / 255 %} {% set g =
+    rgb[1] / 255 %} {% set b = rgb[2] / 255 %} {% set maxc = [r, g, b]|max %} {% set
+    minc = [r, g, b]|min %} {% set delta = maxc - minc %} {% if delta == 0 %}\n  {%
+    set h = 0 %}\n{% elif maxc == r %}\n  {% set h = (60 * (((g - b) / delta) % 6))
+    %}\n{% elif maxc == g %}\n  {% set h = (60 * (((b - r) / delta) + 2)) %}\n{% else
+    %}\n  {% set h = (60 * (((r - g) / delta) + 4)) %}\n{% endif %} {% set s = 0 if
+    maxc == 0 else (delta / maxc) %} [{{ (h if h >= 0 else h + 360) | round(2) }},
+    {{ (s * 100) | round(2) }}]\n"
+  v__color_xy: "{% set rgb = v__color_rgb %} {% set r = rgb[0] / 255 %} {% set g =
+    rgb[1] / 255 %} {% set b = rgb[2] / 255 %} {# Gamma correction #} {% set r = ((r
+    + 0.055) / 1.055) ** 2.4 if r > 0.04045 else r / 12.92 %} {% set g = ((g + 0.055)
+    / 1.055) ** 2.4 if g > 0.04045 else g / 12.92 %} {% set b = ((b + 0.055) / 1.055)
+    ** 2.4 if b > 0.04045 else b / 12.92 %} {# Convert to XYZ #} {% set X = r * 0.4124
+    + g * 0.3576 + b * 0.1805 %} {% set Y = r * 0.2126 + g * 0.7152 + b * 0.0722 %}
+    {% set Z = r * 0.0193 + g * 0.1192 + b * 0.9505 %} {% set xyz_sum = X + Y + Z
+    %} {% if xyz_sum == 0 %}\n  [0.0, 0.0]\n{% else %}\n  [{{ (X / xyz_sum) | round(4)
+    }}, {{ (Y / xyz_sum) | round(4) }}]\n{% endif %}\n"
+  v_data_light_on: "{\n  {% if 'mode_brightness_pct' in v__brightness_mode%}\n    \"brightness_pct\":
+    {{ v__brightness_percent | round(0) | int }},\n  {% endif %}\n  {% if 'mode_brightness_255'
+    in v__brightness_mode%}\n    \"brightness\": {{ v__brightness }},\n  {% endif
+    %}\n  {% if 'mode_color_temp' in v__color_mode %}\n    \"color_temp_kelvin\":
+    {{ v__color_temp_kelvin | int }},\n  {% endif %}\n  {% if 'mode_hs' in v__color_mode
+    %}\n    \"hs_color\": {{ v__color_hs }},\n  {% endif %}\n  {% if 'mode_rgb_' in
+    v__color_mode %}\n    \"rgb_color\": {{ v__color_rgb }},\n  {% endif %}\n  {%
+    if 'mode_rgbw' in v__color_mode %}\n    \"rgbw_color\": {{ v__color_rgbw }},\n
+    \ {% endif %}\n  {% if 'mode_xy' in v__color_mode %}\n    \"xy_color\": {{ v__color_xy
+    }},\n  {% endif %}\n  {% if v__transition_time > 0 %}\n    \"transition\": {{
+    v__transition_time }},\n  {% endif %}\n}\n"
+action:
+- choose:
+  - conditions:
+    - condition: template
+      value_template: '{{ v__debug_f == true }}'
+    sequence:
+    - service: persistent_notification.create
+      data:
+        title: Parameters - config & entity
+        message: "**Entity**\nv__entity_id:         {{ v__entity_id | tojson }}\nv__light_info:
+          \       {{ v__light_info }}\nv__brightness_mode:   {{ v__brightness_mode
+          | tojson }}\nv__color_mode:        {{ v__color_mode | tojson }}\n_____________________________________________________________\n**Configuration**\nv__days_of_week:
+          \             {{ v__days_of_week }}\nv__start_time:                {{ v__start_time
+          }}\nv__peak_time_beg:             {{ v__peak_time_beg }} \nv__peak_time_end:
+          \            {{ v__peak_time_end }}\nv__end_time:                  {{ v__end_time
+          }}\nv__start_brightness_percent:  {{ v__start_brightness_percent }}\nv__start_color_temp_kelvin:
+          \  {{ v__start_color_temp_kelvin }}\nv__start_color_rgb:           {{ v__start_color_rgb
+          }}\nv__peak_brightness_percent:   {{ v__peak_brightness_percent }}\nv__peak_color_temp_kelvin:
+          \   {{ v__peak_color_temp_kelvin }}\nv__peak_color_rgb:            {{ v__peak_color_rgb
+          }}\nv__end_brightness_percent:    {{ v__end_brightness_percent }}\nv__end_color_temp_kelvin:
+          \    {{ v__end_color_temp_kelvin }}\nv__end_color_rgb:             {{ v__end_color_rgb
+          }}\nv__transition_time:           {{ v__transition_time }}\n_____________________________________________________________\n**Current
+          states (before execution)**             \nv__light_current_state_on :                   {{
+          v__light_current_state_on }}\nv__light_current_state_brightness:            {{
+          v__light_current_state_brightness }}\nv__light_current_state_color_temp_kelvin:
+          \    {{ v__light_current_state_color_temp_kelvin }}\nv__light_current_state_min_color_temp_kelvin:
+          {{ v__light_current_state_min_color_temp_kelvin }}\nv__light_current_state_max_color_temp_kelvin:
+          {{ v__light_current_state_max_color_temp_kelvin }}\nv__light_current_state_color_mode:
+          \           {{ v__light_current_state_color_mode }}\nv__light_current_state_supported_color_modes:
+          {{ v__light_current_state_supported_color_modes }}\n_____________________________________________________________\n**Calculations
+          and new settings**\nv__day_of_week:         {{ v__day_of_week }}\nv__is_active_day:
+          \      {{ v__is_active_day }} \nv__now:                 {{ v__now }}\nv__s:
+          \                  {{ v__s }}\nv__pb:                  {{ v__pb }}  \nv__pe:
+          \                 {{ v__pe }}  \nv__e:                   {{ v__e }}\nv__total_minutes:
+          \      {{ v__total_minutes }}\nv__minutes_since_start: {{ v__minutes_since_start
+          }}\nv__peak_beg_minutes:    {{ v__peak_beg_minutes }}\nv__peak_end_minutes:
+          \   {{ v__peak_end_minutes }}\nv__brightness_percent:  {{ v__brightness_percent
+          }} \nv__brightness:          {{ v__brightness }}\nv__color_temp_kelvin:
+          \  {{ v__color_temp_kelvin }}\nv__color_rgb:           {{ v__color_rgb }}\nv__color_rgbw:
+          \         {{ v__color_rgbw }}\nv__color_xy:            {{ v__color_xy }}\nv__color_hs:
+          \           {{ v__color_hs }}\n_____________________________________________________________\n**Data
+          to send**\nv_data_light_on:        {{ v_data_light_on | tojson }}\n"
+- choose:
+  - conditions:
+    - condition: template
+      value_template: '{{ v__is_active_day and v__light_current_state_on and (v__now
+        < v__s or v__now >= v__e) }}'
+    sequence:
+    - service: light.turn_off
+      target:
+        entity_id: '{{ v__entity_id }}'
+      data:
+        transition: '{{v__transition_time}}'
+    - delay: '00:00:00.1'
+  - conditions:
+    - condition: template
+      value_template: '{{ v__is_active_day and v__s  <= v__now  and v__now  < v__e  }}'
+    sequence:
+    - service: light.turn_on
+      target:
+        entity_id: '{{ v__entity_id }}'
+      data: '{{ v_data_light_on }}'
+    - delay: '00:00:00.1'

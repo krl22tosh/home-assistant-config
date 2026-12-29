@@ -1,0 +1,34 @@
+- id: '1789690318901'
+  alias: "\U0001F327️ Weather Condition Alert"
+  description: ''
+  use_blueprint:
+    path: cravevox/weather-condition-alert.yaml
+    input:
+      weather_entity: weather.forecast_home
+      hours_to_check: 25
+      weather_conditions:
+      - rainy
+      - pouring
+      - lightning-rainy
+      - snowy
+      - snowy-rainy
+      - sunny
+      - partlycloudy
+      - lightning
+      - fog
+      - windy
+      - exceptional
+      - hail
+      - cloudy
+      - windy-variant
+      alert_boolean: input_boolean.weather_alert
+      alert_message: input_text.weather_alert_text
+      track_precipitation: true
+      precipitation_helper: input_number.precipitation_amount
+      check_interval: '15'
+      send_mobile_notifications: true
+      mobile_devices:
+      - REDACTED_HEX
+      - REDACTED_HEX
+      - REDACTED_HEX
+      notify_end_time: 01:00:00

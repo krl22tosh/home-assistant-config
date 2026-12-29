@@ -1,0 +1,115 @@
+# =========================================================================
+#  __  __ _    _ _____ _    _ _    _ _____     _____   ___   ___   ___
+# |  \/  | |  | |_   _| |  | | |  | |  __ \   / /_  | / _ \ / _ \ / _ \
+# | \  / | |  | | | | | |__| | |  | | |__) | / /_ | || | | | | | | | | |
+# | |\/| | |  | | | | |  __  | |  | |  _  / / / / | || | | | | | | | | |
+# | |  | | |__| | | | | |  | | |__| | | \ \ \ \/_/ /_| |_| | |_| | |_| |
+# |_|  |_|\____/  |_| |_|  |_|\____/|_|  \_\ \____/\___/\___/ \___/ \___/
+#
+# CORE CONTAINER MANIFEST: CENTRAL HARDWARE SYSTEM ARCHITECTURE
+# VERSION:                 MU-TH-UR_SPEC v1.0.0
+# PURPOSE:                 Establishes system-wide sharding roots, API
+#                          routing matrices, multi-node Docker telemetry,
+#                          and endpoints for downstream local ingestion.
+# =========================================================================
+
+# --- INITIALIZATION ENGINE & SUBSYSTEM CONTEXT ---
+default_config:
+
+# =========================================================================
+# SYSTEM ROUTING MATRIX & CORE IDENTIFICATION
+# description: Establishes environmental URLs and system identification.
+# =========================================================================
+homeassistant:
+  name: "MU-TH-UR 6000"
+  unit_system: us_customary
+  external_url: "https://YOUR_HA_HOST"
+  internal_url: "http://192.168.1.224:8123"
+  packages: !include_dir_named packages/
+
+# =========================================================================
+# SECURITY PERIMETER: HTTP Reverse Proxy Configuration
+# description: Permits x-forwarded-for headers from trusted proxy gateways.
+# =========================================================================
+#http:
+# use_x_forwarded_for: true
+#trusted_proxies:
+# - 127.0.0.1
+#- ::1
+#- 192.168.1.0/24
+#- 172.16.0.0/12
+#- 192.168.1.182
+#- 172.27.0.2
+
+# --- USER INTERFACE MATRIX ---
+frontend:
+  themes: !include_dir_merge_named themes/
+
+# =========================================================================
+# TELEMETRY RECORDER: Database Engine & Noise Abatement
+# description: Prevents high-frequency container metrics from bloating storage.
+# =========================================================================
+recorder:
+  purge_keep_days: 7
+  commit_interval: 30
+  exclude:
+    domains:
+      - weather
+    entity_globs:
+      - sensor.workernode_*
+
+# =========================================================================
+# INTERNAL DIAGNOSTICS: System Logger Rules
+# description: Maintains operational logging visibility without disk overload.
+# =========================================================================
+logger:
+  default: warning
+  logs:
+    homeassistant.components.automation: info
+    homeassistant.components.script: info
+    custom_components.eufy_security: warning
+    eufy_security_ws: warning
+# =========================================================================
+# LOGIC MATRIX DIRECTORY SHARDING
+# description: Maps logical nodes to separate environmental config directories.
+# =========================================================================
+automation: !include_dir_merge_list automations/
+script: !include_dir_named scripts/
+template: !include_dir_merge_list templates/
+sensor: !include_dir_merge_list sensors/
+binary_sensor: !include_dir_merge_list binary_sensors/
+camera: !include_dir_merge_list cameras/
+weather: !include_dir_merge_list weather/
+scene: !include scenes.yaml
+
+# =========================================================================
+# SYSTEM HELPERS MATRIX
+# description: Complete physical state helpers mapped to individual sharded directories.
+# =========================================================================
+input_boolean: !include_dir_merge_named input_boolean/
+input_button: !include_dir_merge_named input_button/
+input_datetime: !include_dir_merge_named input_datetime/
+input_number: !include_dir_merge_named input_number/
+input_select: !include_dir_merge_named input_select/
+input_text: !include_dir_merge_named input_text/
+counter: !include_dir_merge_named counters/
+timer: !include_dir_merge_named timers/
+schedule: !include_dir_merge_named schedules/
+
+# --- EXTRA-VEHICULAR ENDPOINTS ---
+rest: !include_dir_merge_list rest/
+rest_command: !include_dir_merge_named rest_commands/
+shell_command: !include_dir_merge_named shell_commands/
+
+# =========================================================================
+# TELEMETRY SHARD: EXTRA-VEHICULAR CONTAINER CLUSTERS
+# description: Routes telemetry pipelines for separate physical machine environments.
+# =========================================================================
+monitor_docker: !include_dir_merge_list docker/
+
+ 
+
+
+
+
+

@@ -1,0 +1,24 @@
+- id: fluval_source_recovery_sync
+  alias: "Fluval Source Recovery Sync"
+  description: "Triggers clock synchronization when the Fluval data source becomes unknown, and notifies mobile if the issue persists."
+  trigger:
+    - platform: state
+      entity_id: sensor.aquarium_fluval_source
+      to: "unknown"
+  mode: single
+  action:
+    - service: button.press
+      target:
+        entity_id: button.aquarium_fluval_sync_clock
+      continue_on_error: true
+    - delay:
+        seconds: 5
+    - if:
+        - condition: state
+          entity_id: sensor.aquarium_fluval_source
+          state: "unknown"
+      then:
+        - service: notify.mobile_app_kflip7
+          data:
+            title: "Fluval Source Alert"
+            message: "Aquarium Fluval source is still unknown after synchronization attempt."

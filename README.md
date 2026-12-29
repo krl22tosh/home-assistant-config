@@ -72,3 +72,43 @@ This repository is maintained through a human-directed collaboration between its
 The project creator sets the goals and requirements for Home Assistant integrations, automations, packages, and dashboards; supplies system-specific context and feedback; evaluates behavior; and decides which changes are accepted. AI tools assist with configuration and integration development, dashboard and automation design, troubleshooting, and test improvements.
 
 The result is a collaboratively developed configuration: the creator provides the direction, operational requirements, and final judgment, while AI tools support implementation and iteration. Changes intended for a live Home Assistant installation should be reviewed and tested before deployment.
+
+## Full config backup (2026-12-28 export)
+
+This repo is now also a sanitized, restorable backup of the live install:
+
+- `configuration.yaml`, `automations.yaml`, `scripts.yaml`, `scenes.yaml`
+- `packages/` (39 live packages), `dashboards/` (41 storage-mode dashboards)
+- `automations/`, `shell_commands/`, `docker/`, `themes/`, `blueprints/`
+- `esphome/` — Bluetooth proxy device YAMLs (wifi/API/OTA secrets redacted
+  or `!secret`; re-enter on restore)
+- `backup/custom_components.json` — all 115 installed custom components
+  with versions (reinstall via HACS/Marketplace; Karl's own integrations
+  live in `custom_integrations/` and their split repos)
+- `backup/registries.json` — sanitized areas/labels/categories, device and
+  entity registry summary (names/platforms/areas), dashboard registry.
+  Reference for rebuilding areas/devices; not a drop-in `.storage` restore.
+- Root dashboard YAMLs: `presence_dashboard.yaml`,
+  `weather_alerts_dashboard.yaml`, `sports_dashboard.yaml`
+  (sports file has a pre-existing indentation error live; kept as-is).
+
+### Intentionally excluded — never commit these
+`secrets.yaml` (see `secrets.example.yaml` for key names), config entries
+and integration credentials (`.storage/core.config_entries`), auth/users,
+long-lived tokens, webhook IDs, API keys, cookies/certs/keys, recorder
+database and history, `.storage` runtime state. A full Home Assistant
+backup (.tar) contains credentials and history — keep that local/NAS only,
+never on GitHub. GitHub here is the config backup.
+
+### Restore
+1. Fresh HA install, copy this repo's config files into the config dir
+   (`configuration.yaml`, `packages/`, `themes/`, `blueprints/`, etc.).
+2. Copy `secrets.example.yaml` to `secrets.yaml`, fill real values.
+3. Reinstall custom components per `backup/custom_components.json`
+   (HACS/Marketplace), Karl's own from `custom_integrations/`/split repos,
+   restart, re-add integrations (credentials re-entered in UI).
+4. Restore dashboards by copying `dashboards/lovelace.*` into
+   `.storage/` with HA stopped, or paste views via raw editor.
+5. Recreate areas/labels from `backup/registries.json`, reassign devices.
+6. Config check, restart, verify entities/automations, re-enter helper
+   values that held keys (e.g. Jellyfin API key helper).
