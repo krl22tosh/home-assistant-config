@@ -34,8 +34,28 @@
                       "name": "LiteLLM"
                     },
                     {
+                      "entity": "sensor.hermes_n8n",
+                      "name": "n8n + fallback cron"
+                    },
+                    {
+                      "entity": "script.n8n_briefing",
+                      "name": "n8n Briefing (gated)"
+                    },
+                    {
                       "entity": "input_text.hermes_last_answer",
                       "name": "Last Ask Hermes answer"
+                    },
+                    {
+                      "entity": "input_select.hermes_profile",
+                      "name": "Ask Hermes profile"
+                    },
+                    {
+                      "entity": "input_text.hermes_question",
+                      "name": "Ask Hermes question"
+                    },
+                    {
+                      "entity": "script.ask_hermes",
+                      "name": "Ask Hermes"
                     }
                   ]
                 },
@@ -58,6 +78,11 @@
                   "type": "markdown",
                   "content": "{% set l = state_attr('sensor.hermes_litellm','last_24h') or {} %}\n**LiteLLM 24h:** {{ l.get('requests','?') }} requests \u00b7\n{{ '{:,}'.format(l.get('tokens',0)) }} tokens \u00b7\nspend ${{ l.get('spend_usd','?') }} (estimate, free tiers) \u00b7\n{{ l.get('errors','?') }} errors \u00b7 avg {{ l.get('avg_latency_ms','?') }} ms\n\n[Full LiteLLM stats \u2192](/hermes-agents/litellm)",
                   "title": "LiteLLM"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set n = state_attr('sensor.hermes_n8n','container') or {} %}\n{% set w = state_attr('sensor.hermes_n8n','workflows') or {} %}\n{% set f = state_attr('sensor.hermes_n8n','fallback') or {} %}\n{% set b = state_attr('sensor.hermes_n8n','briefing_webhook') or {} %}\n**Container:** {{ 'up' if n.get('up') else 'DOWN' }} ({{ n.get('status','?') }}, restarts {{ n.get('restart_count','?') }}) \u00b7 **Owner setup:** {{ state_attr('sensor.hermes_n8n','owner_setup') }} \u00b7 **Workflows:** {{ w.get('active','?') }}/{{ w.get('total','?') }} active ({{ w.get('inactive','?') }} inactive)\n{% for i in w.get('items') or [] -%}\n- {{ 'active' if i.active else 'inactive' }}: {{ i.name }}\n{% endfor %}\n**Fallback cron:** {{ 'live' if f.get('cron_present') else 'not found' }}\n| Check | Cron (PT) | Last done | Next |\n|---|---|---|---|\n{% for c in f.get('checks') or [] -%}\n| {{ c.name }} | {{ c.cron }} | {{ (c.get('last_done') or '-')[:16].replace('T',' ') }} | {{ (c.get('next_run') or '-')[:16].replace('T',' ') }} |\n{% endfor %}\n**Briefing webhook:** {{ b.get('path','') }} - {{ 'GATED (404 until Homelab 4 activated)' if b.get('gated') else 'live' }}. Run script.n8n_briefing above to test.\nKarl steps: {{ state_attr('sensor.hermes_n8n','karl_steps') }}\nUpdated: {{ state_attr('sensor.hermes_n8n','generated_at') }}",
+                  "title": "n8n Homelab workflows + fallback cron"
                 }
               ]
             }
@@ -344,6 +369,63 @@
           ]
         },
         {
+          "title": "Profiles",
+          "path": "profiles",
+          "icon": "mdi:account-switch-outline",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Hermes Profiles",
+                  "heading_style": "title",
+                  "icon": "mdi:account-switch-outline"
+                },
+                {
+                  "type": "entities",
+                  "title": "Ask a profile",
+                  "entities": [
+                    {
+                      "entity": "input_select.hermes_profile",
+                      "name": "Profile"
+                    },
+                    {
+                      "entity": "input_text.hermes_question",
+                      "name": "Question"
+                    },
+                    {
+                      "entity": "script.ask_hermes",
+                      "name": "Ask Hermes"
+                    },
+                    {
+                      "entity": "input_text.hermes_last_answer",
+                      "name": "Last answer"
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "How it works",
+                  "content": "Pick a profile, type a question, run **Ask Hermes**. `default` answers via LiteLLM with house summary; named profiles run the real Hermes profile (`hermes -p <name>`) via the workernode ask-bridge, each with its own directive + RAG workspace. Free tiers only, quiet 00:30-10:00 PT log-only for cron agents; Ask Hermes is manual. Coding profile drafts only - Karl keeps the merge gate."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "title": "Roster",
+                  "content": "| Profile | Job | RAG | Model |\n|---|---|---|---|\n| house | HA status/triage, guardrailed control | home-assistant | Gemini Flash-Lite |\n| homelab | Docker servers, backups, updates, n8n | homelab | Gemini Flash-Lite |\n| starfall | Scout/sim/balance, MCP read-only | starfall-directcast | Gemini Flash-Lite |\n| jellyfin | Date picks (no scary), library, DirectCastTV | jellyfin | Gemini Flash-Lite |\n| grocery | Meal plan/inventory/draft lists, both-approval gate | household | Gemini Flash-Lite |\n| pet | Raven/Stormy care, fish tanks | household | Gemini Flash-Lite |\n| coding | STARFALL, DirectCastTV, HA integrations, Aquarium OS - draft only | starfall-directcast + homelab | NVIDIA Nemotron Ultra |"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "title": "LiteLLM",
           "path": "litellm",
           "icon": "mdi:chart-box-outline",
@@ -363,6 +445,11 @@
                   "type": "markdown",
                   "content": "{% set d = state_attr('sensor.hermes_litellm','last_24h') or {} %}\n{% set w = state_attr('sensor.hermes_litellm','last_7d') or {} %}\n| Window | Requests | Tokens | Spend (est.) | Errors | Avg latency | p95 latency |\n|---|---|---|---|---|---|---|\n| 24h | {{ d.get('requests','?') }} | {{ '{:,}'.format(d.get('tokens',0)) }} | ${{ d.get('spend_usd','?') }} | {{ d.get('errors','?') }} | {{ d.get('avg_latency_ms','?') }} ms | {{ d.get('p95_latency_ms','?') }} ms |\n| 7d | {{ w.get('requests','?') }} | {{ '{:,}'.format(w.get('tokens',0)) }} | ${{ w.get('spend_usd','?') }} | {{ w.get('errors','?') }} | {{ w.get('avg_latency_ms','?') }} ms | {{ w.get('p95_latency_ms','?') }} ms |\n\nPrompt/completion 24h: {{ '{:,}'.format(d.get('prompt_tokens',0)) }} / {{ '{:,}'.format(d.get('completion_tokens',0)) }} tokens.\nFallback-model requests (7d): **{{ state_attr('sensor.hermes_litellm','fallback_hits_7d') }}**\nFallback chain: {{ state_attr('sensor.hermes_litellm','fallback_chain') }}\n\n{{ state_attr('sensor.hermes_litellm','note') }}\nUpdated: {{ state_attr('sensor.hermes_litellm','generated_at') }}",
                   "title": "Requests, tokens, spend, latency, errors"
+                },
+                {
+                  "type": "markdown",
+                  "content": "| Model | Provider | Used today (req) | Limit/day | Remaining (req) | Used tokens | Remaining tokens | Reset | Source |\n|---|---|---|---|---|---|---|---|---|\n{% for q in state_attr('sensor.hermes_litellm','quota') or [] -%}\n| {{ q.model }} | {{ q.provider }} | {{ q.used_requests_today }} | {{ q.limit_requests_day if q.limit_requests_day is not none else '\u2014' }} | **{{ q.remaining_requests if q.remaining_requests is not none else 'not exposed' }}** | {{ '{:,}'.format(q.used_tokens_today or 0) }} | {{ '{:,}'.format(q.remaining_tokens) if q.remaining_tokens is not none else '\u2014' }} | {{ q.reset }} | {{ q.source }} |\n{% endfor %}\nOpenRouter remaining is real (provider API). Gemini/Groq are estimates vs published free limits. NVIDIA: no daily cap published. Local excluded.",
+                  "title": "Free-tier quota remaining (excl. local)"
                 },
                 {
                   "type": "markdown",
