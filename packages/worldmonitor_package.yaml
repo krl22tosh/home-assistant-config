@@ -7,15 +7,14 @@
 # NOTE: workernode 192.168.1.128:3000 is Open WebUI, so the placeholder URL
 # below points at the server, where :3000 was free when this was written.
 #
-# CONFIGURABLE URL: set input_text.worldmonitor_url on the World Monitor
-# dashboard (or Developer Tools > States). The online sensor follows it
-# immediately and the value survives HA restarts (no `initial:` on purpose).
-# The iframe card URL is static (HA iframe cards cannot template their URL),
-# so if the final host/port differs, edit BOTH:
-#   1. input_text.worldmonitor_url (dashboard card), and
+# CONFIGURABLE URL: the address lives in three documented places because
+# HA iframe cards and command_line commands cannot template their URL:
+#   1. input_text.worldmonitor_url (dashboard card; survives restarts,
+#      no `initial:` on purpose) - what the dashboard displays,
 #   2. the iframe `url:` in dashboards/lovelace.worldmonitor
-#      (live: /config/.storage/lovelace.worldmonitor), plus the fallback
-#      default in the sensor command below.
+#      (live: /config/.storage/lovelace.worldmonitor), and
+#   3. the curl URL in the sensor command below.
+# If the final host/port differs, edit all three to match.
 #
 # No secrets: the LAN dashboard needs no key for viewing. Do NOT put any
 # WorldMonitor operator/API key in this file or in git.
@@ -37,11 +36,6 @@ command_line:
       device_class: connectivity
       icon: mdi:earth
       scan_interval: 300
-      command: >-
-        curl -sf -m 5 -o /dev/null
-        {{ states('input_text.worldmonitor_url')
-           if states('input_text.worldmonitor_url') not in ['unknown', 'unavailable', '']
-           else 'http://192.168.1.182:3000' }}
-        && echo ON || echo OFF
+      command: 'curl -sf -m 5 -o /dev/null http://192.168.1.182:3000 && echo ON || echo OFF'
       payload_on: "ON"
       payload_off: "OFF"
