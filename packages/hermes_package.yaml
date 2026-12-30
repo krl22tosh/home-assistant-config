@@ -1,0 +1,98 @@
+# =============================================================================
+# Hermes Agent <-> Home Assistant wiring (Karl, 2026-12-29)
+# Hermes runs sandboxed on workernode; it never holds an HA token.
+# All traffic goes through the allowlist proxy hermes-ha-proxy
+# (workernode 192.168.1.128:8125), which enforces: lights/scenes/scripts/
+# media/notify only, no locks/alarm/garage/climate/switch/aquarium
+# life-support, quiet hours 00:30-10:00, dedupe, rate limit, audit log.
+# Secret: hermes_proxy_secret in secrets.yaml (never in git).
+# =============================================================================
+
+input_text:
+  hermes_question:
+    name: Ask Hermes
+    icon: mdi:robot-outline
+    max: 255
+  hermes_last_answer:
+    name: Hermes Last Answer
+    icon: mdi:message-text-outline
+    max: 255
+
+input_boolean:
+  hermes_doorbell_summary_enabled:
+    name: Hermes Doorbell Summary
+    icon: mdi:doorbell-video
+
+rest_command:
+  hermes_ask:
+    url: "http://192.168.1.128:8125/ask"
+    method: POST
+    headers:
+      X-Hermes-Secret: !secret hermes_proxy_secret
+      Content-Type: application/json
+    payload: '{"question": {{ question | tojson }}}'
+    timeout: 120
+  hermes_doorbell_event:
+    url: "http://192.168.1.128:8125/event/doorbell"
+    method: POST
+    headers:
+      X-Hermes-Secret: !secret hermes_proxy_secret
+      Content-Type: application/json
+    payload: '{}'
+    timeout: 120
+  hermes_test_alert:
+    url: "http://192.168.1.128:8125/alert"
+    method: POST
+    headers:
+      X-Hermes-Secret: !secret hermes_proxy_secret
+      Content-Type: application/json
+    payload: '{"title": "Test alert", "message": "Hermes alert path from Home Assistant works.", "source": "ha-script"}'
+    timeout: 30
+
+script:
+  ask_hermes:
+    alias: "Ask Hermes"
+    icon: mdi:robot-outline
+    mode: single
+    sequence:
+      - action: rest_command.hermes_ask
+        data:
+          question: "{{ states('input_text.hermes_question') }}"
+        response_variable: hermes_resp
+      - variables:
+          answer: >-
+            {{ hermes_resp.content.answer
+               if hermes_resp is defined and hermes_resp.content is defined
+               and hermes_resp.content.answer is defined
+               else 'Hermes did not answer (proxy/model down?).' }}
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.hermes_last_answer
+        data:
+          value: "{{ answer[:255] }}"
+      - action: persistent_notification.create
+        data:
+          title: "Hermes"
+          message: "{{ answer }}"
+          notification_id: hermes_answer
+
+automation:
+  - id: hermes_doorbell_summary
+    alias: "Hermes - Doorbell Summary"
+    description: >-
+      When the doorbell rings, Hermes summarizes who is home and sends one
+      phone alert via the allowlist proxy (5 min cooldown in proxy).
+      Gated by input_boolean.hermes_doorbell_summary_enabled so it never
+      double-notifies alongside the existing doorbell automations unless
+      Karl turns it on.
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.door_bell_doorbell
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.hermes_doorbell_summary_enabled
+        state: "on"
+    actions:
+      - action: rest_command.hermes_doorbell_event
