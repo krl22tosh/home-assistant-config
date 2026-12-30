@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.worldmonitor",
+  "data": {
+    "config": {
+      "title": "World Monitor",
+      "views": [
+        {
+          "title": "World Monitor",
+          "path": "world-monitor",
+          "icon": "mdi:earth",
+          "type": "panel",
+          "cards": [
+            {
+              "type": "vertical-stack",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "{% set url = states('input_text.worldmonitor_url') %}\n{% if is_state('binary_sensor.worldmonitor_online', 'on') %}\n**World Monitor is online** at {{ url }}\n{% else %}\n**World Monitor not reachable yet** at {{ url }} \u2014 the LAN deploy may still be\nin progress, or the host/port changed. Edit the URL below (and the iframe card\nURL, see Setup view) once the final address is known.\n{% endif %}\n\nUpstream default is `WM_PORT=3000`. Placeholder points at server\n`192.168.1.182:3000` (workernode `:3000` is Open WebUI)."
+                },
+                {
+                  "type": "entities",
+                  "entities": [
+                    {
+                      "entity": "binary_sensor.worldmonitor_online",
+                      "name": "WorldMonitor Online"
+                    },
+                    {
+                      "entity": "input_text.worldmonitor_url",
+                      "name": "WorldMonitor URL"
+                    }
+                  ]
+                },
+                {
+                  "type": "iframe",
+                  "url": "http://192.168.1.182:3000",
+                  "title": "World Monitor",
+                  "aspect_ratio": "16:10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Setup",
+          "path": "setup",
+          "icon": "mdi:cog-outline",
+          "type": "panel",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "## World Monitor setup\n\nSelf-hosted [koala73/worldmonitor](https://github.com/koala73/worldmonitor)\nglobal situational-awareness dashboard (news, conflicts, earthquakes,\nflights, shipping, markets) on the LAN.\n\n- **Placeholder URL:** `http://192.168.1.182:3000`\n  (upstream Docker default `WM_PORT=3000` -> container `8080`;\n  clone on server `~/worldmonitor` as of 2026-12-30, deploy in progress).\n- **Change the address:** edit all three places (HA iframe cards and\n  command_line commands cannot template their URL): **WorldMonitor URL**\n  on the main view, the iframe card `url:` in\n  `dashboards/lovelace.worldmonitor` (live:\n  `/config/.storage/lovelace.worldmonitor`), and the curl URL in\n  `packages/worldmonitor_package.yaml`.\n- **Blank iframe over DuckDNS?** Browsers block `http://` iframes inside\n  the `https://` DuckDNS page (mixed content). Open HA over the LAN\n  (`http://192.168.1.224:8123`) or open World Monitor directly.\n- **Status sensor:** `binary_sensor.worldmonitor_online` polls the URL\n  every 5 minutes; off = not reachable yet.\n- No API/operator keys in HA or git \u2014 viewing needs none."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
