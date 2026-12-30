@@ -96,3 +96,42 @@ automation:
         state: "on"
     actions:
       - action: rest_command.hermes_doorbell_event
+
+# --- Hermes Agents dashboard data (2026-12-29) -----------------------------
+# Workernode collector (cron */5, log-only, no notifications) writes
+# bounded sanitized JSON; proxy serves it secret-authed; HA polls 5 min.
+# No keys/secrets in payloads. Dashboard: Hermes Agents (hermes-agents).
+rest:
+  - resource: "http://192.168.1.128:8125/hermes/agents"
+    scan_interval: 300
+    headers:
+      X-Hermes-Secret: !secret hermes_proxy_secret
+    sensor:
+      - name: "Hermes Agents"
+        unique_id: hermes_agents_dashboard
+        icon: mdi:robot-outline
+        value_template: "{{ value_json.totals.enabled }}/{{ value_json.totals.agents }} enabled"
+        json_attributes:
+          - generated_at
+          - quiet_hours
+          - totals
+          - agents
+  - resource: "http://192.168.1.128:8125/hermes/litellm"
+    scan_interval: 300
+    headers:
+      X-Hermes-Secret: !secret hermes_proxy_secret
+    sensor:
+      - name: "Hermes LiteLLM"
+        unique_id: hermes_litellm_dashboard
+        icon: mdi:chart-box-outline
+        value_template: "{{ value_json.last_24h.requests }} req/24h"
+        json_attributes:
+          - generated_at
+          - note
+          - fallback_chain
+          - fallback_hits_7d
+          - configured_models
+          - providers_7d
+          - models_7d
+          - last_24h
+          - last_7d

@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.hermes_agents",
+  "data": {
+    "config": {
+      "title": "Hermes Agents",
+      "views": [
+        {
+          "title": "Overview",
+          "path": "overview",
+          "icon": "mdi:robot-outline",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Hermes Agents",
+                  "heading_style": "title",
+                  "icon": "mdi:robot-outline"
+                },
+                {
+                  "type": "entities",
+                  "entities": [
+                    {
+                      "entity": "sensor.hermes_agents",
+                      "name": "Agents"
+                    },
+                    {
+                      "entity": "sensor.hermes_litellm",
+                      "name": "LiteLLM"
+                    },
+                    {
+                      "entity": "input_text.hermes_last_answer",
+                      "name": "Last Ask Hermes answer"
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set t = state_attr('sensor.hermes_agents','totals') or {} %}\n**{{ t.get('enabled','?') }}/{{ t.get('agents','?') }} enabled** \u00b7\n{{ t.get('runs','?') }} runs ({{ t.get('ok','?') }} ok / {{ t.get('fail','?') }} fail) \u00b7\n{{ '{:,}'.format(t.get('tokens',0)) }} tokens \u00b7 cost ${{ t.get('cost_usd',0) }} (free tiers + local)\n\nData updated: {{ state_attr('sensor.hermes_agents','generated_at') }}\nCollector every 5 min via hermes-ha-proxy. Quiet hours {{ state_attr('sensor.hermes_agents','quiet_hours') }} \u2014 dashboard is silent, no notifications.",
+                  "title": "Totals"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "| Agent | Status | Schedule | Model | Runs | OK/Fail | Tokens | Last run |\n|---|---|---|---|---|---|---|---|\n{% for a in state_attr('sensor.hermes_agents','agents') or [] -%}\n| [{{ a.title }}](/hermes-agents/{{ a.slug }}) | {{ a.status }} | {{ a.schedule }} | {{ a.model }} | {{ a.runs }} | {{ a.ok }}/{{ a.fail }} | {{ '{:,}'.format(a.tokens) }} | {{ a.last_run[:16].replace('T',' ') }} |\n{% endfor %}",
+                  "title": "All agents"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set l = state_attr('sensor.hermes_litellm','last_24h') or {} %}\n**LiteLLM 24h:** {{ l.get('requests','?') }} requests \u00b7\n{{ '{:,}'.format(l.get('tokens',0)) }} tokens \u00b7\nspend ${{ l.get('spend_usd','?') }} (estimate, free tiers) \u00b7\n{{ l.get('errors','?') }} errors \u00b7 avg {{ l.get('avg_latency_ms','?') }} ms\n\n[Full LiteLLM stats \u2192](/hermes-agents/litellm)",
+                  "title": "LiteLLM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Watchdog",
+          "path": "watchdog",
+          "icon": "mdi:dog-side",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Watchdog",
+                  "heading_style": "title",
+                  "icon": "mdi:dog-side"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','watchdog') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','watchdog') | list) else {} %}\n| | |\n|---|---|\n| **Status** | {{ a.get('status','unknown') }} |\n| **Schedule** | {{ a.get('schedule','?') }} |\n| **Model** | {{ a.get('model','?') }} |\n| **Last run** | {{ a.get('last_run','never') }} |\n| **Next run** | {{ a.get('next_run','\u2014') }} |\n| **Runs** | {{ a.get('runs',0) }} ({{ a.get('ok',0) }} ok / {{ a.get('fail',0) }} fail) |\n| **Tokens** | {{ '{:,}'.format(a.get('tokens',0)) }} (prompt {{ '{:,}'.format(a.get('prompt_tokens',0)) }} / completion {{ '{:,}'.format(a.get('completion_tokens',0)) }}) |\n| **Cost** | ${{ a.get('cost_usd',0) }} (free tier / local) |",
+                  "title": "Status & stats"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','watchdog') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','watchdog') | list) else {} %}\n{{ a.get('recent_prompt','No prompt recorded yet.') }}",
+                  "title": "Recent prompt"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','watchdog') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','watchdog') | list) else {} %}\n{{ a.get('recent_reply','No reply yet \u2014 agent has not run (or is paused).') }}",
+                  "title": "Recent reply"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "HA Triage",
+          "path": "ha-triage",
+          "icon": "mdi:home-assistant",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "HA Triage",
+                  "heading_style": "title",
+                  "icon": "mdi:home-assistant"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','ha-triage') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','ha-triage') | list) else {} %}\n| | |\n|---|---|\n| **Status** | {{ a.get('status','unknown') }} |\n| **Schedule** | {{ a.get('schedule','?') }} |\n| **Model** | {{ a.get('model','?') }} |\n| **Last run** | {{ a.get('last_run','never') }} |\n| **Next run** | {{ a.get('next_run','\u2014') }} |\n| **Runs** | {{ a.get('runs',0) }} ({{ a.get('ok',0) }} ok / {{ a.get('fail',0) }} fail) |\n| **Tokens** | {{ '{:,}'.format(a.get('tokens',0)) }} (prompt {{ '{:,}'.format(a.get('prompt_tokens',0)) }} / completion {{ '{:,}'.format(a.get('completion_tokens',0)) }}) |\n| **Cost** | ${{ a.get('cost_usd',0) }} (free tier / local) |",
+                  "title": "Status & stats"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','ha-triage') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','ha-triage') | list) else {} %}\n{{ a.get('recent_prompt','No prompt recorded yet.') }}",
+                  "title": "Recent prompt"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','ha-triage') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','ha-triage') | list) else {} %}\n{{ a.get('recent_reply','No reply yet \u2014 agent has not run (or is paused).') }}",
+                  "title": "Recent reply"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Aquarium Keeper",
+          "path": "aquarium-keeper",
+          "icon": "mdi:fish",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Aquarium Keeper",
+                  "heading_style": "title",
+                  "icon": "mdi:fish"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','aquarium-keeper') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','aquarium-keeper') | list) else {} %}\n| | |\n|---|---|\n| **Status** | {{ a.get('status','unknown') }} |\n| **Schedule** | {{ a.get('schedule','?') }} |\n| **Model** | {{ a.get('model','?') }} |\n| **Last run** | {{ a.get('last_run','never') }} |\n| **Next run** | {{ a.get('next_run','\u2014') }} |\n| **Runs** | {{ a.get('runs',0) }} ({{ a.get('ok',0) }} ok / {{ a.get('fail',0) }} fail) |\n| **Tokens** | {{ '{:,}'.format(a.get('tokens',0)) }} (prompt {{ '{:,}'.format(a.get('prompt_tokens',0)) }} / completion {{ '{:,}'.format(a.get('completion_tokens',0)) }}) |\n| **Cost** | ${{ a.get('cost_usd',0) }} (free tier / local) |",
+                  "title": "Status & stats"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','aquarium-keeper') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','aquarium-keeper') | list) else {} %}\n{{ a.get('recent_prompt','No prompt recorded yet.') }}",
+                  "title": "Recent prompt"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','aquarium-keeper') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','aquarium-keeper') | list) else {} %}\n{{ a.get('recent_reply','No reply yet \u2014 agent has not run (or is paused).') }}",
+                  "title": "Recent reply"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Jellyfin Librarian",
+          "path": "jellyfin-librarian",
+          "icon": "mdi:movie-open",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Jellyfin Librarian",
+                  "heading_style": "title",
+                  "icon": "mdi:movie-open"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','jellyfin-librarian') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','jellyfin-librarian') | list) else {} %}\n| | |\n|---|---|\n| **Status** | {{ a.get('status','unknown') }} |\n| **Schedule** | {{ a.get('schedule','?') }} |\n| **Model** | {{ a.get('model','?') }} |\n| **Last run** | {{ a.get('last_run','never') }} |\n| **Next run** | {{ a.get('next_run','\u2014') }} |\n| **Runs** | {{ a.get('runs',0) }} ({{ a.get('ok',0) }} ok / {{ a.get('fail',0) }} fail) |\n| **Tokens** | {{ '{:,}'.format(a.get('tokens',0)) }} (prompt {{ '{:,}'.format(a.get('prompt_tokens',0)) }} / completion {{ '{:,}'.format(a.get('completion_tokens',0)) }}) |\n| **Cost** | ${{ a.get('cost_usd',0) }} (free tier / local) |",
+                  "title": "Status & stats"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','jellyfin-librarian') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','jellyfin-librarian') | list) else {} %}\n{{ a.get('recent_prompt','No prompt recorded yet.') }}",
+                  "title": "Recent prompt"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','jellyfin-librarian') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','jellyfin-librarian') | list) else {} %}\n{{ a.get('recent_reply','No reply yet \u2014 agent has not run (or is paused).') }}",
+                  "title": "Recent reply"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Log Summarizer",
+          "path": "log-summarizer",
+          "icon": "mdi:text-box-search",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Log Summarizer",
+                  "heading_style": "title",
+                  "icon": "mdi:text-box-search"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','log-summarizer') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','log-summarizer') | list) else {} %}\n| | |\n|---|---|\n| **Status** | {{ a.get('status','unknown') }} |\n| **Schedule** | {{ a.get('schedule','?') }} |\n| **Model** | {{ a.get('model','?') }} |\n| **Last run** | {{ a.get('last_run','never') }} |\n| **Next run** | {{ a.get('next_run','\u2014') }} |\n| **Runs** | {{ a.get('runs',0) }} ({{ a.get('ok',0) }} ok / {{ a.get('fail',0) }} fail) |\n| **Tokens** | {{ '{:,}'.format(a.get('tokens',0)) }} (prompt {{ '{:,}'.format(a.get('prompt_tokens',0)) }} / completion {{ '{:,}'.format(a.get('completion_tokens',0)) }}) |\n| **Cost** | ${{ a.get('cost_usd',0) }} (free tier / local) |",
+                  "title": "Status & stats"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','log-summarizer') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','log-summarizer') | list) else {} %}\n{{ a.get('recent_prompt','No prompt recorded yet.') }}",
+                  "title": "Recent prompt"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','log-summarizer') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','log-summarizer') | list) else {} %}\n{{ a.get('recent_reply','No reply yet \u2014 agent has not run (or is paused).') }}",
+                  "title": "Recent reply"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "STARFALL Scout",
+          "path": "starfall-scout",
+          "icon": "mdi:rocket-launch",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "STARFALL Scout",
+                  "heading_style": "title",
+                  "icon": "mdi:rocket-launch"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','starfall-scout') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','starfall-scout') | list) else {} %}\n| | |\n|---|---|\n| **Status** | {{ a.get('status','unknown') }} |\n| **Schedule** | {{ a.get('schedule','?') }} |\n| **Model** | {{ a.get('model','?') }} |\n| **Last run** | {{ a.get('last_run','never') }} |\n| **Next run** | {{ a.get('next_run','\u2014') }} |\n| **Runs** | {{ a.get('runs',0) }} ({{ a.get('ok',0) }} ok / {{ a.get('fail',0) }} fail) |\n| **Tokens** | {{ '{:,}'.format(a.get('tokens',0)) }} (prompt {{ '{:,}'.format(a.get('prompt_tokens',0)) }} / completion {{ '{:,}'.format(a.get('completion_tokens',0)) }}) |\n| **Cost** | ${{ a.get('cost_usd',0) }} (free tier / local) |",
+                  "title": "Status & stats"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','starfall-scout') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','starfall-scout') | list) else {} %}\n{{ a.get('recent_prompt','No prompt recorded yet.') }}",
+                  "title": "Recent prompt"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','starfall-scout') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','starfall-scout') | list) else {} %}\n{{ a.get('recent_reply','No reply yet \u2014 agent has not run (or is paused).') }}",
+                  "title": "Recent reply"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Job Prefilter",
+          "path": "job-prefilter",
+          "icon": "mdi:briefcase-search",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Job Prefilter",
+                  "heading_style": "title",
+                  "icon": "mdi:briefcase-search"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','job-prefilter') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','job-prefilter') | list) else {} %}\n| | |\n|---|---|\n| **Status** | {{ a.get('status','unknown') }} |\n| **Schedule** | {{ a.get('schedule','?') }} |\n| **Model** | {{ a.get('model','?') }} |\n| **Last run** | {{ a.get('last_run','never') }} |\n| **Next run** | {{ a.get('next_run','\u2014') }} |\n| **Runs** | {{ a.get('runs',0) }} ({{ a.get('ok',0) }} ok / {{ a.get('fail',0) }} fail) |\n| **Tokens** | {{ '{:,}'.format(a.get('tokens',0)) }} (prompt {{ '{:,}'.format(a.get('prompt_tokens',0)) }} / completion {{ '{:,}'.format(a.get('completion_tokens',0)) }}) |\n| **Cost** | ${{ a.get('cost_usd',0) }} (free tier / local) |",
+                  "title": "Status & stats"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','job-prefilter') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','job-prefilter') | list) else {} %}\n{{ a.get('recent_prompt','No prompt recorded yet.') }}",
+                  "title": "Recent prompt"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set a = ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','job-prefilter') | list)[0] if ((state_attr('sensor.hermes_agents','agents') or []) | selectattr('slug','eq','job-prefilter') | list) else {} %}\n{{ a.get('recent_reply','No reply yet \u2014 agent has not run (or is paused).') }}",
+                  "title": "Recent reply"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LiteLLM",
+          "path": "litellm",
+          "icon": "mdi:chart-box-outline",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "LiteLLM Stats",
+                  "heading_style": "title",
+                  "icon": "mdi:chart-box-outline"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set d = state_attr('sensor.hermes_litellm','last_24h') or {} %}\n{% set w = state_attr('sensor.hermes_litellm','last_7d') or {} %}\n| Window | Requests | Tokens | Spend (est.) | Errors | Avg latency | p95 latency |\n|---|---|---|---|---|---|---|\n| 24h | {{ d.get('requests','?') }} | {{ '{:,}'.format(d.get('tokens',0)) }} | ${{ d.get('spend_usd','?') }} | {{ d.get('errors','?') }} | {{ d.get('avg_latency_ms','?') }} ms | {{ d.get('p95_latency_ms','?') }} ms |\n| 7d | {{ w.get('requests','?') }} | {{ '{:,}'.format(w.get('tokens',0)) }} | ${{ w.get('spend_usd','?') }} | {{ w.get('errors','?') }} | {{ w.get('avg_latency_ms','?') }} ms | {{ w.get('p95_latency_ms','?') }} ms |\n\nPrompt/completion 24h: {{ '{:,}'.format(d.get('prompt_tokens',0)) }} / {{ '{:,}'.format(d.get('completion_tokens',0)) }} tokens.\nFallback-model requests (7d): **{{ state_attr('sensor.hermes_litellm','fallback_hits_7d') }}**\nFallback chain: {{ state_attr('sensor.hermes_litellm','fallback_chain') }}\n\n{{ state_attr('sensor.hermes_litellm','note') }}\nUpdated: {{ state_attr('sensor.hermes_litellm','generated_at') }}",
+                  "title": "Requests, tokens, spend, latency, errors"
+                },
+                {
+                  "type": "markdown",
+                  "content": "| Provider | Requests | Tokens | Spend (est.) | Errors | Avg latency |\n|---|---|---|---|---|---|\n{% for p in state_attr('sensor.hermes_litellm','providers_7d') or [] -%}\n| {{ p.provider }} | {{ p.requests }} | {{ '{:,}'.format(p.tokens) }} | ${{ p.spend_usd }} | {{ p.errors }} | {{ p.avg_latency_ms }} ms |\n{% endfor %}",
+                  "title": "Per provider (7d)"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "| Model | Provider | Requests | Tokens | Spend (est.) | Errors | Avg latency |\n|---|---|---|---|---|---|---|\n{% for m in state_attr('sensor.hermes_litellm','models_7d') or [] -%}\n| {{ m.model or '(unknown)' }} | {{ m.provider }} | {{ m.requests }} | {{ '{:,}'.format(m.tokens) }} | ${{ m.spend_usd }} | {{ m.errors }} | {{ m.avg_latency_ms }} ms |\n{% endfor %}",
+                  "title": "Per model (7d, top 12)"
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% for m in state_attr('sensor.hermes_litellm','configured_models') or [] -%}\n- {{ m }}\n{% endfor %}",
+                  "title": "Configured models"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
