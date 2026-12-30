@@ -1,0 +1,47 @@
+# =============================================================================
+# World Monitor (koala73/worldmonitor) <-> Home Assistant (Karl, 2026-12-30)
+#
+# World Monitor is being self-hosted on the LAN (clone at ~/worldmonitor on
+# server 192.168.1.182 as of 2026-12-30). Upstream Docker default:
+# host port WM_PORT=3000 -> container 8080 (SELF_HOSTING.md / docker-compose.yml).
+# NOTE: workernode 192.168.1.128:3000 is Open WebUI, so the placeholder URL
+# below points at the server, where :3000 was free when this was written.
+#
+# CONFIGURABLE URL: set input_text.worldmonitor_url on the World Monitor
+# dashboard (or Developer Tools > States). The online sensor follows it
+# immediately and the value survives HA restarts (no `initial:` on purpose).
+# The iframe card URL is static (HA iframe cards cannot template their URL),
+# so if the final host/port differs, edit BOTH:
+#   1. input_text.worldmonitor_url (dashboard card), and
+#   2. the iframe `url:` in dashboards/lovelace.worldmonitor
+#      (live: /config/.storage/lovelace.worldmonitor), plus the fallback
+#      default in the sensor command below.
+#
+# No secrets: the LAN dashboard needs no key for viewing. Do NOT put any
+# WorldMonitor operator/API key in this file or in git.
+# =============================================================================
+
+input_text:
+  worldmonitor_url:
+    name: WorldMonitor URL
+    icon: mdi:earth
+    max: 255
+
+
+# command_line (not rest:) so the entity exists and reads "off" while
+# World Monitor is still deploying, instead of missing/unavailable.
+command_line:
+  - binary_sensor:
+      name: WorldMonitor Online
+      unique_id: worldmonitor_online
+      device_class: connectivity
+      icon: mdi:earth
+      scan_interval: 300
+      command: >-
+        curl -sf -m 5 -o /dev/null
+        {{ states('input_text.worldmonitor_url')
+           if states('input_text.worldmonitor_url') not in ['unknown', 'unavailable', '']
+           else 'http://192.168.1.182:3000' }}
+        && echo ON || echo OFF
+      payload_on: "ON"
+      payload_off: "OFF"
