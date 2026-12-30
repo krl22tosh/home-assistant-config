@@ -18,6 +18,21 @@ input_text:
     icon: mdi:message-text-outline
     max: 255
 
+input_select:
+  hermes_profile:
+    name: Hermes Profile
+    icon: mdi:account-switch-outline
+    options:
+      - default
+      - house
+      - homelab
+      - starfall
+      - jellyfin
+      - grocery
+      - pet
+      - coding
+    initial: default
+
 input_boolean:
   hermes_doorbell_summary_enabled:
     name: Hermes Doorbell Summary
@@ -30,7 +45,7 @@ rest_command:
     headers:
       X-Hermes-Secret: !secret hermes_proxy_secret
       Content-Type: application/json
-    payload: '{"question": {{ question | tojson }}}'
+    payload: '{"question": {{ question | tojson }}, "profile": {{ profile | default("default") | tojson }}}'
     timeout: 120
   hermes_doorbell_event:
     url: "http://192.168.1.128:8125/event/doorbell"
@@ -40,6 +55,16 @@ rest_command:
       Content-Type: application/json
     payload: '{}'
     timeout: 120
+  # GATED: 404 until Karl finishes n8n owner setup, adds credentials,
+  # and activates Homelab 4 (webhook node). No secret needed here; the
+  # workflow itself holds the proxy credential once Karl adds it.
+  n8n_briefing_webhook:
+    url: "http://192.168.1.128:5678/webhook/hermes-briefing"
+    method: POST
+    headers:
+      Content-Type: application/json
+    payload: '{"source": "ha-script", "requested_at": "{{ now().isoformat() }}"}'
+    timeout: 30
   hermes_test_alert:
     url: "http://192.168.1.128:8125/alert"
     method: POST
@@ -58,6 +83,7 @@ script:
       - action: rest_command.hermes_ask
         data:
           question: "{{ states('input_text.hermes_question') }}"
+          profile: "{{ states('input_select.hermes_profile') }}"
         response_variable: hermes_resp
       - variables:
           answer: >-
@@ -72,9 +98,31 @@ script:
           value: "{{ answer[:255] }}"
       - action: persistent_notification.create
         data:
-          title: "Hermes"
+          title: "Hermes ({{ states('input_select.hermes_profile') }})"
           message: "{{ answer }}"
           notification_id: hermes_answer
+  n8n_briefing:
+    alias: "n8n Briefing (gated: activate Homelab 4)"
+    icon: mdi:webhook
+    mode: single
+    sequence:
+      - action: rest_command.n8n_briefing_webhook
+        response_variable: n8n_resp
+      - action: persistent_notification.create
+        data:
+          title: "n8n Briefing"
+          message: >-
+            {% if n8n_resp is defined and n8n_resp.status is defined
+                  and n8n_resp.status < 300 %}
+            n8n accepted the briefing webhook (HTTP {{ n8n_resp.status }}).
+            {% else %}
+            Gated: n8n returned HTTP
+            {{ n8n_resp.status if n8n_resp is defined else '?' }}.
+            Expected 404 until Karl does n8n owner setup at
+            192.168.1.128:5678, adds credentials, and activates
+            Homelab 4. Fallback cron briefing still runs daily 10:50 PT.
+            {% endif %}
+          notification_id: n8n_briefing
 
 automation:
   - id: hermes_doorbell_summary
@@ -135,3 +183,30 @@ rest:
           - models_7d
           - last_24h
           - last_7d
+          - quota
+  # n8n + fallback cron status (2026-12-30). Collector needs no n8n
+  # owner password: healthz/setup flag + CLI workflow list (cached)
+  # + fallback log/state/crontab. See n8n/README.md for Karl steps.
+  - resource: "http://192.168.1.128:8125/hermes/n8n"
+    scan_interval: 300
+    headers:
+      X-Hermes-Secret: !secret hermes_proxy_secret
+    sensor:
+      - name: "Hermes n8n"
+        unique_id: hermes_n8n_dashboard
+        icon: mdi:webhook
+        value_template: >-
+          {{ 'up' if value_json.container.up else 'down' }} ·
+          owner {{ value_json.owner_setup }} ·
+          {{ value_json.workflows.active }}/{{ value_json.workflows.total }} active
+        json_attributes:
+          - generated_at
+          - quiet_hours
+          - url
+          - container
+          - healthz_status
+          - owner_setup
+          - workflows
+          - fallback
+          - briefing_webhook
+          - karl_steps
