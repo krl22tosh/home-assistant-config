@@ -11,7 +11,7 @@
 # Needs: central_notification_system.yaml
 #
 # ASSUMPTIONS TO VERIFY (search them in Developer Tools > States):
-#   - media_player.shield      = Jellyfin session (playing state + what is playing)
+#   - media_player.shield_6    = Jellyfin session (playing state + what is playing)
 #     media_player.shield_2    = Android TV Remote (power, play_media)
 #     remote.shield_3          = Android TV Remote (launch apps)
 #     media_player.55_crystal_uhd_4 = Samsung via SmartThings (power, input)
@@ -222,10 +222,10 @@ template:
         unique_id: home_auto_watch_mode
         icon: mdi:movie-open
         state: >-
-          {% if not is_state('media_player.shield', 'playing') %}
+          {% if not is_state('media_player.shield_6', 'playing') %}
             idle
           {% else %}
-            {% set t = state_attr('media_player.shield', 'media_content_type') | default('', true) | string | lower %}
+            {% set t = state_attr('media_player.shield_6', 'media_content_type') | default('', true) | string | lower %}
             {% if t == 'movie' %}movie
             {% elif t in ['channel', 'tvchannel', 'livetv', 'program', 'tvprogram'] %}live
             {% elif t in ['music', 'audio', 'musicalbum', 'musicvideo', 'track'] %}music
@@ -233,10 +233,10 @@ template:
           {% endif %}
         attributes:
           now_playing: >-
-            {% set series = state_attr('media_player.shield', 'media_series_title') %}
-            {% set title = state_attr('media_player.shield', 'media_title') %}
+            {% set series = state_attr('media_player.shield_6', 'media_series_title') %}
+            {% set title = state_attr('media_player.shield_6', 'media_title') %}
             {{ (series ~ ' - ' ~ title) if series and title else (title or '') }}
-          content_type: "{{ state_attr('media_player.shield', 'media_content_type') }}"
+          content_type: "{{ state_attr('media_player.shield_6', 'media_content_type') }}"
 
       # Which show/franchise is playing? Matched on series + title text.
       # Colors are mapped in automation home_auto_movie_start.
@@ -244,11 +244,11 @@ template:
         unique_id: home_auto_watch_theme
         icon: mdi:palette
         state: >-
-          {% if not is_state('media_player.shield', 'playing') %}
+          {% if not is_state('media_player.shield_6', 'playing') %}
             none
           {% else %}
-            {% set series = (state_attr('media_player.shield', 'media_series_title') or '') | lower %}
-            {% set title = (state_attr('media_player.shield', 'media_title') or '') | lower %}
+            {% set series = (state_attr('media_player.shield_6', 'media_series_title') or '') | lower %}
+            {% set title = (state_attr('media_player.shield_6', 'media_title') or '') | lower %}
             {% set hay = series ~ '|' ~ title %}
             {% set skip = hay | regex_search('aliens? (in the attic|nation)|alienated') %}
             {% set themes = [
@@ -942,6 +942,12 @@ automation:
       - condition: state
         entity_id: input_boolean.home_auto_movie_dim
         state: "on"
+      # Jellyfin Cinema Mode owns the room while it is on (living 22% +
+      # aquarium blue, restore on pause/stop). Themed dim only runs when
+      # cinema mode is off, so the two never fight over the same lights.
+      - condition: state
+        entity_id: input_boolean.jellyfin_cinema_mode
+        state: "off"
       - condition: template
         value_template: >-
           {{ states('sensor.home_auto_watch_mode') in ['movie', 'tv', 'live'] }}
