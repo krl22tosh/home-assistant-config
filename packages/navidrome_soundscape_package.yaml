@@ -1,0 +1,300 @@
+# Navidrome soundscape for the bedroom speaker (staged, default OFF)
+#
+# Karl confirmed 2026-12-31: the bedroom speaker is media_player.living_show
+# (Echo Show; the name is historical -- central_notification_system.yaml also
+# maps living_show to the bedroom Alexa). Verified live 2026-12-31: idle,
+# available, volume 0.40.
+#
+# Discovery 2026-12-31 (read-only, server 192.168.1.182):
+# - Navidrome container muthur_navidrome_engine is running (host port 5436).
+# - Its library has NO soundscape/ambient/sleep playlist. The only playlists
+#   are Ibiza Deep House Essentials (41 tracks), Katy Perry Essentials (x2)
+#   and VA Grunge Essentials (x2, duplicated), and track genres are empty.
+#   None of those is a sensible sleep default, so none is wired in here.
+# - An Echo cannot stream Navidrome directly, and Music Assistant has no
+#   Alexa player. Playing a Navidrome playlist on this speaker needs a
+#   bridge Karl has not set up yet (e.g. a self-hosted AskNavidrome Alexa
+#   skill over public HTTPS, or a Music Assistant player in the bedroom).
+#
+# Therefore this package is staged safe:
+# - input_boolean.navidrome_soundscape_enabled starts OFF (initial: false).
+# - The Alexa command helper starts EMPTY, and the start script is a hard
+#   no-op (log only) until a real command is entered, e.g.
+#   "ask <skill invocation> to play playlist Sleep Soundscape".
+#   Enabling the toggle alone can never make noise at night.
+# - No bedroom lights, no TTS/notify/Alexa announcements anywhere here.
+# - Volume is set low BEFORE playback and the previous volume is restored
+#   on stop. Playback auto-stops on the timer, when Sleep Mode ends, at
+#   the stop time (10:00, household wake), or when the toggle is turned off.
+# - Stop only ever touches the speaker if THIS package started playback
+#   (input_boolean.navidrome_soundscape_active), so music Karl started
+#   himself is never stopped or re-volumed by these automations.
+#
+# To go live later: create a soundscape playlist in Navidrome, set up the
+# Alexa bridge, paste its exact command into
+# input_text.navidrome_soundscape_alexa_command, test the start script in
+# daytime, then turn input_boolean.navidrome_soundscape_enabled on.
+
+input_boolean:
+  navidrome_soundscape_enabled:
+    name: Navidrome Soundscape (Bedroom)
+    icon: mdi:weather-night
+    initial: false
+  navidrome_soundscape_active:
+    name: Navidrome Soundscape Playing (started by HA)
+    icon: mdi:music-note
+    initial: false
+  navidrome_soundscape_only_when_sleep_mode:
+    name: Navidrome Soundscape Only When Sleep Mode
+    icon: mdi:sleep
+    initial: true
+
+input_number:
+  navidrome_soundscape_volume:
+    name: Navidrome Soundscape Volume
+    min: 1
+    max: 50
+    step: 1
+    initial: 15
+    unit_of_measurement: '%'
+    icon: mdi:volume-low
+  navidrome_soundscape_previous_volume:
+    name: Navidrome Soundscape Previous Volume
+    min: 0
+    max: 100
+    step: 1
+    initial: 40
+    unit_of_measurement: '%'
+    icon: mdi:volume-medium
+  navidrome_soundscape_duration_minutes:
+    name: Navidrome Soundscape Duration (0 = until wake)
+    min: 0
+    max: 600
+    step: 15
+    initial: 120
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+
+input_text:
+  navidrome_soundscape_playlist:
+    name: Navidrome Soundscape Playlist
+    icon: mdi:playlist-music
+    max: 100
+    initial: ''
+  navidrome_soundscape_alexa_command:
+    name: Navidrome Soundscape Alexa Command
+    icon: mdi:comment-text-outline
+    max: 255
+    initial: ''
+
+input_datetime:
+  navidrome_soundscape_start_time:
+    name: Navidrome Soundscape Start Time
+    has_date: false
+    has_time: true
+    initial: '00:30:00'
+  navidrome_soundscape_stop_time:
+    name: Navidrome Soundscape Stop Time
+    has_date: false
+    has_time: true
+    initial: '10:00:00'
+
+timer:
+  navidrome_soundscape:
+    name: Navidrome Soundscape Timer
+    icon: mdi:timer-outline
+    restore: true
+
+template:
+  - sensor:
+      - name: Navidrome Soundscape Status
+        unique_id: navidrome_soundscape_status
+        icon: mdi:weather-night
+        state: >-
+          {% if is_state('input_boolean.navidrome_soundscape_active', 'on') %}
+            playing
+          {% elif is_state('input_boolean.navidrome_soundscape_enabled', 'off') %}
+            disabled
+          {% elif states('input_text.navidrome_soundscape_alexa_command') | trim == '' %}
+            not configured - no Alexa command set
+          {% elif states('media_player.living_show') in ['unavailable', 'unknown'] %}
+            speaker unavailable
+          {% else %}
+            ready
+          {% endif %}
+
+script:
+  navidrome_soundscape_start:
+    alias: 'Navidrome Soundscape: Start (Bedroom)'
+    icon: mdi:weather-night
+    mode: single
+    sequence:
+      - choose:
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.navidrome_soundscape_enabled
+                state: 'off'
+            sequence:
+              - action: system_log.write
+                data:
+                  level: info
+                  message: 'Navidrome soundscape start skipped: toggle is off.'
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {{ states('input_text.navidrome_soundscape_alexa_command')
+                     | trim == '' }}
+            sequence:
+              - action: system_log.write
+                data:
+                  level: warning
+                  message: >-
+                    Navidrome soundscape start skipped: no Alexa command
+                    configured yet (no soundscape playlist/bridge). Nothing
+                    was played.
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {{ states('media_player.living_show')
+                     in ['unavailable', 'unknown'] }}
+            sequence:
+              - action: system_log.write
+                data:
+                  level: warning
+                  message: >-
+                    Navidrome soundscape start skipped:
+                    media_player.living_show is unavailable.
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.navidrome_soundscape_active
+                state: 'on'
+            sequence:
+              - action: system_log.write
+                data:
+                  level: info
+                  message: 'Navidrome soundscape start skipped: already active.'
+        default:
+          # Remember the speaker volume so stop can put it back.
+          - action: input_number.set_value
+            target:
+              entity_id: input_number.navidrome_soundscape_previous_volume
+            data:
+              value: >-
+                {{ (state_attr('media_player.living_show', 'volume_level')
+                    | float(0.4) * 100) | round(0) }}
+          # Quiet first: set the low sleep volume before any playback.
+          - action: media_player.volume_set
+            target:
+              entity_id: media_player.living_show
+            data:
+              volume_level: >-
+                {{ states('input_number.navidrome_soundscape_volume')
+                   | float(15) / 100 }}
+            continue_on_error: true
+          - action: media_player.play_media
+            target:
+              entity_id: media_player.living_show
+            data:
+              media_content_type: custom
+              media_content_id: >-
+                {{ states('input_text.navidrome_soundscape_alexa_command')
+                   | trim }}
+            continue_on_error: true
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.navidrome_soundscape_active
+          - if:
+              - condition: template
+                value_template: >-
+                  {{ states('input_number.navidrome_soundscape_duration_minutes')
+                     | int(120) > 0 }}
+            then:
+              - action: timer.start
+                target:
+                  entity_id: timer.navidrome_soundscape
+                data:
+                  duration: >-
+                    {{ states('input_number.navidrome_soundscape_duration_minutes')
+                       | int(120) * 60 }}
+
+  navidrome_soundscape_stop:
+    alias: 'Navidrome Soundscape: Stop (Bedroom)'
+    icon: mdi:stop-circle-outline
+    mode: single
+    sequence:
+      # Only stop/restore if this package started the playback.
+      - if:
+          - condition: state
+            entity_id: input_boolean.navidrome_soundscape_active
+            state: 'on'
+        then:
+          - action: media_player.media_stop
+            target:
+              entity_id: media_player.living_show
+            continue_on_error: true
+          - action: media_player.volume_set
+            target:
+              entity_id: media_player.living_show
+            data:
+              volume_level: >-
+                {{ states('input_number.navidrome_soundscape_previous_volume')
+                   | float(40) / 100 }}
+            continue_on_error: true
+          - action: timer.cancel
+            target:
+              entity_id: timer.navidrome_soundscape
+            continue_on_error: true
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.navidrome_soundscape_active
+
+automation:
+  - id: navidrome_soundscape_start_on_sleep_mode
+    alias: 'Navidrome Soundscape: Start When Sleep Mode Starts'
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        to: 'on'
+    conditions:
+      - condition: state
+        entity_id: input_boolean.navidrome_soundscape_enabled
+        state: 'on'
+    actions:
+      - action: script.navidrome_soundscape_start
+
+  - id: navidrome_soundscape_start_at_time
+    alias: 'Navidrome Soundscape: Start At Start Time'
+    mode: single
+    triggers:
+      - trigger: time
+        at: input_datetime.navidrome_soundscape_start_time
+    conditions:
+      - condition: state
+        entity_id: input_boolean.navidrome_soundscape_enabled
+        state: 'on'
+      - condition: template
+        value_template: >-
+          {{ is_state('input_boolean.navidrome_soundscape_only_when_sleep_mode', 'off')
+             or is_state('input_boolean.home_auto_sleep_mode', 'on') }}
+    actions:
+      - action: script.navidrome_soundscape_start
+
+  - id: navidrome_soundscape_stop_on_wake
+    alias: 'Navidrome Soundscape: Stop On Wake / Stop Time'
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        to: 'off'
+      - trigger: time
+        at: input_datetime.navidrome_soundscape_stop_time
+      - trigger: event
+        event_type: timer.finished
+        event_data:
+          entity_id: timer.navidrome_soundscape
+      - trigger: state
+        entity_id: input_boolean.navidrome_soundscape_enabled
+        to: 'off'
+    actions:
+      - action: script.navidrome_soundscape_stop
