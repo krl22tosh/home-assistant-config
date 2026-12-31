@@ -43,7 +43,7 @@ script:
         - light.living_room_lights
         - light.floor_lamp_1_power
         - light.floor_lamp_2_power
-        - light.kitchen_lights
+        - light.kitchen_lamp  # not kitchen_lights group: it also contains dining/entrance/candle/LED strip
         - light.dinning_light_2
         - light.entrance_light_2
         - light.backdoor_light_2
@@ -88,14 +88,20 @@ script:
                   \ n | int(0)) | random }}\n{% else %}\n  {{ ((step | int(0) - 1) + ((i\
                   \ * ((n | int(0)) // 2)) if (spread | default(false) | bool) else 0))\
                   \ % (n | int(0)) }}\n{% endif %}"
-            - action: light.turn_on
-              target:
-                entity_id: '{{ repeat.item }}'
-              data:
-                rgb_color: '{{ palette[idx | int(0)] }}'
-                brightness_pct: '{{ bri }}'
-                transition: '{{ transition | default(8) | int(8) }}'
-              continue_on_error: true
+            # Manual off sticks (see dynamic engine): first step paints all,
+            # later steps only repaint lights still on.
+            - if:
+              - condition: template
+                value_template: "{{ (step | int(1)) <= 1 or is_state(repeat.item, 'on') }}"
+              then:
+              - action: light.turn_on
+                target:
+                  entity_id: '{{ repeat.item }}'
+                data:
+                  rgb_color: '{{ palette[idx | int(0)] }}'
+                  brightness_pct: '{{ bri }}'
+                  transition: '{{ transition | default(8) | int(8) }}'
+                continue_on_error: true
         - delay:
             seconds: '{{ secs }}'
     - if:
