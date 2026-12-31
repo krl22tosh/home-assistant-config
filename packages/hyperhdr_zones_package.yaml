@@ -13,10 +13,14 @@
 # ~0.4-0.5/s per lamp, so colors snap. Floor-lamp set_rgb/set_level now
 # pass transition 0.8s (black/brightness-0 stays immediate); Hue fades
 # physically while HA state reports the target. Aura/Tuya unchanged.
-# Window net lights (Govee H6811 light.netlight, 2026-12-30): whole-frame
-# ambient zone via light.hyperhdr_window_net, throttled like the Tuya zones
-# (Govee local paint ~0.6-0.9s, no transition support). Toggle off = net off
-# and HyperHDR paints ignored, so scenes/effects can own the net instead.
+# Window net lights (Govee H6811 light.netlight, 2026-12-30): HyperHDR
+# zone 26 samples the RIGHT strip of frame (window is right of TV):
+# h 0.70-1.00, v 0.15-0.85, via light.hyperhdr_window_net, throttled like
+# the Tuya zones (Govee local paint ~0.6-0.9s, no transition support).
+# MANUAL ONLY (Karl 2026-12-30): toggle default/restore off, no automation
+# or scene may turn hyperhdr_window_net_enabled on -- zone paints only
+# when Karl flips the switch. Toggle off = net off and HyperHDR paints
+# ignored, so scenes/effects can own the net instead.
 # Async forwarding (2026-12-27, same as Aura #38): every wrapper action
 # fires script.turn_on and returns immediately so HyperHDR's HA-driver
 # POST never waits on a bulb ack (408 timeouts disable the LED device).
