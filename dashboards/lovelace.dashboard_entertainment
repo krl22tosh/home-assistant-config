@@ -309,7 +309,7 @@
             {
               "strategy": {
                 "type": "device",
-                "device_id": "2ed7714ba08b645c724a62e152b090a0",
+                "device_id": "REDACTED_HEX",
                 "categories": [
                   "control",
                   "sensor",

@@ -32,12 +32,6 @@
 # limits + a global ~8 forwards/s budget. This HA apply script remains
 # as the fallback path if the proxy lane is ever removed. HyperHDR
 # smoothing itself is 500ms hybrid (all zones) -- untouched.
-# Corner samples (Karl 2026-12-30, live HyperHDR DB; backup
-# hyperhdr.db.bak-20261230-2110-pre-corner-samples): right floor
-# lamp now samples top-left h0-0.25 v0-0.25, window net now
-# samples bottom-right h0.75-1 v0.75-1 (supersedes the right-strip
-# sample above). Left floor lamp unchanged h0.08-0.18 v0.15-0.85
-# pending Karl symmetry call.
 # MANUAL ONLY (Karl 2026-12-30): toggle default/restore off, no automation
 # or scene may turn hyperhdr_window_net_enabled on -- zone paints only
 # when Karl flips the switch. Toggle off = net off and HyperHDR paints
@@ -102,11 +96,6 @@ input_boolean:
 # initial: 3-Zone is the default on every HA start (Karl's choice).
 # The fallback paint script (aura_segment_lights_package.yaml) honors this.
 # The hyperhdr-ha-proxy frame path is the separate part A of this toggle.
-# Middle-zone fix 2026-12-30 live in that proxy: saturation-
-# weighted third average + middle boost stretch 2.8 / peak 200
-# (middle bulbs 08-14, center h0.404-0.628 v0.15-0.85, washed
-# white); backup proxy.py.bak-midboost-20261230-2108. See the
-# aura_segment_lights_package.yaml header.
 input_select:
   aura_hyperhdr_mode:
     name: "Aura HyperHDR Mode"

@@ -1,5 +1,5 @@
 {
- "exported": "2026-12-29",
+ "exported": "2026-12-28",
  "areas": [
   {
    "id": "bedroom",
@@ -2151,8 +2151,8 @@
    "disabled_by": null
   },
   {
-   "name": "Home Assistant Config Auditor (H.A.C.A)",
-   "manufacturer": "haca",
+   "name": "H.A.C.A \u2013 Home Assistant Config Auditor",
+   "manufacturer": "JeanMarc-Labs",
    "model": "integration",
    "area": null,
    "disabled_by": null
@@ -3390,7 +3390,7 @@
    "disabled_by": null
   },
   {
-   "name": "karl's Z Flip7",
+   "name": "karl's+Z+Flip7",
    "manufacturer": "Jellyfin",
    "model": "Jellyfin for Android",
    "area": null,
@@ -3887,10 +3887,10 @@
    "disabled_by": null
   },
   {
-   "name": "net_light",
+   "name": "Net Lights",
    "manufacturer": "Govee",
    "model": null,
-   "area": null,
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -3995,7 +3995,7 @@
    "name": "Android TV 192.168.1.138",
    "manufacturer": "askey",
    "model": "HY300Pro (Android TV)",
-   "area": "Living Room",
+   "area": "Bedroom",
    "disabled_by": null
   },
   {
@@ -4015,7 +4015,7 @@
   {
    "name": "ST6PL Aura Smart Outdoor String Light_1 Pixels",
    "manufacturer": "AiDot Pixels",
-   "model": "LK.light.A002016 (60 positions)",
+   "model": "LK.light.A002016 (20 positions)",
    "area": "Outside",
    "disabled_by": null
   },
@@ -4052,6 +4052,55 @@
    "manufacturer": "Amazon",
    "model": "Echo Plus-3E9",
    "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "Network Scanner",
+   "manufacturer": "Nmap",
+   "model": "192.168.1.0/300",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "Chromecast",
+   "manufacturer": "Google Inc.",
+   "model": "Chromecast",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "karl's+Z+Flip7",
+   "manufacturer": "Jellyfin",
+   "model": "Jellyfin for Android",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "Samsung SmartTV ()",
+   "manufacturer": "Samsung",
+   "model": null,
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "WUD \u2013 vaultwarden",
+   "manufacturer": "What's Up Docker",
+   "model": "Docker Compose Project",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "WUD \u2013 worldmonitor",
+   "manufacturer": "What's Up Docker",
+   "model": "Docker Compose Project",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "Net Lights",
+   "manufacturer": "goveelife",
+   "model": "H6811",
+   "area": "Living Room",
    "disabled_by": null
   },
   {
@@ -4116,13 +4165,6 @@
    "model": "Tuya Scene",
    "area": "Bedroom",
    "disabled_by": "user"
-  },
-  {
-   "name": "Network Scanner",
-   "manufacturer": "Nmap",
-   "model": "192.168.1.0/300",
-   "area": null,
-   "disabled_by": null
   }
  ],
  "entities": [
@@ -19473,7 +19515,7 @@
   {
    "entity_id": "update.home_assistant_config_auditor_h_a_c_a_update",
    "platform": "marketplace",
-   "device": "Home Assistant Config Auditor (H.A.C.A)",
+   "device": "H.A.C.A \u2013 Home Assistant Config Auditor",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -19481,7 +19523,7 @@
   {
    "entity_id": "switch.home_assistant_config_auditor_h_a_c_a_pre_release",
    "platform": "marketplace",
-   "device": "Home Assistant Config Auditor (H.A.C.A)",
+   "device": "H.A.C.A \u2013 Home Assistant Config Auditor",
    "area": null,
    "disabled_by": "integration",
    "hidden_by": null
@@ -28409,7 +28451,7 @@
   {
    "entity_id": "media_player.chromecast2492",
    "platform": "cast",
-   "device": null,
+   "device": "Chromecast",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -29761,7 +29803,7 @@
   {
    "entity_id": "media_player.karl_s_z_flip7_3",
    "platform": "jellyfin",
-   "device": null,
+   "device": "karl's+Z+Flip7",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -41185,8 +41227,8 @@
   {
    "entity_id": "light.netlight",
    "platform": "govee_light_local",
-   "device": "net_light",
-   "area": null,
+   "device": "Net Lights",
+   "area": "Living Room",
    "disabled_by": null,
    "hidden_by": null
   },
@@ -43177,7 +43219,7 @@
   {
    "entity_id": "media_player.karl_s_z_flip7_4",
    "platform": "jellyfin",
-   "device": "karl's Z Flip7",
+   "device": "karl's+Z+Flip7",
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -43234,6 +43276,438 @@
    "entity_id": "button.my_ecobee_clear_hold",
    "platform": "homekit_controller",
    "device": "My ecobee",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "media_player.karl_s_z_flip7_5",
+   "platform": "jellyfin",
+   "device": "karl's+Z+Flip7",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "remote.karl_s_z_flip7",
+   "platform": "jellyfin",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "media_player.askey_hy300pro",
+   "platform": "jellyfin",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "remote.askey_hy300pro",
+   "platform": "jellyfin",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "media_player.google_cast",
+   "platform": "jellyfin",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "media_player.google_cast_2",
+   "platform": "jellyfin",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "switch.living_room_tank_lighting_moonlight_follows_weather",
+   "platform": "aquarium_lighting_v2",
+   "device": "Tank Lighting",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_text.hermes_question",
+   "platform": "input_text",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_text.hermes_last_answer",
+   "platform": "input_text",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_boolean.hermes_doorbell_summary_enabled",
+   "platform": "input_boolean",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "script.ask_hermes",
+   "platform": "script",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "automation.hermes_doorbell_summary",
+   "platform": "automation",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.hermes_agents",
+   "platform": "rest",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.hermes_litellm",
+   "platform": "rest",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.wud_vaultwarden_vaultwarden_update_available",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 vaultwarden",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "binary_sensor.wud_vaultwarden_vaultwarden_problem",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 vaultwarden",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "button.wud_vaultwarden_vaultwarden_force_scan",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 vaultwarden",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "script.n8n_briefing",
+   "platform": "script",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.hermes_n8n",
+   "platform": "rest",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_select.hermes_profile",
+   "platform": "input_select",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_text.worldmonitor_url",
+   "platform": "input_text",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "binary_sensor.worldmonitor_online",
+   "platform": "command_line",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.wud_worldmonitor_worldmonitor_update_available",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.wud_worldmonitor_worldmonitor_ais_relay_update_available",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.wud_worldmonitor_worldmonitor_redis_update_available",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.wud_worldmonitor_worldmonitor_redis_rest_update_available",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.wud_worldmonitor_worldmonitor_seeders_update_available",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "binary_sensor.wud_worldmonitor_worldmonitor_problem",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "binary_sensor.wud_worldmonitor_worldmonitor_ais_relay_problem",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "binary_sensor.wud_worldmonitor_worldmonitor_redis_problem",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "binary_sensor.wud_worldmonitor_worldmonitor_redis_rest_problem",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "binary_sensor.wud_worldmonitor_worldmonitor_seeders_problem",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "button.wud_worldmonitor_worldmonitor_force_scan",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "button.wud_worldmonitor_force_scan",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "button.wud_worldmonitor_worldmonitor_ais_relay_force_scan",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "button.wud_worldmonitor_worldmonitor_redis_force_scan",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "button.wud_worldmonitor_worldmonitor_redis_rest_force_scan",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "button.wud_worldmonitor_worldmonitor_seeders_force_scan",
+   "platform": "wud_monitor",
+   "device": "WUD \u2013 worldmonitor",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_datetime.hyperhdr_window_net_last_apply",
+   "platform": "input_datetime",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_boolean.hyperhdr_window_net_enabled",
+   "platform": "input_boolean",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "script.hyperhdr_window_net_apply",
+   "platform": "script",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "light.hyperhdr_window_net",
+   "platform": "template",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_number.hyperhdr_window_net_last_apply_ts",
+   "platform": "input_number",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_select.aura_hyperhdr_mode",
+   "platform": "input_select",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "script.ask_home_assistant",
+   "platform": "script",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "geo_location.flood_united_states_1104290",
+   "platform": "gdacs",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "switch.net_lights_dreamviewtoggle",
+   "platform": "goveelife",
+   "device": "Net Lights",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "switch.net_lights_gradienttoggle",
+   "platform": "goveelife",
+   "device": "Net Lights",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "light.net_lights",
+   "platform": "goveelife",
+   "device": "Net Lights",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "script.ask_ha_what_changed",
+   "platform": "script",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.ha_time_machine",
+   "platform": "rest",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_boolean.hermes_raven_walk_enabled",
+   "platform": "input_boolean",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_text.hermes_raven_walk_last",
+   "platform": "input_text",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "script.hermes_raven_walk_window",
+   "platform": "script",
+   "device": null,
    "area": null,
    "disabled_by": null,
    "hidden_by": null
@@ -43311,32 +43785,144 @@
    "hidden_by": null
   },
   {
-   "entity_id": "media_player.karl_s_z_flip7_5",
-   "platform": "jellyfin",
+   "entity_id": "automation.hermes_raven_walk_window_morning",
+   "platform": "automation",
    "device": null,
    "area": null,
    "disabled_by": null,
    "hidden_by": null
   },
   {
-   "entity_id": "remote.karl_s_z_flip7",
-   "platform": "jellyfin",
+   "entity_id": "input_boolean.navidrome_soundscape_enabled",
+   "platform": "input_boolean",
    "device": null,
    "area": null,
    "disabled_by": null,
    "hidden_by": null
   },
   {
-   "entity_id": "media_player.askey_hy300pro",
-   "platform": "jellyfin",
+   "entity_id": "input_boolean.navidrome_soundscape_active",
+   "platform": "input_boolean",
    "device": null,
    "area": null,
    "disabled_by": null,
    "hidden_by": null
   },
   {
-   "entity_id": "remote.askey_hy300pro",
-   "platform": "jellyfin",
+   "entity_id": "input_boolean.navidrome_soundscape_only_when_sleep_mode",
+   "platform": "input_boolean",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_text.navidrome_soundscape_playlist",
+   "platform": "input_text",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_text.navidrome_soundscape_player",
+   "platform": "input_text",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_number.navidrome_soundscape_volume",
+   "platform": "input_number",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_number.navidrome_soundscape_previous_volume",
+   "platform": "input_number",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_number.navidrome_soundscape_duration_minutes",
+   "platform": "input_number",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_datetime.navidrome_soundscape_start_time",
+   "platform": "input_datetime",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "input_datetime.navidrome_soundscape_stop_time",
+   "platform": "input_datetime",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "timer.navidrome_soundscape",
+   "platform": "timer",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.navidrome_soundscape_status",
+   "platform": "template",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "script.navidrome_soundscape_start",
+   "platform": "script",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "script.navidrome_soundscape_stop",
+   "platform": "script",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "automation.navidrome_soundscape_start_when_sleep_mode_starts",
+   "platform": "automation",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "automation.navidrome_soundscape_start_at_start_time",
+   "platform": "automation",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "automation.navidrome_soundscape_stop_on_wake_stop_time",
+   "platform": "automation",
    "device": null,
    "area": null,
    "disabled_by": null,
@@ -43614,6 +44200,24 @@
     "require_admin": true,
     "mode": "storage",
     "url_path": "grocery-admin"
+   },
+   {
+    "id": "hermes_agents",
+    "require_admin": false,
+    "show_in_sidebar": true,
+    "icon": "mdi:robot-outline",
+    "title": "Hermes Agents",
+    "url_path": "hermes-agents",
+    "mode": "storage"
+   },
+   {
+    "id": "worldmonitor",
+    "require_admin": false,
+    "show_in_sidebar": true,
+    "icon": "mdi:earth",
+    "title": "World Monitor",
+    "url_path": "world-monitor",
+    "mode": "storage"
    }
   ]
  }
