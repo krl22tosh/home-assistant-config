@@ -299,6 +299,7 @@ script:
             - light.kitchen_lights
             - light.dinning_light_2
             - light.entrance_light_2
+            - light.netlight
       # ELK-BLEDOB strip can connect-timeout; isolate so it cannot kill the script
       - action: light.turn_off
         continue_on_error: true
@@ -1482,6 +1483,7 @@ automation:
               ('light.dinning_light_2', 'dining light'),
               ('light.entrance_light_2', 'entrance light'),
               ('light.bedroom_light_main_light', 'bedroom light'),
+              ('light.netlight', 'net lights'),
               ('fan.bedroom_light_main_fan', 'bedroom fan'),
               ('fan.bedroom_diffuser_oil_diffuser_mist', 'diffuser'),
               ('media_player.55_crystal_uhd_4', 'TV'),

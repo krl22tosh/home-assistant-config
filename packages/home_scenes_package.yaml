@@ -48,6 +48,15 @@ script:
       data:
         brightness_pct: 8
         color_temp_kelvin: 2200
+    # Window net: dim warm low (HyperHDR window-net zone, if enabled,
+    # will paint over this while TV sync runs).
+    - action: light.turn_on
+      target:
+        entity_id: light.netlight
+      data:
+        brightness_pct: 10
+        color_temp_kelvin: 2200
+      continue_on_error: true
     - action: light.turn_on
       target:
         entity_id: light.kitchen_led
@@ -99,6 +108,13 @@ script:
       data:
         brightness_pct: 35
         color_temp_kelvin: 2400
+    - action: light.turn_on
+      target:
+        entity_id: light.netlight
+      data:
+        brightness_pct: 35
+        color_temp_kelvin: 2400
+      continue_on_error: true
     - action: light.turn_off
       target:
         entity_id: light.tp_link_smart_dimmer_d16a
@@ -154,6 +170,7 @@ script:
         - light.entrance_light_2
         - light.porch_light_2
         - light.backdoor_light_2
+        - light.netlight
       data:
         brightness_pct: 100
         color_temp_kelvin: 4000
@@ -206,6 +223,7 @@ script:
           - light.entrance_light_2
           - light.porch_light_2
           - light.backdoor_light_2
+          - light.netlight
         data:
           brightness_pct: 40
           color_temp_kelvin: 2700

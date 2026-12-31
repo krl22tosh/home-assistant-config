@@ -65,7 +65,7 @@
                         "entity": "sensor.my_ecobee_current_temperature",
                         "icon": "mdi:thermometer",
                         "icon_color": "cyan",
-                        "content": "{{ states('sensor.my_ecobee_current_temperature') }}°F"
+                        "content": "{{ states('sensor.my_ecobee_current_temperature') }}\u00b0F"
                       }
                     }
                   ]
@@ -82,7 +82,7 @@
                 },
                 {
                   "type": "markdown",
-                  "content": "{% set m = states('sensor.home_auto_watch_mode') %} {% if m == 'idle' %} Nothing playing on the Shield. {% else %} **{{ state_attr('sensor.home_auto_watch_mode', 'now_playing') }}**\nType: {{ m }} {% set th = states('sensor.home_auto_watch_theme') %} {% if th not in ['none', 'unknown', 'unavailable'] %} · Lamp: {{ th }} {% endif %} {% endif %}"
+                  "content": "{% set m = states('sensor.home_auto_watch_mode') %} {% if m == 'idle' %} Nothing playing on the Shield. {% else %} **{{ state_attr('sensor.home_auto_watch_mode', 'now_playing') }}**\nType: {{ m }} {% set th = states('sensor.home_auto_watch_theme') %} {% if th not in ['none', 'unknown', 'unavailable'] %} \u00b7 Lamp: {{ th }} {% endif %} {% endif %}"
                 },
                 {
                   "type": "conditional",
@@ -145,7 +145,7 @@
                   "card": {
                     "type": "markdown",
                     "title": "Jellyfin",
-                    "content": "**Title:** {{ state_attr('media_player.shield_6','media_title') or 'Nothing playing' }}  \n**Series:** {{ state_attr('media_player.shield_6','media_series_title') or '—' }}  \n**Ep:** {{ state_attr('media_player.shield_6','media_season') or '—' }}x{{ state_attr('media_player.shield_6','media_episode') or '—' }} · {{ (state_attr('media_player.shield_6','media_position') | int(0) // 60) }}m"
+                    "content": "**Title:** {{ state_attr('media_player.shield_6','media_title') or 'Nothing playing' }}  \n**Series:** {{ state_attr('media_player.shield_6','media_series_title') or '\u2014' }}  \n**Ep:** {{ state_attr('media_player.shield_6','media_season') or '\u2014' }}x{{ state_attr('media_player.shield_6','media_episode') or '\u2014' }} \u00b7 {{ (state_attr('media_player.shield_6','media_position') | int(0) // 60) }}m"
                   }
                 },
                 {
@@ -335,7 +335,7 @@
                   "entities": [
                     {
                       "entity": "sensor.my_ecobee_current_temperature",
-                      "name": "Indoor °F",
+                      "name": "Indoor \u00b0F",
                       "color": "#26c6da"
                     },
                     {
@@ -827,7 +827,7 @@
                 {
                   "type": "markdown",
                   "title": "All Jellyfin & DirectCastTV Channels",
-                  "content": "**{{ states('sensor.jellyfin_live_tv_channels') }} channels available**\n\nThis list is pulled directly from Jellyfin Live TV and refreshes automatically every five minutes. It includes the Chronolists, music-video and music channels, audiobook, curated library channels, STARFALL Galactic Network, and any other configured IPTV sources.\n\n{% set channels = state_attr('sensor.jellyfin_channel_list', 'channels') or [] %}\n{% if channels | count > 0 %}\n| Channel | Name | Type |\n|:--:|---|---|\n{% for ch in channels | sort(attribute='number') %}\n| {{ ch.number | default('—') }} | {{ ch.name | default('Unnamed channel') }} | {{ ch.type | default('Live TV') }} |\n{% endfor %}\n{% else %}\nChannel inventory is not available yet. Check the Jellyfin URL/API key, then refresh the guide.\n{% endif %}"
+                  "content": "**{{ states('sensor.jellyfin_live_tv_channels') }} channels available**\n\nThis list is pulled directly from Jellyfin Live TV and refreshes automatically every five minutes. It includes the Chronolists, music-video and music channels, audiobook, curated library channels, STARFALL Galactic Network, and any other configured IPTV sources.\n\n{% set channels = state_attr('sensor.jellyfin_channel_list', 'channels') or [] %}\n{% if channels | count > 0 %}\n| Channel | Name | Type |\n|:--:|---|---|\n{% for ch in channels | sort(attribute='number') %}\n| {{ ch.number | default('\u2014') }} | {{ ch.name | default('Unnamed channel') }} | {{ ch.type | default('Live TV') }} |\n{% endfor %}\n{% else %}\nChannel inventory is not available yet. Check the Jellyfin URL/API key, then refresh the guide.\n{% endif %}"
                 },
                 {
                   "type": "entities",
@@ -1102,7 +1102,7 @@
                   "card": {
                     "type": "light",
                     "entity": "light.aura_lights",
-                    "name": "Aura lights — tap for full effect list"
+                    "name": "Aura lights \u2014 tap for full effect list"
                   }
                 },
                 {
@@ -1362,7 +1362,7 @@
               "cards": [
                 {
                   "type": "heading",
-                  "heading": "HyperHDR — livingroom_hyper",
+                  "heading": "HyperHDR \u2014 livingroom_hyper",
                   "heading_style": "title",
                   "icon": "mdi:television-ambient-light"
                 },
@@ -1381,7 +1381,7 @@
                   "card": {
                     "type": "light",
                     "entity": "light.living_room_livingroom_hyper",
-                    "name": "livingroom_hyper — TV ambient sync"
+                    "name": "livingroom_hyper \u2014 TV ambient sync"
                   }
                 },
                 {
@@ -1441,7 +1441,7 @@
                     },
                     {
                       "entity": "input_boolean.aura_music_mode",
-                      "name": "Aura Music Mode (mic — not wired yet)",
+                      "name": "Aura Music Mode (mic \u2014 not wired yet)",
                       "icon": "mdi:microphone"
                     }
                   ],
@@ -1486,6 +1486,10 @@
                     {
                       "entity": "input_boolean.hyperhdr_entrance_enabled",
                       "name": "Entrance Ceiling"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_window_net_enabled",
+                      "name": "Window Net Lights"
                     }
                   ]
                 }

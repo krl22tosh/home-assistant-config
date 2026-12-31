@@ -159,6 +159,9 @@ script:
       data:
         hold: false
         settings:
+          light.netlight:
+            brightness_pct: 40
+            color_temp_kelvin: 3000
           light.bedroom_light_main_light:
             brightness_pct: 60
           light.kitchen_lights:
@@ -204,6 +207,9 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 12
+            color_temp_kelvin: 2200
           light.living_room_lights:
             brightness_pct: 12
             color_temp_kelvin: 2200
@@ -266,6 +272,9 @@ script:
       data:
         hold: false
         settings:
+          light.netlight:
+            brightness_pct: 50
+            color_temp_kelvin: 2700
           light.living_room_lights:
             brightness_pct: 50
             color_temp_kelvin: 2700
@@ -315,6 +324,7 @@ script:
       data:
         hold: false
         settings:
+          light.netlight: 'off'
           light.porch_light_2: 'off'
           light.backdoor_light_2: 'off'
           switch.heartlight: 'off'
@@ -329,6 +339,9 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 30
+            color_temp_kelvin: 2400
           light.living_room_lights:
             brightness_pct: 30
             color_temp_kelvin: 2400
@@ -369,6 +382,9 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 25
+            color_temp_kelvin: 2700
           light.living_room_lights:
             brightness_pct: 65
             color_temp_kelvin: 3200
@@ -406,6 +422,9 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 40
+            color_temp_kelvin: 4000
           light.living_room_lights:
             brightness_pct: 75
             color_temp_kelvin: 4500
@@ -448,6 +467,12 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 15
+            rgb_color:
+            - 255
+            - 90
+            - 110
           light.living_room_lights:
             brightness_pct: 12
             color_temp_kelvin: 2000
@@ -492,6 +517,12 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 20
+            rgb_color:
+            - 90
+            - 70
+            - 255
           light.living_room_lights:
             brightness_pct: 25
             color_temp_kelvin: 2700
@@ -546,6 +577,9 @@ script:
       data:
         hold: false
         settings:
+          light.netlight:
+            brightness_pct: 70
+            effect: rainbow
           light.kitchen_lights:
             brightness_pct: 80
           light.kitchen_led:
@@ -679,6 +713,9 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 40
+            color_temp_kelvin: 2700
           light.living_room_lights:
             brightness_pct: 60
             color_temp_kelvin: 2700
@@ -800,6 +837,7 @@ script:
       data:
         hold: false
         settings:
+          light.netlight: 'off'
           light.porch_light_2:
             brightness_pct: 15
             color_temp_kelvin: 2200
@@ -825,6 +863,7 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight: 'off'
           light.bedroom_light_main_light:
             brightness_pct: 5
           light.entrance_light_2:
@@ -888,6 +927,9 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 100
+            color_temp_kelvin: 4000
           light.living_room_lights:
             brightness_pct: 100
             color_temp_kelvin: 4000
@@ -918,6 +960,7 @@ script:
       data:
         hold: false
         settings:
+          light.netlight: 'off'
           light.living_room_lights: 'off'
           light.tp_link_smart_dimmer_d16a: 'off'
           light.kitchen_lights: 'off'
@@ -955,6 +998,9 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 100
+            color_temp_kelvin: 4000
           light.living_room_lights:
             brightness_pct: 100
             color_temp_kelvin: 4000
@@ -996,6 +1042,9 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 35
+            color_temp_kelvin: 2700
           light.kitchen_lights:
             brightness_pct: 75
             color_temp_kelvin: 3200
@@ -1035,6 +1084,9 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 45
+            color_temp_kelvin: 2500
           light.dinning_light_2:
             brightness_pct: 70
             color_temp_kelvin: 2700
@@ -1077,6 +1129,12 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 15
+            rgb_color:
+            - 35
+            - 145
+            - 220
           light.tp_link_smart_dimmer_d16a: 'off'
           light.kitchen_lights: 'off'
           light.dinning_light_2: 'off'
@@ -1118,6 +1176,12 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 22
+            rgb_color:
+            - 255
+            - 135
+            - 50
           light.tp_link_smart_dimmer_d16a: 'off'
           light.living_room_lights:
             brightness_pct: 28
@@ -1162,6 +1226,12 @@ script:
     - action: script.scene_apply
       data:
         settings:
+          light.netlight:
+            brightness_pct: 8
+            rgb_color:
+            - 255
+            - 100
+            - 25
           light.tp_link_smart_dimmer_d16a: 'off'
           light.kitchen_lights: 'off'
           light.dinning_light_2: 'off'

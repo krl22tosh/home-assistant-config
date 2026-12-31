@@ -13,6 +13,10 @@
 # ~0.4-0.5/s per lamp, so colors snap. Floor-lamp set_rgb/set_level now
 # pass transition 0.8s (black/brightness-0 stays immediate); Hue fades
 # physically while HA state reports the target. Aura/Tuya unchanged.
+# Window net lights (Govee H6811 light.netlight, 2026-12-30): whole-frame
+# ambient zone via light.hyperhdr_window_net, throttled like the Tuya zones
+# (Govee local paint ~0.6-0.9s, no transition support). Toggle off = net off
+# and HyperHDR paints ignored, so scenes/effects can own the net instead.
 # Async forwarding (2026-12-27, same as Aura #38): every wrapper action
 # fires script.turn_on and returns immediately so HyperHDR's HA-driver
 # POST never waits on a bulb ack (408 timeouts disable the LED device).
@@ -42,6 +46,9 @@ input_boolean:
   hyperhdr_entrance_enabled:
     name: "HyperHDR Entrance Ceiling"
     icon: mdi:television-ambient-light
+  hyperhdr_window_net_enabled:
+    name: "HyperHDR Window Net Lights"
+    icon: mdi:television-ambient-light
 
   # No initial: on either toggle (Karl 2026-12-27 manual-off bug):
   # initial:true re-enabled TV sync on EVERY HA restart, overriding
@@ -64,6 +71,10 @@ input_datetime:
     has_time: true
   hyperhdr_entrance_last_apply:
     name: "HyperHDR Entrance last apply"
+    has_date: true
+    has_time: true
+  hyperhdr_window_net_last_apply:
+    name: "HyperHDR Window Net last apply"
     has_date: true
     has_time: true
 
@@ -353,6 +364,58 @@ template:
                 g: "{{ g }}"
                 b: "{{ b }}"
                 brightness: "{{ state_attr('light.entrance_light_2', 'brightness') | int(255) }}"
+      - name: "HyperHDR Window Net Lights"
+        unique_id: hyperhdr_window_net_wrapper
+        default_entity_id: light.hyperhdr_window_net
+        availability: "{{ states('light.netlight') not in ['unavailable', 'unknown'] }}"
+        state: "{{ is_state('input_boolean.hyperhdr_window_net_enabled', 'on') and is_state('light.netlight', 'on') }}"
+        level: "{{ state_attr('light.netlight', 'brightness') | int(255) }}"
+        rgb: "{{ state_attr('light.netlight', 'rgb_color') or (255, 255, 255) }}"
+        turn_on:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_window_net_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.netlight
+                mode: "on"
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.hyperhdr_zone_forward
+            data:
+              variables:
+                target: light.netlight
+                mode: "off"
+        set_level:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_window_net_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.hyperhdr_window_net_apply
+            data:
+              variables:
+                brightness: "{{ brightness }}"
+                r: "{{ (state_attr('light.netlight', 'rgb_color') or [255,255,255])[0] }}"
+                g: "{{ (state_attr('light.netlight', 'rgb_color') or [255,255,255])[1] }}"
+                b: "{{ (state_attr('light.netlight', 'rgb_color') or [255,255,255])[2] }}"
+        set_rgb:
+          - condition: state
+            entity_id: input_boolean.hyperhdr_window_net_enabled
+            state: "on"
+          - action: script.turn_on
+            target:
+              entity_id: script.hyperhdr_window_net_apply
+            data:
+              variables:
+                r: "{{ r }}"
+                g: "{{ g }}"
+                b: "{{ b }}"
+                brightness: "{{ state_attr('light.netlight', 'brightness') | int(255) }}"
 
 
 script:
@@ -443,6 +506,27 @@ script:
       - action: light.turn_on
         target:
           entity_id: light.entrance_light_2
+        data:
+          transition: 1
+          brightness: "{{ brightness | default(255) | int }}"
+          rgb_color: ["{{ r | default(255) | int }}", "{{ g | default(255) | int }}", "{{ b | default(255) | int }}"]
+
+  hyperhdr_window_net_apply:
+    alias: "HyperHDR Window Net apply (throttled)"
+    mode: single
+    sequence:
+      - condition: template
+        value_template: >-
+          {{ (brightness | default(255) | int) == 0
+             or (now() - (states('input_datetime.hyperhdr_window_net_last_apply') | as_datetime(now() - timedelta(days=1)))).total_seconds() >= 1.5 }}
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.hyperhdr_window_net_last_apply
+        data:
+          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      - action: light.turn_on
+        target:
+          entity_id: light.netlight
         data:
           transition: 1
           brightness: "{{ brightness | default(255) | int }}"
@@ -586,6 +670,10 @@ automation:
         entity_id: input_boolean.hyperhdr_aura_right_enabled
         to: "off"
         id: aura_right
+      - platform: state
+        entity_id: input_boolean.hyperhdr_window_net_enabled
+        to: "off"
+        id: window_net
     action:
       - choose:
           - conditions: ["{{ trigger.id == 'porch' }}"]
@@ -628,6 +716,11 @@ automation:
               - action: light.turn_off
                 target:
                   entity_id: light.aura_right
+          - conditions: ["{{ trigger.id == 'window_net' }}"]
+            sequence:
+              - action: light.turn_off
+                target:
+                  entity_id: light.netlight
   - id: hyperhdr_tv_sync_apply
     alias: "HyperHDR TV sync: pause/resume Shield grabber"
     mode: restart
