@@ -3,10 +3,12 @@
 # Jellyfin playback-aware lighting. Aquarium photoperiod and primary plant lighting
 # are never changed. Only the rear ColorCast accent may receive a very dim blue cue.
 input_boolean:
+  # No `initial:` on purpose: restore Karl's last choice across restarts.
+  # `initial: false` here forced cinema mode off on every HA restart, so
+  # Shield/Jellyfin playback never dimmed the room (fixed 2026-12-31).
   jellyfin_cinema_mode:
     name: Jellyfin Cinema Mode
     icon: mdi:movie-open
-    initial: false
   jellyfin_living_room_sync:
     name: Jellyfin Living Room Lighting Sync
     icon: mdi:lamps

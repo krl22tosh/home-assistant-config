@@ -17,6 +17,10 @@ input_text:
     name: Hermes Last Answer
     icon: mdi:message-text-outline
     max: 255
+  hermes_raven_walk_last:
+    name: Hermes Raven Walk Window (last)
+    icon: mdi:dog-side
+    max: 255
 
 input_select:
   hermes_profile:
@@ -35,9 +39,14 @@ input_select:
     initial: default
 
 input_boolean:
+  # Turned on live 2026-12-31 (Karl batch A). No `initial:` so the
+  # on/off choice restores across restarts instead of resetting.
   hermes_doorbell_summary_enabled:
     name: Hermes Doorbell Summary
     icon: mdi:doorbell-video
+  hermes_raven_walk_enabled:
+    name: Hermes Raven Walk Window
+    icon: mdi:dog-side
 
 rest_command:
   hermes_ask:
@@ -151,6 +160,134 @@ script:
             {% endif %}
           notification_id: n8n_briefing
 
+  hermes_raven_walk_window:
+    alias: "Hermes - Raven Walk Window"
+    description: >-
+      Ask Hermes (pet profile) for today's best Raven walk window from the
+      hourly rain/wind/temp forecast plus Karl's calendar. Sends one phone
+      card via central_notify (category pets, severity info: phones only,
+      Alexa pets-info is off) and a persistent notification. Scheduled
+      10:05, after quiet hours end at 10:00, so no Alexa before 10.
+      Pass send_phone: false for a silent test (card + stored answer only).
+    icon: mdi:dog-side
+    mode: single
+    fields:
+      send_phone:
+        name: Send phone card
+        description: "False = silent test, persistent card only."
+        default: true
+        selector:
+          boolean:
+    sequence:
+      - action: weather.get_forecasts
+        target:
+          entity_id: weather.kccr
+        data:
+          type: hourly
+        response_variable: fc
+        continue_on_error: true
+      - action: calendar.get_events
+        target:
+          entity_id: calendar.tosh_krl_gmail_com
+        data:
+          start_date_time: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+          duration:
+            hours: 10
+        response_variable: cal
+        continue_on_error: true
+      - variables:
+          hours_lines: >-
+            {% set fcl = fc['weather.kccr']['forecast']
+               if (fc is defined and fc is mapping and 'weather.kccr' in fc) else [] %}
+            {% set ns = namespace(lines=[]) %}
+            {% for f in fcl %}
+              {% set dt = as_local(as_datetime(f.datetime)) %}
+              {% if dt.date() == now().date() and 10 <= dt.hour <= 18 %}
+                {% set ns.lines = ns.lines + [dt.strftime('%-I %p') ~ ': '
+                  ~ (f.condition | default('?')) ~ ', rain '
+                  ~ (f.precipitation_probability | default('?')) ~ '%, wind '
+                  ~ (f.wind_speed | default('?')) ~ ' mph, '
+                  ~ (f.temperature | default('?')) ~ 'F'] %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.lines | join('; ') if ns.lines else 'hourly forecast unavailable' }}
+          fallback_best: >-
+            {% set fcl = fc['weather.kccr']['forecast']
+               if (fc is defined and fc is mapping and 'weather.kccr' in fc) else [] %}
+            {% set ns = namespace(score=9999, line='') %}
+            {% for f in fcl %}
+              {% set dt = as_local(as_datetime(f.datetime)) %}
+              {% if dt.date() == now().date() and 10 <= dt.hour <= 17 %}
+                {% set score = (f.precipitation_probability | float(50))
+                   + (f.wind_speed | float(10)) * 2 %}
+                {% if score < ns.score %}
+                  {% set ns.score = score %}
+                  {% set ns.line = dt.strftime('%-I %p') ~ ' (rain '
+                    ~ (f.precipitation_probability | default('?')) ~ '%, wind '
+                    ~ (f.wind_speed | default('?')) ~ ' mph, '
+                    ~ (f.temperature | default('?')) ~ 'F)' %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.line if ns.line else 'no dry window in forecast' }}
+          events_lines: >-
+            {% set evs = cal['calendar.tosh_krl_gmail_com'].events
+               if (cal is defined and cal is mapping
+                   and 'calendar.tosh_krl_gmail_com' in cal) else [] %}
+            {% set ns = namespace(lines=[]) %}
+            {% for e in evs[:6] %}
+              {% set when = (as_local(as_datetime(e.start)).strftime('%-I:%M %p')
+                 ~ '-' ~ as_local(as_datetime(e.end)).strftime('%-I:%M %p'))
+                 if ('T' in (e.start | string)) else 'all day' %}
+              {% set ns.lines = ns.lines + [e.summary ~ ' (' ~ when ~ ')'] %}
+            {% endfor %}
+            {{ ns.lines | join('; ') if ns.lines else 'nothing on the calendar' }}
+      - action: rest_command.hermes_ask
+        data:
+          profile: pet
+          question: >-
+            Pick today's best 45-60 minute walk window for Raven, a young
+            Belgian Malinois. Prefer 11 AM-2 PM, avoid calendar conflicts,
+            then lowest rain chance, then lowest wind, comfortable temp.
+            Reply as a short phone card, exactly: 'Best walk: <window>.'
+            then one short line why, then 'Backup: <window>.' No preamble.
+            Hourly forecast (rain %, wind mph, temp F): {{ hours_lines }}.
+            Calendar today: {{ events_lines }}.
+            Last Raven walk: {{ states('sensor.raven_most_recent_walk') }}.
+        response_variable: hermes_resp
+        continue_on_error: true
+      - variables:
+          answer: >-
+            {{ hermes_resp.content.answer
+               if hermes_resp is defined and hermes_resp.content is defined
+               and hermes_resp.content.answer is defined
+               and (hermes_resp.content.answer | string | trim) != ''
+               else 'Best walk: around ' ~ fallback_best
+                    ~ '. (Hermes did not answer; driest/calmest hour from '
+                    ~ 'the forecast. Calendar: ' ~ events_lines ~ '.)' }}
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.hermes_raven_walk_last
+        data:
+          value: "{{ answer[:255] }}"
+      - action: persistent_notification.create
+        data:
+          title: "Raven walk window"
+          message: "{{ answer }}"
+          notification_id: hermes_raven_walk
+      - if:
+          - condition: template
+            value_template: "{{ send_phone | default(true) | bool }}"
+        then:
+          - action: script.central_notify
+            data:
+              title: "Raven walk window"
+              message: "{{ answer }}"
+              category: pets
+              severity: info
+              ai_rewrite: false
+              replace_tag: hermes_raven_walk
+
 automation:
   - id: hermes_doorbell_summary
     alias: "Hermes - Doorbell Summary"
@@ -171,6 +308,34 @@ automation:
         state: "on"
     actions:
       - action: rest_command.hermes_doorbell_event
+
+  - id: hermes_raven_walk_morning
+    alias: "Hermes - Raven Walk Window (morning)"
+    description: >-
+      Daily 10:05 (after quiet hours / no-Alexa-before-10): Hermes picks
+      Raven's best walk window from hourly rain/wind/temp + calendar and
+      sends a phone card only. Skips if sleep mode is still on.
+    mode: single
+    triggers:
+      - trigger: time
+        at: "10:05:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.hermes_raven_walk_enabled
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.pets_notifications_enabled
+        state: "on"
+      - condition: state
+        entity_id: binary_sensor.anyone_home_ble
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.home_auto_sleep_mode
+        state: "off"
+      - condition: time
+        after: "10:00:00"
+    actions:
+      - action: script.hermes_raven_walk_window
 
 # --- Hermes Agents dashboard data (2026-12-29) -----------------------------
 # Workernode collector (cron */5, log-only, no notifications) writes
