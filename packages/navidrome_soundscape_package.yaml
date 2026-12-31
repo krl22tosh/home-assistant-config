@@ -1,45 +1,48 @@
-# Navidrome soundscape for the bedroom speaker (staged, default OFF)
+# Soundscape via Music Assistant (Navidrome-ready), enabled by default
 #
-# Karl confirmed 2026-12-31: the bedroom speaker is media_player.living_show
-# (Echo Show; the name is historical -- central_notification_system.yaml also
-# maps living_show to the bedroom Alexa). Verified live 2026-12-31: idle,
-# available, volume 0.40.
+# Updated 2026-12-31: replaces the staged Alexa-command version merged in
+# PR #71 (empty command, never deployed live). Playback now goes through
+# Music Assistant, no Alexa skill/bridge involved.
 #
-# Discovery 2026-12-31 (read-only, server 192.168.1.182):
-# - Navidrome container muthur_navidrome_engine is running (host port 5436).
-# - Its library has NO soundscape/ambient/sleep playlist. The only playlists
-#   are Ibiza Deep House Essentials (41 tracks), Katy Perry Essentials (x2)
-#   and VA Grunge Essentials (x2, duplicated), and track genres are empty.
-#   None of those is a sensible sleep default, so none is wired in here.
-# - An Echo cannot stream Navidrome directly, and Music Assistant has no
-#   Alexa player. Playing a Navidrome playlist on this speaker needs a
-#   bridge Karl has not set up yet (e.g. a self-hosted AskNavidrome Alexa
-#   skill over public HTTPS, or a Music Assistant player in the bedroom).
+# Current wiring:
+# - Playlist helper defaults to the MA playlist "Sleep Soundscape"
+#   (library://playlist/41: Ambient ocean waves / pink / brown / white
+#   noise). The 60-track Navidrome "Sleep Soundscape" playlist exists in
+#   Navidrome but is NOT in MA yet: Karl still needs to add the
+#   OpenSubsonic provider in MA (Settings > Providers, Navidrome URL +
+#   his password entered there) and sync. After that, point the playlist
+#   helper at the synced Navidrome playlist's MA media_id.
+# - Player helper defaults to the Echo Plus Music Assistant player
+#   (Sendspin BT bridge). Bedroom note: the bedroom Echo Show
+#   (media_player.living_show, Alexa only) has NO Music Assistant player,
+#   so it cannot be used here. When a bedroom MA player exists, swap
+#   input_text.navidrome_soundscape_player to that entity -- that is the
+#   only change needed for bedroom playback.
+# - As of 2026-12-31 ~01:00 PST the Echo Plus MA player is unavailable
+#   (BT bridge not connected), so the status sensor reads
+#   "player unavailable" and the start script is a safe no-op (log only)
+#   until the player comes back. No playback test was run at night.
 #
-# Therefore this package is staged safe:
-# - input_boolean.navidrome_soundscape_enabled starts OFF (initial: false).
-# - The Alexa command helper starts EMPTY, and the start script is a hard
-#   no-op (log only) until a real command is entered, e.g.
-#   "ask <skill invocation> to play playlist Sleep Soundscape".
-#   Enabling the toggle alone can never make noise at night.
+# Safety:
+# - Enabled starts ON (initial: true), but start is a hard no-op when the
+#   playlist or player helper is empty or the player is unavailable.
 # - No bedroom lights, no TTS/notify/Alexa announcements anywhere here.
 # - Volume is set low BEFORE playback and the previous volume is restored
 #   on stop. Playback auto-stops on the timer, when Sleep Mode ends, at
 #   the stop time (10:00, household wake), or when the toggle is turned off.
-# - Stop only ever touches the speaker if THIS package started playback
-#   (input_boolean.navidrome_soundscape_active), so music Karl started
-#   himself is never stopped or re-volumed by these automations.
-#
-# To go live later: create a soundscape playlist in Navidrome, set up the
-# Alexa bridge, paste its exact command into
-# input_text.navidrome_soundscape_alexa_command, test the start script in
-# daytime, then turn input_boolean.navidrome_soundscape_enabled on.
+# - input_boolean.navidrome_soundscape_active is turned on ONLY after
+#   music_assistant.play_media succeeds (no continue_on_error on play),
+#   and stop only ever touches the player if this package started
+#   playback, so music Karl started himself is never stopped or
+#   re-volumed by these automations.
+# - Repeat-all is set after a successful start, only when the player
+#   advertises the repeat feature (supported_features bit 262144).
 
 input_boolean:
   navidrome_soundscape_enabled:
-    name: Navidrome Soundscape (Bedroom)
+    name: Navidrome Soundscape (Music Assistant)
     icon: mdi:weather-night
-    initial: false
+    initial: true
   navidrome_soundscape_active:
     name: Navidrome Soundscape Playing (started by HA)
     icon: mdi:music-note
@@ -77,15 +80,21 @@ input_number:
 
 input_text:
   navidrome_soundscape_playlist:
-    name: Navidrome Soundscape Playlist
+    name: Navidrome Soundscape MA Playlist (media_id)
     icon: mdi:playlist-music
-    max: 100
-    initial: ''
-  navidrome_soundscape_alexa_command:
-    name: Navidrome Soundscape Alexa Command
-    icon: mdi:comment-text-outline
     max: 255
-    initial: ''
+    # MA "Sleep Soundscape" (Ambient ocean/noise). Swap to the Navidrome
+    # playlist's MA media_id after Karl adds the OpenSubsonic provider
+    # in Music Assistant and syncs.
+    initial: 'library://playlist/41'
+  navidrome_soundscape_player:
+    name: Navidrome Soundscape MA Player (entity_id)
+    icon: mdi:speaker
+    max: 255
+    # Echo Plus via Sendspin BT bridge. Bedroom: swap this to the bedroom
+    # Music Assistant player entity when one exists (the bedroom Echo
+    # Show media_player.living_show is Alexa-only, no MA player yet).
+    initial: 'media_player.echo_plus_livingroom_85b1ecde_sendspin_bt_bridge_2'
 
 input_datetime:
   navidrome_soundscape_start_time:
@@ -111,21 +120,25 @@ template:
         unique_id: navidrome_soundscape_status
         icon: mdi:weather-night
         state: >-
+          {% set playlist = states('input_text.navidrome_soundscape_playlist') | trim %}
+          {% set player = states('input_text.navidrome_soundscape_player') | trim %}
           {% if is_state('input_boolean.navidrome_soundscape_active', 'on') %}
             playing
           {% elif is_state('input_boolean.navidrome_soundscape_enabled', 'off') %}
             disabled
-          {% elif states('input_text.navidrome_soundscape_alexa_command') | trim == '' %}
-            not configured - no Alexa command set
-          {% elif states('media_player.living_show') in ['unavailable', 'unknown'] %}
-            speaker unavailable
+          {% elif playlist == '' %}
+            no playlist set
+          {% elif player == '' %}
+            no player set
+          {% elif states(player) in ['unavailable', 'unknown'] %}
+            player unavailable
           {% else %}
             ready
           {% endif %}
 
 script:
   navidrome_soundscape_start:
-    alias: 'Navidrome Soundscape: Start (Bedroom)'
+    alias: 'Navidrome Soundscape: Start (Music Assistant)'
     icon: mdi:weather-night
     mode: single
     sequence:
@@ -142,28 +155,40 @@ script:
           - conditions:
               - condition: template
                 value_template: >-
-                  {{ states('input_text.navidrome_soundscape_alexa_command')
+                  {{ states('input_text.navidrome_soundscape_playlist')
                      | trim == '' }}
             sequence:
               - action: system_log.write
                 data:
                   level: warning
                   message: >-
-                    Navidrome soundscape start skipped: no Alexa command
-                    configured yet (no soundscape playlist/bridge). Nothing
-                    was played.
+                    Navidrome soundscape start skipped: no Music Assistant
+                    playlist configured. Nothing was played.
           - conditions:
               - condition: template
                 value_template: >-
-                  {{ states('media_player.living_show')
-                     in ['unavailable', 'unknown'] }}
+                  {{ states('input_text.navidrome_soundscape_player')
+                     | trim == '' }}
             sequence:
               - action: system_log.write
                 data:
                   level: warning
                   message: >-
-                    Navidrome soundscape start skipped:
-                    media_player.living_show is unavailable.
+                    Navidrome soundscape start skipped: no Music Assistant
+                    player configured. Nothing was played.
+          - conditions:
+              - condition: template
+                value_template: >-
+                  {{ states(states('input_text.navidrome_soundscape_player')
+                     | trim) in ['unavailable', 'unknown'] }}
+            sequence:
+              - action: system_log.write
+                data:
+                  level: warning
+                  message: >-
+                    Navidrome soundscape start skipped: Music Assistant
+                    player {{ states('input_text.navidrome_soundscape_player')
+                    | trim }} is unavailable. Nothing was played.
           - conditions:
               - condition: state
                 entity_id: input_boolean.navidrome_soundscape_active
@@ -174,32 +199,65 @@ script:
                   level: info
                   message: 'Navidrome soundscape start skipped: already active.'
         default:
-          # Remember the speaker volume so stop can put it back.
+          # Remember the player volume so stop can put it back.
           - action: input_number.set_value
             target:
               entity_id: input_number.navidrome_soundscape_previous_volume
             data:
               value: >-
-                {{ (state_attr('media_player.living_show', 'volume_level')
-                    | float(0.4) * 100) | round(0) }}
-          # Quiet first: set the low sleep volume before any playback.
-          - action: media_player.volume_set
+                {{ (state_attr(states('input_text.navidrome_soundscape_player')
+                    | trim, 'volume_level') | float(0.4) * 100) | round(0) }}
+          # Quiet first: set the low sleep volume before any playback,
+          # when the player supports volume_set (feature bit 4). No
+          # continue_on_error: a failed volume set aborts before play.
+          - if:
+              - condition: template
+                value_template: >-
+                  {{ (state_attr(states('input_text.navidrome_soundscape_player')
+                      | trim, 'supported_features') | int(0))
+                     | bitwise_and(4) > 0 }}
+            then:
+              - action: media_player.volume_set
+                target:
+                  entity_id: >-
+                    {{ states('input_text.navidrome_soundscape_player')
+                       | trim }}
+                data:
+                  volume_level: >-
+                    {{ states('input_number.navidrome_soundscape_volume')
+                       | float(15) / 100 }}
+          # No continue_on_error: if play fails, the script stops here and
+          # "active" is never turned on.
+          - action: music_assistant.play_media
             target:
-              entity_id: media_player.living_show
+              entity_id: >-
+                {{ states('input_text.navidrome_soundscape_player') | trim }}
             data:
-              volume_level: >-
-                {{ states('input_number.navidrome_soundscape_volume')
-                   | float(15) / 100 }}
-            continue_on_error: true
-          - action: media_player.play_media
-            target:
-              entity_id: media_player.living_show
-            data:
-              media_content_type: custom
-              media_content_id: >-
-                {{ states('input_text.navidrome_soundscape_alexa_command')
+              media_id: >-
+                {{ states('input_text.navidrome_soundscape_playlist')
                    | trim }}
-            continue_on_error: true
+              media_type: playlist
+              enqueue: replace
+              shuffle: false
+          # Repeat the whole playlist, only when supported (bit 262144).
+          # Best-effort after a successful start, so a repeat failure can
+          # never leave "active" unset while audio is playing.
+          - if:
+              - condition: template
+                value_template: >-
+                  {{ (state_attr(states('input_text.navidrome_soundscape_player')
+                      | trim, 'supported_features') | int(0))
+                     | bitwise_and(262144) > 0 }}
+            then:
+              - action: media_player.repeat_set
+                target:
+                  entity_id: >-
+                    {{ states('input_text.navidrome_soundscape_player')
+                       | trim }}
+                data:
+                  repeat: all
+                continue_on_error: true
+          # Playback succeeded: only now mark active and arm the timer.
           - action: input_boolean.turn_on
             target:
               entity_id: input_boolean.navidrome_soundscape_active
@@ -218,7 +276,7 @@ script:
                        | int(120) * 60 }}
 
   navidrome_soundscape_stop:
-    alias: 'Navidrome Soundscape: Stop (Bedroom)'
+    alias: 'Navidrome Soundscape: Stop (Music Assistant)'
     icon: mdi:stop-circle-outline
     mode: single
     sequence:
@@ -230,11 +288,13 @@ script:
         then:
           - action: media_player.media_stop
             target:
-              entity_id: media_player.living_show
+              entity_id: >-
+                {{ states('input_text.navidrome_soundscape_player') | trim }}
             continue_on_error: true
           - action: media_player.volume_set
             target:
-              entity_id: media_player.living_show
+              entity_id: >-
+                {{ states('input_text.navidrome_soundscape_player') | trim }}
             data:
               volume_level: >-
                 {{ states('input_number.navidrome_soundscape_previous_volume')
