@@ -75,6 +75,15 @@ rest_command:
       Content-Type: application/json
     payload: '{"source": "ha-script", "requested_at": "{{ now().isoformat() }}"}'
     timeout: 30
+  # HA state time machine (2026-12-31): deterministic snapshot diff
+  # from workernode (~/docker/ha-time-machine, git snapshots every 6h).
+  # Zero tokens; answer is computed, not LLM-generated.
+  ha_what_changed:
+    url: "http://192.168.1.128:8125/ha/what-changed"
+    method: GET
+    headers:
+      X-Hermes-Secret: !secret hermes_proxy_secret
+    timeout: 30
   hermes_test_alert:
     url: "http://192.168.1.128:8125/alert"
     method: POST
@@ -137,6 +146,29 @@ script:
           title: "Ask Home Assistant"
           message: "{{ answer }}"
           notification_id: hermes_answer
+  ask_ha_what_changed:
+    alias: "Ask HA: What Changed?"
+    icon: mdi:history
+    mode: single
+    sequence:
+      - action: rest_command.ha_what_changed
+        response_variable: tm_resp
+      - variables:
+          answer: >-
+            {{ tm_resp.content.answer
+               if tm_resp is defined and tm_resp.content is defined
+               and tm_resp.content.answer is defined
+               else 'No HA time-machine snapshot yet (workernode snapshot cron 04:17/10:17/16:17/22:17 PT).' }}
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.hermes_last_answer
+        data:
+          value: "{{ answer[:255] }}"
+      - action: persistent_notification.create
+        data:
+          title: "HA: What Changed?"
+          message: "{{ answer }}"
+          notification_id: ha_what_changed
   n8n_briefing:
     alias: "n8n Briefing (gated: activate Homelab 4)"
     icon: mdi:webhook
@@ -402,3 +434,20 @@ rest:
           - fallback
           - briefing_webhook
           - karl_steps
+  # HA state time machine (2026-12-31): last snapshot diff summary.
+  # Snapshot+git on workernode every 6h; see script.ask_ha_what_changed.
+  - resource: "http://192.168.1.128:8125/ha/what-changed"
+    scan_interval: 900
+    headers:
+      X-Hermes-Secret: !secret hermes_proxy_secret
+    sensor:
+      - name: "HA Time Machine"
+        unique_id: ha_time_machine
+        icon: mdi:history
+        value_template: "{{ value_json.headline }}"
+        json_attributes:
+          - generated_at
+          - previous_at
+          - answer
+          - diff
+          - config_files
