@@ -403,6 +403,18 @@ script:
           world: Cosmic Rainbow
           mood: Vibrant
       continue_on_error: true
+    # Window net lights: built-in rainbow effect (not in color loop).
+    - if:
+      - condition: template
+        value_template: "{{ states('light.netlight') not in ['unavailable', 'unknown'] }}"
+      then:
+      - action: light.turn_on
+        target:
+          entity_id: light.netlight
+        data:
+          effect: rainbow
+          brightness_pct: "{{ states('input_number.scene_color_brightness') | int(70) }}"
+        continue_on_error: true
     - action: script.scene_color_loop
       data:
         step_seconds: 6
@@ -591,6 +603,20 @@ script:
           entity_id: light.aura_lights
         data:
           effect: Christmas-Jingle
+          brightness_pct: "{{ states('input_number.scene_color_brightness') | int(70) }}"
+        continue_on_error: true
+    # Window net lights run their built-in christmas_tree effect alongside,
+    # guarded the same way. Net is NOT in the color-loop lights (Aura
+    # precedent), so the effect is not overwritten by the loop.
+    - if:
+      - condition: template
+        value_template: "{{ states('light.netlight') not in ['unavailable', 'unknown'] }}"
+      then:
+      - action: light.turn_on
+        target:
+          entity_id: light.netlight
+        data:
+          effect: christmas_tree
           brightness_pct: "{{ states('input_number.scene_color_brightness') | int(70) }}"
         continue_on_error: true
     - action: script.scene_color_loop
@@ -1604,6 +1630,18 @@ script:
           world: Andromeda Galaxy
           mood: Dream
       continue_on_error: true
+    # Window net lights: built-in star effect (not in color loop).
+    - if:
+      - condition: template
+        value_template: "{{ states('light.netlight') not in ['unavailable', 'unknown'] }}"
+      then:
+      - action: light.turn_on
+        target:
+          entity_id: light.netlight
+        data:
+          effect: star
+          brightness_pct: "{{ states('input_number.scene_color_brightness') | int(70) }}"
+        continue_on_error: true
     - action: script.scene_color_loop
       data:
         palette:

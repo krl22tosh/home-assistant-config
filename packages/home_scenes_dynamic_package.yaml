@@ -1,5 +1,7 @@
 # Dynamic scenes v2 (2026-12-24): 10 animated scenes on live-verified color lights.
 # Lights: living room + both floor lamps + kitchen + dining + entrance + Aura
+# + window net lights (light.netlight, 2026-12-30; Govee paint ~0.6-0.9s vs
+# engine step >=4s, so cadence is fine; no transition support, it snaps).
 # TV-wall strand (Linkind/AiDot, added 2026-12-26; hs_color live-verified,
 # continue_on_error guards it when unavailable). Aura is living-room, so the
 # bedroom sleep-window rules are unchanged.
@@ -57,6 +59,7 @@ script:
         - light.dinning_light_2
         - light.entrance_light_2
         - light.aura_lights
+        - light.netlight
         n: '{{ palette | length }}'
         secs: '{{ step_seconds | default(12) | int(12) }}'
         mins: '{{ states(''input_number.dynamic_scene_minutes'') | int(60) }}'
@@ -125,6 +128,7 @@ script:
           - light.floor_lamp_1_power
           - light.floor_lamp_2_power
           - light.aura_lights
+          - light.netlight
         data:
           brightness_pct: 40
           color_temp_kelvin: 2700
@@ -161,6 +165,7 @@ script:
         - light.floor_lamp_1_power
         - light.floor_lamp_2_power
         - light.aura_lights
+        - light.netlight
       data:
         brightness_pct: 40
         color_temp_kelvin: 2700

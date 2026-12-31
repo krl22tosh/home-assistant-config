@@ -1486,6 +1486,10 @@
                     {
                       "entity": "input_boolean.hyperhdr_entrance_enabled",
                       "name": "Entrance Ceiling"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_window_net_enabled",
+                      "name": "Window Net Lights"
                     }
                   ]
                 }

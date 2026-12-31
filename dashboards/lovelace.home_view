@@ -556,6 +556,29 @@
                       "action": "toggle"
                     }
                   }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "light.netlight",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "tile",
+                    "entity": "light.netlight",
+                    "name": "Net Lights",
+                    "icon": "mdi:string-lights",
+                    "color": "teal",
+                    "tap_action": {
+                      "action": "toggle"
+                    }
+                  }
                 }
               ]
             },
@@ -3707,6 +3730,141 @@
                           "perform_action": "light.turn_off",
                           "target": {
                             "entity_id": "light.aura_lights"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Net Lights",
+                  "heading_style": "title",
+                  "icon": "mdi:string-lights"
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "light.netlight",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "light",
+                    "entity": "light.netlight",
+                    "name": "Net lights — tap for full effect list"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "light.netlight",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "grid",
+                    "columns": 3,
+                    "square": false,
+                    "cards": [
+                      {
+                        "type": "tile",
+                        "entity": "light.netlight",
+                        "name": "Christmas Tree",
+                        "icon": "mdi:pine-tree",
+                        "color": "green",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.netlight"
+                          },
+                          "data": {
+                            "effect": "christmas_tree",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.netlight",
+                        "name": "Rainbow",
+                        "icon": "mdi:rainbow",
+                        "color": "pink",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.netlight"
+                          },
+                          "data": {
+                            "effect": "rainbow",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.netlight",
+                        "name": "Star",
+                        "icon": "mdi:star-four-points",
+                        "color": "amber",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.netlight"
+                          },
+                          "data": {
+                            "effect": "star",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.netlight",
+                        "name": "Meteor",
+                        "icon": "mdi:meteor",
+                        "color": "indigo",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_on",
+                          "target": {
+                            "entity_id": "light.netlight"
+                          },
+                          "data": {
+                            "effect": "meteor",
+                            "brightness_pct": 70
+                          }
+                        }
+                      },
+                      {
+                        "type": "tile",
+                        "entity": "light.netlight",
+                        "name": "Net Off",
+                        "icon": "mdi:power",
+                        "color": "grey",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "light.turn_off",
+                          "target": {
+                            "entity_id": "light.netlight"
                           }
                         }
                       }
