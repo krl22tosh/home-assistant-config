@@ -36,6 +36,18 @@
 # or scene may turn hyperhdr_window_net_enabled on -- zone paints only
 # when Karl flips the switch. Toggle off = net off and HyperHDR paints
 # ignored, so scenes/effects can own the net instead.
+# Master gate (Karl 2026-12-30 19:19: tv_sync off but lights kept
+# changing): the proxy never polled hyperhdr_tv_sync, so HyperHDR
+# paints flowed regardless (floor-lamp zone toggles were missing from
+# the proxy too). Proxy now drops all HyperHDR paints unless tv_sync
+# is on OR a HyperHDR effect/solid color runs on the LED device
+# (effect mode turns tv_sync off on purpose); grabber effect +
+# tv_sync off = dropped, still HTTP 200 to HyperHDR. All Aura thirds
+# off also stops canvas paints (was painting black over scenes).
+# Dynamic scenes (e.g. Night Sky, 18s steps) are a SEPARATE driver:
+# tv_sync off does not stop them -- use Dynamic Stop / scene release.
+# sync_off below also turns the LED device itself off (after a 2s
+# effect-mode grace check) so HyperHDR stops posting at the source.
 # Async forwarding (2026-12-27, same as Aura #38): every wrapper action
 # fires script.turn_on and returns immediately so HyperHDR's HA-driver
 # POST never waits on a bulb ack (408 timeouts disable the LED device).
@@ -812,6 +824,26 @@ automation:
               # Karl's manual off. sourceselect alone leaves LED off.
               - action: rest_command.hyperhdr_flatbufserver_off
                 continue_on_error: true
+              # Master off must stop paints at the source too: LED
+              # device off is the real output gate. 2s grace + effect
+              # check so effect mode (tv_sync off, then effect set on
+              # the LED device) is not killed by this automation.
+              - delay: "00:00:02"
+              - if:
+                  - condition: state
+                    entity_id: input_boolean.hyperhdr_tv_sync
+                    state: "off"
+                  - condition: template
+                    value_template: >-
+                      {{ state_attr('light.living_room_livingroom_hyper','effect')
+                         in [none, 'Flatbuffers Server', 'Platform Capture',
+                             'USB Capture', 'Boblight Server',
+                             'Protocol Buffers Server'] }}
+                then:
+                  - action: light.turn_off
+                    continue_on_error: true
+                    target:
+                      entity_id: light.living_room_livingroom_hyper
 
   - id: aura_music_mode_interlock
     alias: "Aura music mode: interlock with TV sync (mic not wired yet)"
