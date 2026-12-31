@@ -55,7 +55,7 @@ script:
         - light.living_room_lights
         - light.floor_lamp_1_power
         - light.floor_lamp_2_power
-        - light.kitchen_lights
+        - light.kitchen_lamp  # not kitchen_lights group: it also contains dining/entrance/candle/LED strip
         - light.dinning_light_2
         - light.entrance_light_2
         - light.aura_lights
@@ -99,14 +99,20 @@ script:
                 i: '{{ repeat.index - 1 }}'
                 idx: '{{ ((step | int(1) - 1) + (i | int(0))) % (n | int(1)) }}'
                 c: '{{ palette[idx | int(0)] }}'
-            - action: light.turn_on
-              target:
-                entity_id: '{{ repeat.item }}'
-              data:
-                hs_color: '{{ [c[0] | int(0), c[1] | int(0)] }}'
-                brightness_pct: '{{ c[2] | int(50) }}'
-                transition: '{{ transition | default(9) | int(9) }}'
-              continue_on_error: true
+            # Manual off sticks: after the first step only repaint lights
+            # still on, so turning one off mid-scene is not undone next step.
+            - if:
+              - condition: template
+                value_template: "{{ (step | int(1)) <= 1 or is_state(repeat.item, 'on') }}"
+              then:
+              - action: light.turn_on
+                target:
+                  entity_id: '{{ repeat.item }}'
+                data:
+                  hs_color: '{{ [c[0] | int(0), c[1] | int(0)] }}'
+                  brightness_pct: '{{ c[2] | int(50) }}'
+                  transition: '{{ transition | default(9) | int(9) }}'
+                continue_on_error: true
         - delay:
             seconds: '{{ secs }}'
     - if:
