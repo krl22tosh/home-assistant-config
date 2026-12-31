@@ -19,6 +19,15 @@ aidot_pixels:
 # porch h0-.08, floor_lamp_left .08-.18, aura_bulb_01..20 .18-.82
 # (each .032 wide, v.15-.85), floor_lamp_right .82-.92, backdoor .92-1,
 # entrance top-center h.25-.75 v0-.15.
+# Aura proxy batch 2026-12-30 (Karl video: Aura all white/washed):
+# per-bulb HA forwards through hyperhdr-ha-proxy starved under its
+# 8/s budget + alphabetical priority (bulbs 12-20 zero forwards in
+# 15 min, disabled porch/backdoor/entrance ate budget, unpainted
+# bulbs stayed warm-white). Proxy now batches all 20 bulb colors
+# into ONE aidot_pixels.set_frame canvas call every 0.6s with
+# saturation/level boost, drops disabled zones; window net keeps
+# direct Govee UDP. Template lights/script below remain the manual
+# and fallback path, with the same boost in the paint script.
 input_boolean:
   hyperhdr_aura_enabled:
     name: "HyperHDR Aura (all bulbs)"
@@ -863,8 +872,22 @@ script:
                   pixels: "{{ pixels }}"
                   "off": true
         default:
+          # Saturation/level boost (2026-12-30): HyperHDR samples
+          # arrive desaturated/dim; stretch around the mean and
+          # scale peak to >=170. Near-black stays near-black.
+          - variables:
+              _mx: "{{ [r | int, g | int, b | int] | max }}"
+              _mean: "{{ (r | int + g | int + b | int) / 3 }}"
+              _r: "{{ r | int if _mx | int <= 20 else [0, [255, (_mean | float + (r | int - _mean | float) * 1.7) | round | int] | min] | max }}"
+              _g: "{{ g | int if _mx | int <= 20 else [0, [255, (_mean | float + (g | int - _mean | float) * 1.7) | round | int] | min] | max }}"
+              _b: "{{ b | int if _mx | int <= 20 else [0, [255, (_mean | float + (b | int - _mean | float) * 1.7) | round | int] | min] | max }}"
+              _mx2: "{{ [_r | int, _g | int, _b | int] | max }}"
+              _s: "{{ 1 if _mx2 | int >= 170 or _mx2 | int == 0 else 170 / (_mx2 | int) }}"
           - action: aidot_pixels.paint
             data:
               entity_id: light.st6pl_aura_smart_outdoor_string_light_1_pixels
               pixels: "{{ pixels }}"
-              rgb_color: ["{{ r }}", "{{ g }}", "{{ b }}"]
+              rgb_color:
+                - "{{ [255, (_r | int * _s | float) | round | int] | min }}"
+                - "{{ [255, (_g | int * _s | float) | round | int] | min }}"
+                - "{{ [255, (_b | int * _s | float) | round | int] | min }}"
