@@ -1354,6 +1354,18 @@
                       }
                     ]
                   }
+                },
+                {
+                  "type": "entities",
+                  "title": "Aura HyperHDR Mode",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_select.aura_hyperhdr_mode",
+                      "name": "Aura Mode (3-Zone / Individual)",
+                      "icon": "mdi:television-ambient-light"
+                    }
+                  ]
                 }
               ]
             },

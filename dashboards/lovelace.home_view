@@ -717,6 +717,11 @@
                       "icon": "mdi:television-ambient-light"
                     },
                     {
+                      "entity": "input_select.aura_hyperhdr_mode",
+                      "name": "Aura Mode (3-Zone / Individual)",
+                      "icon": "mdi:television-ambient-light"
+                    },
+                    {
                       "entity": "input_boolean.hyperhdr_window_net_enabled",
                       "name": "Window Net Lights zone",
                       "icon": "mdi:string-lights"
