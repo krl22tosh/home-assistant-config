@@ -775,6 +775,9 @@ automation:
         entity_id: input_boolean.home_auto_override_living
         state: "off"
       - condition: state
+        entity_id: input_boolean.scene_hold
+        state: "off"
+      - condition: state
         entity_id: input_boolean.home_auto_living_lights
         state: "on"
       - condition: or
@@ -825,6 +828,9 @@ automation:
         state: "on"
       - condition: state
         entity_id: input_boolean.home_auto_override_living
+        state: "off"
+      - condition: state
+        entity_id: input_boolean.scene_hold
         state: "off"
       - condition: state
         entity_id: input_boolean.home_auto_living_lights
@@ -1640,9 +1646,9 @@ automation:
     conditions:
       - condition: template
         value_template: "{{ trigger.to_state.context.parent_id is none }}"
-      - condition: state
-        entity_id: binary_sensor.living_room_occupied
-        state: "on"
+      # No occupied condition: BLE phone-room flaps can read unoccupied
+      # at hand-off, which left override unarmed and let the occupancy
+      # automation turn lights back on minutes later (2026-12-30 19:40).
       - condition: state
         entity_id: input_boolean.home_auto_living_movie
         state: "off"
@@ -1661,9 +1667,7 @@ automation:
     conditions:
       - condition: template
         value_template: "{{ trigger.to_state.context.parent_id is none }}"
-      - condition: state
-        entity_id: binary_sensor.bedroom_occupied
-        state: "on"
+      # No occupied condition, same BLE-flap reason as living room.
     actions:
       - action: input_boolean.turn_on
         target:
