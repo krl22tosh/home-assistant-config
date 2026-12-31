@@ -656,6 +656,161 @@
               "type": "grid",
               "cards": [
                 {
+                  "type": "heading",
+                  "heading": "Aura · Net Lights · HyperHDR",
+                  "heading_style": "title",
+                  "icon": "mdi:television-ambient-light"
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "light.aura_lights",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "light",
+                    "entity": "light.aura_lights",
+                    "name": "Aura Lights — tap for effects"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "light.netlight",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "light",
+                    "entity": "light.netlight",
+                    "name": "Net Lights — tap for effects"
+                  }
+                },
+                {
+                  "type": "grid",
+                  "columns": 4,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "tile",
+                      "entity": "light.aura_lights",
+                      "name": "Aura Aurora",
+                      "icon": "mdi:aurora",
+                      "color": "teal",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "light.turn_on",
+                        "target": {
+                          "entity_id": "light.aura_lights"
+                        },
+                        "data": {
+                          "effect": "Aurora",
+                          "brightness_pct": 70
+                        }
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "light.aura_lights",
+                      "name": "Aura Rainbow",
+                      "icon": "mdi:rainbow",
+                      "color": "pink",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "light.turn_on",
+                        "target": {
+                          "entity_id": "light.aura_lights"
+                        },
+                        "data": {
+                          "effect": "Rainbow",
+                          "brightness_pct": 70
+                        }
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "light.netlight",
+                      "name": "Net Rainbow",
+                      "icon": "mdi:rainbow",
+                      "color": "pink",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "light.turn_on",
+                        "target": {
+                          "entity_id": "light.netlight"
+                        },
+                        "data": {
+                          "effect": "rainbow",
+                          "brightness_pct": 70
+                        }
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "light.netlight",
+                      "name": "Net Christmas",
+                      "icon": "mdi:pine-tree",
+                      "color": "green",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "light.turn_on",
+                        "target": {
+                          "entity_id": "light.netlight"
+                        },
+                        "data": {
+                          "effect": "christmas_tree",
+                          "brightness_pct": 70
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "HyperHDR TV Sync",
+                  "show_header_toggle": false,
+                  "entities": [
+                    {
+                      "entity": "input_boolean.hyperhdr_tv_sync",
+                      "name": "TV Sync (Shield grabber)",
+                      "icon": "mdi:television-ambient-light"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_window_net_enabled",
+                      "name": "Window Net Lights zone",
+                      "icon": "mdi:string-lights"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_aura_left_enabled",
+                      "name": "Aura Left"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_aura_middle_enabled",
+                      "name": "Aura Middle"
+                    },
+                    {
+                      "entity": "input_boolean.hyperhdr_aura_right_enabled",
+                      "name": "Aura Right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
                   "type": "custom:mushroom-title-card",
                   "title": "Lighting Scenes"
                 },
