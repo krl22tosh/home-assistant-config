@@ -20,6 +20,18 @@
 # muddy olive at brightness 51): throttle 1.5s->0.6s, transition 1s->0.4s,
 # set_rgb sends brightness 255 (RGB carries level; old code re-applied the
 # net's stuck low brightness = double-dim), apply boosts level/saturation.
+# Lag round 2 (Karl 2026-12-30 17:34 "still lags behind tv"): throttle
+# 0.6s->0.3s with sub-second precision -- input_datetime only stores whole
+# seconds, so the 0.6s gate quantized to the next second boundary. Now an
+# input_number epoch float. Transition 0.4s->0.25s. Root cause was HA
+# itself: HyperHDR posts ~330/s (26 zones), HA event loop saturated
+# (Pi load ~5/4 cores, forwards timing out, net paint gaps 2-6s).
+# hyperhdr-ha-proxy (workernode) now paints the net DIRECTLY over
+# Govee LAN UDP (192.168.1.94:4003) every 0.25s latest-wins while the
+# toggle below is on, bypassing HA; other zones get per-entity rate
+# limits + a global ~8 forwards/s budget. This HA apply script remains
+# as the fallback path if the proxy lane is ever removed. HyperHDR
+# smoothing itself is 500ms hybrid (all zones) -- untouched.
 # MANUAL ONLY (Karl 2026-12-30): toggle default/restore off, no automation
 # or scene may turn hyperhdr_window_net_enabled on -- zone paints only
 # when Karl flips the switch. Toggle off = net off and HyperHDR paints
@@ -84,6 +96,16 @@ input_datetime:
     name: "HyperHDR Window Net last apply"
     has_date: true
     has_time: true
+
+input_number:
+  # Sub-second throttle clock for the window net apply script;
+  # input_datetime above only has whole-second resolution.
+  hyperhdr_window_net_last_apply_ts:
+    name: "HyperHDR Window Net last apply (epoch)"
+    min: 0
+    max: 9999999999
+    step: 0.001
+    mode: box
 
 rest_command:
   hyperhdr_flatbufserver_off:
@@ -520,19 +542,22 @@ script:
 
   hyperhdr_window_net_apply:
     alias: "HyperHDR Window Net apply (throttled)"
-    # Timestamp compare: as_datetime(state) is naive vs aware now()
-    # and the condition errors out (seen live 2026-12-30).
+    # 0.3s throttle on a sub-second epoch float (input_datetime's
+    # whole-second resolution quantized the old 0.6s gate to ~1s).
+    # mode single: paints arriving while a Govee call is in flight are
+    # dropped, but the proxy coalesces latest-wins so the next paint
+    # after the call returns carries the newest color.
     mode: single
     sequence:
       - condition: template
         value_template: >-
           {{ (brightness | default(255) | int) == 0
-             or now().timestamp() - (state_attr('input_datetime.hyperhdr_window_net_last_apply', 'timestamp') | float(0)) >= 0.6 }}
-      - action: input_datetime.set_datetime
+             or now().timestamp() - (states('input_number.hyperhdr_window_net_last_apply_ts') | float(0)) >= 0.3 }}
+      - action: input_number.set_value
         target:
-          entity_id: input_datetime.hyperhdr_window_net_last_apply
+          entity_id: input_number.hyperhdr_window_net_last_apply_ts
         data:
-          datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+          value: "{{ now().timestamp() }}"
       # Boost: scale RGB so peak channel >=170 (unless near-black),
       # preserving hue; kills muddy/desaturated averages from frame mix.
       - variables:
@@ -542,7 +567,7 @@ script:
         target:
           entity_id: light.netlight
         data:
-          transition: 0.4
+          transition: 0.25
           brightness: "{{ brightness | default(255) | int }}"
           rgb_color:
             - "{{ [((r | default(255) | int) * scale) | round | int, 255] | min }}"
