@@ -694,7 +694,25 @@
                   "card": {
                     "type": "light",
                     "entity": "light.netlight",
-                    "name": "Net Lights — tap for effects"
+                    "name": "Net Lights Local — tap for effects"
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "light.net_lights",
+                      "state_not": [
+                        "unavailable",
+                        "unknown"
+                      ]
+                    }
+                  ],
+                  "card": {
+                    "type": "light",
+                    "entity": "light.net_lights",
+                    "name": "Net Lights Cloud Scenes — tap for 98 scenes"
                   }
                 },
                 {
@@ -770,6 +788,85 @@
                         },
                         "data": {
                           "effect": "christmas_tree",
+                          "brightness_pct": 70
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "grid",
+                  "columns": 4,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "tile",
+                      "entity": "light.net_lights",
+                      "name": "Cloud Aurora",
+                      "icon": "mdi:aurora",
+                      "color": "teal",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "light.turn_on",
+                        "target": {
+                          "entity_id": "light.net_lights"
+                        },
+                        "data": {
+                          "effect": "Aurora",
+                          "brightness_pct": 70
+                        }
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "light.net_lights",
+                      "name": "Cloud Rainbow",
+                      "icon": "mdi:rainbow",
+                      "color": "pink",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "light.turn_on",
+                        "target": {
+                          "entity_id": "light.net_lights"
+                        },
+                        "data": {
+                          "effect": "Rainbow",
+                          "brightness_pct": 70
+                        }
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "light.net_lights",
+                      "name": "Cloud Christmas",
+                      "icon": "mdi:pine-tree",
+                      "color": "green",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "light.turn_on",
+                        "target": {
+                          "entity_id": "light.net_lights"
+                        },
+                        "data": {
+                          "effect": "Christmas Tree",
+                          "brightness_pct": 70
+                        }
+                      }
+                    },
+                    {
+                      "type": "tile",
+                      "entity": "light.net_lights",
+                      "name": "Cloud Universe",
+                      "icon": "mdi:star-four-points",
+                      "color": "indigo",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "light.turn_on",
+                        "target": {
+                          "entity_id": "light.net_lights"
+                        },
+                        "data": {
+                          "effect": "Universe",
                           "brightness_pct": 70
                         }
                       }
