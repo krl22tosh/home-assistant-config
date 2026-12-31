@@ -99,11 +99,13 @@ script:
                 i: '{{ repeat.index - 1 }}'
                 idx: '{{ ((step | int(1) - 1) + (i | int(0))) % (n | int(1)) }}'
                 c: '{{ palette[idx | int(0)] }}'
-            # Manual off sticks: after the first step only repaint lights
-            # still on, so turning one off mid-scene is not undone next step.
+            # Manual control sticks: after the first step only repaint lights
+            # still on, and never repaint a light running a manual effect
+            # (effect attribute set) - that light is released from the scene
+            # until its effect is cleared, scene continues on the rest.
             - if:
               - condition: template
-                value_template: "{{ (step | int(1)) <= 1 or is_state(repeat.item, 'on') }}"
+                value_template: "{{ ((step | int(1)) <= 1 or is_state(repeat.item, 'on')) and state_attr(repeat.item, 'effect') in [none, 'none', 'None', '', 'off'] }}"
               then:
               - action: light.turn_on
                 target:
@@ -127,19 +129,27 @@ script:
           entity_id: input_select.dynamic_scene_active
         data:
           option: None
-      - action: light.turn_on
-        target:
-          entity_id:
+      # End paint skips manual-effect lights (released from scene).
+      - repeat:
+          for_each:
           - light.living_room_lights
           - light.floor_lamp_1_power
           - light.floor_lamp_2_power
           - light.aura_lights
           - light.netlight
-        data:
-          brightness_pct: 40
-          color_temp_kelvin: 2700
-          transition: 3
-        continue_on_error: true
+          sequence:
+          - if:
+            - condition: template
+              value_template: "{{ state_attr(repeat.item, 'effect') in [none, 'none', 'None', '', 'off'] }}"
+            then:
+            - action: light.turn_on
+              target:
+                entity_id: '{{ repeat.item }}'
+              data:
+                brightness_pct: 40
+                color_temp_kelvin: 2700
+                transition: 3
+              continue_on_error: true
   dynamic_scene_stop:
     alias: Dynamic - Stop
     icon: mdi:stop-circle-outline
@@ -164,19 +174,27 @@ script:
         - script.scene_color_loop
         - script.scene_flicker
       continue_on_error: true
-    - action: light.turn_on
-      target:
-        entity_id:
+    # Stop paint skips manual-effect lights (released from scene).
+    - repeat:
+        for_each:
         - light.living_room_lights
         - light.floor_lamp_1_power
         - light.floor_lamp_2_power
         - light.aura_lights
         - light.netlight
-      data:
-        brightness_pct: 40
-        color_temp_kelvin: 2700
-        transition: 3
-      continue_on_error: true
+        sequence:
+        - if:
+          - condition: template
+            value_template: "{{ state_attr(repeat.item, 'effect') in [none, 'none', 'None', '', 'off'] }}"
+          then:
+          - action: light.turn_on
+            target:
+              entity_id: '{{ repeat.item }}'
+            data:
+              brightness_pct: 40
+              color_temp_kelvin: 2700
+              transition: 3
+            continue_on_error: true
   dynamic_aurora_drift:
     alias: Dynamic - Aurora Drift
     icon: mdi:aurora
