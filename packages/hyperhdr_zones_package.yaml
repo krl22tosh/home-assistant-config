@@ -15,8 +15,11 @@
 # physically while HA state reports the target. Aura/Tuya unchanged.
 # Window net lights (Govee H6811 light.netlight, 2026-12-30): HyperHDR
 # zone 26 samples the RIGHT strip of frame (window is right of TV):
-# h 0.70-1.00, v 0.15-0.85, via light.hyperhdr_window_net, throttled like
-# the Tuya zones (Govee local paint ~0.6-0.9s, no transition support).
+# h 0.78-1.00, v 0.20-0.80, via light.hyperhdr_window_net.
+# Tuned 2026-12-30 (Karl video: net lagged in washed cyan/white holds,
+# muddy olive at brightness 51): throttle 1.5s->0.6s, transition 1s->0.4s,
+# set_rgb sends brightness 255 (RGB carries level; old code re-applied the
+# net's stuck low brightness = double-dim), apply boosts level/saturation.
 # MANUAL ONLY (Karl 2026-12-30): toggle default/restore off, no automation
 # or scene may turn hyperhdr_window_net_enabled on -- zone paints only
 # when Karl flips the switch. Toggle off = net off and HyperHDR paints
@@ -419,7 +422,7 @@ template:
                 r: "{{ r }}"
                 g: "{{ g }}"
                 b: "{{ b }}"
-                brightness: "{{ state_attr('light.netlight', 'brightness') | int(255) }}"
+                brightness: 255
 
 
 script:
@@ -524,19 +527,27 @@ script:
       - condition: template
         value_template: >-
           {{ (brightness | default(255) | int) == 0
-             or now().timestamp() - (state_attr('input_datetime.hyperhdr_window_net_last_apply', 'timestamp') | float(0)) >= 1.5 }}
+             or now().timestamp() - (state_attr('input_datetime.hyperhdr_window_net_last_apply', 'timestamp') | float(0)) >= 0.6 }}
       - action: input_datetime.set_datetime
         target:
           entity_id: input_datetime.hyperhdr_window_net_last_apply
         data:
           datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+      # Boost: scale RGB so peak channel >=170 (unless near-black),
+      # preserving hue; kills muddy/desaturated averages from frame mix.
+      - variables:
+          mx: "{{ [r | default(255) | int, g | default(255) | int, b | default(255) | int] | max }}"
+          scale: "{{ 170 / mx if 20 < mx < 170 else 1 }}"
       - action: light.turn_on
         target:
           entity_id: light.netlight
         data:
-          transition: 1
+          transition: 0.4
           brightness: "{{ brightness | default(255) | int }}"
-          rgb_color: ["{{ r | default(255) | int }}", "{{ g | default(255) | int }}", "{{ b | default(255) | int }}"]
+          rgb_color:
+            - "{{ [((r | default(255) | int) * scale) | round | int, 255] | min }}"
+            - "{{ [((g | default(255) | int) * scale) | round | int, 255] | min }}"
+            - "{{ [((b | default(255) | int) * scale) | round | int, 255] | min }}"
 
   aura_music_mode_apply:
     alias: "Aura music mode apply (mic rhythmEnable)"
