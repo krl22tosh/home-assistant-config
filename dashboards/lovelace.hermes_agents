@@ -419,7 +419,60 @@
                 {
                   "type": "markdown",
                   "title": "Roster",
-                  "content": "| Profile | Job | RAG | Model |\n|---|---|---|---|\n| house | HA status/triage, guardrailed control | home-assistant | Gemini Flash-Lite |\n| homelab | Docker servers, backups, updates, n8n | homelab | Gemini Flash-Lite |\n| starfall | Scout/sim/balance, MCP read-only | starfall-directcast | Gemini Flash-Lite |\n| jellyfin | Date picks (no scary), library, DirectCastTV | jellyfin | Gemini Flash-Lite |\n| grocery | Meal plan/inventory/draft lists, both-approval gate | household | Gemini Flash-Lite |\n| pet | Raven/Stormy care, fish tanks | household | Gemini Flash-Lite |\n| coding | STARFALL, DirectCastTV, HA integrations, Aquarium OS - draft only | starfall-directcast + homelab | NVIDIA Nemotron Ultra |"
+                  "content": "| Profile | Job | RAG | Model |\n|---|---|---|---|\n| house | HA status/triage, guardrailed control | home-assistant | Gemini Flash-Lite |\n| homelab | Docker servers, backups, updates, n8n | homelab | Gemini Flash-Lite |\n| starfall | Scout/sim/balance, MCP read-only | starfall-directcast | Gemini Flash-Lite |\n| jellyfin | Date picks (no scary), library, DirectCastTV | jellyfin | Gemini Flash-Lite |\n| grocery | Meal plan/inventory/draft lists, both-approval gate | household | Gemini Flash-Lite |\n| pet | Raven/Stormy care, fish tanks | household | Gemini Flash-Lite |\n| coding | STARFALL, DirectCastTV, HA integrations, Aquarium OS - draft only | starfall-directcast + homelab | NVIDIA Nemotron Ultra |\n| ask-ha | Explain HA entities/helpers/scenes/dashboards, read-only | home-assistant | Gemini Flash-Lite |"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ask HA",
+          "path": "ask-ha",
+          "icon": "mdi:home-assistant",
+          "type": "sections",
+          "max_columns": 2,
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Ask Home Assistant",
+                  "heading_style": "title",
+                  "icon": "mdi:home-assistant"
+                },
+                {
+                  "type": "entities",
+                  "title": "Ask what something does",
+                  "entities": [
+                    {
+                      "entity": "input_text.hermes_question",
+                      "name": "Question"
+                    },
+                    {
+                      "entity": "script.ask_home_assistant",
+                      "name": "Ask Home Assistant"
+                    },
+                    {
+                      "entity": "input_text.hermes_last_answer",
+                      "name": "Last answer"
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "title": "Try asking",
+                  "content": "Type a question, run **Ask Home Assistant**. Full answer also arrives as a notification (bell). Examples:\n\n- What does the cinema lights helper do?\n- What is Aura HyperHDR mode 3-Zone vs Individual?\n- Why do the net lights not follow the TV?\n- What does Dynamic - Night Sky do, and how do I stop it?\n- Why did the kitchen lights stay off with motion?\n\nAsk HA is read-only: it explains, cites entity_ids, and checks live state + RAG. It does not change the house."
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "title": "How it works",
+                  "content": "`script.ask_home_assistant` \u2192 hermes-ha-proxy `/ask` (profile `ask-ha`) \u2192 ask-bridge \u2192 Hermes profile **ask-ha** with RAG workspace `home-assistant` (doc: home-assistant-explainer.md) + live matched entities from proxy `states?group=explain`. You can also pick **ask-ha** in the Profiles view profile select and use Ask Hermes. Free tier only."
                 }
               ]
             }
