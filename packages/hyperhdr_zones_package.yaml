@@ -513,12 +513,14 @@ script:
 
   hyperhdr_window_net_apply:
     alias: "HyperHDR Window Net apply (throttled)"
+    # Timestamp compare: as_datetime(state) is naive vs aware now()
+    # and the condition errors out (seen live 2026-12-30).
     mode: single
     sequence:
       - condition: template
         value_template: >-
           {{ (brightness | default(255) | int) == 0
-             or (now() - (states('input_datetime.hyperhdr_window_net_last_apply') | as_datetime(now() - timedelta(days=1)))).total_seconds() >= 1.5 }}
+             or now().timestamp() - (state_attr('input_datetime.hyperhdr_window_net_last_apply', 'timestamp') | float(0)) >= 1.5 }}
       - action: input_datetime.set_datetime
         target:
           entity_id: input_datetime.hyperhdr_window_net_last_apply
