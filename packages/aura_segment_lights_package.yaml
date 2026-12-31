@@ -34,6 +34,13 @@ aidot_pixels:
 # Individual only single-bulb paints; paint_off always goes through so
 # manual off sticks in either mode. If the select is missing/unknown
 # (e.g. mid-reload) paints pass unguarded rather than freezing Aura.
+# Middle-zone fix 2026-12-30 (live in hyperhdr-ha-proxy on
+# workernode; backup proxy.py.bak-midboost-20261230-2108):
+# middle bulbs 08-14 sample screen center h0.404-0.628
+# v0.15-0.85 and washed white, so the proxy now uses a
+# saturation-weighted third average plus a middle boost
+# (stretch 2.8, peak 200). Docs-only here; Karl merge gate,
+# eyes final.
 input_boolean:
   hyperhdr_aura_enabled:
     name: "HyperHDR Aura (all bulbs)"
