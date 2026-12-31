@@ -31,6 +31,7 @@ input_select:
       - grocery
       - pet
       - coding
+      - ask-ha
     initial: default
 
 input_boolean:
@@ -99,6 +100,32 @@ script:
       - action: persistent_notification.create
         data:
           title: "Hermes ({{ states('input_select.hermes_profile') }})"
+          message: "{{ answer }}"
+          notification_id: hermes_answer
+  ask_home_assistant:
+    alias: "Ask Home Assistant"
+    icon: mdi:home-assistant
+    mode: single
+    sequence:
+      - action: rest_command.hermes_ask
+        data:
+          question: "{{ states('input_text.hermes_question') }}"
+          profile: "ask-ha"
+        response_variable: hermes_resp
+      - variables:
+          answer: >-
+            {{ hermes_resp.content.answer
+               if hermes_resp is defined and hermes_resp.content is defined
+               and hermes_resp.content.answer is defined
+               else 'Ask HA did not answer (proxy/model down?).' }}
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.hermes_last_answer
+        data:
+          value: "{{ answer[:255] }}"
+      - action: persistent_notification.create
+        data:
+          title: "Ask Home Assistant"
           message: "{{ answer }}"
           notification_id: hermes_answer
   n8n_briefing:
