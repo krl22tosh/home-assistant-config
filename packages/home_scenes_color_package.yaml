@@ -88,11 +88,12 @@ script:
                   \ n | int(0)) | random }}\n{% else %}\n  {{ ((step | int(0) - 1) + ((i\
                   \ * ((n | int(0)) // 2)) if (spread | default(false) | bool) else 0))\
                   \ % (n | int(0)) }}\n{% endif %}"
-            # Manual off sticks (see dynamic engine): first step paints all,
-            # later steps only repaint lights still on.
+            # Manual control sticks (see dynamic engine): first step paints
+            # all, later steps only repaint lights still on and never a
+            # light running a manual effect.
             - if:
               - condition: template
-                value_template: "{{ (step | int(1)) <= 1 or is_state(repeat.item, 'on') }}"
+                value_template: "{{ ((step | int(1)) <= 1 or is_state(repeat.item, 'on')) and state_attr(repeat.item, 'effect') in [none, 'none', 'None', '', 'off'] }}"
               then:
               - action: light.turn_on
                 target:
