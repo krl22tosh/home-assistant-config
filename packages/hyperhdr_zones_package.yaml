@@ -91,6 +91,20 @@ input_boolean:
     name: "Aura Music Mode (mic, not wired yet)"
     icon: mdi:microphone
 
+# Aura granularity for HyperHDR TV sync (Karl 2026-12-30): 3-Zone paints
+# the strand as left/middle/right thirds, Individual paints all 20 bulbs.
+# initial: 3-Zone is the default on every HA start (Karl's choice).
+# The fallback paint script (aura_segment_lights_package.yaml) honors this.
+# The hyperhdr-ha-proxy frame path is the separate part A of this toggle.
+input_select:
+  aura_hyperhdr_mode:
+    name: "Aura HyperHDR Mode"
+    icon: mdi:television-ambient-light
+    options:
+      - "3-Zone"
+      - "Individual"
+    initial: "3-Zone"
+
 input_datetime:
   hyperhdr_porch_last_apply:
     name: "HyperHDR Porch last apply"

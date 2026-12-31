@@ -28,6 +28,12 @@ aidot_pixels:
 # saturation/level boost, drops disabled zones; window net keeps
 # direct Govee UDP. Template lights/script below remain the manual
 # and fallback path, with the same boost in the paint script.
+# Mode toggle (Karl 2026-12-30): input_select.aura_hyperhdr_mode
+# (hyperhdr_zones_package.yaml, default 3-Zone). The fallback paint
+# script honors it: 3-Zone accepts only third paints (0-6/7-13/14-19),
+# Individual only single-bulb paints; paint_off always goes through so
+# manual off sticks in either mode. If the select is missing/unknown
+# (e.g. mid-reload) paints pass unguarded rather than freezing Aura.
 input_boolean:
   hyperhdr_aura_enabled:
     name: "HyperHDR Aura (all bulbs)"
@@ -863,6 +869,16 @@ script:
     mode: parallel
     max: 25
     sequence:
+      # Mode guard: thirds in 3-Zone, single bulbs in Individual.
+      # paint_off always allowed; unknown/missing mode = unguarded.
+      - condition: template
+        value_template: >-
+          {% set mode = states('input_select.aura_hyperhdr_mode') %}
+          {% set seg = '-' in (pixels | string) %}
+          {{ paint_off | default(false)
+             or mode not in ['3-Zone', 'Individual']
+             or (mode == '3-Zone' and seg)
+             or (mode == 'Individual' and not seg) }}
       - choose:
           - conditions: "{{ paint_off | default(false) }}"
             sequence:
