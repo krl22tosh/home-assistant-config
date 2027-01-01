@@ -35,6 +35,11 @@
    "id": "guest_room",
    "name": "Guest Room",
    "aliases": []
+  },
+  {
+   "id": "home",
+   "name": "home",
+   "aliases": []
   }
  ],
  "labels": [
@@ -4101,6 +4106,286 @@
    "manufacturer": "goveelife",
    "model": "H6811",
    "area": "Living Room",
+   "disabled_by": null
+  },
+  {
+   "name": "office light",
+   "manufacturer": "Tuya Inc.",
+   "model": "undefined",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "My ecobee",
+   "manufacturer": "ecobee",
+   "model": "nikeSmart-thermostat",
+   "area": "home",
+   "disabled_by": null
+  },
+  {
+   "name": "Led",
+   "manufacturer": "Tuya Inc.",
+   "model": "YX-1925",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "bedroom diffuser",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "diffuser on",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "Floor lamp 1",
+   "manufacturer": "Signify Netherlands B.V.",
+   "model": "Hue color lamp",
+   "area": "home",
+   "disabled_by": null
+  },
+  {
+   "name": "kitchen lamp",
+   "manufacturer": "TP-Link",
+   "model": "P105",
+   "area": "home",
+   "disabled_by": null
+  },
+  {
+   "name": "outdoor lights off",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "back purple",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "back pink",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "back red",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "outdoor lights on",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "back blue",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "plant light 1",
+   "manufacturer": "TP-Link",
+   "model": "P105",
+   "area": "Living Room",
+   "disabled_by": null
+  },
+  {
+   "name": "livingroom dimmer",
+   "manufacturer": "TP-LINK",
+   "model": "HS220(US)",
+   "area": "Living Room",
+   "disabled_by": null
+  },
+  {
+   "name": "outdoor lights off",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "living room Diffuser",
+   "manufacturer": "Tuya Inc.",
+   "model": "YX-1925",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "porch light",
+   "manufacturer": "Tuya Inc.",
+   "model": "undefined",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "big fan 2",
+   "manufacturer": "TP-LINK",
+   "model": "HS105(US)",
+   "area": "Living Room",
+   "disabled_by": null
+  },
+  {
+   "name": "bed diffuser on",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "back green",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "outdoor lights on",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "back orange",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "Floor lamp 3",
+   "manufacturer": "Signify Netherlands B.V.",
+   "model": "Hue color lamp",
+   "area": "home",
+   "disabled_by": null
+  },
+  {
+   "name": "Floor lamp 2",
+   "manufacturer": "Signify Netherlands B.V.",
+   "model": "Hue color lamp",
+   "area": "home",
+   "disabled_by": null
+  },
+  {
+   "name": "floor lamp 4",
+   "manufacturer": "Signify Netherlands B.V.",
+   "model": "Hue color lamp",
+   "area": "home",
+   "disabled_by": null
+  },
+  {
+   "name": "kitchen fan",
+   "manufacturer": "TP-Link",
+   "model": "P105",
+   "area": "Kitchen",
+   "disabled_by": null
+  },
+  {
+   "name": "Light Sensor - 55\" Crystal UHD",
+   "manufacturer": "Samsung Electronics",
+   "model": "UN55DU7200FXZA",
+   "area": "Living Room",
+   "disabled_by": null
+  },
+  {
+   "name": "55\" Crystal UHD",
+   "manufacturer": "Samsung Electronics",
+   "model": "UN55DU7200FXZA",
+   "area": "Living Room",
+   "disabled_by": null
+  },
+  {
+   "name": "bed diff light",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "livingroom airfresh",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": "Living Room",
+   "disabled_by": null
+  },
+  {
+   "name": "candle light",
+   "manufacturer": "Signify Netherlands B.V.",
+   "model": "Hue ambiance candle",
+   "area": "home",
+   "disabled_by": null
+  },
+  {
+   "name": "entrance light",
+   "manufacturer": "Tuya Inc.",
+   "model": "undefined",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "big fan 1",
+   "manufacturer": "TP-LINK",
+   "model": "HS103(US)",
+   "area": "Living Room",
+   "disabled_by": null
+  },
+  {
+   "name": "backdoor light",
+   "manufacturer": "Tuya Inc.",
+   "model": "undefined",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "back white",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "Bar light",
+   "manufacturer": "Signify Netherlands B.V.",
+   "model": "Hue lightstrip plus",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "TP-Link P105(US)",
+   "manufacturer": "TP-Link",
+   "model": "P105",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "livingroom airfresh",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
+   "disabled_by": null
+  },
+  {
+   "name": "back yellow",
+   "manufacturer": "Tuya Inc.",
+   "model": "Scene",
+   "area": null,
    "disabled_by": null
   },
   {
@@ -23203,7 +23488,7 @@
   {
    "entity_id": "climate.my_ecobee",
    "platform": "smartthings",
-   "device": null,
+   "device": "My ecobee",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23211,7 +23496,7 @@
   {
    "entity_id": "light.floor_lamp_1_2",
    "platform": "smartthings",
-   "device": null,
+   "device": "Floor lamp 1",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23219,7 +23504,7 @@
   {
    "entity_id": "light.tp_link_smart_dimmer_d16a",
    "platform": "smartthings",
-   "device": null,
+   "device": "livingroom dimmer",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23227,7 +23512,7 @@
   {
    "entity_id": "light.floor_lamp_3_2",
    "platform": "smartthings",
-   "device": null,
+   "device": "Floor lamp 3",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23235,7 +23520,7 @@
   {
    "entity_id": "light.floor_lamp_2_2",
    "platform": "smartthings",
-   "device": null,
+   "device": "Floor lamp 2",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23243,7 +23528,7 @@
   {
    "entity_id": "light.floor_lamp_4_2",
    "platform": "smartthings",
-   "device": null,
+   "device": "floor lamp 4",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23251,7 +23536,7 @@
   {
    "entity_id": "light.candle_light_2",
    "platform": "smartthings",
-   "device": null,
+   "device": "candle light",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23259,7 +23544,7 @@
   {
    "entity_id": "light.bar_light_2",
    "platform": "smartthings",
-   "device": null,
+   "device": "Bar light",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23267,7 +23552,7 @@
   {
    "entity_id": "media_player.55_crystal_uhd_4",
    "platform": "smartthings",
-   "device": null,
+   "device": "55\" Crystal UHD",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23323,7 +23608,7 @@
   {
    "entity_id": "sensor.my_ecobee_humidity",
    "platform": "smartthings",
-   "device": null,
+   "device": "My ecobee",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23331,7 +23616,7 @@
   {
    "entity_id": "sensor.my_ecobee_temperature",
    "platform": "smartthings",
-   "device": null,
+   "device": "My ecobee",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23411,7 +23696,7 @@
   {
    "entity_id": "sensor.light_sensor_55_crystal_uhd_illuminance",
    "platform": "smartthings",
-   "device": null,
+   "device": "Light Sensor - 55\" Crystal UHD",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23419,7 +23704,7 @@
   {
    "entity_id": "sensor.light_sensor_55_crystal_uhd_brightness_intensity",
    "platform": "smartthings",
-   "device": null,
+   "device": "Light Sensor - 55\" Crystal UHD",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23427,7 +23712,7 @@
   {
    "entity_id": "sensor.55_crystal_uhd_energy",
    "platform": "smartthings",
-   "device": null,
+   "device": "55\" Crystal UHD",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23435,7 +23720,7 @@
   {
    "entity_id": "sensor.55_crystal_uhd_power",
    "platform": "smartthings",
-   "device": null,
+   "device": "55\" Crystal UHD",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23443,7 +23728,7 @@
   {
    "entity_id": "sensor.55_crystal_uhd_energy_difference",
    "platform": "smartthings",
-   "device": null,
+   "device": "55\" Crystal UHD",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23451,7 +23736,7 @@
   {
    "entity_id": "sensor.55_crystal_uhd_power_energy",
    "platform": "smartthings",
-   "device": null,
+   "device": "55\" Crystal UHD",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23459,7 +23744,7 @@
   {
    "entity_id": "sensor.55_crystal_uhd_energy_saved",
    "platform": "smartthings",
-   "device": null,
+   "device": "55\" Crystal UHD",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23467,7 +23752,7 @@
   {
    "entity_id": "sensor.55_crystal_uhd_tv_channel",
    "platform": "smartthings",
-   "device": null,
+   "device": "55\" Crystal UHD",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23475,7 +23760,7 @@
   {
    "entity_id": "sensor.55_crystal_uhd_tv_channel_name",
    "platform": "smartthings",
-   "device": null,
+   "device": "55\" Crystal UHD",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23499,7 +23784,7 @@
   {
    "entity_id": "switch.bedroom_diffuser",
    "platform": "smartthings",
-   "device": null,
+   "device": "bedroom diffuser",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23507,7 +23792,7 @@
   {
    "entity_id": "switch.diffuser_on",
    "platform": "smartthings",
-   "device": null,
+   "device": "diffuser on",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23515,7 +23800,7 @@
   {
    "entity_id": "switch.kitchen_lamp_2",
    "platform": "smartthings",
-   "device": null,
+   "device": "kitchen lamp",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23523,7 +23808,7 @@
   {
    "entity_id": "switch.outdoor_lights_off",
    "platform": "smartthings",
-   "device": null,
+   "device": "outdoor lights off",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23531,7 +23816,7 @@
   {
    "entity_id": "switch.back_purple",
    "platform": "smartthings",
-   "device": null,
+   "device": "back purple",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23539,7 +23824,7 @@
   {
    "entity_id": "switch.back_pink",
    "platform": "smartthings",
-   "device": null,
+   "device": "back pink",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23547,7 +23832,7 @@
   {
    "entity_id": "switch.back_red",
    "platform": "smartthings",
-   "device": null,
+   "device": "back red",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23555,7 +23840,7 @@
   {
    "entity_id": "switch.outdoor_lights_on_2",
    "platform": "smartthings",
-   "device": null,
+   "device": "outdoor lights on",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23563,7 +23848,7 @@
   {
    "entity_id": "switch.back_blue",
    "platform": "smartthings",
-   "device": null,
+   "device": "back blue",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23571,7 +23856,7 @@
   {
    "entity_id": "switch.tp_link_p105_us",
    "platform": "smartthings",
-   "device": null,
+   "device": "plant light 1",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23579,7 +23864,7 @@
   {
    "entity_id": "switch.outdoor_lights_off_2",
    "platform": "smartthings",
-   "device": null,
+   "device": "outdoor lights off",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23587,7 +23872,7 @@
   {
    "entity_id": "switch.tp_link_smart_plug_30f7",
    "platform": "smartthings",
-   "device": null,
+   "device": "big fan 2",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23595,7 +23880,7 @@
   {
    "entity_id": "switch.bed_diffuser_on",
    "platform": "smartthings",
-   "device": null,
+   "device": "bed diffuser on",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23603,7 +23888,7 @@
   {
    "entity_id": "switch.back_green",
    "platform": "smartthings",
-   "device": null,
+   "device": "back green",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23611,7 +23896,7 @@
   {
    "entity_id": "switch.outdoor_lights_on",
    "platform": "smartthings",
-   "device": null,
+   "device": "outdoor lights on",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23619,7 +23904,7 @@
   {
    "entity_id": "switch.back_orange",
    "platform": "smartthings",
-   "device": null,
+   "device": "back orange",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23627,7 +23912,7 @@
   {
    "entity_id": "switch.kitchen_fan",
    "platform": "smartthings",
-   "device": null,
+   "device": "kitchen fan",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23635,7 +23920,7 @@
   {
    "entity_id": "switch.light_sensor_55_crystal_uhd",
    "platform": "smartthings",
-   "device": null,
+   "device": "Light Sensor - 55\" Crystal UHD",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23643,7 +23928,7 @@
   {
    "entity_id": "switch.bed_diff_light",
    "platform": "smartthings",
-   "device": null,
+   "device": "bed diff light",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23651,7 +23936,7 @@
   {
    "entity_id": "switch.livingroom_airfresh",
    "platform": "smartthings",
-   "device": null,
+   "device": "livingroom airfresh",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23659,7 +23944,7 @@
   {
    "entity_id": "switch.tp_link_smart_plug_0537",
    "platform": "smartthings",
-   "device": null,
+   "device": "big fan 1",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23667,7 +23952,7 @@
   {
    "entity_id": "switch.back_white",
    "platform": "smartthings",
-   "device": null,
+   "device": "back white",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23675,7 +23960,7 @@
   {
    "entity_id": "switch.glowrium",
    "platform": "smartthings",
-   "device": null,
+   "device": "TP-Link P105(US)",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23683,7 +23968,7 @@
   {
    "entity_id": "switch.livingroom_airfresh_2",
    "platform": "smartthings",
-   "device": null,
+   "device": "livingroom airfresh",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -23691,7 +23976,7 @@
   {
    "entity_id": "switch.back_yellow",
    "platform": "smartthings",
-   "device": null,
+   "device": "back yellow",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -40139,7 +40424,7 @@
   {
    "entity_id": "light.led",
    "platform": "smartthings",
-   "device": null,
+   "device": "Led",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -40147,7 +40432,7 @@
   {
    "entity_id": "switch.living_room_diffuser",
    "platform": "smartthings",
-   "device": null,
+   "device": "living room Diffuser",
    "area": null,
    "disabled_by": "user",
    "hidden_by": "user"
@@ -43641,14 +43926,6 @@
    "hidden_by": null
   },
   {
-   "entity_id": "geo_location.flood_united_states_1104290",
-   "platform": "gdacs",
-   "device": null,
-   "area": null,
-   "disabled_by": null,
-   "hidden_by": null
-  },
-  {
    "entity_id": "switch.net_lights_dreamviewtoggle",
    "platform": "goveelife",
    "device": "Net Lights",
@@ -43710,78 +43987,6 @@
    "device": null,
    "area": null,
    "disabled_by": null,
-   "hidden_by": null
-  },
-  {
-   "entity_id": "scene.back_purple",
-   "platform": "tuya",
-   "device": "back purple",
-   "area": null,
-   "disabled_by": "user",
-   "hidden_by": "user"
-  },
-  {
-   "entity_id": "scene.back_orange",
-   "platform": "tuya",
-   "device": "back orange",
-   "area": null,
-   "disabled_by": "user",
-   "hidden_by": "user"
-  },
-  {
-   "entity_id": "scene.back_white",
-   "platform": "tuya",
-   "device": "back white",
-   "area": null,
-   "disabled_by": "user",
-   "hidden_by": "user"
-  },
-  {
-   "entity_id": "scene.back_pink",
-   "platform": "tuya",
-   "device": "back pink",
-   "area": null,
-   "disabled_by": "user",
-   "hidden_by": "user"
-  },
-  {
-   "entity_id": "scene.back_yellow",
-   "platform": "tuya",
-   "device": "back yellow",
-   "area": null,
-   "disabled_by": "user",
-   "hidden_by": "user"
-  },
-  {
-   "entity_id": "scene.back_green",
-   "platform": "tuya",
-   "device": "back green",
-   "area": null,
-   "disabled_by": "user",
-   "hidden_by": "user"
-  },
-  {
-   "entity_id": "scene.back_blue",
-   "platform": "tuya",
-   "device": "back blue",
-   "area": null,
-   "disabled_by": "user",
-   "hidden_by": "user"
-  },
-  {
-   "entity_id": "scene.back_red",
-   "platform": "tuya",
-   "device": "back red",
-   "area": null,
-   "disabled_by": "user",
-   "hidden_by": "user"
-  },
-  {
-   "entity_id": "scene.bed_diffuser_on",
-   "platform": "tuya",
-   "device": "bed diffuser on",
-   "area": null,
-   "disabled_by": "device",
    "hidden_by": null
   },
   {
@@ -43923,6 +44128,142 @@
   {
    "entity_id": "automation.navidrome_soundscape_stop_on_wake_stop_time",
    "platform": "automation",
+   "device": null,
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "light.office_light",
+   "platform": "smartthings",
+   "device": "office light",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "light.porch_light",
+   "platform": "smartthings",
+   "device": "porch light",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "light.entrance_light",
+   "platform": "smartthings",
+   "device": "entrance light",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "light.backdoor_light",
+   "platform": "smartthings",
+   "device": "backdoor light",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "switch.living_room_tank_lighting_fluval_moonlight",
+   "platform": "aquarium_lighting_v2",
+   "device": "Tank Lighting",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "scene.back_purple",
+   "platform": "tuya",
+   "device": "back purple",
+   "area": null,
+   "disabled_by": "user",
+   "hidden_by": "user"
+  },
+  {
+   "entity_id": "scene.back_orange",
+   "platform": "tuya",
+   "device": "back orange",
+   "area": null,
+   "disabled_by": "user",
+   "hidden_by": "user"
+  },
+  {
+   "entity_id": "scene.back_white",
+   "platform": "tuya",
+   "device": "back white",
+   "area": null,
+   "disabled_by": "user",
+   "hidden_by": "user"
+  },
+  {
+   "entity_id": "scene.back_pink",
+   "platform": "tuya",
+   "device": "back pink",
+   "area": null,
+   "disabled_by": "user",
+   "hidden_by": "user"
+  },
+  {
+   "entity_id": "scene.back_yellow",
+   "platform": "tuya",
+   "device": "back yellow",
+   "area": null,
+   "disabled_by": "user",
+   "hidden_by": "user"
+  },
+  {
+   "entity_id": "scene.back_green",
+   "platform": "tuya",
+   "device": "back green",
+   "area": null,
+   "disabled_by": "user",
+   "hidden_by": "user"
+  },
+  {
+   "entity_id": "scene.back_blue",
+   "platform": "tuya",
+   "device": "back blue",
+   "area": null,
+   "disabled_by": "user",
+   "hidden_by": "user"
+  },
+  {
+   "entity_id": "scene.back_red",
+   "platform": "tuya",
+   "device": "back red",
+   "area": null,
+   "disabled_by": "user",
+   "hidden_by": "user"
+  },
+  {
+   "entity_id": "scene.bed_diffuser_on",
+   "platform": "tuya",
+   "device": "bed diffuser on",
+   "area": null,
+   "disabled_by": "device",
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.astrowet_sun_next_sunset",
+   "platform": "astroweather",
+   "device": "Astrowet",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "sensor.astrowet_sun_next_sunrise",
+   "platform": "astroweather",
+   "device": "Astrowet",
+   "area": null,
+   "disabled_by": null,
+   "hidden_by": null
+  },
+  {
+   "entity_id": "geo_location.flood_united_states_1104290",
+   "platform": "gdacs",
    "device": null,
    "area": null,
    "disabled_by": null,
