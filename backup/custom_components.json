@@ -126,7 +126,7 @@
   {
    "domain": "ble_monitor",
    "name": "Passive BLE monitor",
-   "version": "14.14.0",
+   "version": "15.0.0",
    "documentation": "https://github.com/custom-components/ble_monitor",
    "requirements": [
     "pycryptodomex==3.24.2",
@@ -284,7 +284,7 @@
   {
    "domain": "eufy_vacuum",
    "name": "Vacuum Agent",
-   "version": "2.8.0",
+   "version": "2.8.1",
    "documentation": "https://github.com/kingchddg901/Vacuum_Agent",
    "requirements": [
     "fonttools>=4.47.0",
@@ -530,11 +530,11 @@
   {
    "domain": "localthings",
    "name": "LocalThings",
-   "version": "0.45.0",
+   "version": "2027.1.0",
    "documentation": "https://github.com/mbillow/localthings",
    "requirements": [
     "cbor2>=5.4.6",
-    "smartthings-local==0.1.31"
+    "smartthings-local==0.1.32"
    ]
   },
   {
@@ -946,7 +946,7 @@
   {
    "domain": "waste_collection_schedule",
    "name": "Waste Collection Schedule",
-   "version": "3.0.0",
+   "version": "3.0.1",
    "documentation": "https://github.com/mampfes/hacs_waste_collection_schedule#readme",
    "requirements": [
     "pdfminer.six",
