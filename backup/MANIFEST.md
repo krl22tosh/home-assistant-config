@@ -1,4 +1,4 @@
-# Backup manifest — exported 2027-01-01 from live HA (read-only)
+# Backup manifest — exported 2027-01-02 from live HA (read-only)
 
 | Item | Live | In this backup |
 |---|---|---|

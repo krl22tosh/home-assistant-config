@@ -2031,8 +2031,8 @@
   },
   {
    "name": "55 crystal uhd music assistant",
-   "manufacturer": "Samsung",
-   "model": "DU7000",
+   "manufacturer": "Samsung Electronics",
+   "model": "UN55DU7200FXZA",
    "area": "Living Room",
    "disabled_by": null
   },
@@ -2045,8 +2045,8 @@
   },
   {
    "name": "Samsung 7 Series (50)",
-   "manufacturer": "Samsung",
-   "model": "UNU7100",
+   "manufacturer": "Samsung Electronics",
+   "model": "UN50NU7100",
    "area": "Living Room",
    "disabled_by": null
   },
@@ -2311,8 +2311,8 @@
   },
   {
    "name": "sammyKodi",
-   "manufacturer": "AirPlay",
-   "model": "Xbmc,1",
+   "manufacturer": "XBMC Foundation",
+   "model": "Kodi",
    "area": "Living Room",
    "disabled_by": null
   },
